@@ -12,8 +12,8 @@ Market outro (FOLLOW FOR MORE, handles, educational-only line), instead of endin
 | 1 | Break of Structure (BOS), standalone version | WHEN | otm-strat-ep1 / -th |
 | 2 | Change of Character (CHoCH): answer to ep 1's quiz, 3 rules (close; a real swing after the IDM sweep; a BOS to confirm), enter on the pullback into OB / FVG / 62-79%, gold example (sell 3,855, SL 3,865, TP 3,825, 1:3), save-this recap, quiz (breakdown or sweep?) and outro | WHEN | **otm-strat-ep2 / -th** |
 | 3 | Liquidity Sweep: answer to ep 2's quiz, BSL / SSL and equal highs / lows, valid liquidity (the low's move broke the previous high), run vs sweep, sweep -> CHoCH -> FVG / OB -> pullback, gold example (equal lows 3,810, sweep 3,802, buy 3,818, SL 3,800, TP BSL 3,870, about 1:3), save-this recap, quiz (support tested 3 times: stronger or weaker?) and outro | WHEN | **otm-strat-ep3 / -th** |
-| 4 | Support & Resistance (opens with the answer to ep 3's quiz: weaker) | WHERE | next |
-| 5 | Supply & Demand | WHERE | |
+| 4 | Support & Resistance: answer to ep 3's quiz (weaker: every touch uses up the orders, stops pile up beyond), floor / ceiling, zones not lines (wicks to bodies), 2-3 touches = key level but more tests = more likely to break, at the zone wait for a reaction + a close through the last swing (CHoCH), role reversal (enter on the retest, not the breakout candle), gold example (resistance 3,920 tested 3 times, breakout, retest, buy 3,924, SL 3,912, TP next resistance 3,960, 1:3), save-this recap, quiz (fast vs slow departure: which zone is stronger?) and outro | WHERE | **otm-strat-ep4 / -th** |
+| 5 | Supply & Demand (opens with the answer to ep 4's quiz: zone A, the fast departure) | WHERE | next |
 | 6 | Order Block (mean threshold) | WHERE / ENTRY | |
 | 7 | Breaker Block | WHERE | |
 | 8 | Fair Value Gap (FVG) | ENTRY | |
@@ -43,6 +43,11 @@ For the sweep: a TikTok lesson (cyforex: BSL / SSL, external vs internal liquidi
 after a sweep) and a TikTok on valid liquidity (thetradinglab: a low counts only if its move broke the previous high).
 Three YouTube links (AMlev-gYyHo, xvt5AH17KEo, Vulini8xbB0) could not be watched: Gemini was overloaded on every model.
 A YouTube lesson (youtu.be/FE1bgD9N6DM) could not be watched: the Gemini video service was overloaded on every model.
+For S&R: a Thai TikTok lesson (simple trade: S&R as zones, at the zone wait for a bounce + a close through the last
+swing, enter on the retest of the flipped zone, stop beyond it, 1-2% risk) and an English TikTok (a key level has
+2-3 touches, breakout with displacement, retest where resistance turns support, confirmation, stop below the retest).
+Four YouTube links (8-x2S8owxYQ, XsiFcZMBKmQ, WtunB3RhqBk, -QkFsIBmqSA) could not be watched: Gemini was overloaded
+on every model and YouTube blocks direct downloads from the build machine.
 
 Voice: ElevenLabs eleven_v4, "Quentin - Narrator and Educator" (EN) and "Patinya - Calm Thai Narrator & Explainer"
 (TH). Timing: work/align.py, marks snapped to the real pauses. Mix (work/mix.sh): de-esser, gentle compressor, one
@@ -81,6 +86,24 @@ Instagram (TH): คิดตาม 🤔 ราคากำลังลง แล
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
 TikTok (EN): BOS or CHoCH? Think along before ep 2 🤔 #forex #priceaction #forexeducation #OrderTheMarket
 TikTok (TH): BOS หรือ CHoCH? คิดตามก่อนดูตอนหน้า 🤔 #forex #priceaction #forexeducation #OrderTheMarket
+
+### Ep 4: Support & Resistance
+
+Instagram (EN)
+1. Support & resistance, ep 4: draw zones, not lines. And the more a level gets tested, the weaker it gets 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. A broken level flips: old resistance becomes new support. Don't chase the breakout candle, trade the retest. Not financial advice.
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+Instagram (TH)
+1. แนวรับแนวต้าน ตอนที่ 4: ตีเป็นโซน ไม่ใช่เส้น และยิ่งโดนทดสอบบ่อย แนวยิ่งอ่อนแอ 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. แนวที่ถูกทะลุจะสลับบทบาท แนวต้านเก่ากลายเป็นแนวรับใหม่ อย่าไล่แท่ง breakout ให้เทรดตอน retest ไม่ใช่คำแนะนำทางการเงิน
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+TikTok
+EN: Support and resistance explained: zones, not lines, and trade the retest 📌 #forex #priceaction #forexeducation #OrderTheMarket
+TH: แนวรับแนวต้าน ตียังไงให้ถูก: เป็นโซน ไม่ใช่เส้น แล้วเทรดตอน retest 📌 #forex #priceaction #forexeducation #OrderTheMarket
 
 ### Ep 3: Liquidity Sweep
 

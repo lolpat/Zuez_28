@@ -742,3 +742,222 @@ def ep3():
     cm = s.label(540, 1320, L("COMMENT YOUR ANSWER  ·  ANSWER IN EP 4", "ตอบในคอมเมนต์  ·  เฉลยตอนหน้า"), 26, GOLD, 0, 800, 0.08); s.fade(cm, K("ans") + 0.1, 0.4)
     cue(K("ans") + 0.1, "swell_1", -24)
     outro(K("order") - 0.05)
+
+
+# ======================================================================================================== 4  support & resistance
+def FWn(key, en, th, n=1, span=90):
+    """like FW, but the n-th word at/after mark `key` that contains `en` / `th`"""
+    sub = (th if TH() else en).lower()
+    i0 = G["marks"][key]; ws = G["words"]; k = 0; i = i0
+    while i < min(len(ws), i0 + span):
+        acc = ""
+        for j in range(i, min(len(ws), i + 6)):
+            acc += ws[j]["text"].strip().lower()
+            if sub in acc:
+                k += 1
+                if k == n: return W(j if sub in ws[j]["text"].lower() else i)
+                i = j
+                break
+        i += 1
+    print("FWn fallback", key, sub, n)
+    return FW(key, en, th)
+
+
+def ep4():
+    # 1  the answer to ep 3's quiz: support tested 3 times gets weaker
+    o, c = 0, K("what") - 0.1
+    s = S(o, c, first=True)
+    tag(s, 4)
+    s.label(540, 450, L("LAST EPISODE'S QUESTION", "คำถามตอนที่แล้ว"), 44, WHITE, 1, 800, 0.04)
+    C = path_candles([(0, 70), (3, 52), (6, 64), (9, 52.3), (12, 61), (15, 52.2), (17, 57)], seed=41, noise=0.7, wick=1.1)
+    ch = Chart(C, 19, 70, 960, 600, 1120, 46, 74, 0.62)
+    rid = candles_clip(s, ch)
+    t_s = FW("hook", "support", "แนวรับ")
+    reveal(rid, ch, [(0.2, 1), (t_s, 1), (t_s + 2.6, 17)], 0)
+    sp = hline(s, ch, 52, 1, 18, GREEN, 4); s.fade(sp, t_s, 0.3)
+    stt = s.label(ch.x(18), ch.y(52) + 34, "SUPPORT", 22, GREEN, 0, 800, 0.08, "end"); s.fade(stt, t_s + 0.1)
+    for k, i in enumerate((3, 9, 15)):
+        tt = t_s + 2.6 * i / 17
+        r = ring(s, ch.x(i), ch.y(52), 20, WHITE); s.pop(r, tt, 0.3, 0.3)
+        n = s.label(ch.x(i), ch.y(52) + 62, str(k + 1), 30, GOLD, 0, 800, 0); s.fade(n, tt + 0.05)
+        cue(tt, "bell_C5", -26)
+    t_st, t_wk = FW("hook", "stronger", "แข็งแรง"), FW("hook", "weaker", "อ่อนแอ")
+    b1 = s.pill(300, 1240, L("STRONGER", "แข็งแรงขึ้น"), "#1b1e23", WHITE, 38, 0, False); s.pop(b1, t_st, 0.35, 0.5)
+    b2 = s.pill(780, 1240, L("WEAKER", "อ่อนแอลง"), "#1b1e23", WHITE, 38, 0, False); s.pop(b2, t_wk, 0.35, 0.5)
+    out(b1, K("answer") + 0.3, 0.3, 0.25)
+    b3 = s.pill(780, 1240, L("WEAKER", "อ่อนแอลง"), GREEN, "#0b0b0b", 38); s.pop(b3, K("answer") + 0.4, 0.4, 0.5)
+    ck = check(s, 950, 1240, 22, GREEN, 7); s.draw(ck, K("answer") + 0.7, 0.3); cue(K("answer") + 0.4, "bell_A4", -18)
+    t_sl = FW("answer", "stop", "stop")
+    for k, i in enumerate(stop_chips(s, [ch.x(i) for i in (2, 5, 8, 11, 14, 17)], ch.y(52) + 118)):
+        s.fade(i, t_sl + 0.08 * k, 0.25)
+    captions(s, [(0.1, L("STRONGER OR WEAKER?", "แข็งแรงขึ้น หรือ อ่อนแอลง?"), WHITE), (K("answer") - 0.1, L("ANSWER: WEAKER", "คำตอบ: อ่อนแอลง"), GREEN),
+                 (FW("answer", "every", "ทุกครั้ง") - 0.1, L("EVERY TOUCH USES UP THE BUYERS", "ทุกครั้งที่แตะ แรงซื้อถูกใช้ไป"), GOLD)], c, 1352 + 40)
+
+    # 2  support = floor, resistance = ceiling; zones, not lines
+    o, c = K("what") - 0.1, K("touch") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    hd = s.label(540, 450, "SUPPORT & RESISTANCE", 52, WHITE, 0, 800, 0.04); s.pop(hd, o + 0.2, 0.4, 0.6)
+    C = path_candles([(0, 60), (3, 70), (6, 53), (9, 69.2), (12, 51.4), (15, 70.4), (18, 52.6), (20, 60)], seed=51, noise=0.7, wick=1.5)
+    ch = Chart(C, 22, 70, 960, 620, 1180, 44, 78, 0.62)
+    rid = candles_clip(s, ch)
+    reveal(rid, ch, [(o + 0.2, -1), (o + 1.6, 20)], o)
+    t_r = FW("what", "resistance", "resistance")
+    l1 = hline(s, ch, 52.6, 0, 21, GREEN, 3, ""); s.fade(l1, K("what") + 0.3, 0.3)
+    l2 = hline(s, ch, 69.2, 0, 21, RED, 3, ""); s.fade(l2, t_r + 0.1, 0.3)
+    a = s.label(ch.x(21), ch.y(52.6) + 34, L("SUPPORT  ·  FLOOR", "SUPPORT  ·  พื้น"), 22, GREEN, 0, 800, 0.06, "end"); s.fade(a, K("what") + 0.4)
+    b = s.label(ch.x(21), ch.y(70.6) - 14, L("RESISTANCE  ·  CEILING", "RESISTANCE  ·  เพดาน"), 22, RED, 0, 800, 0.06, "end"); s.fade(b, t_r + 0.2)
+    t_z = K("zone")
+    out(l1, t_z + 0.3, 0.3); out(l2, t_z + 0.3, 0.3)
+    z1 = rbox(s, ch.x(0) - 12, ch.y(54.2), ch.x(21), ch.y(51.2), GREEN, 0.2, 0.8, 2); s.fade(z1, t_z + 0.4, 0.4)
+    z2 = rbox(s, ch.x(0) - 12, ch.y(70.6), ch.x(21), ch.y(67.8), RED, 0.2, 0.8, 2); s.fade(z2, t_z + 0.4, 0.4)
+    t_p = FW("zone", "poked", "ทะลุ")
+    for i, p, col in ((15, 70.4, RED), (12, 51.4, GREEN)):
+        r = ring(s, ch.x(i), ch.y(p), 18, col); s.pop(r, t_z + 0.1, 0.35, 0.3)
+    zp = s.pill(540, 1250, L("A ZONE, NOT A LINE", "โซน ไม่ใช่เส้น"), GOLD, "#0b0b0b", 30); s.pop(zp, t_z + 0.6, 0.35, 0.5)
+    cue(K("what") + 0.3, "bell_C5", -24); cue(t_r + 0.1, "bell_C5", -24); cue(t_z + 0.4, "swell_1", -24)
+    captions(s, [(o + 0.1, L("SUPPORT: BUYERS STEPPED IN", "SUPPORT: เคยมีแรงซื้อ"), GREEN), (t_r - 0.1, L("RESISTANCE: SELLERS STEPPED IN", "RESISTANCE: เคยมีแรงขาย"), RED),
+                 (t_z - 0.1, L("FROM THE WICKS TO THE BODIES", "จากไส้ ถึงเนื้อเทียน"), GOLD), (t_p - 0.3, L("A LINE GETS POKED THROUGH", "เส้นเดียว โดนไส้ทะลุตลอด"), WHITE)], c, 1352 + 40)
+
+    # 3  2-3 touches = key level; the more it is tested, the more likely it breaks
+    o, c = K("touch") - 0.1, K("wait") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    hd = s.label(540, 450, L("KEY LEVEL", "KEY LEVEL"), 56, WHITE, 0, 800, 0.06); s.pop(hd, o + 0.2, 0.4, 0.6)
+    C = path_candles([(0, 52), (3, 70), (6, 58), (9, 69.6), (12, 60), (15, 70), (17, 63)], seed=61, noise=0.7, wick=1.1)
+    C += [(63, 67, 62.5, 66.6), (66.6, 75.5, 66.2, 75), (75, 79, 74.5, 78.4)]
+    ch = Chart(C, 22, 70, 960, 600, 1180, 48, 82, 0.62)
+    rid = candles_clip(s, ch)
+    t1, t2, tb = K("touch"), K("touch2"), FW("touch2", "breaks", "ทะลุ")
+    reveal(rid, ch, [(o + 0.1, 1), (t1 + 0.1, 1), (t1 + 2.3, 17), (tb - 0.6, 17), (tb + 0.5, 20)], o)
+    zr = rbox(s, ch.x(0) - 12, ch.y(70.2), ch.x(21), ch.y(68.4), RED, 0.2, 0.8, 2); s.fade(zr, t1, 0.35)
+    for k, i in enumerate((3, 9, 15)):
+        tt = t1 + 0.1 + 2.2 * i / 17
+        r = ring(s, ch.x(i), ch.y(C[i][1]), 20, WHITE); s.pop(r, tt, 0.3, 0.3)
+        n = s.label(ch.x(i), ch.y(70.2) - 46, str(k + 1), 30, GOLD, 0, 800, 0); s.fade(n, tt + 0.05)
+        cue(tt, "bell_C5", -26)
+    ob = s.pill(540, 1250, L("OBVIOUS TO EVERYONE", "ใครๆ ก็เห็น"), "#1b1e23", WHITE, 28, 0, False); s.pop(ob, t2 + 0.2, 0.35, 0.5)
+    out(ob, tb - 0.3, 0.25)
+    br = s.pill(540, 1250, L("MORE TESTS = MORE LIKELY TO BREAK", "ยิ่งทดสอบบ่อย ยิ่งมีโอกาสทะลุ"), GOLD, "#0b0b0b", 26); s.pop(br, tb - 0.1, 0.35, 0.5)
+    rb = ring(s, ch.x(19), ch.y(75), 22, GOLD); s.pop(rb, tb + 0.4, 0.35, 0.3)
+    cue(tb + 0.2, "whoosh-short_1", -22)
+    captions(s, [(o + 0.1, L("2-3 TOUCHES = KEY LEVEL", "แตะ 2-3 ครั้ง = KEY LEVEL"), WHITE), (t2 - 0.1, L("THE MORE TESTS, THE WEAKER", "ยิ่งทดสอบ ยิ่งอ่อนแอ"), GOLD)], c, 1352 + 40)
+
+    # 4  at the zone: don't rush; wait for a reaction + a close through the last swing (CHoCH)
+    o, c = K("wait") - 0.1, K("flip") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    C = path_candles([(0, 76), (3, 68), (5, 72), (8, 62), (10, 66), (13, 53.2)], seed=71, noise=0.7, wick=1.1)
+    C += [(54, 58.2, 53.6, 57.8), (57.8, 60.2, 57, 59.4), (59.4, 60, 57.8, 58.3), (58.3, 67.4, 58, 67), (67, 70, 66.4, 69.4)]
+    ch = Chart(C, 21, 70, 960, 600, 1180, 48, 80, 0.62)
+    rid = candles_clip(s, ch)
+    t_r, t_c = FW("wait2", "reaction", "เด้ง"), FW("wait2", "close", "ปิด")
+    reveal(rid, ch, [(o + 0.2, 8), (K("wait") + 0.4, 8), (K("wait") + 1.4, 13), (t_r - 0.1, 13), (t_r + 0.6, 15), (t_c - 0.1, 15), (t_c + 0.9, 18)], o)
+    zs = rbox(s, ch.x(0) - 12, ch.y(55.4), ch.x(20), ch.y(52.6), GREEN, 0.2, 0.8, 2); s.fade(zs, o + 0.3, 0.35)
+    zt = s.label(ch.x(20), ch.y(52.6) + 32, "SUPPORT ZONE", 22, GREEN, 0, 800, 0.06, "end"); s.fade(zt, o + 0.4)
+    dr = s.pill(540, 520, L("DON'T RUSH IN", "อย่าเพิ่งรีบเข้า"), "#2a0e12", RED, 30, 0, False); s.pop(dr, K("wait") + 0.9, 0.35, 0.5)
+    rg = ring(s, ch.x(14), ch.y(57.8), 22, WHITE); s.pop(rg, t_r + 0.5, 0.35, 0.3)
+    p1 = s.pill(ch.x(14), ch.y(52.6) + 84, L("1  REACTION", "1  เด้งจากโซน"), WHITE, "#0b0b0b", 22); s.pop(p1, t_r + 0.5, 0.35, 0.5)
+    lh = hline(s, ch, 66, 10, 19, GOLD, 3); s.fade(lh, t_c - 0.2, 0.3)
+    lt = s.label(ch.x(10), ch.y(66) - 14, L("LAST SWING", "SWING ล่าสุด"), 20, GOLD, 0, 800, 0.06, "start"); s.fade(lt, t_c - 0.1)
+    p2 = s.pill(ch.x(17), ch.y(70) - 40, L("2  CLOSE THROUGH = CHoCH", "2  ปิดทะลุ = CHoCH"), GOLD, "#0b0b0b", 22); s.pop(p2, t_c + 0.9, 0.35, 0.5)
+    cue(t_r + 0.5, "bell_C5", -22); cue(t_c + 0.9, "bell_E5", -22)
+    captions(s, [(o + 0.1, L("PRICE REACHES THE ZONE", "ราคาถึงโซน"), WHITE), (K("wait2") - 0.1, L("WAIT: REACTION + CHoCH", "รอ: เด้ง + CHoCH"), GOLD)], c, 1352 + 40)
+
+    # 5  role reversal: a broken level flips; enter on the retest
+    o, c = K("flip") - 0.1, K("ex") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    hd = s.label(540, 450, L("THE LEVEL FLIPS", "แนวสลับบทบาท"), 52, WHITE, 0, 800, 0.04); s.pop(hd, o + 0.2, 0.4, 0.6)
+    t_a = K("flip2"); t_b = FWn("flip2", "old", "รับเก่า", 2 if not TH() else 1); t_rt = FW("flip2", "retest", "retest"); t_bo = FW("flip2", "breakout", "breakout")
+    for x0, up, t in ((60, True, K("flip") + 0.3), (560, False, t_b)):
+        pn = panel(s, x0, 555, 460, 650); s.fade(pn, t - 0.1, 0.3)
+        f = (lambda y: y) if up else (lambda y: 1760 - y)
+        zb = rbox(s, x0 + 20, f(865), x0 + 440, f(895), GOLD, 0.22, 0.8, 2); s.fade(zb, t, 0.3)
+        pts = [(x0 + 30, f(1120)), (x0 + 100, f(895)), (x0 + 150, f(1000)), (x0 + 210, f(893)), (x0 + 260, f(760)), (x0 + 300, f(720)), (x0 + 345, f(872)), (x0 + 430, f(680))]
+        zig(s, pts, t + 0.1, 1.6)
+        hh = s.label(x0 + 230, 605, L("RESISTANCE → SUPPORT", "RESISTANCE → SUPPORT") if up else L("SUPPORT → RESISTANCE", "SUPPORT → RESISTANCE"), 24, GREEN if up else RED, 0, 800, 0.04)
+        s.fade(hh, t + 0.1)
+        rr = ring(s, x0 + 345, f(872), 22, GREEN if up else RED); s.pop(rr, t_rt, 0.35, 0.3)
+        et = s.label(x0 + 345, f(872) + (70 if up else -50), L("ENTRY", "จุดเข้า"), 22, GREEN if up else RED, 0, 800, 0.08); s.fade(et, t_rt + 0.1)
+        bx = xmark(s, x0 + 235, f(826), 16, RED, 6); s.draw(bx, t_bo + 0.1, 0.3)
+        cue(t, "whoosh-short_1", -22)
+    ep_ = s.pill(540, 1260, L("ENTER ON THE RETEST", "เข้าตอน RETEST"), GOLD, "#0b0b0b", 30); s.pop(ep_, t_rt, 0.35, 0.5); cue(t_rt, "bell_E5", -22)
+    captions(s, [(o + 0.1, L("A BROKEN LEVEL FLIPS", "แนวที่ถูกทะลุ จะสลับบทบาท"), WHITE), (t_rt - 0.2, L("RETEST, NOT THE BREAKOUT CANDLE", "RETEST ไม่ใช่ไล่แท่ง BREAKOUT"), GOLD)], c, 1352 + 40)
+
+    # 6  gold example: 3 tests, breakout, retest of the zone, long
+    o, c = K("ex") - 0.1, K("save") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    hp = s.pill(540, 450, "XAUUSD  ·  15M  ·  EXAMPLE", WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
+    C = path_candles([(0, 3878), (3, 3920), (6, 3898), (9, 3919.6), (12, 3902), (15, 3920), (17, 3909)], seed=81, noise=1.4, wick=2.0)
+    C += [(3909, 3914, 3907, 3913), (3913, 3941, 3911, 3939), (3939, 3945, 3934, 3936), (3936, 3937, 3926, 3928), (3928, 3929, 3917.5, 3924),
+          (3924, 3936, 3922, 3934), (3934, 3946, 3932, 3944), (3944, 3954, 3941, 3951), (3951, 3960.5, 3949, 3958)]
+    ch = Chart(C, 29, 70, 880, 560, 1200, 3866, 3972, 0.62)
+    rid = candles_clip(s, ch)
+    t_t, t_br, t_rt = FW("ex", "tested", "ทดสอบ"), FW("ex", "broke", "ทะลุ"), FW("ex", "retest", "retest")
+    t_b, t_sl, t_tp, t_ab = FW("ex2", "bought", "ซื้อ"), FW("ex2", "stop", "stop"), FW("ex2", "target", "เป้า"), FW("ex2", "about", "ประมาณ")
+    reveal(rid, ch, [(o + 0.2, 17), (t_br - 0.2, 17), (t_br + 0.6, 19), (t_rt - 1.0, 19), (t_rt + 0.4, 22), (K("ex2") + 0.2, 22), (K("ex2") + 0.8, 23),
+                     (t_tp - 0.6, 23), (t_tp + 1.6, 27)], o)
+    zr = rbox(s, ch.x(0) - 10, ch.y(3920.6), ch.x(27), ch.y(3916.4), GOLD, 0.2, 0.8, 2); s.fade(zr, o + 0.4, 0.35)
+    zt = s.label(ch.x(0) - 10, ch.y(3920.6) - 32, L("RESISTANCE 3,920", "RESISTANCE 3,920"), 20, GOLD, 0, 800, 0.04, "start"); s.fade(zt, o + 0.5)
+    for k, i in enumerate((3, 9, 15)):
+        r = ring(s, ch.x(i), ch.y(C[i][1]), 18, WHITE); s.pop(r, t_t + 0.25 * k, 0.3, 0.3)
+    rb = ring(s, ch.x(19), ch.y(3939), 20, GOLD); s.pop(rb, t_br + 0.6, 0.35, 0.3)
+    rt = ring(s, ch.x(22), ch.y(3917.5), 20, GREEN); s.pop(rt, t_rt + 0.4, 0.35, 0.3)
+    fl = s.pill(ch.x(15), ch.y(3888), L("RESISTANCE → SUPPORT", "RESISTANCE → SUPPORT"), GREEN, "#0b0b0b", 20); s.pop(fl, t_rt + 0.5, 0.35, 0.5)
+    cue(t_br + 0.4, "whoosh-short_1", -22); cue(t_rt + 0.5, "bell_E5", -22)
+    nl = hline(s, ch, 3960, 2, 28, LBLUE, 3); s.fade(nl, t_tp, 0.3)
+    nt = s.label(990, ch.y(3960) - 12, L("NEXT RESISTANCE 3,960", "RESISTANCE ถัดไป 3,960"), 20, LBLUE, 0, 800, 0.04, "end"); s.fade(nt, t_tp + 0.1)
+    tp, slb = pos_box(s, ch.x(23), 990, ch.y(3924), ch.y(3960), ch.y(3912), t_b + 0.2)
+    e = s.label(990, ch.y(3924) + 28, "BUY 3,924", 20, WHITE, 0, 800, 0.04, "end"); s.fade(e, t_b + 0.3)
+    sl_ = s.label(990, ch.y(3912) + 26, "SL 3,912", 20, RED, 0, 800, 0.04, "end"); s.fade(sl_, t_sl + 0.1)
+    rr = s.pill(ch.x(8), ch.y(3948), "1 : 3", GREEN, "#0b0b0b", 26); s.pop(rr, t_ab, 0.35, 0.5)
+    cue(t_b + 0.2, "bell_C5", -22)
+    s.label(540, 1260, L("* ILLUSTRATION, NOT A REAL TRADE", "* ภาพตัวอย่าง ไม่ใช่เทรดจริง"), 20, GREY, 1, 600, 0.06)
+    captions(s, [(o + 0.1, L("3 TESTS, THEN THE BREAKOUT", "ทดสอบ 3 ครั้ง แล้ว BREAKOUT"), GOLD), (t_rt - 0.2, L("BUY THE RETEST OF THE ZONE", "ซื้อตอน RETEST โซน"), GREEN)], c, 1352 + 40)
+
+    # 7  save this
+    o, c = K("save") - 0.1, K("quiz") - 0.1
+    s = S(o, c)
+    tag(s, 4)
+    s.label(540, 450, L("SAVE THIS", "เซฟไว้"), 64, WHITE, 1, 800, 0.06)
+    s.label(540, 530, "SUPPORT & RESISTANCE  ·  3 RULES" if not TH() else "SUPPORT & RESISTANCE  ·  3 กฎ", 28, GOLD, 1, 700, 0.12)
+    rows(s, [("ZONES, NOT LINES", "เป็นโซน ไม่ใช่เส้น", WHITE), ("MORE TOUCHES = WEAKER LEVEL", "ยิ่งแตะบ่อย = ยิ่งอ่อนแอ", WHITE),
+             ("A BROKEN LEVEL FLIPS: TRADE THE RETEST", "แนวที่ถูกทะลุจะสลับ: เทรดตอน RETEST", GOLD)], [K("s1"), K("s2"), K("s3")], y0=690, dy=150, size=28)
+    sc = s.label(540, 1200, L("SCREENSHOT IT", "แคปเก็บไว้"), 26, GREY, 0, 700, 0.2); s.fade(sc, K("s3") + 1.0, 0.4)
+
+    # 8  think along: fast departure vs slow departure (answer in ep 5: A, the fast one)
+    o, c = K("quiz") - 0.1, K("order") - 0.05
+    s = S(o, c)
+    tag(s, 4)
+    hd = s.label(540, 450, L("THINK ALONG", "คิดตาม"), 64, GOLD, 0, 800, 0.06); s.pop(hd, o + 0.15, 0.4, 0.6)
+    t_A, t_B = FWn("q", "zone", "โซน", 1), FWn("q", "zone", "โซน", 2)
+    for x0, name, t, fast in ((60, "A", t_A, True), (560, "B", t_B, False)):
+        pn = panel(s, x0, 560, 460, 560); s.fade(pn, t - 0.1, 0.3)
+        zb = rbox(s, x0 + 20, 1000, x0 + 440, 1060, GOLD, 0.2, 0.8, 2); s.fade(zb, t, 0.3)
+        nm = s.label(x0 + 60, 640, L("ZONE ", "โซน ") + name, 30, GOLD, 0, 800, 0.06, "start"); s.fade(nm, t)
+        k = 0
+        for cx in (x0 + 70, x0 + 115, x0 + 160):                      # the base inside the zone
+            yo, yc = (1044, 1016) if k % 2 else (1016, 1044)
+            bc = big_candle(s, cx, 30, 1006, yo, yc, 1054, 0, UP if k % 2 else DOWN, False); s.fade(bc, t + 0.1 + 0.12 * k, 0.2); k += 1
+        if fast:
+            moves = [(225, 1030, 900), (290, 900, 790), (355, 790, 690)]
+            for j, (dx, yo, yc) in enumerate(moves):
+                bc = big_candle(s, x0 + dx, 52, yc - 8, yo, yc, yo + 6, 0, UP, False); s.fade(bc, t + 0.6 + 0.25 * j, 0.25)
+        else:
+            y = 1026
+            for j in range(6):
+                dx = 215 + 38 * j; yo = y; yc = y - 30 if j % 2 == 0 else y - 6; yc2 = yc if j % 2 == 0 else y + 10
+                up = j % 3 != 2
+                yo_, yc_ = (y, y - 34) if up else (y - 20, y - 4)
+                bc = big_candle(s, x0 + dx, 26, min(yo_, yc_) - 12, yo_, yc_, max(yo_, yc_) + 12, 0, UP if up else DOWN, False); s.fade(bc, t + 0.6 + 0.18 * j, 0.2)
+                y = yc_ if up else yc_
+        cue(t, "whoosh-short_1", -24)
+    q = s.label(540, 1180, "?", 70, GOLD, 0, 800, 0); s.pop(q, K("ask") + 0.1, 0.4, 0.5)
+    for txt, x, dt in (("A", 330, 0.3), ("B", 750, 0.7)):
+        p = s.pill(x, 1240, L("ZONE ", "โซน ") + txt, "#1b1e23", WHITE, 36, 0, False); s.pop(p, K("ask") + dt, 0.35, 0.5); cue(K("ask") + dt, "bell_C5", -24)
+    o_ = s.label(540, 1252, L("OR", "หรือ"), 30, GREY, 0, 800, 0.1); s.fade(o_, K("ask") + 0.5)
+    cm = s.label(540, 1330, L("COMMENT YOUR ANSWER  ·  ANSWER IN EP 5", "ตอบในคอมเมนต์  ·  เฉลยตอนหน้า"), 26, GOLD, 0, 800, 0.08); s.fade(cm, K("ans") + 0.1, 0.4)
+    cue(K("ans") + 0.1, "swell_1", -24)
+    outro(K("order") - 0.05)
