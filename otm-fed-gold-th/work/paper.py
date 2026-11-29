@@ -5,6 +5,8 @@ cue, K, W, init) with its own write() (paper background instead of the dark star
 Inspired by the look of an explainer the trader shared; no images, words or audio from it are used."""
 from otm import *
 import otm
+import os
+TIKTOK = os.environ.get("PAPER_TIKTOK") == "1"     # content at 80% on a full-bleed paper page (TikTok crops the sides)
 
 NAVY, YEL, RED2, GRN2, BLU2, INK, CARD = "#1f2d5a", "#ffd23f", "#e0322b", "#1f9d55", "#2f6fe0", "#1b1f2a", "#ffffff"
 
@@ -140,7 +142,8 @@ def chrome(topic_en, topic_th):
     """paper background + topic tag + handle pill, for the whole video up to the outro"""
     s = S(0, K("order") - 0.05, first=True)
     T[:] = [ln for ln in T if f'"#{s.id}", {{scale: 1}}' not in ln]
-    s.add('<image id="@ID@" href="assets/pics/paper.png" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>', "pp")
+    if not TIKTOK:
+        s.add('<image id="@ID@" href="assets/pics/paper.png" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>', "pp")
     tagbox(s, 60, 150, L(topic_en, topic_th), NAVY, "#ffffff", 30, 1, "start")
     s.add(f'<g id="@ID@"><rect x="640" y="118" width="380" height="64" rx="32" fill="#ffffff" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,0.15))"/>'
           f'<image href="assets/otm_emblem.png" x="652" y="124" width="54" height="52"/>'
@@ -151,7 +154,7 @@ def chrome(topic_en, topic_th):
 def outro_navy():
     o = K("order") - 0.05
     s = S(o, G["TOTAL"])
-    s.add(f'<rect id="@ID@" x="0" y="0" width="1080" height="1920" fill="#0d1430"/>', "nv")
+    s.add(f'<rect id="@ID@" x="-400" y="-600" width="1880" height="3120" fill="#0d1430"/>', "nv")
     outro(o)
 
 
@@ -166,8 +169,10 @@ def write_paper():
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e9e6df; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9e6df; font-family: Montserrat, sans-serif; color: #111; }
-#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-"""
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+""" + ("""#root { background: #e9e6df url('assets/pics/paper.png') center / cover no-repeat; }
+#stage { transform: scale(0.8); transform-origin: 50% 50%; }
+""" if TIKTOK else "")
     html = f"""<!doctype html>
 <html lang="{G['LANG']}" data-resolution="portrait">
   <head>
