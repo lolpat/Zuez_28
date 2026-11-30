@@ -103,6 +103,10 @@
     $("#page-title").textContent = r ? t(r[1]) : "";
     document.title = `${r ? t(r[1]) : ""} | Order The Market`;
     I.apply($(".sidebar"));
+    // on phones the menu is an icon rail with the words hidden: keep a name on every control
+    document.querySelectorAll(".sidebar__foot a, .sidebar__foot button").forEach((el) => {
+      const s = el.querySelector("span"); if (s) { el.setAttribute("aria-label", s.textContent.trim()); el.title = s.textContent.trim(); }
+    });
     I.apply($(".topbar"));
   }
   function currentRoute() {
@@ -262,7 +266,14 @@
   }
 
   // dashboard: welcome, market hours + latest signal result, signal rooms, setup checklist, home-screen tip
-  const ROOM_ICON = { swing: "🥇", scalp: "⚡", rr: "🎯", hype: "₿" };
+  // room icons: line drawings in the same stroke style as the menu (no emoji)
+  const ROOM_SVG = {
+    swing: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    scalp: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    rr: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    hype: '<path d="M7 5h6.5a3.5 3.5 0 0 1 0 7H7zM7 12h7.5a3.5 3.5 0 0 1 0 7H7zM7 3v18M10 3v2M10 19v2"/>'
+  };
+  const roomIcon = (id, size = 20) => `<svg class="room-ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ROOM_SVG[id] || '<circle cx="12" cy="12" r="3"/>'}</svg>`;
   const pipsTxt = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt.num(Math.abs(Math.round(v)), 0) + " pips";
   const shortDate = (iso) => fmt.date(iso + "T12:00:00", { day: "numeric", month: "short" });
   function homeTip() {
@@ -285,7 +296,7 @@
       : t("dash.room.wr", { w: fmt.num(r.wr, 0), p: pipsTxt(r.total) });
     return `<div class="dsec"><h2>${t("dash.rooms")}</h2><a href="#signals">${t("dash.rooms.all")} →</a></div>
       <div class="drooms">${list.map((r) => `<a class="droom" href="#signals" data-room="${r.id}">
-        <span class="droom__ic" aria-hidden="true">${ROOM_ICON[r.id] || "•"}</span>
+        <span class="droom__ic">${roomIcon(r.id)}</span>
         <span class="droom__txt"><b>${esc(r.name)}</b><small class="${r.kind === "days" ? (r.net >= 0 ? "up" : "down") : r.total >= 0 ? "up" : "down"}">${stat(r)}</small></span>
         <i class="droom__go" aria-hidden="true">→</i></a>`).join("")}</div>`;
   }
@@ -301,7 +312,7 @@
       const sl = rows.reduce((a, x) => a + (x.losses || 0), 0);
       const sub = !rows.length ? t("dash.per.none") : [n != null ? t("dash.latest.n", { n }) : "", sl ? t("dash.per.sl", { n: sl }) : ""].filter(Boolean).join(" · ");
       const rr = rows.filter((x) => x.r != null), R = rr.reduce((a, x) => a + x.r, 0);
-      return `<li><span aria-hidden="true">${ROOM_ICON[r.id] || "•"}</span>
+      return `<li><span class="dlast__ic">${roomIcon(r.id, 18)}</span>
         <span>${esc(r.name)}<small>${sub}</small></span>${rows.length ? `<span class="dlast__num"><b class="${pips >= 0 ? "up" : "down"}">${pipsTxt(pips)}</b>${rr.length ? `<small class="${R >= 0 ? "up" : "down"}" title="${esc(t("dash.per.rTip", { n: rr.length }))}">${R >= 0 ? "+" : ""}${fmt.num(R, 1)}R</small>` : ""}</span>` : `<b class="muted">–</b>`}</li>`;
     }).join("") + `<li class="dlast__span"><small>${span}</small></li>`;
   }
@@ -317,7 +328,7 @@
     const what = pick.kind === "days" ? t("dash.latest.day") : `${esc(L.symbol)} ${esc(String(L.side).toUpperCase())}`;
     const sub = pick.kind === "days" ? t("dash.latest.dayd") : L.r != null ? t("dash.latest.rr", { r: fmt.num(L.r, 1) }) : "";
     return `${head}
-      <p class="dlast__room">${ROOM_ICON[pick.id] || ""} ${esc(pick.name.toUpperCase())} · ${what}</p>
+      <p class="dlast__room">${roomIcon(pick.id, 14)} ${esc(pick.name.toUpperCase())} · ${what}</p>
       <b class="dlast__pips ${L.pips >= 0 ? "up" : "down"}">${pipsTxt(L.pips)}</b>
       ${sub ? `<p class="card__sub">${sub}</p>` : ""}
       <div class="dlast__per">
@@ -337,7 +348,7 @@
     const next = steps.find((s) => !s[1]);
 
     v.innerHTML = `
-      <div class="dhello"><p class="muted">${t("dash.welcome")},</p><h2>${esc(m.full_name || m.email)} <span aria-hidden="true">👋</span></h2></div>
+      <div class="dhello"><p class="muted">${t("dash.welcome")},</p><h2>${esc(m.full_name || m.email)}</h2></div>
       ${statusCard()}
       <div class="grid grid--2 drow">
         <section class="card market market--compact" id="hours">${hoursHtml()}</section>

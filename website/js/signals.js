@@ -120,7 +120,7 @@
       <circle cx="20" cy="28" r="15" fill="url(#${id})" stroke="${pal[0]}"/>
       <circle cx="20" cy="28" r="10.5" fill="none" stroke="${pal[2]}" stroke-opacity=".6"/>
       <text x="20" y="33" text-anchor="middle" fill="#2a1a08" style="font:700 14px var(--font-head)">${room.medal}</text>
-    </svg>${room.flash ? `<span class="sig-flash" aria-hidden="true">⚡</span>` : ""}`;
+    </svg>${room.flash ? `<span class="sig-flash" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>` : ""}`;
   }
 
   // ---------------------------------------------------------------- page
