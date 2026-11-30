@@ -1,0 +1,119 @@
+{
+  "title": "แนสแด็กเตรียมเทรด 23 ชั่วโมง เริ่ม 7 ธ.ค. เวลาไทย",
+  "slug": "nasdaq-23h-th",
+  "style": "explainer",
+  "format": "vertical",
+  "language": "th",
+  "date": "30 พ.ย. 2569",
+  "tag": "ข่าวหุ้น",
+  "brand": { "name": "ZUEZ NEWS", "color": "#E11D48" },
+  "scenes": [
+    {
+      "headline": "หุ้นอเมริกา *เทรด 23 ชม.*",
+      "narration": "แนสแด็ก เตรียมเปิดซื้อขายหุ้น วันละยี่สิบสามชั่วโมง ห้าวันต่อสัปดาห์ เริ่มเช้าวันจันทร์ที่เจ็ด ธันวาคมนี้ ตามเวลาไทย",
+      "chips": [
+        { "text": "Nasdaq", "tone": "white", "size": "lg" },
+        [ { "text": "23 ชม.", "tone": "green", "size": "lg" }, { "text": "5 วัน/สัปดาห์", "tone": "navy", "size": "lg" } ],
+        { "text": "เริ่ม จ. 7 ธ.ค. 09:00 น. (เวลาไทย)", "tone": "red" }
+      ],
+      "visual": { "path": "assets/img_01.png", "ai_generated": true },
+      "source": "Federal Register, 30 พ.ย. 2569",
+      "audio": "assets/vo_01.mp3"
+    },
+    {
+      "headline": "เพิ่ม *ช่วงกลางคืน*",
+      "narration": "ไฮไลต์คือ ช่วงใหม่ ที่เรียกว่า ไนท์เซสชัน เวลาสามทุ่ม ถึงตีสี่ ตามเวลานิวยอร์ก หรือ เก้าโมงเช้า ถึงสี่โมงเย็น ตามเวลาไทย",
+      "chips": [
+        { "text": "Night Session", "tone": "navy", "size": "lg" },
+        { "text": "นิวยอร์ก 21:00–04:00", "tone": "gray" },
+        { "text": "↓", "tone": "text", "size": "lg" },
+        { "text": "ไทย *09:00–16:00*", "tone": "white", "size": "lg" },
+        { "text": "ซื้อขายได้ตอนกลางวันของไทย", "tone": "green" }
+      ],
+      "source": "Nasdaq / SEC",
+      "audio": "assets/vo_02.mp3"
+    },
+    {
+      "headline": "ตารางใหม่ *เวลาไทย*",
+      "narration": "รวมแล้ว ในหนึ่งวัน จะเหลือช่วงพักระบบ แค่หนึ่งชั่วโมง คือแปดโมง ถึงเก้าโมงเช้า ส่วนตลาดหลัก ยังเหมือนเดิม คือสามทุ่มครึ่ง ถึงตีสี่",
+      "chips": [
+        { "text": "09:00–16:00  ช่วงกลางคืน (ใหม่)", "tone": "green" },
+        { "text": "16:00–21:30  ก่อนตลาดเปิด", "tone": "blue" },
+        { "text": "21:30–04:00  ตลาดหลัก", "tone": "navy" },
+        { "text": "04:00–08:00  หลังตลาดปิด", "tone": "gray" },
+        { "text": "08:00–09:00  พักระบบ 1 ชม.", "tone": "red" },
+        { "text": "เวลาฤดูหนาวสหรัฐ (ธ.ค.–มี.ค.)", "tone": "muted", "size": "sm" }
+      ],
+      "source": "Nasdaq",
+      "audio": "assets/vo_03.mp3"
+    },
+    {
+      "headline": "สถานะ *ล่าสุด*",
+      "narration": "ก.ล.ต. สหรัฐ อนุมัติข้อเสนอหลักแล้ว ตั้งแต่เดือนเมษายน และเอกสารราชการล่าสุด ระบุว่า ช่วงกลางคืน จะเริ่มวันที่หก ธันวาคม ตามเวลาสหรัฐ แต่ยังขึ้นกับความพร้อม ของระบบข้อมูลราคากลาง หรือ เอส ไอ พี",
+      "chips": [
+        { "text": "✓ ก.ล.ต.สหรัฐ อนุมัติ (เม.ย. 2569)", "tone": "green" },
+        { "text": "เริ่ม 6 ธ.ค. เวลาสหรัฐ", "tone": "navy" },
+        { "text": "= 7 ธ.ค. เวลาไทย", "tone": "white" },
+        { "text": "ขึ้นกับความพร้อมระบบ SIP", "tone": "amber" }
+      ],
+      "source": "SEC, Federal Register",
+      "audio": "assets/vo_04.mp3"
+    },
+    {
+      "headline": "ไม่ใช่แค่ *แนสแด็ก*",
+      "narration": "มีรายงานว่า อีกตลาดที่ตั้งเป้าวันเดียวกัน คือ เอ็นวายเอสอี อาร์ก้า",
+      "chips": [
+        [ { "text": "Nasdaq", "tone": "white", "size": "lg" }, { "text": "NYSE Arca", "tone": "white", "size": "lg" } ],
+        [ { "text": "23 ชม.", "tone": "green" }, { "text": "23 ชม.", "tone": "green" } ],
+        { "text": "เป้าหมาย 6 ธ.ค. (เวลาสหรัฐ)", "tone": "navy" }
+      ],
+      "source": "Cooley (10 พ.ย. 2569)",
+      "audio": "assets/vo_05.mp3"
+    },
+    {
+      "headline": "ทำไม *เอเชีย* ได้ประโยชน์",
+      "narration": "ช่วงกลางคืนของอเมริกา ตรงกับกลางวันของเอเชีย ข้อมูลจาก บลูโอเชียน แพลตฟอร์มซื้อขายกลางคืน เมื่อปี สองห้าหกเจ็ด ระบุว่า ราวแปดสิบเปอร์เซ็นต์ ของปริมาณซื้อขายช่วงกลางคืน มาจากนักลงทุน ในเอเชียแปซิฟิก",
+      "chips": [
+        [ { "text": "กลางคืน สหรัฐ", "tone": "navy" }, { "text": "กลางวัน เอเชีย", "tone": "amber" } ],
+        { "text": "~80%", "tone": "red", "size": "xl" },
+        { "text": "ของปริมาณซื้อขายกลางคืน มาจากเอเชียแปซิฟิก", "tone": "white", "size": "sm" },
+        { "text": "ข้อมูล Blue Ocean ปี 2567", "tone": "muted", "size": "sm" }
+      ],
+      "visual": { "path": "assets/img_06.png", "ai_generated": true },
+      "source": "Bloomberg (ส.ค. 2567)",
+      "audio": "assets/vo_06.mp3"
+    },
+    {
+      "headline": "ข้อควร *ระวัง*",
+      "narration": "ช่วงใหม่ อาจมีคนซื้อขายน้อย ราคาเสนอซื้อ และเสนอขาย ห่างกันได้มาก ควรตั้งราคาเอง ด้วยคำสั่งแบบลิมิต และเมื่อห้า สิงหาคม สองห้าหกเจ็ด แพลตฟอร์มกลางคืนรายใหญ่ เคยยกเลิกรายการซื้อขาย ช่วงตลาดผันผวนมาแล้ว",
+      "chips": [
+        { "text": "คนซื้อขายน้อย → ส่วนต่างราคากว้าง", "tone": "red" },
+        { "text": "✓ ตั้งราคาเอง (Limit Order)", "tone": "green" },
+        { "text": "5 ส.ค. 2567", "tone": "navy", "size": "lg" },
+        { "text": "Blue Ocean ยกเลิกรายการช่วงตลาดผันผวน", "tone": "amber", "size": "sm" }
+      ],
+      "source": "Markets Media, Korea Herald",
+      "audio": "assets/vo_07.mp3"
+    },
+    {
+      "headline": "เช็กกับ *โบรกเกอร์*",
+      "narration": "สุดท้าย บางโบรกเกอร์ อาจยังไม่เปิดให้ซื้อขายช่วงใหม่ทันที เช็กกับโบรกเกอร์ของคุณก่อน แล้วติดตาม ซุส นิวส์ ไว้ อัปเดตทันที ถ้าวันเริ่มเปลี่ยน",
+      "chips": [
+        { "text": "โบรกเกอร์เปิดให้เทรดช่วงใหม่หรือยัง?", "tone": "navy" },
+        { "text": "วันเริ่มอาจเลื่อน ถ้าระบบไม่พร้อม", "tone": "amber" },
+        { "text": "ติดตาม ZUEZ NEWS", "tone": "red", "size": "lg" }
+      ],
+      "audio": "assets/vo_08.mp3"
+    }
+  ],
+  "description": "แนสแด็กเตรียมเปิดซื้อขาย 23 ชั่วโมง 5 วันต่อสัปดาห์ เพิ่มช่วงกลางคืน (Night Session) 09:00–16:00 เวลาไทย เริ่ม 7 ธ.ค. 2569 (6 ธ.ค. เวลาสหรัฐ) ขึ้นกับความพร้อมระบบ SIP ข้อมูล ณ 30 พ.ย. 2569 ไม่ใช่คำแนะนำการลงทุน",
+  "hashtags": ["#ข่าวหุ้น", "#หุ้นอเมริกา", "#Nasdaq", "#ลงทุน"],
+  "sources": [
+    "https://federalregister.gov/documents/2026/11/30/2026-24296/self-regulatory-organizations-the-nasdaq-stock-market-llc-notice-of-filing-and-immediate",
+    "https://clsbluesky.law.columbia.edu/2026/04/29/arnold-porter-discusses-sec-approval-of-nasdaq-proposal-to-expand-trading-hours/",
+    "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
+    "https://www.cooley.com/news/insight/2026/2026-11-10-23x5-trading-is-almost-here-practical-considerations-for-public-companies",
+    "https://www.bnnbloomberg.ca/investing/2024/08/06/biggest-overnight-stock-venue-suspends-trading-after-volatility/",
+    "https://www.marketsmedia.com/blue-ocean-ats-resumes-after-cancelling-trades"
+  ]
+}

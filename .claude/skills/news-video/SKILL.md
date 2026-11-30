@@ -1,6 +1,6 @@
 ---
 name: news-video
-description: Turn a news story (article URL, pasted text, a topic, or a video via /watch) into a short, sourced news video — vertical (TikTok/Reels/Shorts), landscape or square. Researches and verifies facts, writes a script with attribution, generates voiceover (ElevenLabs) and illustrative visuals (Higgsfield or user media), then renders an MP4 with headline cards, lower-thirds, burned-in captions, brand bug, music ducking and loudness normalisation using ffmpeg. Thai and English supported. Use when asked to make a news clip, news short, news recap video, or "ทำคลิปข่าว".
+description: Turn a news story (article URL, pasted text, a topic, or a video via /watch) into a short, sourced news video — vertical (TikTok/Reels/Shorts), landscape or square. Researches and verifies facts, writes a script with attribution, generates voiceover (ElevenLabs) and illustrative visuals (Higgsfield or user media), then renders an MP4 with ffmpeg in one of two looks: "photo" (full-screen visuals, headline cards, lower-thirds) or "explainer" (paper-card infographic with pop-in chips and word-by-word captions synced to the voice). Thai and English supported. Use when asked to make a news clip, news short, news recap video, or "ทำคลิปข่าว".
 allowed-tools: Bash, Read, Write, Edit, AskUserQuestion, WebSearch, WebFetch
 metadata:
   version: "0.1.0"
@@ -15,11 +15,22 @@ Build a short news video in five steps: **brief → facts → script → assets 
 ## 0. Preflight (once per session)
 
 ```bash
-python3 "$SKILL_DIR/scripts/render.py" --check --font "Noto Sans Thai"
+python3 "$SKILL_DIR/scripts/render.py" --check
+pip install pythainlp   # optional: Thai word segmentation for word-by-word captions
 ```
 
 - `can_render: false` → ffmpeg/ffprobe/libass missing; install ffmpeg (`apt install ffmpeg`, `brew install ffmpeg`). Don't use sudo without asking.
-- Thai videos need a font listed in `thai_fonts`. Prefer `Noto Sans Thai` or `Sarabun`/`Kanit`; `Loma` (fonts-thai-tlwg) is an acceptable fallback. Use the family name as `font`, or put `.ttf` files in a folder and set `fonts_dir`.
+- **Kanit** (Thai + Latin, OFL) is bundled in `fonts/` and loaded automatically; it's the default for Thai. Other fonts: set `font` (family name) and, if not installed, `fonts_dir`.
+- Without PyThaiNLP, Thai word-by-word captions fall back to phrase-by-phrase (breaks at spaces).
+
+## Styles
+
+| `style` | Look | Best for |
+|---|---|---|
+| `photo` (default) | Full-bleed photo/video with slow zoom, big headline card, slide-in lower-third, caption chunks | Breaking news with real footage or photos |
+| `explainer` | Crumpled-paper background, light card, navy headline bar with `*highlighted*` words, colour chips that pop in as they're spoken, optional framed image, word-by-word captions (newest word highlighted), tag top-left, brand pill top-right, source + "as of" footer per scene | Explaining a change: schedules, numbers, pros/cons, "what it means for you" |
+
+In `explainer`, most of the information is in **chips** — short labelled boxes. Plan 2–6 per scene: a key number (`size: "xl"`), a before → after pair (a row of two), or a list (one chip per line, coloured by meaning: green = good/new, red = risk/deadline, amber = caveat, navy = neutral fact, gray = old/secondary, white = names). Each chip should repeat a fact the narrator says in that scene, not add new ones. Put the scene's source in `source`.
 
 ## 1. Brief
 
@@ -65,7 +76,8 @@ One take per scene, so captions and cuts line up with speech:
 1. `creative_list_voices` with `languages: ["th"]` or `["en"]` and `use_cases: ["informative_educational"]`; pick one, tell the user which.
 2. `creative_create_flow` once, then `creative_generate_speech` per scene with that `flow_id`, `generations_count: 1`, the scene's narration as `prompt`, and `model_id: eleven_v4` (or `eleven_multilingual_v2` for Thai if v4 output sounds off). Price the batch first with `estimate_only: true` when there are many scenes.
 3. Poll `creative_get_flow_run_status` (respect `poll_after_seconds`) until done; download each audio URL to `assets/vo_01.mp3`, … with `curl -L -o`. Never call generate again to "retry" — that charges again.
-4. Set each scene's `audio` path. Scene length = audio length + 0.35 s automatically.
+4. **Verify and time it:** run `creative_transcribe_audio` (`eleven_scribe_v1`, `connect_from` = the speech node_id, same flow) on every clip — check the price with `estimate_only` first; it has been free. Compare each transcript to the script (mispronounced names and abbreviations show up here), then download each `words_download_url` to `assets/vo_01.words.json`, …. The renderer picks up `<audio>.words.json` automatically and syncs captions to the actual speech; without it, caption timing is estimated from text length.
+5. Set each scene's `audio` path. Scene length = audio length + 0.35 s automatically.
 
 Alternatives: the user's own recording (one file → top-level `voiceover`, scenes split by narration length, less precise), or no audio (captions only; durations estimated from text).
 
@@ -104,6 +116,10 @@ Extract a frame from the middle of each scene (`ffmpeg -ss <t> -i out.mp4 -frame
 - Duration within the brief.
 
 Then send the user the MP4 (and thumbnail), the description text, and the facts list with sources. Mention anything unverified. Don't post to any platform unless the user asks.
+
+## Using a reference video
+
+When the user shares someone else's video as a model ("make one like this"), watch it, describe the story and the visual grammar, and then build **our own** version. Re-verify every fact from primary sources: claims you can't confirm are dropped, not copied. Use only our brand, our own wording, our own graphics and voice. Don't reproduce the other creator's logo, handle, characters, distinctive art or script. List the reference as inspiration in `facts.md`, not as a source.
 
 ## Revisions
 

@@ -1,0 +1,78 @@
+{
+  "video": "out/nasdaq-23h-th.mp4",
+  "captions_srt": "out/nasdaq-23h-th.srt",
+  "thumbnail": "out/nasdaq-23h-th.jpg",
+  "description": "out/nasdaq-23h-th.description.txt",
+  "format": "vertical",
+  "resolution": "1080x1920",
+  "duration": 97.34,
+  "has_audio": true,
+  "style": "explainer",
+  "scenes": [
+    {
+      "index": 0,
+      "kind": "body",
+      "start": 0.0,
+      "end": 9.26,
+      "visual": "image",
+      "audio": true
+    },
+    {
+      "index": 1,
+      "kind": "body",
+      "start": 9.26,
+      "end": 20.21,
+      "visual": "card",
+      "audio": true
+    },
+    {
+      "index": 2,
+      "kind": "body",
+      "start": 20.21,
+      "end": 31.4,
+      "visual": "card",
+      "audio": true
+    },
+    {
+      "index": 3,
+      "kind": "body",
+      "start": 31.4,
+      "end": 48.34,
+      "visual": "card",
+      "audio": true
+    },
+    {
+      "index": 4,
+      "kind": "body",
+      "start": 48.34,
+      "end": 54.18,
+      "visual": "card",
+      "audio": true
+    },
+    {
+      "index": 5,
+      "kind": "body",
+      "start": 54.18,
+      "end": 69.6,
+      "visual": "image",
+      "audio": true
+    },
+    {
+      "index": 6,
+      "kind": "body",
+      "start": 69.6,
+      "end": 86.46,
+      "visual": "card",
+      "audio": true
+    },
+    {
+      "index": 7,
+      "kind": "body",
+      "start": 86.46,
+      "end": 97.34,
+      "visual": "card",
+      "audio": true
+    }
+  ],
+  "work_dir": null
+}
