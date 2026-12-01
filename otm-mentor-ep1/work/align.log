@@ -1,0 +1,21 @@
+  setup 0: matched 99%, marks ok
+  setup 1: matched 99%, marks ok
+  setup 2: matched 99%, marks ok
+130 tokens, 16 marks, matched 99% of script characters; whisper heard:
+ A  trader  messaged  me  last  night,  I've  blown  three  accounts,  maybe  I'm  just  not  made  for  this.  I  asked  him  one  question,  what  did  the  first  account  teach  you?  He  couldn't  answer,  that's  the  real  problem,  not  the  losses,  the  repeats.  Three  accounts,  the  same  mistake  three  times.  The  market  doesn't  pay  you  for  screen  time,  it  pays  you  for  an  edge  you  can  repeat  and  the  discipline  to  follow  it.  So  stop  for  a  moment,  cut  your  size  or  go  back  to  demo.  Open  your  last  50  trades,  find  the  one  mistake  you  keep
+  [hook]   0.01  A
+  [h2]   2.13  "I've
+  [ask]   6.03  I
+  [q]   8.00  "What
+  [silent]  10.14  He
+  [prob]  11.50  That's
+  [mkt]  19.45  The
+  [edge]  21.88  It
+  [stop]  26.23  So
+  [s2]  29.52  Open
+  [s3]  32.03  Find
+  [end]  36.64  You
+  [end2]  39.91  Learn
+  [order]  42.87  Order
+  [dont]  44.02  Don't
+  [follow]  46.10  Follow
