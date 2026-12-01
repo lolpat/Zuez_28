@@ -1,0 +1,8 @@
+[hook] A trader messaged me last night. [h2] "I've blown three accounts. Maybe I'm just not made for this."
+[ask] I asked him one question. [q] "What did the first account teach you?"
+[silent] He couldn't answer.
+[prob] That's the real problem. Not the losses. The repeats. Three accounts. The same mistake, three times.
+[mkt] The market doesn't pay you for screen time. [edge] It pays you for an edge you can repeat, and the discipline to follow it.
+[stop] So stop for a moment. Cut your size, or go back to demo. [s2] Open your last fifty trades. [s3] Find the one mistake you keep making. Fix that, and only that.
+[end] You don't need to quit. You need to stop repeating. [end2] Learn each lesson once, then move on.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
