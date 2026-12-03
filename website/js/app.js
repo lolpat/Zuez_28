@@ -1134,17 +1134,32 @@
     const today = dayOf(new Date()), td = byDay.get(today), dToday = dayGet(today);
     const keys = new Set([...byDay.keys(), ...state.days.filter((d) => d.note || (d.checks || []).length || d.mood).map((d) => d.day)]);
     keys.delete(today);
-    const all = [...keys].filter((k) => k < today).sort().reverse(), shown = all.slice(0, state.diaryShown || 14);
+    const all = [...keys].filter((k) => k < today).sort().reverse(), shown = all.slice(0, state.diaryShown || 21);
     const done = dToday.checks || [];
-    const dayCard = (k) => {
-      const g = byDay.get(k), d = dayGet(k), ch = (d.checks || []).length;
-      return `<article class="card dy-day ${g ? (g.net >= 0 ? "is-up" : "is-down") : ""}">
-        <header><div><b>${fmt.date(k + "T12:00:00", { weekday: "long", day: "numeric", month: "short" })}</b><small>${fmt.date(k + "T12:00:00", { year: "numeric" })}</small></div>
-          <span class="dy-net ${g ? cls(g.net) : "muted"}">${g ? money(g.net) : "–"}</span></header>
-        <p class="dy-meta">${g ? t("dy.meta", { n: g.count, w: g.wins, l: g.losses }) : t("dy.noTrades")}${ch ? ` · ${t("dy.chk", { n: ch, m: CHECKS.length })}` : ""}${d.mood ? ` · <span class="dy-mood dy-mood--${esc(d.mood)}">${t("mood." + d.mood)}</span>` : ""}</p>
-        ${d.note ? `<p class="dy-note">${esc(d.note)}</p>` : `<p class="dy-note is-empty">${t("dy.noNote")}</p>`}
-        <button type="button" class="btn btn--quiet btn--sm" data-dy="${k}">${t(d.note ? "dy.edit" : "dy.write")}</button>
-      </article>`;
+    // one compact row per day, grouped by week (Monday first) with the week's net
+    const row = (k) => {
+      const g = byDay.get(k), d = dayGet(k), ch = (d.checks || []).length, dt = new Date(k + "T12:00:00");
+      const meta = [g ? t(g.count === 1 ? "dy.meta1" : "dy.meta", { n: g.count, w: g.wins, l: g.losses }) : t("dy.noTrades")];
+      if (ch) meta.push(t("dy.chk", { n: ch, m: CHECKS.length }));
+      return `<button type="button" class="dy-row ${g ? (g.net >= 0 ? "is-up" : "is-down") : ""}" data-dy="${k}">
+        <span class="dy-row__d"><b>${dt.getDate()}</b><small>${fmt.date(dt, { weekday: "short" })}</small></span>
+        <span class="dy-row__m"><span class="dy-row__meta">${meta.join(" · ")}</span>
+          ${d.note ? `<span class="dy-row__note">${esc(d.note)}</span>` : `<span class="dy-row__note is-empty">+ ${t("dy.write")}</span>`}</span>
+        <span class="dy-row__r"><b class="${g ? cls(g.net) : "muted"}">${g ? money(g.net) : "–"}</b>${d.mood ? `<span class="dy-mood dy-mood--${esc(d.mood)}">${t("mood." + d.mood)}</span>` : ""}</span>
+      </button>`;
+    };
+    const weeks = [];
+    shown.forEach((k) => {
+      const ws = dayOf(S.weekStart(new Date(k + "T12:00:00")));
+      let w = weeks[weeks.length - 1];
+      if (!w || w.ws !== ws) weeks.push((w = { ws, keys: [] }));
+      w.keys.push(k);
+    });
+    const week = (w) => {
+      const a = new Date(w.ws + "T12:00:00"), b = new Date(a); b.setDate(b.getDate() + 6);
+      const gs = w.keys.map((k) => byDay.get(k)).filter(Boolean), net = gs.reduce((x, g) => x + g.net, 0);
+      return `<section class="card dy-week"><header class="dy-week__h"><span>${t("dy.week", { a: fmt.date(a, { day: "numeric", month: "short" }), b: fmt.date(b, { day: "numeric", month: "short", year: "numeric" }) })}</span>
+        ${gs.length ? `<b class="${cls(net)}">${money(net)}</b>` : ""}</header><div class="dy-rows">${w.keys.map(row).join("")}</div></section>`;
     };
     v.innerHTML = `
       ${headOf("Trading Diary", t("dy.title"), t("dy.sub"), state.accounts.length > 1 ? accPick() : "")}
@@ -1152,17 +1167,20 @@
         <section class="card dy-today">
           <div class="jr-box__h"><h3>${t("dy.today")} <small class="muted">${fmt.date(today + "T12:00:00", { weekday: "long", day: "numeric", month: "long" })}</small></h3><span class="muted jr-saved" id="note-saved" hidden>${t("jx.saved")}</span></div>
           <div class="jr-day__k"><div><span class="muted">${t("jx.day.net")}</span><b class="${td ? cls(td.net) : ""}">${td ? money(td.net) : "–"}</b></div><div><span class="muted">${t("jx.day.trades")}</span><b>${td ? td.count : 0}</b></div><div><span class="muted">${t("jx.day.wins")}</span><b>${td ? td.wins + "/" + td.count : "–"}</b></div></div>
+          <div class="dy-today__in"><div>
           <p class="dy-lbl">${t("jx.mood")}</p>
           <div class="chips dy-moods">${MOODS.map((m) => `<button type="button" class="chip" data-mood="${m}" aria-pressed="${dToday.mood === m}">${t("mood." + m)}</button>`).join("")}</div>
           <div class="jr-box__h dy-lbl"><span>${t("jx.chk")}</span><span class="badge" id="chk-n">${done.length}/${CHECKS.length}</span></div>
           <ul class="jr-chk">${CHECKS.map((k) => `<li><label><input type="checkbox" data-chk="${k}" ${done.includes(k) ? "checked" : ""}><span>${t("jx.chk." + k)}</span></label></li>`).join("")}</ul>
           <p class="jr-ready ${done.length === CHECKS.length ? "is-on" : ""}" id="chk-ready">${t("jx.chk.ready")}</p>
+          </div><div class="dy-today__note">
           <p class="dy-lbl">${t("jx.note")}</p>
           <textarea class="input jr-note" id="day-note" rows="6" placeholder="${esc(t("jx.note.ph"))}">${esc(dToday.note || "")}</textarea>
+          </div></div>
         </section>
         <section class="dy-past">
           <h3 class="dy-h">${t("dy.past")} <span class="badge">${all.length}</span></h3>
-          ${shown.length ? `<div class="dy-list">${shown.map(dayCard).join("")}</div>` : `<p class="muted">${t("dy.empty")}</p>`}
+          ${shown.length ? weeks.map(week).join("") : `<p class="muted">${t("dy.empty")}</p>`}
           ${all.length > shown.length ? `<div style="text-align:center;margin-top:12px"><button class="btn btn--quiet" type="button" id="dy-more">${t("j.more")}</button></div>` : ""}
         </section>
       </div>
@@ -1173,7 +1191,7 @@
       Object.assign(state.f, { period: "custom", from: b.dataset.dy, to: b.dataset.dy, setup: "all", tag: "all", review: "all" });
       location.hash = "#trades";
     })));
-    const mo = $("#dy-more", v); if (mo) mo.addEventListener("click", () => { state.diaryShown = (state.diaryShown || 14) + 28; render(); });
+    const mo = $("#dy-more", v); if (mo) mo.addEventListener("click", () => { state.diaryShown = (state.diaryShown || 21) + 42; render(); });
   }
 
   // ---- share card: a 1080 x 1350 image of the member's own results, drawn on a canvas
