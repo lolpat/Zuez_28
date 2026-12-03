@@ -2091,7 +2091,7 @@
     try {
       state.store = await window.OTMStore.init();
       state.me = await state.store.getSession();
-      if (!state.me) { location.replace("login.html"); return; }
+      if (!state.me) { location.replace("index.html"); return; }
       let saved = null; try { saved = localStorage.getItem("otm_lang"); } catch { /* blocked */ }
       if (state.me.language && !saved) I.setLang(state.me.language);
       await reload(["accounts", "trades", "upline", "downline", "links"]);

@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // the portal and its sign-in pages are light by default; the choice is kept per browser
+    (function () { var t = "light"; try { t = localStorage.getItem("otm_theme") || "light"; } catch (e) {}
+      if (t === "light") document.documentElement.classList.add("light"); })();
+  </script>
   <title>สมัครสมาชิก | Order The Market</title>
   <meta name="description" content="สมัครสมาชิกพอร์ทัล Order The Market สำหรับเทรดเดอร์ใต้ IB ที่ Vantage, PU Prime และ VT Markets">
-  <meta name="theme-color" content="#0b0a0b">
+  <meta name="theme-color" content="#f5f2ed">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23420000'/%3E%3Cpath d='M44 12a22 22 0 1 0 12 26' fill='none' stroke='%23EED875' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M20 40v-8M28 40V27M36 40V22M44 40V16' stroke='%23EED875' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 44c12-2 21-9 27-21' fill='none' stroke='%23ED2024' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/img/mark-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,27 +19,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="auth">
-    <aside class="auth__side" aria-hidden="true">
-      <div class="orbit cosmos" aria-hidden="true">
-          <div class="cosmos__stars"></div><div class="cosmos__stars cosmos__stars--2"></div>
-          <div class="orbit__ring orbit__ring--1"></div>
-          <div class="cosmos__orb cosmos__orb--a"><i class="cosmos__planet cosmos__planet--gold"></i></div>
-          <div class="cosmos__orb cosmos__orb--b"><i class="cosmos__planet cosmos__planet--red"></i><i class="cosmos__planet cosmos__planet--tiny"></i></div>
-          <div class="cosmos__orb cosmos__orb--c"><i class="cosmos__planet cosmos__planet--spark"></i></div>
-          <svg class="orbit__arc" viewBox="0 0 100 100"><defs><linearGradient id="arcg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E52150" stop-opacity="0"/><stop offset=".6" stop-color="#E52150"/><stop offset="1" stop-color="#F0D68C"/></linearGradient></defs><path d="M10 62 A41 41 0 0 1 72 13" fill="none" stroke="url(#arcg)" stroke-width="1.1" stroke-linecap="round"/><circle cx="72" cy="13" r="1.4" fill="#F0D68C"/></svg>
-          <div class="cosmos__rays"></div>
-          <div class="orbit__glow"></div>
-          <img class="orbit__mark" src="assets/img/mark-anim.svg" alt="" width="240" height="240">
-        </div>
-      <p class="wide-caps" data-i18n="brand.slogan">Your success is our mission</p>
-    </aside>
-    <main class="auth__main">
+  <div class="gate">
+    <main class="gate__main">
       <div class="auth__top">
         <a class="logo" href="index.html"><img src="assets/img/mark.svg" alt="" width="40" height="40"><span class="logo__word">Order The Market</span></a>
         <button class="btn btn--quiet lang-btn" type="button" data-lang-toggle data-i18n="lang.switch" data-i18n-aria="lang.label">EN</button>
       </div>
-      <div class="auth__box">
+      <div class="auth__box gate__box">
+        <p class="gate__kicker" data-i18n="gate.kicker.reg">Member portal</p>
         <h1 data-i18n="auth.reg.title">สมัครสมาชิก</h1>
         <p class="lead" data-i18n="auth.reg.lead">สำหรับเทรดเดอร์ใต้ IB ของ Order The Market</p>
         <form id="register-form" class="form-grid form-grid--2" novalidate>
@@ -50,9 +42,30 @@
           <div class="alert form-msg span-2" role="alert" hidden></div>
           <button class="btn btn--gold span-2" type="submit" data-i18n="auth.submit.reg">สมัครสมาชิก</button>
         </form>
-        <p class="auth__alt"><span data-i18n="auth.hasacc">มีบัญชีแล้ว</span> <a href="login.html" data-i18n="auth.tologin">เข้าสู่ระบบ</a></p>
+        <p class="auth__alt"><span data-i18n="auth.hasacc">มีบัญชีแล้ว</span> <a href="index.html" data-i18n="auth.tologin">เข้าสู่ระบบ</a></p>
       </div>
     </main>
+    <aside class="gate__show">
+      <div class="gate__showin">
+        <p class="gate__kicker" data-i18n="brand.slogan">Your success is our mission</p>
+        <h2 class="gate__title" data-i18n="gate.title">พอร์ทัลเดียว ครบทั้งซิก Journal และ Prop Firm</h2>
+        <div class="gate__mock" aria-hidden="true">
+          <div class="gate__mockh"><span><i data-i18n="gate.mock.hi">สวัสดีตอนเช้า</i> <b>Trader</b></span><em data-i18n="gate.sample">ตัวอย่างหน้าจอ</em></div>
+          <div class="gate__tiles">
+            <div><small>Win rate</small><b>62%</b></div>
+            <div><small data-i18n="gate.mock.net">กำไรสุทธิ</small><b class="up">+$1,240</b></div>
+            <div><small data-i18n="gate.mock.days">วันที่กำไร</small><b>14/20</b></div>
+          </div>
+          <div class="gate__cal"><i class="g"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class=""></i><i class=""></i><i class=""></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class=""></i><i class=""></i><i class="r"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class=""></i><i class=""></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class=""></i><i class=""></i><i class="g"></i><i class="g"></i></div>
+        </div>
+        <ul class="gate__feats">
+          <li><span class="gate__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><b data-i18n="gate.f1">Journal ดึงประวัติจาก MT5 ให้เอง</b><small data-i18n="gate.f1.d">เชื่อมบัญชีครั้งเดียว ปฏิทินกำไร สถิติ และคะแนนการเทรดอัปเดตเอง</small></div></li>
+          <li><span class="gate__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15V9M12 15V5M17 15v-4"/></svg></span><div><b data-i18n="gate.f2">ผลห้องสัญญาณทุกห้อง</b><small data-i18n="gate.f2.d">ดูว่าแต่ละซิกเข้าตรงไหน SL ตรงไหน และออกที่เท่าไหร่ บนกราฟจริง</small></div></li>
+          <li><span class="gate__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b data-i18n="gate.f3">Prop Firm และตารางล็อต</b><small data-i18n="gate.f3.d">รู้ว่าวันนี้เสียได้อีกเท่าไหร่ และควรใส่กี่ล็อต ก่อนกดเข้าเทรด</small></div></li>
+        </ul>
+        <a class="gate__home" href="home.html"><span data-i18n="gate.home">ยังไม่เป็นสมาชิก? ดูผลงานห้องสัญญาณ</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
   </div>
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
