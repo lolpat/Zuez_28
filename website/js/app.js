@@ -477,6 +477,60 @@
   // ------------------------------------------------------------ journal
 
   const LIGHT = () => document.documentElement.classList.contains("light");
+  // ------------------------------------------------------------ fold the side menu, and the page background (both kept per browser)
+  const BG_PRESETS = ["none", "silk", "gold", "crimson", "grid", "candles"];
+  const lsRaw = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const lsPut = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch { return false; } };
+  function applyBg() {
+    const el = $("#app-bg"); if (!el) return;
+    const id = lsRaw("otm_bg") || "none", img = id === "custom" ? lsRaw("otm_bg_img") : null;
+    el.className = "app-bg" + (id !== "none" && id !== "custom" ? " app-bg--" + id : "") + (img ? " app-bg--img" : "");
+    el.style.backgroundImage = img ? `url("${img}")` : "";
+    el.style.setProperty("--veil", String((+(lsRaw("otm_bg_veil") ?? 55)) / 100));
+    document.documentElement.classList.toggle("has-bg", id !== "none" && (id !== "custom" || !!img));
+  }
+  function setFold(mini) {
+    document.documentElement.classList.toggle("nav-mini", mini);
+    lsPut("otm_nav_mini", mini ? "1" : "0");
+    const b = $("#fold-btn"); if (b) { const k = mini ? "nav.unfold" : "nav.fold"; b.setAttribute("aria-label", t(k)); b.title = t(k); b.setAttribute("aria-expanded", String(!mini)); }
+  }
+  // a photo the member picks: scaled to at most 1920px and kept as a JPEG in this browser
+  const shrink = (file) => new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 1920 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8)); };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error("img")); };
+    im.src = url;
+  });
+  function bgModal() {
+    const cur = lsRaw("otm_bg") || "none", img = lsRaw("otm_bg_img"), veil = +(lsRaw("otm_bg_veil") ?? 55);
+    openModal(t("bg.title"), `
+      <p class="muted" style="margin:0 0 14px">${t("bg.d")}</p>
+      <div class="bgp">${BG_PRESETS.map((id) => `<button type="button" class="bgp__t ${cur === id ? "is-on" : ""}" data-bg="${id}"><span class="bgp__sw app-bg--${id}"></span><span>${t("bg." + id)}</span></button>`).join("")}
+        <button type="button" class="bgp__t ${cur === "custom" ? "is-on" : ""}" data-bg="custom" ${img ? "" : "hidden"}><span class="bgp__sw bgp__sw--img" style="${img ? `background-image:url('${img}')` : ""}"></span><span>${t("bg.custom")}</span></button>
+        <label class="bgp__t bgp__up"><input type="file" accept="image/*" id="bg-file" class="sr-only"><span class="bgp__sw bgp__sw--add" aria-hidden="true">+</span><span>${t("bg.upload")}</span></label>
+      </div>
+      <label class="field bgp__veil"><span>${t("bg.veil")} <b id="bg-veil-n">${veil}%</b></span><input type="range" min="0" max="90" step="5" value="${veil}" id="bg-veil"></label>
+      <div class="pf-mbtns">${img ? `<button type="button" class="btn btn--ghost btn--sm" id="bg-del">${t("bg.remove")}</button>` : ""}<button type="button" class="btn btn--gold btn--sm" data-close>${t("bg.done")}</button></div>`, (box) => {
+      const pick = (id) => { lsPut("otm_bg", id); applyBg(); $$("[data-bg]", box).forEach((b) => b.classList.toggle("is-on", b.dataset.bg === id)); };
+      $$("[data-bg]", box).forEach((b) => b.addEventListener("click", () => pick(b.dataset.bg)));
+      $("#bg-file", box).addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        try {
+          const data = await shrink(f);
+          if (!lsPut("otm_bg_img", data)) throw new Error("full");
+          const c = $('[data-bg="custom"]', box); c.hidden = false; $(".bgp__sw", c).style.backgroundImage = `url('${data}')`;
+          pick("custom");
+        } catch { toast(t("bg.err")); }
+      });
+      const r = $("#bg-veil", box);
+      r.addEventListener("input", () => { lsPut("otm_bg_veil", r.value); $("#bg-veil-n", box).textContent = r.value + "%"; applyBg(); });
+      const d = $("#bg-del", box);
+      if (d) d.addEventListener("click", () => { lsPut("otm_bg_img", null); if ((lsRaw("otm_bg") || "") === "custom") lsPut("otm_bg", "none"); applyBg(); closeModal(); });
+    });
+  }
+
   // ------------------------------------------------------------ journal side panel (checklist, note, recent trades)
   const greetKey = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "jx.hi.morning" : h >= 12 && h < 17 ? "jx.hi.afternoon" : h >= 17 && h < 22 ? "jx.hi.evening" : "jx.hi.late"; };
   const dayOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -2080,7 +2134,10 @@
       render();                                          // charts read colours when drawn
     });
     themeLabel(); themeMeta();
-    document.addEventListener("otm:lang", () => { if (state.me) render(); });
+    applyBg(); setFold(document.documentElement.classList.contains("nav-mini"));
+    $("#fold-btn").addEventListener("click", () => setFold(!document.documentElement.classList.contains("nav-mini")));
+    $("#bg-btn").addEventListener("click", bgModal);
+    document.addEventListener("otm:lang", () => { if (state.me) render(); setFold(document.documentElement.classList.contains("nav-mini")); });
     $("#menu-btn").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
     $("#scrim").addEventListener("click", () => setMenu(false));
     $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
