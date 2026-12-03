@@ -475,6 +475,64 @@
   }
 
   // ------------------------------------------------------------ journal
+
+  // ------------------------------------------------------------ journal side panel (checklist, note, recent trades)
+  const greetKey = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "jx.hi.morning" : h >= 12 && h < 17 ? "jx.hi.afternoon" : h >= 17 && h < 22 ? "jx.hi.evening" : "jx.hi.late"; };
+  const dayOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const lsGet = (k, d) => { try { const x = localStorage.getItem(k); return x == null ? d : JSON.parse(x); } catch { return d; } };
+  const lsSet = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* private mode: not kept */ } };
+  const CHECKS = ["signal", "news", "lot", "sl", "plan", "losses"];
+  const tradeLi = (x, sub) => `<li><span><b>${esc(x.symbol)}</b><small>${sub}</small></span><span class="jr-side jr-side--${x.side}">${(x.side || "").toUpperCase()}</span><b class="${cls(S.net(x))}">${money(S.net(x))}</b></li>`;
+  function journalRail(scoped) {
+    const day = dayOf(new Date()), done = lsGet("otm_chk_" + day, []), note = lsGet("otm_note_" + day, "");
+    const recent = scoped.slice().sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time)).slice(0, 8);
+    return `<aside class="jr__rail">
+      <section class="card jr-box">
+        <div class="jr-box__h"><h3>${t("jx.chk")}</h3><span class="badge" id="chk-n">${done.length}/${CHECKS.length}</span></div>
+        <p class="muted jr-box__d">${t("jx.chk.d")}</p>
+        <ul class="jr-chk">${CHECKS.map((k) => `<li><label><input type="checkbox" data-chk="${k}" ${done.includes(k) ? "checked" : ""}><span>${t("jx.chk." + k)}</span></label></li>`).join("")}</ul>
+        <p class="jr-ready ${done.length === CHECKS.length ? "is-on" : ""}" id="chk-ready">${t("jx.chk.ready")}</p>
+      </section>
+      <section class="card jr-box">
+        <div class="jr-box__h"><h3>${t("jx.note")}</h3><span class="muted jr-saved" id="note-saved" hidden>${t("jx.saved")}</span></div>
+        <textarea class="input jr-note" id="day-note" rows="4" placeholder="${esc(t("jx.note.ph"))}">${esc(note)}</textarea>
+      </section>
+      <section class="card jr-box">
+        <div class="jr-box__h"><h3>${t("jx.recent")}</h3></div>
+        ${recent.length ? `<ul class="jr-recent">${recent.map((x) => tradeLi(x, fmt.dateTime(x.close_time))).join("")}</ul>` : `<p class="muted">${t("jx.recent.none")}</p>`}
+      </section>
+    </aside>`;
+  }
+  function wireRail(v) {
+    const day = dayOf(new Date());
+    $$("[data-chk]", v).forEach((c) => c.addEventListener("change", () => {
+      const on = $$("[data-chk]", v).filter((x) => x.checked).map((x) => x.dataset.chk);
+      lsSet("otm_chk_" + day, on);
+      $("#chk-n", v).textContent = `${on.length}/${CHECKS.length}`;
+      $("#chk-ready", v).classList.toggle("is-on", on.length === CHECKS.length);
+    }));
+    const n = $("#day-note", v); let tmr = null;
+    if (n) n.addEventListener("input", () => {
+      clearTimeout(tmr);
+      tmr = setTimeout(() => { lsSet("otm_note_" + day, n.value.slice(0, 2000)); const s2 = $("#note-saved", v); s2.hidden = false; setTimeout(() => { s2.hidden = true; }, 1200); }, 400);
+    });
+  }
+  // a calendar day: its trades and a note, and a button to filter the journal to that day
+  function dayModal(key, scoped, showTrades) {
+    const trades = scoped.filter((x) => dayOf(new Date(x.close_time)) === key);
+    const net = trades.reduce((a, x) => a + S.net(x), 0), wins = trades.filter((x) => S.net(x) > 0).length;
+    openModal(fmt.date(key + "T12:00:00", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), `
+      <div class="jr-day">
+        <div class="jr-day__k"><div><span class="muted">${t("jx.day.net")}</span><b class="${cls(net)}">${money(net)}</b></div><div><span class="muted">${t("jx.day.trades")}</span><b>${trades.length}</b></div><div><span class="muted">${t("jx.day.wins")}</span><b>${trades.length ? wins + "/" + trades.length : "–"}</b></div></div>
+        ${trades.length ? `<ul class="jr-recent">${trades.map((x) => tradeLi(x, fmt.dateTime(x.close_time) + " · " + fmt.num(+x.volume || 0, 2) + " lot")).join("")}</ul>` : `<p class="muted">${t("jx.day.none")}</p>`}
+        <label class="field"><span>${t("jx.day.note")}</span><textarea class="input jr-note" id="dm-note" rows="4" placeholder="${esc(t("jx.note.ph"))}">${esc(lsGet("otm_note_" + key, ""))}</textarea></label>
+        <div class="pf-mbtns">${trades.length ? `<button type="button" class="btn btn--ghost btn--sm" id="dm-show">${t("jx.day.show")}</button>` : ""}<button type="button" class="btn btn--gold btn--sm" id="dm-save">${t("pf.save")}</button></div>
+      </div>`, (box) => {
+      $("#dm-save", box).addEventListener("click", () => { lsSet("otm_note_" + key, $("#dm-note", box).value.slice(0, 2000)); closeModal(); toast(t("pf.saved")); });
+      const sh = $("#dm-show", box); if (sh) sh.addEventListener("click", () => { closeModal(); showTrades(); });
+    });
+  }
+
   function journal(v) {
     if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
     const f = state.f;
@@ -522,8 +580,9 @@
     const sess = st.bestSession;
 
     v.innerHTML = `
-      <div class="view-head">
-        <h2>Trading Journal</h2>
+      <div class="view-head jr-head">
+        <div><p class="jr-kicker">Trading Journal</p><h2 class="jr-hello">${t(greetKey())}, <em>${esc((state.me.full_name || state.me.email || "").split(" ")[0])}</em></h2>
+          <p class="muted jr-sub">${st.count ? t("jx.sub", { n: st.count, p: money(st.total) }) : t("jx.subEmpty")}</p></div>
         <div class="actions">
           <button class="btn btn--ghost" type="button" id="btn-import">${t("j.import")}</button>
           <button class="btn btn--ghost" type="button" id="btn-add">${t("j.add")}</button>
@@ -583,6 +642,7 @@
         <select class="input" id="sym-pick" aria-label="symbol"><option value="all">${t("j.sym.all")}</option>${symbols.map((s) => `<option ${f.symbol === s ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
       </div>
 
+      <div class="jr"><div class="jr__main">
       <div class="jk">
         ${tile("gold", "wallet", t("j.balance"), money(balance, false), t("j.balance.sub"), "gold")}
         ${tile("rose", "target", t("j.wr"), st.count ? fmt.num(st.winRate, 1) + "%" : "–", t("j.wr.sub", { w: st.wins, l: st.losses }))}
@@ -636,7 +696,9 @@
         <div style="text-align:center;margin-top:14px"><button class="btn btn--quiet" type="button" id="more">${t("j.more")}</button></div>
       </section>`
       : `<section class="card empty"><h3>${t("j.empty.t")}</h3><p>${t("j.empty.d")}</p><div class="actions" style="margin-top:18px;justify-content:center">${syncOn() && state.accounts.length ? `<button class="btn btn--gold" type="button" id="btn-sync2">${t("sync.connect")}</button>` : ""}<button class="btn ${syncOn() && state.accounts.length ? "btn--ghost" : "btn--gold"}" type="button" id="btn-import2">${t("j.import")}</button></div></section>`}
+      </div>${journalRail(scoped)}</div>
       ${riskNote()}`;
+    wireRail(v);
 
     // controls
     $$("[data-f]", v).forEach((b) => b.addEventListener("click", () => {
@@ -753,10 +815,10 @@
       $$("[data-cal]", v).forEach((b) => b.addEventListener("click", () => {
         const d = +b.dataset.cal; state.cal = d ? new Date(y, mo + d, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1); drawCal();
       }));
-      $$("#cal-card [data-day]", v).forEach((b) => b.addEventListener("click", () => {
+      $$("#cal-card [data-day]", v).forEach((b) => b.addEventListener("click", () => dayModal(b.dataset.day, scoped, () => {
         f.period = "custom"; f.from = f.to = b.dataset.day; state.shown = 25; render();
         const tr = $("#trade-rows"); if (tr) tr.closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
-      }));
+      })));
     };
     drawCal();
 
@@ -2007,6 +2069,16 @@
     I.apply();
     $$("[data-telegram]").forEach((a) => { a.href = cfg.TELEGRAM_URL; a.target = "_blank"; a.rel = "noopener"; });
     $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => I.setLang(I.lang === "th" ? "en" : "th")));
+    const themeBtn = $("#theme-btn");
+    const themeLabel = () => { if (!themeBtn) return; const k = document.documentElement.classList.contains("light") ? "theme.dark" : "theme.light"; themeBtn.setAttribute("aria-label", t(k)); themeBtn.title = t(k); };
+    const themeMeta = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = document.documentElement.classList.contains("light") ? "#f5f2ed" : "#0b0a0b"; };
+    if (themeBtn) themeBtn.addEventListener("click", () => {
+      const light = document.documentElement.classList.toggle("light");
+      try { localStorage.setItem("otm_theme", light ? "light" : "dark"); } catch { /* not kept */ }
+      themeLabel(); themeMeta();
+      render();                                          // charts read colours when drawn
+    });
+    themeLabel(); themeMeta();
     document.addEventListener("otm:lang", () => { if (state.me) render(); });
     $("#menu-btn").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
     $("#scrim").addEventListener("click", () => setMenu(false));
