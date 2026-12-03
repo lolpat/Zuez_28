@@ -1332,6 +1332,8 @@
     ["ppi", /\bppi\b/i], ["gdp", /\bgdp\b/i], ["unemp", /unemployment rate/i], ["ahe", /average hourly/i], ["retail", /retail sales/i],
     ["ism", /\bism\b/i], ["jolts", /jolts/i], ["adp", /\badp\b/i], ["claims", /unemployment claims|jobless/i]];
   const evKind = (title) => (EV_KINDS.find(([, r]) => r.test(title || "")) || ["other"])[0];
+  const EV_CODE = { fomc: "FOMC", nfp: "NFP", cpi: "CPI", fed: "FED", pce: "PCE", ppi: "PPI", gdp: "GDP", unemp: "UR", ahe: "AHE", retail: "RETAIL", ism: "ISM", jolts: "JOLTS", adp: "ADP", claims: "CLAIMS" };
+  const evCode = (title) => EV_CODE[evKind(title)] || String(title || "USD").split(/\s+/)[0].slice(0, 7).toUpperCase();
   const evRank = (e) => { const i = EV_KINDS.findIndex(([k]) => k === evKind(e.title)); return i < 0 ? 99 : i; };
   const deskOf = (k) => (state.desk || []).find((d) => d.kind === k) || { kind: k, side: "", status: "none", title: "", note: "" };
   const isOwner = () => state.me && state.me.role === "owner";
@@ -1352,23 +1354,46 @@
     const editBtn = (attr, label) => (own ? `<button type="button" class="acc-edit dk-edit" ${attr} aria-label="${esc(label)}" title="${esc(label)}">${PENCIL}</button>` : "");
     const when = (iso, o = { weekday: "long", day: "numeric", month: "short" }) => `${fmt.date(iso, o)} · ${new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso))}`;
 
+    const hm = (iso) => new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+    const goldLine = (e) => e.gold_bias ? `<em class="${e.gold_bias === "buy" ? "up" : "down"}">${t("desk.gold." + e.gold_bias)}</em>` : `<em class="muted">${t("desk.viewSoon")}</em>`;
+
+    // a signal: side and the three levels in one big row, reason underneath; an empty slot folds to one line
     const sigCard = (kind) => {
       const d = deskOf(kind), on = d.side === "buy" || d.side === "sell";
-      const risk = on && d.entry != null && d.sl != null ? Math.abs(+d.entry - +d.sl) : 0, reward = on && d.entry != null && d.tp != null ? Math.abs(+d.tp - +d.entry) : 0;
-      return `<section class="card dk-sig ${on ? "dk-sig--" + d.side : "is-off"}">
+      if (!on) return `<section class="card dk-sig is-off">
+        <div class="dk-sig__h"><span class="dk-k">${t("desk." + kind)}</span><span class="dk-status dk-status--none">${t("desk.st.none")}</span>${editBtn(`data-desk-edit="${kind}"`, t("desk.edit"))}</div>
+        <p class="dk-wait">${t("desk.notOut.d")}</p></section>`;
+      const risk = d.entry != null && d.sl != null ? Math.abs(+d.entry - +d.sl) : 0, reward = d.entry != null && d.tp != null ? Math.abs(+d.tp - +d.entry) : 0;
+      return `<section class="card dk-sig dk-sig--${d.side}">
         <div class="dk-sig__h"><span class="dk-k">${t("desk." + kind)}</span>
           <span class="dk-status dk-status--${esc(d.status || "none")}">${t("desk.st." + (d.status || "none"))}</span>${editBtn(`data-desk-edit="${kind}"`, t("desk.edit"))}</div>
-        <div class="dk-sig__side">${on ? `<b>${d.side === "buy" ? "BUY" : "SELL"}</b><span>XAUUSD</span>` : `<b class="muted">${t("desk.notOut")}</b>`}</div>
-        <div class="dk-lv">
-          <div><span>Entry</span><b>${on ? num(d.entry) : "–"}</b></div>
-          <div class="dk-lv--tp"><span>TP</span><b>${on ? num(d.tp) : "–"}</b></div>
-          <div class="dk-lv--sl"><span>SL</span><b>${on ? num(d.sl) : "–"}</b></div>
+        <div class="dk-sig__body">
+          <div class="dk-sig__side"><b>${d.side === "buy" ? "BUY" : "SELL"}</b><span>XAUUSD</span></div>
+          <div class="dk-lv">
+            <div><span>ENTRY</span><b>${num(d.entry)}</b></div>
+            <div class="dk-lv--tp"><span>TP</span><b>${num(d.tp)}</b></div>
+            <div class="dk-lv--sl"><span>SL</span><b>${num(d.sl)}</b></div>
+          </div>
         </div>
-        ${on && risk && reward ? `<p class="dk-rr">RR 1 : ${fmt.num(reward / risk, 1)}</p>` : ""}
-        ${d.note ? `<div class="dk-why"><span class="dk-k">${t("desk.why")}</span><p>${esc(d.note)}</p></div>` : on ? "" : `<p class="muted dk-wait">${t("desk.notOut.d")}</p>`}
-        ${d.updated_at && on ? `<small class="dk-upd">${t("desk.upd", { t: fmt.dateTime(d.updated_at) })}</small>` : ""}
+        <div class="dk-sig__f">
+          ${d.note ? `<p class="dk-why"><span class="dk-k">${t("desk.why")}</span> ${esc(d.note)}</p>` : "<span></span>"}
+          <span class="dk-sig__meta">${risk && reward ? `<b>RR 1 : ${fmt.num(reward / risk, 1)}</b>` : ""}${d.updated_at ? `<small>${t("desk.upd", { t: fmt.dateTime(d.updated_at) })}</small>` : ""}</span>
+        </div>
       </section>`;
     };
+
+    // the coming releases after the next one, as big tiles (one per release time, led by the biggest)
+    const ahead = [];
+    upcoming.forEach((e) => {
+      if (nx && +new Date(e.at) === +new Date(nx.at)) return;
+      const g = ahead.find((x) => +new Date(x.at) === +new Date(e.at));
+      if (!g) ahead.push(e); else if (evRank(e) < evRank(g)) ahead[ahead.indexOf(g)] = e;
+    });
+    const tile = (e) => `<div class="dk-tile">
+        <b class="dk-tile__c">${esc(evCode(e.title))}</b>
+        <span class="dk-tile__m"><span>${evKind(e.title) !== "other" ? t("desk.ev." + evKind(e.title)) : esc(e.title)}</span>${goldLine(e)}</span>
+        <small class="dk-tile__w">${fmt.date(e.at, { weekday: "short", day: "numeric", month: "short" })} · ${hm(e.at)}</small>
+      </div>`;
 
     // calendar grouped by day (local time), today's past releases stay, dimmed
     const days = [];
@@ -1376,7 +1401,7 @@
     const evRow = (e) => {
       const past = +new Date(e.at) <= now, kd = evKind(e.title);
       return `<div class="dk-ev ${past ? "is-past" : ""} ${e === nx ? "is-next" : ""}">
-        <span class="dk-ev__t">${new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(e.at))}</span>
+        <span class="dk-ev__t">${hm(e.at)}</span>
         <span class="dk-ev__m"><b>${esc(e.title)}</b><small>${kd !== "other" ? t("desk.ev." + kd) : "USD"}${e.forecast || e.previous ? ` · ${t("desk.fc")} ${esc(e.forecast || "–")} · ${t("desk.pv")} ${esc(e.previous || "–")}` : ""}</small>
           ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}</span>
         <span class="dk-ev__b">${biasChips(e) || (past ? `<span class="dk-chip">${t("desk.out")}</span>` : "")}</span>
@@ -1391,29 +1416,31 @@
         <section class="card dk-dir dk-dir--${dside || "none"}">
           <div class="dk-dir__h"><span class="dk-k">${t("desk.dir")}</span>${editBtn('data-desk-edit="direction"', t("desk.edit"))}</div>
           <div class="dk-dir__main">
-            <span class="dk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ARROW[dside] || ARROW[""]}</svg></span>
+            <span class="dk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ARROW[dside] || ARROW[""]}</svg></span>
             <div><b class="dk-dir__side">${dside ? t("desk.side." + dside) : t("desk.noDir")}</b><span class="dk-dir__sym">XAUUSD</span></div>
           </div>
           ${dir.title ? `<p class="dk-dir__title">${esc(dir.title)}</p>` : ""}
           ${dir.note ? `<p class="dk-dir__note">${esc(dir.note)}</p>` : ""}
-          ${dside && dir.updated_at ? `<small class="dk-upd">${t("desk.upd", { t: fmt.dateTime(dir.updated_at) })}</small>` : `<small class="dk-upd">${t("desk.noDir.d")}</small>`}
+          <small class="dk-upd">${dside && dir.updated_at ? t("desk.upd", { t: fmt.dateTime(dir.updated_at) }) : t("desk.noDir.d")}</small>
         </section>
         <section class="card dk-next">
+          <span class="dk-k">${t("desk.next")}</span>
           ${nx ? `
-          <div class="dk-next__h"><span class="dk-k">${t("desk.next")}</span>
-            <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div></div>
-          <h3 class="dk-next__t">${esc(nx.title)}</h3>
-          <p class="dk-next__d">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${when(nx.at)} <span class="muted">${t("desk.local")}</span></p>
+          <div class="dk-next__id"><b class="dk-next__c">${esc(evCode(nx.title))}</b>
+            <div><p class="dk-next__t">${esc(nx.title)}</p>
+            <p class="dk-next__d">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${when(nx.at)} <span class="muted">${t("desk.local")}</span></p></div></div>
+          <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div>
           ${same.length > 1 ? `<p class="dk-next__also">${t("desk.also", { n: same.length - 1 })} ${same.slice(1).map((e) => esc(e.title)).join(", ")}</p>` : ""}
           <div class="dk-next__k">
             <div><span>${t("desk.fc")}</span><b>${esc(nx.forecast || "–")}</b></div>
             <div><span>${t("desk.pv")}</span><b>${esc(nx.previous || "–")}</b></div>
             <div><span>${t("desk.view.usd")}</span><b class="${nx.usd_bias === "bull" ? "up" : nx.usd_bias === "bear" ? "down" : "muted"}">${nx.usd_bias ? t("desk.usd." + nx.usd_bias) : t("desk.view.none")}</b></div>
-            <div><span>${t("desk.view.gold")}</span><b class="${nx.gold_bias === "buy" ? "up" : nx.gold_bias === "sell" ? "down" : "muted"}">${nx.gold_bias ? (nx.gold_bias === "buy" ? "Buy" : "Sell") : t("desk.view.none")}</b></div>
-          </div>` : `<span class="dk-k">${t("desk.next")}</span><p class="muted" style="margin:12px 0 0">${t("desk.noNext")}</p>`}
+            <div><span>${t("desk.view.gold")}</span><b class="${nx.gold_bias === "buy" ? "up" : nx.gold_bias === "sell" ? "down" : "muted"}">${nx.gold_bias ? (nx.gold_bias === "buy" ? "BUY" : "SELL") : t("desk.view.none")}</b></div>
+          </div>` : `<p class="dk-wait">${t("desk.noNext")}</p>`}
         </section>
       </div>
       <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
+      ${ahead.length ? `<section class="card dk-ahead"><span class="dk-k">${t("desk.ahead")}</span><div class="dk-tiles">${ahead.slice(0, 4).map(tile).join("")}</div></section>` : ""}
       <section class="card dk-cal">
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
         ${days.length ? days.map((g) => `<div class="dk-day"><p class="dk-day__h">${g.k === dayOf(new Date()) ? t("desk.today") + " · " : ""}${fmt.date(g.k + "T12:00:00", { weekday: "long", day: "numeric", month: "long" })}</p>${g.list.map(evRow).join("")}</div>`).join("")
