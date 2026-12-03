@@ -1339,7 +1339,7 @@
   const isOwner = () => state.me && state.me.role === "owner";
   const ARROW = { buy: '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', sell: '<path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/>', neutral: '<path d="M5 12h14M14 7l5 5-5 5"/>', "": '<path d="M7 12h10"/>' };
   const num = (x) => (x == null || x === "" || isNaN(+x) ? "–" : fmt.num(+x, +x % 1 ? 2 : 0));
-  const biasChips = (e) => `${e.usd_bias ? `<span class="dk-chip dk-chip--${e.usd_bias === "bull" ? "up" : "down"}">${e.usd_bias === "bull" ? "▲" : "▼"} ${t("desk.usd." + e.usd_bias)}</span>` : ""}${e.gold_bias ? `<span class="dk-chip dk-chip--gold">XAUUSD <b class="${e.gold_bias === "buy" ? "up" : "down"}">${e.gold_bias === "buy" ? "Buy" : "Sell"}</b></span>` : ""}`;
+  const biasChips = (e) => `${e.usd_bias ? `<span class="dk-chip dk-chip--${e.usd_bias === "bull" ? "up" : "down"}">${e.usd_bias === "bull" ? "▲" : "▼"} ${t("desk.usd." + e.usd_bias)}</span>` : ""}${e.gold_bias ? `<span class="dk-chip dk-chip--${e.gold_bias}">XAUUSD <b>${e.gold_bias === "buy" ? "BUY" : "SELL"}</b></span>` : ""}`;
 
   function desk(v) {
     if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
@@ -1411,11 +1411,11 @@
           </div>
           ${dir.title ? `<p class="dk-dir__title">${esc(dir.title)}</p>` : ""}
           ${dir.note ? `<p class="dk-dir__note">${esc(dir.note)}</p>` : ""}
-          <div class="dk-scale" aria-hidden="true">${["buy", "neutral", "sell"].map((k) => `<span class="dk-scale--${k} ${dside === k ? "is-on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ARROW[k]}</svg><small>${t("desk.side." + k)}</small></span>`).join("")}</div>
+          <div class="dk-scale" aria-hidden="true">${["buy", "neutral", "sell"].map((k) => `<span class="dk-scale--${k} ${dside === k ? "is-on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ARROW[k]}</svg><small>${t("desk.scale." + k)}</small></span>`).join("")}</div>
           <div class="dk-foot"><span>${dside && dir.updated_at ? t("desk.upd", { t: fmt.dateTime(dir.updated_at) }) : t("desk.noDir.d")}</span></div>
         </section>
         <section class="card dk-next">
-          <span class="dk-k">${t("desk.next")}</span>
+          <div class="dk-dir__h"><span class="dk-k">${t("desk.next")}</span>${nx ? `<div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div>` : ""}</div>
           ${nx ? `
           <div class="dk-dir__main">
             <span class="dk-arrow dk-arrow--news" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg></span>
@@ -1423,10 +1423,12 @@
           </div>
           <p class="dk-dir__title">${esc(nx.title)}</p>
           <p class="dk-dir__note">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) : "USD"}</p>
-          <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div>
+          <div class="dk-views">
+            <div class="dk-view dk-view--usd-${nx.usd_bias || "none"}"><span>${t("desk.view.usd")}</span><b>${nx.usd_bias ? (nx.usd_bias === "bull" ? "▲ " : "▼ ") + t("desk.usdS." + nx.usd_bias) : t("desk.viewSoon")}</b></div>
+            <div class="dk-view dk-view--gold-${nx.gold_bias || "none"}"><span>${t("desk.view.gold")} XAUUSD</span><b>${nx.gold_bias ? (nx.gold_bias === "buy" ? "↑ BUY" : "↓ SELL") : t("desk.viewSoon")}</b></div>
+          </div>
           <div class="dk-foot">
             <span>${t("desk.fc")} <b>${esc(nx.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(nx.previous || "–")}</b></span>
-            <span class="dk-foot__b">${biasChips(nx) || `<span class="dk-chip">${t("desk.viewSoon")}</span>`}</span>
           </div>` : `<p class="dk-wait">${t("desk.noNext")}</p>`}
         </section>
       </div>
