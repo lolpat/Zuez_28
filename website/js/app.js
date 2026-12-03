@@ -1355,7 +1355,6 @@
     const when = (iso, o = { weekday: "long", day: "numeric", month: "short" }) => `${fmt.date(iso, o)} · ${new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso))}`;
 
     const hm = (iso) => new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
-    const goldLine = (e) => e.gold_bias ? `<em class="${e.gold_bias === "buy" ? "up" : "down"}">${t("desk.gold." + e.gold_bias)}</em>` : `<em class="muted">${t("desk.viewSoon")}</em>`;
 
     // a signal: side and the three levels in one big row, reason underneath; an empty slot folds to one line
     const sigCard = (kind) => {
@@ -1382,29 +1381,20 @@
       </section>`;
     };
 
-    // the coming releases after the next one, as big tiles (one per release time, led by the biggest)
-    const ahead = [];
-    upcoming.forEach((e) => {
-      if (nx && +new Date(e.at) === +new Date(nx.at)) return;
-      const g = ahead.find((x) => +new Date(x.at) === +new Date(e.at));
-      if (!g) ahead.push(e); else if (evRank(e) < evRank(g)) ahead[ahead.indexOf(g)] = e;
-    });
-    const tile = (e) => `<div class="dk-tile">
-        <b class="dk-tile__c">${esc(evCode(e.title))}</b>
-        <span class="dk-tile__m"><span>${evKind(e.title) !== "other" ? t("desk.ev." + evKind(e.title)) : esc(e.title)}</span>${goldLine(e)}</span>
-        <small class="dk-tile__w">${fmt.date(e.at, { weekday: "short", day: "numeric", month: "short" })} · ${hm(e.at)}</small>
-      </div>`;
-
-    // calendar grouped by day (local time), today's past releases stay, dimmed
-    const days = [];
-    events.forEach((e) => { const k = dayOf(new Date(e.at)); let g = days[days.length - 1]; if (!g || g.k !== k) days.push((g = { k, list: [] })); g.list.push(e); });
+    // calendar: one card per release with a big date, the stripe shows the team's gold view; past ones dim
+    const today = dayOf(new Date());
     const evRow = (e) => {
-      const past = +new Date(e.at) <= now, kd = evKind(e.title);
-      return `<div class="dk-ev ${past ? "is-past" : ""} ${e === nx ? "is-next" : ""}">
-        <span class="dk-ev__t">${hm(e.at)}</span>
-        <span class="dk-ev__m"><b>${esc(e.title)}</b><small>${kd !== "other" ? t("desk.ev." + kd) : "USD"}${e.forecast || e.previous ? ` · ${t("desk.fc")} ${esc(e.forecast || "–")} · ${t("desk.pv")} ${esc(e.previous || "–")}` : ""}</small>
-          ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}</span>
-        <span class="dk-ev__b">${biasChips(e) || (past ? `<span class="dk-chip">${t("desk.out")}</span>` : "")}</span>
+      const past = +new Date(e.at) <= now, kd = evKind(e.title), d = new Date(e.at), isToday = dayOf(d) === today;
+      const view = e.gold_bias === "buy" ? "buy" : e.gold_bias === "sell" ? "sell" : "none";
+      return `<div class="dk-ev dk-ev--${view} ${past ? "is-past" : ""} ${e === nx ? "is-next" : ""}">
+        <span class="dk-ev__d ${isToday ? "is-today" : ""}"><b>${d.getDate()}</b><small>${isToday ? t("desk.today") : fmt.date(d, { month: "short" })}</small><em>${hm(e.at)}</em></span>
+        <span class="dk-ev__m">
+          <b class="dk-ev__ti">${esc(e.title)}</b>
+          <small>${kd !== "other" ? t("desk.ev." + kd) : "USD"} · ${fmt.date(d, { weekday: "long" })}</small>
+          ${e.forecast || e.previous ? `<small class="dk-ev__fp">${t("desk.fc")} <b>${esc(e.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(e.previous || "–")}</b></small>` : ""}
+          ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}
+          <span class="dk-ev__b">${biasChips(e) || `<span class="dk-chip">${past ? t("desk.out") : t("desk.viewSoon")}</span>`}</span>
+        </span>
         ${editBtn(`data-ev-edit="${esc(e.id)}"`, t("desk.ev.edit"))}
       </div>`;
     };
@@ -1440,11 +1430,9 @@
         </section>
       </div>
       <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
-      ${ahead.length ? `<section class="card dk-ahead"><span class="dk-k">${t("desk.ahead")}</span><div class="dk-tiles">${ahead.slice(0, 4).map(tile).join("")}</div></section>` : ""}
       <section class="card dk-cal">
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
-        ${days.length ? days.map((g) => `<div class="dk-day"><p class="dk-day__h">${g.k === dayOf(new Date()) ? t("desk.today") + " · " : ""}${fmt.date(g.k + "T12:00:00", { weekday: "long", day: "numeric", month: "long" })}</p>${g.list.map(evRow).join("")}</div>`).join("")
-          : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
+        ${events.length ? `<div class="dk-evs">${events.map(evRow).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
         <p class="dk-src">${t("desk.src")}</p>
       </section>
       <p class="risk-note">${t("desk.risk")}</p>`;
