@@ -26,14 +26,16 @@
     const css = getComputedStyle(document.documentElement), col = (n, f) => (css.getPropertyValue(n) || "").trim() || f;
     const gold = col("--accent", "#dcb84a"), hi = col("--accent-hi", "#f0d68c"), pink = col("--accent-2", "#e52150"), loss = col("--loss", "#ff6b5e"), profit = col("--profit", "#5ad17f");
     const tz = -new Date().getTimezoneOffset() * 60;               // the viewer's own clock
+    const LIGHT = document.documentElement.classList.contains("light");
+    const ink = (a) => (LIGHT ? `rgba(60,30,20,${a * 2})` : `rgba(255,255,255,${a})`);
     const chart = LW.createChart(el, {
       autoSize: true,
       layout: { background: { type: "solid", color: "transparent" }, textColor: col("--muted", "#a39a96"), fontFamily: "IBM Plex Sans Thai, system-ui, sans-serif" },
-      grid: { vertLines: { color: "rgba(255,255,255,.04)" }, horzLines: { color: "rgba(255,255,255,.04)" } },
-      rightPriceScale: { borderColor: "rgba(255,255,255,.08)", scaleMargins: { top: .1, bottom: .1 } },
-      timeScale: { borderColor: "rgba(255,255,255,.08)", timeVisible: true, secondsVisible: false, rightOffset: 4 },
+      grid: { vertLines: { color: ink(.04) }, horzLines: { color: ink(.04) } },
+      rightPriceScale: { borderColor: ink(.08), scaleMargins: { top: .1, bottom: .1 } },
+      timeScale: { borderColor: ink(.08), timeVisible: true, secondsVisible: false, rightOffset: 4 },
       crosshair: { mode: 0 },
-      watermark: { visible: true, text: "ORDER THE MARKET", fontSize: 28, color: "rgba(220,184,74,.06)" },
+      watermark: { visible: true, text: "ORDER THE MARKET", fontSize: 28, color: LIGHT ? "rgba(156,116,20,.08)" : "rgba(220,184,74,.06)" },
     });
     const series = chart.addCandlestickSeries({ upColor: gold, borderUpColor: gold, wickUpColor: gold, downColor: pink, borderDownColor: pink, wickDownColor: pink });
     series.setData(candles.map((x) => ({ time: x.t + tz, open: x.o, high: x.h, low: x.l, close: x.c })));
@@ -45,7 +47,7 @@
     const keep = [entry, sl, ex, zoneHi].filter((v) => v != null && Number.isFinite(v));
     series.applyOptions({ autoscaleInfoProvider: (orig) => { const r = orig(); if (!r || !keep.length) return r; return { priceRange: { minValue: Math.min(r.priceRange.minValue, ...keep), maxValue: Math.max(r.priceRange.maxValue, ...keep) } }; } });
     const line = (price, title, color, style = 0) => price != null && series.createPriceLine({ price, title, color, lineStyle: style, lineWidth: 1, axisLabelVisible: true });
-    line(sl, "SL", loss); line(entry, "ENTRY", "#cfc7c2", 2);
+    line(sl, "SL", loss); line(entry, "ENTRY", LIGHT ? "#6c6064" : "#cfc7c2", 2);
     if (ex != null && ex !== entry) line(ex, opts.exitLabel || "EXIT", p.pips >= 0 ? profit : loss);
     chart.timeScale().fitContent();
 
@@ -69,8 +71,8 @@
         ctx.fillStyle = fill; ctx.fillRect(x1, top, w, h); ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.strokeRect(x1 + .5, top + .5, w, h); };
       if (sl != null) rect(entry, sl, "rgba(255,107,94,.15)", "rgba(255,107,94,.55)");
       if (ex != null && ex !== entry) rect(entry, ex, p.pips >= 0 ? "rgba(90, 209, 127,.12)" : "rgba(255,107,94,.28)", p.pips >= 0 ? "rgba(90, 209, 127,.5)" : "rgba(255,107,94,.8)");
-      if (zoneHi != null && y(zoneHi) != null) { ctx.fillStyle = "rgba(243,238,233,.08)"; const a = y(zoneHi), b = y(entry); ctx.fillRect(x1, Math.min(a, b), w, Math.abs(b - a)); }
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(240,214,140,.6)"; ctx.font = "600 11px Kanit, sans-serif";
+      if (zoneHi != null && y(zoneHi) != null) { ctx.fillStyle = LIGHT ? "rgba(60,30,20,.05)" : "rgba(243,238,233,.08)"; const a = y(zoneHi), b = y(entry); ctx.fillRect(x1, Math.min(a, b), w, Math.abs(b - a)); }
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = LIGHT ? "rgba(156,116,20,.7)" : "rgba(240,214,140,.6)"; ctx.font = "600 11px Kanit, sans-serif";
       (p.tps || []).map(Number).forEach((v, i) => { if (!reached.includes(v)) return; const yy = y(v); if (yy == null) return;
         ctx.beginPath(); ctx.moveTo(x1, yy + .5); ctx.lineTo(x1 + w, yy + .5); ctx.stroke(); ctx.fillStyle = hi; ctx.fillText("TP" + (i + 1), x1 + 6, yy - 3); });
       ctx.setLineDash([]);

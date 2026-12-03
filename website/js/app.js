@@ -476,6 +476,7 @@
 
   // ------------------------------------------------------------ journal
 
+  const LIGHT = () => document.documentElement.classList.contains("light");
   // ------------------------------------------------------------ journal side panel (checklist, note, recent trades)
   const greetKey = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "jx.hi.morning" : h >= 12 && h < 17 ? "jx.hi.afternoon" : h >= 17 && h < 22 ? "jx.hi.evening" : "jx.hi.late"; };
   const dayOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1439,8 +1440,8 @@
     const CH = cfg.CHART || {};
     sc.textContent = JSON.stringify({
       autosize: true, symbol: CH.symbol || "OANDA:XAUUSD", interval: CH.interval || "15", timezone: tz,
-      ...(Array.isArray(CH.studies) && CH.studies.length ? { studies: CH.studies } : {}), theme: "dark", style: "1",
-      locale: I.lang === "th" ? "th_TH" : "en", backgroundColor: "rgba(11, 10, 11, 1)", gridColor: "rgba(255, 255, 255, 0.04)",
+      ...(Array.isArray(CH.studies) && CH.studies.length ? { studies: CH.studies } : {}), theme: LIGHT() ? "light" : "dark", style: "1",
+      locale: I.lang === "th" ? "th_TH" : "en", backgroundColor: LIGHT() ? "rgba(255, 255, 255, 1)" : "rgba(11, 10, 11, 1)", gridColor: LIGHT() ? "rgba(60, 30, 20, 0.06)" : "rgba(255, 255, 255, 0.04)",
       allow_symbol_change: true, hide_side_toolbar: false, withdateranges: true, calendar: false, save_image: false,
       support_host: "https://www.tradingview.com",
     });

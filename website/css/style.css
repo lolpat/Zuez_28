@@ -1737,3 +1737,17 @@ html.light .sig-side--sell, html.light .sp__pill--sell { color: #b0103a; }
 html.light .sig-tab.is-on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 6px 18px rgba(120, 80, 10, .18); }
 html.light .dhome { border-color: rgba(var(--crimson-rgb), .35); background: linear-gradient(180deg, rgba(var(--crimson-rgb), .07), var(--surface) 70%); }
 html.light .dhome__steps { background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
+/* fixes: monthly table stacks under its chart on narrow portal widths (phones show the portal at 1100px); entry chip gets room */
+@media (min-width: 900px) and (max-width: 1279px) { .main .sig-row2 { grid-template-columns: minmax(0, 1fr); } }
+.sp__chips { grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr)); }
+#lb-body > * + * { margin-top: 14px; }
+html.light .sp__chart { background: #fff; }
+html.light .gc__tv, html.light .gc { background: #fff; }
+html.light .input, html.light select.input, html.light textarea.input { background: #fff; border-color: #ddd4ca; }
+html.light .input:focus { border-color: var(--accent); }
+html.light .lb-streak { color: #c0581a; }
+html.light .tier--platinum { color: #5a4fc0; } html.light .tier--silver { color: #5c6069; } html.light .tier--bronze { color: #9a5a2c; }
+html.light .ibr-st--no, html.light .pt__status.down { color: var(--loss); }
+html.light .pt__status, html.light .sig-flash svg { color: var(--accent-hi); }
+html.light .pf-status--bad, html.light .pf-loss, html.light .pf-mbtns .pf-del { color: #b0103a; }
+html.light .sync-bar { background: linear-gradient(90deg, rgba(var(--accent-2-rgb), .07), rgba(var(--accent-2-rgb), 0) 70%), #fff; }
