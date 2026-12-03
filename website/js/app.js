@@ -1422,7 +1422,7 @@
             <div><b class="dk-dir__side dk-next__c">${esc(evCode(nx.title))}</b><span class="dk-dir__sym">${fmt.date(nx.at, { weekday: "short", day: "numeric", month: "short" })} · ${hm(nx.at)}</span></div>
           </div>
           <p class="dk-dir__title">${esc(nx.title)}</p>
-          <p class="dk-dir__note">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${t("desk.local")}</p>
+          <p class="dk-dir__note">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) : "USD"}</p>
           <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div>
           <div class="dk-foot">
             <span>${t("desk.fc")} <b>${esc(nx.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(nx.previous || "–")}</b></span>
