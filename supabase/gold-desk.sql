@@ -1,4 +1,4 @@
--- Gold desk (portal page "Gold desk"): today's XAUUSD direction, the intraday and swing signal the team posts,
+-- News Direction (portal page "News Direction"): today's XAUUSD direction, the intraday and swing signal the team posts,
 -- and the high-impact USD economic calendar with the team's view on each event.
 -- Approved members read; only the owner writes. The calendar fills itself every hour from the public
 -- Forex Factory weekly export (USD, high impact); the owner can add later events by hand.

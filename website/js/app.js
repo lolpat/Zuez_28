@@ -1326,7 +1326,7 @@
     font(500, 22); x.fillStyle = T.mute; x.textAlign = "right"; x.fillText(t("sh.c.risk"), W - P, 1296); x.textAlign = "left";
   }
 
-  // ------------------------------------------------------------ gold desk: today's direction, next big news, calendar, intraday + swing signal
+  // ------------------------------------------------------------ News Direction: today's direction, next big news, calendar, intraday + swing signal
   // which kind of news an event is (for its short Thai/English description), in order of how much it moves gold
   const EV_KINDS = [["fomc", /fomc|federal funds/i], ["nfp", /non-farm/i], ["cpi", /\bcpi\b/i], ["fed", /fed chair|powell/i], ["pce", /\bpce\b/i],
     ["ppi", /\bppi\b/i], ["gdp", /\bgdp\b/i], ["unemp", /unemployment rate/i], ["ahe", /average hourly/i], ["retail", /retail sales/i],
@@ -1386,7 +1386,7 @@
     const cd = nx ? +new Date(nx.at) - now : 0;
 
     v.innerHTML = `
-      ${headOf("Gold desk", t("desk.title"), t("desk.sub"))}
+      ${headOf("News Direction", t("desk.title"), t("desk.sub"))}
       <div class="dk-top">
         <section class="card dk-dir dk-dir--${dside || "none"}">
           <div class="dk-dir__h"><span class="dk-k">${t("desk.dir")}</span>${editBtn('data-desk-edit="direction"', t("desk.edit"))}</div>
