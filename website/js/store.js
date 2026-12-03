@@ -118,6 +118,15 @@
       db.users.forEach((u) => { if ("country" in u) return; const k = /^s(\d+)$/.exec(u.id); if (C[u.id]) u.country = C[u.id]; else if (k) u.country = S[(+k[1] - 1) % 12]; });
       db.flags = 1; saveDemo();
     }
+    if (!db.setupsSample) {   // demo: two sample setups for the member login, with some of their trades tagged
+      const at = new Date().toISOString();
+      db.setups = db.setups || [];
+      db.setups.push(
+        { id: "st-1", user_id: "me", name: "London breakout", color: "gold", market: "XAUUSD", timeframe: "M15", description: "Break of the Asian range after the London open, entry on the retest.", rules: ["Asian range marked", "Candle closes outside the range", "Entry on the retest", "SL behind the range"], created_at: at },
+        { id: "st-2", user_id: "me", name: "OTM signal", color: "crimson", market: "XAUUSD", timeframe: "M5", description: "Signals from the OTM rooms, lot from the lot table.", rules: ["Signal from an OTM room", "Lot from the table", "SL set right away", "SL to entry at +80 pips"], created_at: at });
+      db.trades.filter((x) => x.user_id === "me").forEach((x, i) => { if (i % 3 === 0) x.setup_id = "st-1"; else if (i % 3 === 1) x.setup_id = "st-2"; });
+      db.setupsSample = 1; saveDemo();
+    }
     if (!db.links) {
       const L = (id, user_id, broker, client_id, status, days) => ({ id, user_id, broker, client_id, status, created_at: new Date(Date.now() - days * 864e5).toISOString(), verified_at: status === "verified" ? new Date(Date.now() - (days - 1) * 864e5).toISOString() : null });
       db.links = [
@@ -302,6 +311,28 @@
       Object.assign(a, f, { updated_at: new Date().toISOString() }); saveDemo(); return a;
     },
     async deleteProp(id) { db.prop = (db.prop || []).filter((x) => !(x.id === id && x.user_id === db.session)); saveDemo(); },
+    // journal: setups (playbook) and one diary entry per day, kept in this browser in the demo
+    async listSetups() { return (db.setups || []).filter((x) => x.user_id === db.session); },
+    async addSetup(f) {
+      db.setups = db.setups || [];
+      const row = { id: uid(), user_id: db.session, color: "gold", market: "", timeframe: "", description: "", rules: [], created_at: new Date().toISOString(), ...f };
+      db.setups.push(row); saveDemo(); return row;
+    },
+    async updateSetup(id, f) {
+      const a = (db.setups || []).find((x) => x.id === id && x.user_id === db.session); if (!a) throw new Error("not-found");
+      Object.assign(a, f, { updated_at: new Date().toISOString() }); saveDemo(); return a;
+    },
+    async deleteSetup(id) {
+      db.setups = (db.setups || []).filter((x) => !(x.id === id && x.user_id === db.session));
+      db.trades.forEach((x) => { if (x.setup_id === id) x.setup_id = null; }); saveDemo();
+    },
+    async listDays() { return (db.days || []).filter((x) => x.user_id === db.session); },
+    async saveDay(day, f) {
+      db.days = db.days || [];
+      let d = db.days.find((x) => x.user_id === db.session && x.day === day);
+      if (!d) { d = { user_id: db.session, day, note: "", checks: [], mood: "" }; db.days.push(d); }
+      Object.assign(d, f, { updated_at: new Date().toISOString() }); saveDemo(); return d;
+    },
     // automatic history: the demo fills in sample trades instead of calling MetaApi
     async syncConnect(id, server, password) {
       const a = db.accounts.find((x) => x.id === id && x.user_id === db.session);
@@ -458,6 +489,12 @@
     async addProp(a) { return must(await sb.from("prop_accounts").insert({ ...a, user_id: profileCache.id }).select().single()); },
     async updateProp(id, f) { return must(await sb.from("prop_accounts").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
     async deleteProp(id) { must(await sb.from("prop_accounts").delete().eq("id", id)); },
+    async listSetups() { return must(await sb.from("journal_setups").select("*").eq("user_id", profileCache.id).order("created_at")); },
+    async addSetup(f) { return must(await sb.from("journal_setups").insert({ ...f, user_id: profileCache.id }).select().single()); },
+    async updateSetup(id, f) { return must(await sb.from("journal_setups").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
+    async deleteSetup(id) { must(await sb.from("journal_setups").delete().eq("id", id)); },
+    async listDays() { return must(await sb.from("journal_days").select("*").eq("user_id", profileCache.id).order("day", { ascending: false }).limit(400)); },
+    async saveDay(day, f) { return must(await sb.from("journal_days").upsert({ user_id: profileCache.id, day, ...f, updated_at: new Date().toISOString() }, { onConflict: "user_id,day" }).select().single()); },
     async listTrades() {
       const all = []; let from = 0;
       for (;;) {

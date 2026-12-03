@@ -7,7 +7,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   const state = {
-    store: null, me: null, accounts: [], trades: [], upline: null, downline: null, links: [], teamLinks: [],
+    store: null, me: null, accounts: [], trades: [], setups: [], days: [], upline: null, downline: null, links: [], teamLinks: [],
     f: { account: "all", broker: "all", period: "month", side: "all", outcome: "all", symbol: "all" },
     eq: "cum", cal: null, shown: 25, timer: null, netQuery: "", lb: { period: "week", type: "live", verified: true }
   };
@@ -21,6 +21,10 @@
     indicator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="5.6" y="9" width="2.8" height="5" rx=".6"/><rect x="10.6" y="10" width="2.8" height="5" rx=".6"/><rect x="15.6" y="6" width="2.8" height="6" rx=".6"/><path d="M7 9V6M7 14v2M12 10V8M12 15v1M17 6V4M17 12v2"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 7h8M8 11h1.5M11.3 11h1.5M14.6 11H16M8 14.5h1.5M11.3 14.5h1.5M14.6 14.5H16M8 18h8"/></svg>',
     network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M12 12H5v4.5M12 12h7v4.5"/></svg>',
+    trades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h9M4 17.5h9"/><path d="M17.5 4v6M15.5 6l2-2 2 2"/><path d="M17.5 20v-6M15.5 18l2 2 2-2"/></svg>',
+    playbook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M13 3v7l2-1.5L17 10V3"/></svg>',
+    diary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="14" height="15" rx="2.5"/><path d="M3.5 10h14M7.5 3v4M13.5 3v4"/><path d="M14 20.5l1-3.5 5-5 2.5 2.5-5 5z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M7 13l2-2.5 2 1.5 2-3"/><path d="M15 9.5h2.5a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1"/></svg>',
     prop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>',
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.3-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>'
   };
@@ -66,7 +70,8 @@
   // [id, label key, menu group]
   const routes = () => {
     const r = [["dashboard", "app.dashboard", ""], ["signals", "app.signals", "sig"],
-      ["journal", "app.journal", "tools"], ["prop", "app.prop", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
+      ["journal", "app.jover", "jr"], ["trades", "app.trades", "jr"], ["playbook", "app.playbook", "jr"], ["diary", "app.diary", "jr"], ["share", "app.share", "jr"],
+      ["prop", "app.prop", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
     if (window.OTMIndicators && window.OTMIndicators.has()) r.splice(r.length - 1, 0, ["indicator", "app.indicator", "tools"]);
     if (isIB()) r.push(["network", "app.network", "tools"]);
     r.push(["profile", "app.profile", "acc"]);
@@ -80,7 +85,7 @@
       ["dash.step.tg", !!m.telegram, "#profile", "dash.step.tg.d"],
       ["dash.step.acc", state.accounts.length > 0, "#profile", "dash.step.acc.d"],
       ["dash.step.import", state.trades.length > 0, "#journal", "dash.step.import.d"],
-      ["dash.step.note", state.trades.some((x) => x.note || x.feeling || x.lesson), "#journal", "dash.step.note.d"]
+      ["dash.step.note", state.trades.some((x) => x.note || x.feeling || x.lesson || x.setup_id), "#trades", "dash.step.note.d"]
     ];
     if (isIB()) steps.push(["dash.step.share", (state.downline || []).length > 0, "#network", "dash.step.share.d"]);
     return steps;
@@ -125,7 +130,7 @@
     renderShell();
     const v = $("#view");
     const r = currentRoute();
-    ({ dashboard, signals, journal, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
+    ({ dashboard, signals, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
   }
 
@@ -137,6 +142,9 @@
     if (what.includes("upline")) jobs.push(st.myUpline().then((u) => { state.upline = u; }));
     if (what.includes("downline") && isIB()) jobs.push(st.myDownline().then((d) => { state.downline = d; }), st.listTeamLinks().then((l) => { state.teamLinks = l; }));
     if (what.includes("links")) jobs.push(st.listMyLinks().then((l) => { state.links = l; }));
+    // journal setups and diary days: a missing table must not stop the portal from opening
+    if (what.includes("setups")) jobs.push(st.listSetups().then((x) => { state.setups = x || []; }, () => { state.setups = []; }));
+    if (what.includes("days")) jobs.push(st.listDays().then((x) => { state.days = x || []; }, () => { state.days = []; }));
     await Promise.all(jobs);
   }
 
@@ -537,9 +545,18 @@
   const lsGet = (k, d) => { try { const x = localStorage.getItem(k); return x == null ? d : JSON.parse(x); } catch { return d; } };
   const lsSet = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* private mode: not kept */ } };
   const CHECKS = ["signal", "news", "lot", "sl", "plan", "losses"];
+  // a diary day (note, checklist, mood) lives in the database; notes written before that came from this browser
+  const dayGet = (key) => state.days.find((d) => d.day === key) || { day: key, note: lsGet("otm_note_" + key, ""), checks: lsGet("otm_chk_" + key, []), mood: "" };
+  async function daySave(key, patch) {
+    const cur = dayGet(key), row = { note: cur.note || "", checks: cur.checks || [], mood: cur.mood || "", ...patch };
+    const i = state.days.findIndex((d) => d.day === key), local = { ...cur, ...row, day: key };
+    if (i >= 0) state.days[i] = local; else state.days.unshift(local);
+    try { await state.store.saveDay(key, row); return true; } catch (err) { fail(err); return false; }
+  }
+  const moodChips = (cur, attr = "data-mood") => `<div class="chips dy-moods">${MOODS.map((m) => `<button type="button" class="chip" ${attr}="${m}" aria-pressed="${cur === m}">${t("mood." + m)}</button>`).join("")}</div>`;
   const tradeLi = (x, sub) => `<li><span><b>${esc(x.symbol)}</b><small>${sub}</small></span><span class="jr-side jr-side--${x.side}">${(x.side || "").toUpperCase()}</span><b class="${cls(S.net(x))}">${money(S.net(x))}</b></li>`;
   function journalRail(scoped) {
-    const day = dayOf(new Date()), done = lsGet("otm_chk_" + day, []), note = lsGet("otm_note_" + day, "");
+    const day = dayOf(new Date()), dd = dayGet(day), done = dd.checks || [], note = dd.note || "";
     const recent = scoped.slice().sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time)).slice(0, 8);
     return `<aside class="jr__rail">
       <section class="card jr-box">
@@ -550,7 +567,9 @@
       </section>
       <section class="card jr-box">
         <div class="jr-box__h"><h3>${t("jx.note")}</h3><span class="muted jr-saved" id="note-saved" hidden>${t("jx.saved")}</span></div>
+        ${moodChips(dd.mood)}
         <textarea class="input jr-note" id="day-note" rows="4" placeholder="${esc(t("jx.note.ph"))}">${esc(note)}</textarea>
+        <a class="jr-more" href="#diary">${t("dy.open")} →</a>
       </section>
       <section class="card jr-box">
         <div class="jr-box__h"><h3>${t("jx.recent")}</h3></div>
@@ -562,14 +581,19 @@
     const day = dayOf(new Date());
     $$("[data-chk]", v).forEach((c) => c.addEventListener("change", () => {
       const on = $$("[data-chk]", v).filter((x) => x.checked).map((x) => x.dataset.chk);
-      lsSet("otm_chk_" + day, on);
+      daySave(day, { checks: on });
       $("#chk-n", v).textContent = `${on.length}/${CHECKS.length}`;
       $("#chk-ready", v).classList.toggle("is-on", on.length === CHECKS.length);
+    }));
+    $$("[data-mood]", v).forEach((b) => b.addEventListener("click", () => {
+      const m = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.mood;
+      $$("[data-mood]", v).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mood === m)));
+      daySave(day, { mood: m });
     }));
     const n = $("#day-note", v); let tmr = null;
     if (n) n.addEventListener("input", () => {
       clearTimeout(tmr);
-      tmr = setTimeout(() => { lsSet("otm_note_" + day, n.value.slice(0, 2000)); const s2 = $("#note-saved", v); s2.hidden = false; setTimeout(() => { s2.hidden = true; }, 1200); }, 400);
+      tmr = setTimeout(async () => { if (await daySave(day, { note: n.value.slice(0, 4000) })) { const s2 = $("#note-saved", v); s2.hidden = false; setTimeout(() => { s2.hidden = true; }, 1200); } }, 600);
     });
   }
   // a calendar day: its trades and a note, and a button to filter the journal to that day
@@ -580,10 +604,13 @@
       <div class="jr-day">
         <div class="jr-day__k"><div><span class="muted">${t("jx.day.net")}</span><b class="${cls(net)}">${money(net)}</b></div><div><span class="muted">${t("jx.day.trades")}</span><b>${trades.length}</b></div><div><span class="muted">${t("jx.day.wins")}</span><b>${trades.length ? wins + "/" + trades.length : "–"}</b></div></div>
         ${trades.length ? `<ul class="jr-recent">${trades.map((x) => tradeLi(x, fmt.dateTime(x.close_time) + " · " + fmt.num(+x.volume || 0, 2) + " lot")).join("")}</ul>` : `<p class="muted">${t("jx.day.none")}</p>`}
-        <label class="field"><span>${t("jx.day.note")}</span><textarea class="input jr-note" id="dm-note" rows="4" placeholder="${esc(t("jx.note.ph"))}">${esc(lsGet("otm_note_" + key, ""))}</textarea></label>
+        <div class="field"><span>${t("jx.mood")}</span>${moodChips(dayGet(key).mood, "data-dm-mood")}</div>
+        <label class="field"><span>${t("jx.day.note")}</span><textarea class="input jr-note" id="dm-note" rows="4" placeholder="${esc(t("jx.note.ph"))}">${esc(dayGet(key).note || "")}</textarea></label>
         <div class="pf-mbtns">${trades.length ? `<button type="button" class="btn btn--ghost btn--sm" id="dm-show">${t("jx.day.show")}</button>` : ""}<button type="button" class="btn btn--gold btn--sm" id="dm-save">${t("pf.save")}</button></div>
       </div>`, (box) => {
-      $("#dm-save", box).addEventListener("click", () => { lsSet("otm_note_" + key, $("#dm-note", box).value.slice(0, 2000)); closeModal(); toast(t("pf.saved")); });
+      let mood = dayGet(key).mood || "";
+      $$("[data-dm-mood]", box).forEach((b) => b.addEventListener("click", () => { mood = mood === b.dataset.dmMood ? "" : b.dataset.dmMood; $$("[data-dm-mood]", box).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.dmMood === mood))); }));
+      $("#dm-save", box).addEventListener("click", async () => { if (await daySave(key, { note: $("#dm-note", box).value.slice(0, 4000), mood })) { closeModal(); toast(t("pf.saved")); render(); } });
       const sh = $("#dm-show", box); if (sh) sh.addEventListener("click", () => { closeModal(); showTrades(); });
     });
   }
@@ -896,6 +923,387 @@
     };
     $("#more", v).addEventListener("click", () => { state.shown += 50; drawRows(); });
     drawRows();
+  }
+
+  // ------------------------------------------------------------ journal section: trades, playbook, diary, share card
+  const SETUP_COLORS = ["gold", "crimson", "green", "blue", "violet", "slate"];
+  const MOODS = ["great", "good", "ok", "bad", "tilt"];
+  const setupOf = (id) => (id && state.setups.find((s) => s.id === id)) || null;
+  const safeUrl = (u) => { const s = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : ""; };
+  const reviewed = (x) => !!(x.note || x.feeling || x.lesson || x.setup_id || x.execution || (x.tags && x.tags.length));
+  const PENCIL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+  const CAM = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
+  // the trades of the account(s) picked in the journal (all accounts, one broker, or one account)
+  function scopeOf() {
+    const f = state.f;
+    if (!f.broker) f.broker = "all";
+    if (f.account !== "all" && !state.accounts.some((a) => a.id === f.account)) f.account = "all";
+    const accs = state.accounts.filter((a) => (f.account === "all" ? f.broker === "all" || a.broker === f.broker : a.id === f.account));
+    const ids = new Set(accs.map((a) => a.id));
+    return { accs, scoped: state.trades.filter((x) => ids.has(x.account_id)) };
+  }
+  const accPick = () => {
+    const f = state.f, brokers = [...new Set(state.accounts.map((a) => a.broker))];
+    return `<select class="input jr-acc" id="acc-pick" aria-label="${esc(t("jx.acc"))}">
+      <option value="all" ${f.account === "all" && f.broker === "all" ? "selected" : ""}>${t("jx.acc.all")}</option>
+      ${brokers.length > 1 ? brokers.map((b) => `<option value="b:${esc(b)}" ${f.account === "all" && f.broker === b ? "selected" : ""}>${esc(t("jx.acc.broker", { b: brokerName(b) }))}</option>`).join("") : ""}
+      ${state.accounts.map((a) => `<option value="${esc(a.id)}" ${f.account === a.id ? "selected" : ""}>${esc(accName(a))}</option>`).join("")}</select>`;
+  };
+  const segOf = (key, opts, attr = "data-f", cur = state.f[key]) => `<div class="seg" role="group">${opts.map(([val, lbl]) => `<button type="button" ${attr}="${key}" data-v="${val}" aria-pressed="${cur === val}">${t(lbl)}</button>`).join("")}</div>`;
+  const PERIODS = [["today", "j.p.today"], ["week", "j.p.week"], ["month", "j.p.month"], ["year", "j.p.year"], ["all", "j.p.all"]];
+  function wireFilters(v, after = render) {
+    const f = state.f;
+    const ap = $("#acc-pick", v);
+    if (ap) ap.addEventListener("change", () => {
+      const val = ap.value, a = state.accounts.find((x) => x.id === val);
+      if (a) { f.account = a.id; f.broker = a.broker; } else { f.account = "all"; f.broker = val.startsWith("b:") ? val.slice(2) : "all"; }
+      state.cal = null; state.shown = 25; render();
+    });
+    $$("[data-f]", v).forEach((b) => b.addEventListener("click", () => { f[b.dataset.f] = b.dataset.v; state.shown = 25; after(); }));
+    $$("[data-fsel]", v).forEach((s) => s.addEventListener("change", () => { f[s.dataset.fsel] = s.value; state.shown = 25; after(); }));
+    const fFrom = $("#f-from", v), fTo = $("#f-to", v);
+    if (fFrom) {
+      const setRange = () => { f.from = fFrom.value; f.to = fTo.value; if (f.from && f.to && f.from > f.to) [f.from, f.to] = [f.to, f.from]; after(); };
+      fFrom.addEventListener("change", setRange); fTo.addEventListener("change", setRange);
+    }
+  }
+  const headOf = (kicker, title, sub, actions = "") => `<div class="view-head jr-head"><div><p class="jr-kicker">${kicker}</p><h2 class="jr-title">${title}</h2><p class="muted jr-sub">${sub}</p></div>${actions ? `<div class="actions">${actions}</div>` : ""}</div>`;
+  const pill = (s) => (s ? `<span class="st-pill st--${esc(s.color)}"><i></i>${esc(s.name)}</span>` : "");
+
+  // ---- trades: every trade with its setup, tags, feeling and execution; a click opens the note
+  function trades(v) {
+    if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
+    const f = state.f;
+    ["setup", "tag", "review"].forEach((k) => { if (!f[k]) f[k] = "all"; });
+    if (f.setup !== "all" && f.setup !== "none" && !setupOf(f.setup)) f.setup = "all";
+    const { scoped } = scopeOf();
+    const tags = [...new Set(scoped.flatMap((x) => x.tags || []))].sort();
+    if (f.tag !== "all" && !tags.includes(f.tag)) f.tag = "all";
+    const symbols = [...new Set(scoped.map((x) => x.symbol))].sort();
+    if (f.symbol !== "all" && !symbols.includes(f.symbol)) f.symbol = "all";
+    const list = S.filterTrades(scoped, { ...f, account: "all" }).filter((x) =>
+      (f.setup === "all" || (f.setup === "none" ? !x.setup_id : x.setup_id === f.setup)) &&
+      (f.tag === "all" || (x.tags || []).includes(f.tag)) &&
+      (f.review === "all" || (f.review === "done" ? reviewed(x) : !reviewed(x))))
+      .sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time));
+    const st = S.compute(list, 0), nRev = list.filter(reviewed).length;
+    const per = f.period === "custom" ? [...PERIODS, ["custom", "j.p.custom"]] : PERIODS;
+    v.innerHTML = `
+      ${headOf("Trading Journal", t("tl.title"), t("tl.sub"), `<button class="btn btn--ghost" type="button" id="btn-import">${t("j.import")}</button><button class="btn btn--gold" type="button" id="btn-add">${t("j.add")}</button>`)}
+      <div class="filters">
+        ${accPick()}
+        ${segOf("period", per)}
+        ${f.period === "custom" ? `<span class="range">
+          <label><span>${t("j.from")}</span><input class="input" type="date" id="f-from" value="${esc(f.from || "")}"></label>
+          <label><span>${t("j.to")}</span><input class="input" type="date" id="f-to" value="${esc(f.to || "")}"></label></span>` : ""}
+        ${segOf("outcome", [["all", "j.out.all"], ["win", "j.out.win"], ["loss", "j.out.loss"]])}
+        ${segOf("review", [["all", "tl.rev.all"], ["todo", "tl.rev.todo"], ["done", "tl.rev.done"]])}
+        <select class="input" data-fsel="setup" aria-label="setup"><option value="all">${t("tl.setup.all")}</option><option value="none" ${f.setup === "none" ? "selected" : ""}>${t("tl.setup.none")}</option>${state.setups.map((s) => `<option value="${esc(s.id)}" ${f.setup === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
+        ${tags.length ? `<select class="input" data-fsel="tag" aria-label="tag"><option value="all">${t("tl.tag.all")}</option>${tags.map((g) => `<option value="${esc(g)}" ${f.tag === g ? "selected" : ""}>#${esc(g)}</option>`).join("")}</select>` : ""}
+        <select class="input" data-fsel="symbol" aria-label="symbol"><option value="all">${t("j.sym.all")}</option>${symbols.map((s) => `<option ${f.symbol === s ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+      </div>
+      <div class="tl-sum">
+        <div class="card tl-k"><span>${t("tl.k.trades")}</span><b>${st.count}</b></div>
+        <div class="card tl-k"><span>Win rate</span><b>${st.count ? fmt.num(st.winRate, 1) + "%" : "–"}</b><small>${t("j.wr.sub", { w: st.wins, l: st.losses })}</small></div>
+        <div class="card tl-k"><span>${t("j.total")}</span><b class="${cls(st.total)}">${money(st.total)}</b><small>${t("j.pf")} ${st.count ? pf(st.profitFactor) : "–"}</small></div>
+        <div class="card tl-k tl-k--rev"><span>${t("tl.k.rev")}</span><b>${nRev}<small>/${list.length}</small></b><i class="tl-bar"><i style="width:${list.length ? ((nRev / list.length) * 100).toFixed(1) : 0}%"></i></i></div>
+      </div>
+      <section class="card tl-card">
+        <div class="table-wrap"><table class="table table--click tl-table">
+          <thead><tr><th>${t("j.col.date")}</th><th>${t("j.col.symbol")}</th><th>${t("j.col.side")}</th><th class="r">${t("j.col.lot")}</th><th>${t("tl.col.setup")}</th><th>${t("tl.col.tags")}</th><th>${t("tl.col.feel")}</th><th>${t("tl.col.exec")}</th><th class="r">${t("j.col.net")}</th></tr></thead>
+          <tbody id="tl-rows"></tbody>
+        </table></div>
+        <div style="text-align:center;margin-top:14px"><button class="btn btn--quiet" type="button" id="more">${t("j.more")}</button></div>
+      </section>
+      ${riskNote()}`;
+    wireFilters(v);
+    $("#btn-import", v).addEventListener("click", importModal);
+    $("#btn-add", v).addEventListener("click", () => addTradeModal());
+    const drawRows = () => {
+      const rows = list.slice(0, state.shown);
+      $("#tl-rows", v).innerHTML = rows.length ? rows.map((x) => {
+        const n = S.net(x), tg = x.tags || [], ex = +x.execution || 0;
+        return `<tr data-id="${esc(x.id)}" tabindex="0" class="${reviewed(x) ? "" : "is-todo"}">
+          <td class="c-date">${fmt.dateTime(x.close_time)}</td><td class="c-sym"><b>${esc(x.symbol)}</b></td>
+          <td class="side-${x.side}">${x.side === "buy" ? "Buy" : "Sell"}</td><td class="r">${fmt.num(x.volume, 2)}</td>
+          <td>${pill(setupOf(x.setup_id)) || '<span class="muted">–</span>'}</td>
+          <td><span class="tl-tags">${tg.slice(0, 2).map((g) => `<span class="tl-tag">#${esc(g)}</span>`).join("")}${tg.length > 2 ? `<small class="muted">+${tg.length - 2}</small>` : ""}${!tg.length ? '<span class="muted">–</span>' : ""}</span></td>
+          <td>${x.feeling ? `<span class="tl-feel tl-feel--${esc(x.feeling)}">${t("feel." + x.feeling)}</span>` : '<span class="muted">–</span>'}</td>
+          <td class="tl-stars" aria-label="${ex}/5">${ex ? `<b>${"★".repeat(ex)}</b>${"★".repeat(5 - ex)}` : '<span class="muted">–</span>'}</td>
+          <td class="r"><span class="tl-net">${safeUrl(x.shot) ? `<span class="tl-cam" title="${esc(t("tl.shot"))}">${CAM}</span>` : ""}<b class="${cls(n)}">${money(n)}</b></span></td></tr>`;
+      }).join("") : `<tr class="tl-empty"><td colspan="9">${t("tl.none")}</td></tr>`;
+      $("#more", v).hidden = state.shown >= list.length;
+      $$("#tl-rows tr[data-id]", v).forEach((tr) => {
+        const open = () => noteModal(state.trades.find((x) => x.id === tr.dataset.id));
+        tr.addEventListener("click", open);
+        tr.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+      });
+    };
+    $("#more", v).addEventListener("click", () => { state.shown += 50; drawRows(); });
+    drawRows();
+  }
+
+  // ---- playbook: the member's setups, their entry rules, and what each one really made
+  function playbook(v) {
+    if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
+    const { scoped } = scopeOf();
+    const cards = state.setups.map((s) => { const tr = scoped.filter((x) => x.setup_id === s.id); return { s, tr, st: S.compute(tr, 0) }; });
+    const none = scoped.filter((x) => !x.setup_id);
+    const top = cards.filter((c) => c.st.count && c.st.total > 0).sort((a, b) => b.st.total - a.st.total)[0];
+    const card = (c) => {
+      const { s, tr, st } = c, last = tr.slice().sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time)).slice(0, 12).reverse();
+      const meta = [s.market, s.timeframe].filter(Boolean).map(esc).join(" · ");
+      return `<article class="card pb st--${esc(s.color)}">
+        <header class="pb__h"><span class="pb__dot" aria-hidden="true"></span><div class="pb__t"><h3>${esc(s.name)}</h3>${meta ? `<small>${meta}</small>` : ""}</div>
+          ${c === top ? `<span class="badge badge--gold">${t("pb.best")}</span>` : ""}
+          <button type="button" class="acc-edit" data-pb-edit="${esc(s.id)}" aria-label="${esc(t("pb.edit") + " " + s.name)}" title="${esc(t("pb.edit"))}">${PENCIL}</button></header>
+        ${s.description ? `<p class="pb__d">${esc(s.description)}</p>` : ""}
+        <div class="pb__k">
+          <div><span>${t("pb.k.trades")}</span><b>${st.count}</b></div>
+          <div><span>Win rate</span><b>${st.count ? fmt.num(st.winRate, 0) + "%" : "–"}</b></div>
+          <div><span>${t("pb.k.net")}</span><b class="${cls(st.total)}">${st.count ? money(st.total) : "–"}</b></div>
+          <div><span>${t("j.pf")}</span><b>${st.count ? pf(st.profitFactor) : "–"}</b></div>
+        </div>
+        ${last.length ? `<div class="pb__last" title="${esc(t("pb.last"))}"><small>${t("pb.last")}</small><span>${last.map((x) => `<i class="${S.net(x) >= 0 ? "is-up" : "is-down"}"></i>`).join("")}</span></div>` : ""}
+        <div class="pb__rules"><p>${t("pb.rules")}</p>${(s.rules || []).length ? `<ol>${s.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ol>` : `<p class="muted">${t("pb.noRules")}</p>`}</div>
+        <footer class="pb__f"><button type="button" class="btn btn--ghost btn--sm" data-pb-trades="${esc(s.id)}" ${st.count ? "" : "disabled"}>${t("pb.view")} →</button></footer>
+      </article>`;
+    };
+    v.innerHTML = `
+      ${headOf("Playbook", t("pb.title"), t("pb.sub"), `${state.accounts.length > 1 ? accPick() : ""}<button class="btn btn--gold" type="button" id="pb-add">+ ${t("pb.add")}</button>`)}
+      ${cards.length ? `<div class="pb-grid">${cards.map(card).join("")}</div>`
+        : `<section class="card empty"><h3>${t("pb.empty.t")}</h3><p>${t("pb.empty.d")}</p><div class="actions" style="margin-top:18px;justify-content:center"><button class="btn btn--gold" type="button" id="pb-add2">+ ${t("pb.add")}</button></div></section>`}
+      ${none.length && cards.length ? `<section class="card pb-none"><div><b>${t("pb.none", { n: none.length })}</b><small class="muted">${t("pb.none.d")}</small></div><button type="button" class="btn btn--ghost btn--sm" data-pb-trades="none">${t("pb.tagNow")} →</button></section>` : ""}
+      ${riskNote()}`;
+    wireFilters(v);
+    [$("#pb-add", v), $("#pb-add2", v)].forEach((b) => b && b.addEventListener("click", () => setupModal(null)));
+    $$("[data-pb-edit]", v).forEach((b) => b.addEventListener("click", () => setupModal(setupOf(b.dataset.pbEdit))));
+    $$("[data-pb-trades]", v).forEach((b) => b.addEventListener("click", () => {
+      Object.assign(state.f, { setup: b.dataset.pbTrades, tag: "all", review: "all", period: "all", outcome: "all", symbol: "all" });
+      location.hash = "#trades";
+    }));
+  }
+  function setupModal(s) {
+    const isNew = !s;
+    const cur = s || { name: "", color: "gold", market: "", timeframe: "", description: "", rules: [] };
+    let color = cur.color || "gold";
+    openModal(t(isNew ? "pb.add" : "pb.edit"), `
+      <form class="form-grid" id="pb-form">
+        <label class="field"><span>${t("pb.f.name")}</span><input class="input" name="name" maxlength="60" required value="${esc(cur.name)}" placeholder="${esc(t("pb.f.name.ph"))}"></label>
+        <div class="field"><span>${t("pb.f.color")}</span><div class="pb-colors">${SETUP_COLORS.map((c) => `<button type="button" class="pb-sw st--${c}" data-c="${c}" aria-pressed="${c === color}" aria-label="${c}"><i></i></button>`).join("")}</div></div>
+        <div class="form-grid form-grid--2">
+          <label class="field"><span>${t("pb.f.market")}</span><input class="input" name="market" maxlength="30" value="${esc(cur.market || "")}" placeholder="XAUUSD"></label>
+          <label class="field"><span>${t("pb.f.tf")}</span><input class="input" name="timeframe" maxlength="20" value="${esc(cur.timeframe || "")}" placeholder="M15 / H1"></label>
+        </div>
+        <label class="field"><span>${t("pb.f.desc")}</span><textarea class="input" name="description" maxlength="400" rows="2" placeholder="${esc(t("pb.f.desc.ph"))}">${esc(cur.description || "")}</textarea></label>
+        <label class="field"><span>${t("pb.f.rules")}</span><textarea class="input" name="rules" rows="5" placeholder="${esc(t("pb.f.rules.ph"))}">${esc((cur.rules || []).join("\n"))}</textarea></label>
+        <div class="modal__foot" style="justify-content:space-between">
+          ${isNew ? "<span></span>" : `<button type="button" class="btn btn--danger btn--sm" id="pb-del">${t("app.delete")}</button>`}
+          <span style="display:flex;gap:10px"><button type="button" class="btn btn--quiet" data-close>${t("app.cancel")}</button><button class="btn btn--gold" type="submit">${t("app.save")}</button></span>
+        </div>
+      </form>`, (box) => {
+      $$("[data-c]", box).forEach((b) => b.addEventListener("click", () => { color = b.dataset.c; $$("[data-c]", box).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.c === color))); }));
+      $("#pb-form", box).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fm = e.target, name = fm.name.value.trim();
+        if (!name) { fm.name.focus(); return; }
+        const row = { name: name.slice(0, 60), color, market: fm.market.value.trim().slice(0, 30), timeframe: fm.timeframe.value.trim().slice(0, 20),
+          description: fm.description.value.trim().slice(0, 400), rules: fm.rules.value.split("\n").map((r) => r.trim()).filter(Boolean).slice(0, 15).map((r) => r.slice(0, 120)) };
+        try {
+          if (isNew) await state.store.addSetup(row); else await state.store.updateSetup(s.id, row);
+          await reload(["setups"]); closeModal(); toast(t("app.saved")); render();
+        } catch (err) { fail(err); }
+      });
+      const d = $("#pb-del", box);
+      if (d) d.addEventListener("click", async () => {
+        if (!d.dataset.armed) { d.dataset.armed = "1"; d.textContent = t("app.confirmDelete"); return; }
+        try {
+          await state.store.deleteSetup(s.id);
+          state.trades.forEach((x) => { if (x.setup_id === s.id) x.setup_id = null; });
+          await reload(["setups"]); closeModal(); toast(t("pb.deleted")); render();
+        } catch (err) { fail(err); }
+      });
+    });
+  }
+
+  // ---- diary: today's checklist, mood and note, then every earlier day with its result
+  function diary(v) {
+    if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
+    const { scoped } = scopeOf();
+    const byDay = S.compute(scoped, 0).byDay;
+    const today = dayOf(new Date()), td = byDay.get(today), dToday = dayGet(today);
+    const keys = new Set([...byDay.keys(), ...state.days.filter((d) => d.note || (d.checks || []).length || d.mood).map((d) => d.day)]);
+    keys.delete(today);
+    const all = [...keys].filter((k) => k < today).sort().reverse(), shown = all.slice(0, state.diaryShown || 14);
+    const done = dToday.checks || [];
+    const dayCard = (k) => {
+      const g = byDay.get(k), d = dayGet(k), ch = (d.checks || []).length;
+      return `<article class="card dy-day ${g ? (g.net >= 0 ? "is-up" : "is-down") : ""}">
+        <header><div><b>${fmt.date(k + "T12:00:00", { weekday: "long", day: "numeric", month: "short" })}</b><small>${fmt.date(k + "T12:00:00", { year: "numeric" })}</small></div>
+          <span class="dy-net ${g ? cls(g.net) : "muted"}">${g ? money(g.net) : "–"}</span></header>
+        <p class="dy-meta">${g ? t("dy.meta", { n: g.count, w: g.wins, l: g.losses }) : t("dy.noTrades")}${ch ? ` · ${t("dy.chk", { n: ch, m: CHECKS.length })}` : ""}${d.mood ? ` · <span class="dy-mood dy-mood--${esc(d.mood)}">${t("mood." + d.mood)}</span>` : ""}</p>
+        ${d.note ? `<p class="dy-note">${esc(d.note)}</p>` : `<p class="dy-note is-empty">${t("dy.noNote")}</p>`}
+        <button type="button" class="btn btn--quiet btn--sm" data-dy="${k}">${t(d.note ? "dy.edit" : "dy.write")}</button>
+      </article>`;
+    };
+    v.innerHTML = `
+      ${headOf("Trading Diary", t("dy.title"), t("dy.sub"), state.accounts.length > 1 ? accPick() : "")}
+      <div class="dy">
+        <section class="card dy-today">
+          <div class="jr-box__h"><h3>${t("dy.today")} <small class="muted">${fmt.date(today + "T12:00:00", { weekday: "long", day: "numeric", month: "long" })}</small></h3><span class="muted jr-saved" id="note-saved" hidden>${t("jx.saved")}</span></div>
+          <div class="jr-day__k"><div><span class="muted">${t("jx.day.net")}</span><b class="${td ? cls(td.net) : ""}">${td ? money(td.net) : "–"}</b></div><div><span class="muted">${t("jx.day.trades")}</span><b>${td ? td.count : 0}</b></div><div><span class="muted">${t("jx.day.wins")}</span><b>${td ? td.wins + "/" + td.count : "–"}</b></div></div>
+          <p class="dy-lbl">${t("jx.mood")}</p>
+          <div class="chips dy-moods">${MOODS.map((m) => `<button type="button" class="chip" data-mood="${m}" aria-pressed="${dToday.mood === m}">${t("mood." + m)}</button>`).join("")}</div>
+          <div class="jr-box__h dy-lbl"><span>${t("jx.chk")}</span><span class="badge" id="chk-n">${done.length}/${CHECKS.length}</span></div>
+          <ul class="jr-chk">${CHECKS.map((k) => `<li><label><input type="checkbox" data-chk="${k}" ${done.includes(k) ? "checked" : ""}><span>${t("jx.chk." + k)}</span></label></li>`).join("")}</ul>
+          <p class="jr-ready ${done.length === CHECKS.length ? "is-on" : ""}" id="chk-ready">${t("jx.chk.ready")}</p>
+          <p class="dy-lbl">${t("jx.note")}</p>
+          <textarea class="input jr-note" id="day-note" rows="6" placeholder="${esc(t("jx.note.ph"))}">${esc(dToday.note || "")}</textarea>
+        </section>
+        <section class="dy-past">
+          <h3 class="dy-h">${t("dy.past")} <span class="badge">${all.length}</span></h3>
+          ${shown.length ? `<div class="dy-list">${shown.map(dayCard).join("")}</div>` : `<p class="muted">${t("dy.empty")}</p>`}
+          ${all.length > shown.length ? `<div style="text-align:center;margin-top:12px"><button class="btn btn--quiet" type="button" id="dy-more">${t("j.more")}</button></div>` : ""}
+        </section>
+      </div>
+      ${riskNote()}`;
+    wireFilters(v);
+    wireRail(v);
+    $$("[data-dy]", v).forEach((b) => b.addEventListener("click", () => dayModal(b.dataset.dy, scoped, () => {
+      Object.assign(state.f, { period: "custom", from: b.dataset.dy, to: b.dataset.dy, setup: "all", tag: "all", review: "all" });
+      location.hash = "#trades";
+    })));
+    const mo = $("#dy-more", v); if (mo) mo.addEventListener("click", () => { state.diaryShown = (state.diaryShown || 14) + 28; render(); });
+  }
+
+  // ---- share card: a 1080 x 1350 image of the member's own results, drawn on a canvas
+  const SH_THEMES = {
+    maroon: { bg: ["#2b0207", "#420000", "#14030a"], ink: "#f8ecd2", mute: "rgba(248,236,210,.62)", line: "rgba(248,236,210,.14)", gold: ["#f7e6a6", "#d9b866", "#a8823e"], up: "#9be3b0", down: "#ff8f9f", card: "rgba(255,240,210,.06)" },
+    ivory: { bg: ["#fbf8f2", "#f1e9dc", "#e7dccb"], ink: "#2a1410", mute: "rgba(42,20,16,.58)", line: "rgba(42,20,16,.12)", gold: ["#c9a35a", "#a8823e", "#7a5a26"], up: "#1f8a4c", down: "#b0213a", card: "rgba(66,0,0,.045)" },
+    noir: { bg: ["#16120f", "#0b0a0b", "#1c1410"], ink: "#f3ece0", mute: "rgba(243,236,224,.58)", line: "rgba(243,236,224,.12)", gold: ["#f6e3a0", "#e2c06c", "#b78e4a"], up: "#8fdca8", down: "#ff8a99", card: "rgba(255,255,255,.05)" }
+  };
+  let markImg = null;
+  const loadMark = () => markImg || (markImg = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = "assets/img/mark.svg"; }));
+  function share(v) {
+    if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
+    const sh = state.share || (state.share = { period: "month", theme: "maroon", amount: true, wr: true, name: true, curve: true });
+    const { scoped, accs } = scopeOf();
+    v.innerHTML = `
+      ${headOf("Share", t("sh.title"), t("sh.sub"))}
+      <div class="sh">
+        <div class="card sh__prev"><canvas id="sh-cv" width="1080" height="1350" role="img" aria-label="${esc(t("sh.title"))}"></canvas></div>
+        <aside class="card sh__ctl">
+          <div class="field"><span>${t("jx.acc")}</span>${accPick()}</div>
+          <div class="field"><span>${t("sh.period")}</span>${segOf("period", PERIODS, "data-sp", sh.period)}</div>
+          <div class="field"><span>${t("sh.style")}</span><div class="sh-themes">${Object.keys(SH_THEMES).map((k) => `<button type="button" class="sh-th sh-th--${k}" data-sh-th="${k}" aria-pressed="${sh.theme === k}"><i></i><span>${t("sh.th." + k)}</span></button>`).join("")}</div></div>
+          <div class="field"><span>${t("sh.show")}</span><div class="sh-tgs">${["amount", "wr", "curve", "name"].map((k) => `<label class="sh-tg"><input type="checkbox" data-sh="${k}" ${sh[k] ? "checked" : ""}><span>${t("sh." + k)}</span></label>`).join("")}</div></div>
+          <p class="muted sh-note">${t("sh.note")}</p>
+          <div class="sh-btns"><button class="btn btn--gold" type="button" id="sh-dl">${t("sh.download")}</button><button class="btn btn--ghost" type="button" id="sh-copy">${t("sh.copy")}</button></div>
+        </aside>
+      </div>
+      ${riskNote()}`;
+    wireFilters(v);
+    const cv = $("#sh-cv", v);
+    const startBal = accs.reduce((a, x) => a + (+x.start_balance || 0), 0);
+    const draw = async () => {
+      const list = S.filterTrades(scoped, { period: sh.period });
+      const firstT = list.length ? Math.min(...list.map((x) => +new Date(x.close_time))) : null;
+      const openBal = startBal + (firstT ? scoped.filter((x) => +new Date(x.close_time) < firstT).reduce((a, x) => a + S.net(x), 0) : 0);
+      const st = S.compute(list, openBal);
+      try { await Promise.all([document.fonts.load('600 120px "Kanit"'), document.fonts.load('500 32px "IBM Plex Sans Thai"'), document.fonts.load('600 32px "IBM Plex Sans Thai"')]); } catch { /* system font */ }
+      const mark = await loadMark();
+      drawShare(cv, { st, openBal, list, mark }, sh);
+    };
+    $$("[data-sp]", v).forEach((b) => b.addEventListener("click", () => { sh.period = b.dataset.v; $$("[data-sp]", v).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+    $$("[data-sh-th]", v).forEach((b) => b.addEventListener("click", () => { sh.theme = b.dataset.shTh; $$("[data-sh-th]", v).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+    $$("[data-sh]", v).forEach((c) => c.addEventListener("change", () => { sh[c.dataset.sh] = c.checked; draw(); }));
+    $("#sh-dl", v).addEventListener("click", () => cv.toBlob((b) => {
+      if (!b) return;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `otm-pnl-${sh.period}-${dayOf(new Date())}.png`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, "image/png"));
+    $("#sh-copy", v).addEventListener("click", async () => {
+      try {
+        if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error("no");
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": new Promise((ok) => cv.toBlob(ok, "image/png")) })]);
+        toast(t("sh.copied"));
+      } catch { toast(t("sh.copyFail")); }
+    });
+    draw();
+  }
+  function drawShare(cv, d, sh) {
+    const T = SH_THEMES[sh.theme] || SH_THEMES.maroon, W = cv.width, H = cv.height, P = 88;
+    const x = cv.getContext("2d"), st = d.st;
+    const HEAD = '"Kanit", "IBM Plex Sans Thai", system-ui, sans-serif', BODY = '"IBM Plex Sans Thai", system-ui, sans-serif';
+    const font = (w, s, f = BODY) => { x.font = `${w} ${s}px ${f}`; };
+    const gold = (y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, T.gold[0]); g.addColorStop(.55, T.gold[1]); g.addColorStop(1, T.gold[2]); return g; };
+    const round = (x0, y0, w, h, r) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); };
+    const fit = (text, max, w, s, f) => { let z = s; font(w, z, f); while (x.measureText(text).width > max && z > 20) { z -= 4; font(w, z, f); } return z; };
+    x.textBaseline = "alphabetic"; x.textAlign = "left";
+    // background: a soft three-stop wash, a faint chart grid and a glow behind the number
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, T.bg[0]); bg.addColorStop(.5, T.bg[1]); bg.addColorStop(1, T.bg[2]);
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.strokeStyle = T.line; x.lineWidth = 1; x.globalAlpha = .45;
+    for (let gx = P; gx < W; gx += 112) { x.beginPath(); x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); x.stroke(); }
+    for (let gy = 40; gy < H; gy += 112) { x.beginPath(); x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); x.stroke(); }
+    x.globalAlpha = 1;
+    const glow = x.createRadialGradient(W * .3, 430, 10, W * .3, 430, 560); glow.addColorStop(0, sh.theme === "ivory" ? "rgba(206,172,92,.22)" : "rgba(229,33,80,.16)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    // header: mark, wordmark, period chip
+    if (d.mark) x.drawImage(d.mark, P, 78, 76, 76);
+    font(600, 34, HEAD); x.fillStyle = T.ink; x.fillText("Order The Market", P + 96, 112);
+    font(500, 22); x.fillStyle = T.mute; x.fillText("TRADING JOURNAL", P + 97, 146);
+    const lbl = t("j.p." + sh.period);
+    font(600, 26); const lw = x.measureText(lbl).width + 52;
+    round(W - P - lw, 84, lw, 60, 30); x.fillStyle = T.card; x.fill(); x.strokeStyle = T.line; x.lineWidth = 2; x.stroke();
+    x.fillStyle = T.ink; x.textAlign = "center"; x.fillText(lbl, W - P - lw / 2, 123); x.textAlign = "left";
+    // the headline number: net in dollars, or the return when the amount is hidden
+    const roi = d.openBal > 0 ? (st.total / d.openBal) * 100 : null;
+    const pctTxt = roi == null ? "" : (roi > 0 ? "+" : roi < 0 ? "−" : "") + fmt.num(Math.abs(roi), 2) + "%";
+    const big = !st.count ? "–" : sh.amount ? money(st.total) : (pctTxt || "–");
+    font(500, 30); x.fillStyle = T.mute; x.fillText(t(sh.amount || !st.count ? "sh.c.net" : "sh.c.ret"), P, 300);
+    const bz = fit(big, W - P * 2, 600, 168, HEAD);
+    x.fillStyle = st.total < 0 ? T.down : gold(330, 330 + bz); x.fillText(big, P - 4, 310 + bz * .86);
+    let y = 310 + bz * .86 + 64;
+    font(500, 34);
+    if (!st.count) { x.fillStyle = T.mute; x.fillText(t("sh.c.none"), P, y); }
+    else if (sh.amount && pctTxt) { x.fillStyle = st.total < 0 ? T.down : T.up; x.fillText(pctTxt, P, y); const pw = x.measureText(pctTxt).width; x.fillStyle = T.mute; x.fillText(" " + t("sh.c.ofBal"), P + pw, y); }
+    else if (st.count) { x.fillStyle = T.mute; x.fillText(t("sh.c.trades") + " " + st.count, P, y); }
+    // balance curve
+    const cTop = 640, cBot = 930;
+    if (sh.curve && st.curve.length > 1) {
+      const pts = [0, ...st.curve.map((p) => p.value)], lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+      const px = (i) => P + (i / (pts.length - 1)) * (W - P * 2), py = (val) => cBot - ((val - lo) / span) * (cBot - cTop);
+      x.strokeStyle = T.line; x.setLineDash([6, 8]); x.lineWidth = 2; x.beginPath(); x.moveTo(P, py(0)); x.lineTo(W - P, py(0)); x.stroke(); x.setLineDash([]);
+      const area = x.createLinearGradient(0, cTop, 0, cBot); area.addColorStop(0, st.total < 0 ? "rgba(255,120,140,.28)" : (sh.theme === "ivory" ? "rgba(168,130,62,.28)" : "rgba(238,216,117,.26)")); area.addColorStop(1, "rgba(0,0,0,0)");
+      x.beginPath(); pts.forEach((val, i) => (i ? x.lineTo(px(i), py(val)) : x.moveTo(px(i), py(val)))); x.lineTo(px(pts.length - 1), cBot); x.lineTo(P, cBot); x.closePath(); x.fillStyle = area; x.fill();
+      x.beginPath(); pts.forEach((val, i) => (i ? x.lineTo(px(i), py(val)) : x.moveTo(px(i), py(val))));
+      x.strokeStyle = st.total < 0 ? T.down : gold(cTop, cBot); x.lineWidth = 6; x.lineJoin = "round"; x.lineCap = "round"; x.stroke();
+      const lx = px(pts.length - 1), ly = py(pts[pts.length - 1]);
+      x.beginPath(); x.arc(lx, ly, 11, 0, Math.PI * 2); x.fillStyle = st.total < 0 ? T.down : T.gold[1]; x.fill();
+    }
+    // stat boxes
+    const days = [...st.byDay.values()], best = days.length ? days.reduce((a, b) => (b.net > a.net ? b : a)) : null;
+    const boxes = [[t("sh.c.trades"), st.count ? String(st.count) : "–"]];
+    if (sh.wr) boxes.push([t("sh.c.wr"), st.count ? fmt.num(st.winRate, 0) + "%" : "–"]);
+    boxes.push([t("sh.c.pf"), st.count ? pf(st.profitFactor) : "–"]);
+    boxes.push(sh.amount ? [t("sh.c.best"), best && best.net > 0 ? money(best.net) : "–"] : [t("sh.c.days"), days.length ? days.filter((g) => g.net > 0).length + "/" + days.length : "–"]);
+    const gap = 20, bw = (W - P * 2 - gap * (boxes.length - 1)) / boxes.length, by = 990, bh = 150;
+    boxes.forEach(([k, val], i) => {
+      const bx = P + i * (bw + gap);
+      round(bx, by, bw, bh, 26); x.fillStyle = T.card; x.fill(); x.strokeStyle = T.line; x.lineWidth = 2; x.stroke();
+      font(500, 24); x.fillStyle = T.mute; x.fillText(k, bx + 26, by + 52);
+      fit(val, bw - 52, 600, 46, HEAD); x.fillStyle = T.ink; x.fillText(val, bx + 26, by + 116);
+    });
+    // footer: name and range, slogan
+    const range = d.list.length ? `${fmt.date(Math.min(...d.list.map((q) => +new Date(q.close_time))), { day: "numeric", month: "short" })} – ${fmt.date(Math.max(...d.list.map((q) => +new Date(q.close_time))), { day: "numeric", month: "short", year: "numeric" })}` : fmt.date(new Date(), { day: "numeric", month: "short", year: "numeric" });
+    font(500, 26); x.fillStyle = T.mute;
+    const who = sh.name ? (state.me.full_name || "").trim() : "";
+    x.fillText(who ? `${t("sh.c.by")} ${who}` : range, P, 1218);
+    if (who) { x.textAlign = "right"; x.fillText(range, W - P, 1218); x.textAlign = "left"; }
+    x.strokeStyle = T.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, 1250); x.lineTo(W - P, 1250); x.stroke();
+    font(600, 26, HEAD); x.fillStyle = gold(1270, 1300); x.fillText("Your success is our mission", P, 1296);
+    font(500, 22); x.fillStyle = T.mute; x.textAlign = "right"; x.fillText(t("sh.c.risk"), W - P, 1296); x.textAlign = "left";
   }
 
   // ------------------------------------------------------------ client profit (member wins)
@@ -1352,7 +1760,13 @@
     let tags = [...(tr.tags || [])], exec = tr.execution || 0, feel = tr.feeling || "";
     openModal(t("note.title"), `
       <p class="muted" style="margin-top:-8px"><b class="${tr.side === "buy" ? "side-buy" : "side-sell"}">${tr.side === "buy" ? "Buy" : "Sell"}</b> ${esc(tr.symbol)} · ${fmt.num(tr.volume, 2)} lot · ${fmt.dateTime(tr.open_time)} → ${fmt.dateTime(tr.close_time)} · <b class="${cls(n)}">${money(n)}</b></p>
-      <form class="form-grid" id="note-form" style="margin-top:18px">
+      <form class="form-grid" id="note-form" style="margin-top:18px" novalidate>
+        <div class="form-grid form-grid--2">
+          <label class="field"><span>${t("note.setup")}</span><select class="input" name="setup"><option value="">${t("note.setup.none")}</option>${state.setups.map((s) => `<option value="${esc(s.id)}" ${tr.setup_id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
+          <label class="field"><span>${t("note.shot")}</span><input class="input" name="shot" type="url" inputmode="url" maxlength="500" placeholder="https://www.tradingview.com/x/..." value="${esc(tr.shot || "")}"></label>
+        </div>
+        ${state.setups.length ? "" : `<a class="note-mk" href="#playbook" data-close>+ ${t("note.setup.make")}</a>`}
+        ${safeUrl(tr.shot) ? `<a class="note-shot" href="${esc(safeUrl(tr.shot))}" target="_blank" rel="noopener noreferrer">${CAM} ${t("note.shot.open")}</a>` : ""}
         <label class="field"><span>${t("note.what")}</span><textarea class="input" name="note" placeholder="${esc(t("note.what.ph"))}">${esc(tr.note || "")}</textarea></label>
         <div class="field"><span>${t("note.feel")}</span><div class="chips" id="feel">${FEELINGS.map((k) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${feel === k}">${t("feel." + k)}</button>`).join("")}</div></div>
         <div class="field"><span>${t("note.exec")}</span><div class="stars" id="stars">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-v="${i}" aria-label="${i}/5">★</button>`).join("")}</div></div>
@@ -1382,7 +1796,9 @@
       $("#note-form", box).addEventListener("submit", async (e) => {
         e.preventDefault();
         const pending = $("#tag-in", box).value.trim(); if (pending && !tags.includes(pending)) tags.push(pending.slice(0, 30));
-        const fields = { note: e.target.note.value.trim(), lesson: e.target.lesson.value.trim(), feeling: feel, execution: exec || null, tags };
+        const shotRaw = e.target.shot.value.trim(), shot = safeUrl(shotRaw);
+        if (shotRaw && !shot) { toast(t("note.shot.bad")); e.target.shot.focus(); return; }
+        const fields = { note: e.target.note.value.trim(), lesson: e.target.lesson.value.trim(), feeling: feel, execution: exec || null, tags, setup_id: e.target.setup.value || null, shot };
         try { await state.store.updateTrade(tr.id, fields); Object.assign(tr, fields); closeModal(); toast(t("app.saved")); render(); } catch (err) { fail(err); }
       });
       $("#del", box).addEventListener("click", async (e) => {
@@ -2151,7 +2567,7 @@
       if (!state.me) { location.replace("index.html"); return; }
       let saved = null; try { saved = localStorage.getItem("otm_lang"); } catch { /* blocked */ }
       if (state.me.language && !saved) I.setLang(state.me.language);
-      await reload(["accounts", "trades", "upline", "downline", "links"]);
+      await reload(["accounts", "trades", "upline", "downline", "links", "setups", "days"]);
     } catch (err) {
       $("#view").innerHTML = `<p class="alert alert--err">${esc(t("app.error", { msg: err.message }))}</p>`;
       return;
