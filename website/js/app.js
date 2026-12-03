@@ -21,6 +21,7 @@
     indicator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="5.6" y="9" width="2.8" height="5" rx=".6"/><rect x="10.6" y="10" width="2.8" height="5" rx=".6"/><rect x="15.6" y="6" width="2.8" height="6" rx=".6"/><path d="M7 9V6M7 14v2M12 10V8M12 15v1M17 6V4M17 12v2"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 7h8M8 11h1.5M11.3 11h1.5M14.6 11H16M8 14.5h1.5M11.3 14.5h1.5M14.6 14.5H16M8 18h8"/></svg>',
     network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M12 12H5v4.5M12 12h7v4.5"/></svg>',
+    prop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>',
     profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.3-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>'
   };
 
@@ -65,7 +66,7 @@
   // [id, label key, menu group]
   const routes = () => {
     const r = [["dashboard", "app.dashboard", ""], ["signals", "app.signals", "sig"],
-      ["journal", "app.journal", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
+      ["journal", "app.journal", "tools"], ["prop", "app.prop", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
     if (window.OTMIndicators && window.OTMIndicators.has()) r.splice(r.length - 1, 0, ["indicator", "app.indicator", "tools"]);
     if (isIB()) r.push(["network", "app.network", "tools"]);
     r.push(["profile", "app.profile", "acc"]);
@@ -124,7 +125,7 @@
     renderShell();
     const v = $("#view");
     const r = currentRoute();
-    ({ dashboard, signals, journal, leaderboard, wins, tools, network, profile, indicator })[r](v);
+    ({ dashboard, signals, journal, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
   }
 
@@ -1618,6 +1619,191 @@
     };
     lot.addEventListener("input", calcLot); cmp.addEventListener("input", calcCmp);
     calcLot(); calcCmp();
+  }
+
+
+  // ------------------------------------------------------------ prop firm challenge tracker
+  // Firm presets (2-step programs). Members can change every number when they add an account.
+  const PROP_FIRMS = [
+    { id: "fn", firm: "FundedNext", program: "Stellar 2-Step", t1: 8, t2: 5, daily: 5, max: 10, min: 5, cap: 3 },
+    { id: "ftmo", firm: "FTMO", program: "2-Step", t1: 10, t2: 5, daily: 5, max: 10, min: 4, cap: 0 },
+    { id: "fp", firm: "FundingPips", program: "2-Step", t1: 8, t2: 5, daily: 5, max: 10, min: 3, cap: 0 },
+    { id: "goat", firm: "Goat Funded Trader", program: "2-Step", t1: 10, t2: 5, daily: 3, max: 8, min: 0, cap: 0 },
+    { id: "other", firm: "", program: "", t1: 8, t2: 5, daily: 5, max: 10, min: 0, cap: 0 }
+  ];
+  const PROP_SIZES = [5000, 6000, 10000, 15000, 25000, 50000, 100000, 200000];
+  // stop-loss presets for the next-lot calculator: the OTM rooms' usual stops
+  const PROP_SL = [["swing", 200], ["rr", 35], ["scalp", 40]];
+  // most prop firms start a new trading day at midnight server time (GMT+2 in winter)
+  const propDay = () => new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  const usd = (v, signed) => (signed && v > 0 ? "+" : v < 0 ? "−" : "") + "$" + fmt.num(Math.abs(Math.round(v)), 0);
+  function propCalc(a, slPips, spread, riskPct) {
+    const S = +a.size, bal = +a.balance, ps = +(a.phase_start ?? S), dayStart = +(a.day_start ?? bal);
+    const target = a.phase === "p1" ? +a.target1_pct : a.phase === "p2" ? +a.target2_pct : null;
+    const targetAmt = target ? (S * target) / 100 : null, profit = bal - ps;
+    const dailyAmt = (S * a.daily_pct) / 100, dayFloor = dayStart - dailyAmt, maxFloor = S * (1 - a.max_pct / 100);
+    const dayRoom = bal - dayFloor, maxRoom = bal - maxFloor, room = Math.min(dayRoom, maxRoom);
+    const daysDone = (a.log || []).filter((e) => e.phase === a.phase && e.trades > 0).length + (a.trades_today > 0 ? 1 : 0);
+    // next lot: the member's risk per trade, never more than 90% of today's room or the funded risk cap
+    const perLot = (slPips + spread) * 10;                         // gold: $10 a pip per lot
+    let budget = Math.min((S * riskPct) / 100, room * 0.9);
+    if (a.phase === "funded" && +a.risk_cap_pct > 0) budget = Math.min(budget, (S * a.risk_cap_pct) / 100);
+    const lot = Math.max(0, Math.floor((budget / perLot) * 100) / 100);
+    const oneLoss = lot * perLot, more = oneLoss > 0 ? Math.floor(room / oneLoss) : 0;
+    let state = "ok";
+    if (room <= 0) state = "out"; else if (a.losses_today >= 2) state = "stop"; else if (lot < 0.01 || more < 1) state = "low"; else if (more < 2) state = "warn";
+    return { S, bal, profit, target, targetAmt, dailyAmt, dayLoss: Math.max(0, dayStart - bal), dayRoom, maxRoom, room, maxFloor, daysDone, lot, oneLoss, more, state };
+  }
+  // carry the account into the prop firm's new day: log yesterday, today's start = last balance, counters to 0
+  async function propRollover(list) {
+    const today = propDay();
+    for (const a of list) {
+      if (a.day === today) continue;
+      const log = (a.log || []).slice(-120);
+      if (a.day) log.push({ d: a.day, bal: +a.balance, trades: a.trades_today || 0, losses: a.losses_today || 0, phase: a.phase });
+      const f = { day: today, day_start: +a.balance, losses_today: 0, trades_today: 0, log };
+      try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch { Object.assign(a, f); }
+    }
+  }
+  async function prop(v) {
+    v.innerHTML = `<div class="loading"><img src="assets/img/mark.svg" alt="" width="56" height="56"></div>`;
+    let list = [];
+    try { list = await state.store.listProp(); await propRollover(list); } catch (e) { fail(e); }
+    if (currentRoute() !== "prop") return;
+    const ui = state.propUi || (state.propUi = { sl: "swing", custom: 30, spread: 6, risk: 2 });
+    const slPips = ui.sl === "custom" ? +ui.custom || 1 : PROP_SL.find((x) => x[0] === ui.sl)[1];
+    const bar = (pct, cls2, label) => `<div class="pf-bar ${cls2}" role="img" aria-label="${esc(label)}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
+    const card = (a) => {
+      const c = propCalc(a, slPips, ui.spread, ui.risk);
+      const phaseTxt = t("pf.phase." + a.phase);
+      const st = { ok: ["ok", t("pf.st.ok", { n: c.more })], warn: ["warn", t("pf.st.warn")], low: ["warn", t("pf.st.low")], stop: ["bad", t("pf.st.stop")], out: ["bad", t("pf.st.out")] }[c.state];
+      const recent = (a.log || []).slice(-10);
+      return `<section class="card pf-card" data-id="${a.id}">
+        <header class="pf-head">
+          <div><h3>${esc(a.firm)} <span class="pf-size">$${fmt.num(+a.size, 0)}</span></h3>
+            <p class="muted">${esc([a.program, a.label].filter(Boolean).join(" · "))}</p></div>
+          <div class="pf-head__r"><span class="badge badge--gold">${phaseTxt}</span>
+            <button type="button" class="btn btn--quiet btn--sm" data-pf="menu" aria-label="${esc(t("pf.manage"))}">⋯</button></div>
+        </header>
+        <p class="pf-status pf-status--${st[0]}">${st[1]}</p>
+        <div class="pf-bal">
+          <div><span class="muted">${t("pf.balance")}</span><b>$${fmt.num(c.bal, 2)}</b><small class="${cls(c.profit)}">${usd(c.profit, true)} ${t("pf.thisPhase")}</small></div>
+          <form class="pf-upd" data-pf="bal"><label class="sr-only" for="pf-b-${a.id}">${t("pf.newBal")}</label>
+            <input class="input" id="pf-b-${a.id}" name="bal" type="number" inputmode="decimal" step="0.01" placeholder="${esc(t("pf.newBal"))}">
+            <button class="btn btn--gold btn--sm" type="submit">${t("pf.save")}</button></form>
+        </div>
+        <div class="pf-rows">
+          ${c.target ? `<div class="pf-row"><span>${t("pf.target")} ${a.phase === "p1" ? a.target1_pct : a.target2_pct}%</span><b>${usd(Math.max(0, c.profit))} / ${usd(c.targetAmt)}</b>${bar((c.profit / c.targetAmt) * 100, "pf-bar--up", t("pf.target"))}</div>` : ""}
+          <div class="pf-row"><span>${t("pf.daily")} ${a.daily_pct}%</span><b>${t("pf.used", { a: usd(c.dayLoss), b: usd(c.dailyAmt) })}</b>${bar((c.dayLoss / c.dailyAmt) * 100, "pf-bar--risk", t("pf.daily"))}<small>${t("pf.roomToday", { a: usd(Math.max(0, c.dayRoom)) })}</small></div>
+          <div class="pf-row"><span>${t("pf.max")} ${a.max_pct}%</span><b>${t("pf.floor", { a: "$" + fmt.num(c.maxFloor, 0) })}</b>${bar(((c.S - c.bal) / (c.S - c.maxFloor)) * 100, "pf-bar--risk", t("pf.max"))}<small>${t("pf.roomMax", { a: usd(Math.max(0, c.maxRoom)) })}</small></div>
+          ${a.min_days > 0 && a.phase !== "funded" ? `<div class="pf-row"><span>${t("pf.days")}</span><b>${Math.min(c.daysDone, a.min_days)} / ${a.min_days}</b>${bar((c.daysDone / a.min_days) * 100, "pf-bar--up", t("pf.days"))}</div>` : ""}
+        </div>
+        <div class="pf-today">
+          <div><span class="muted">${t("pf.today")}</span><b>${t("pf.todayCount", { n: a.trades_today || 0, l: a.losses_today || 0 })}</b></div>
+          <div class="pf-btns"><button type="button" class="btn btn--ghost btn--sm" data-pf="win">${t("pf.win")}</button>
+            <button type="button" class="btn btn--ghost btn--sm pf-loss" data-pf="loss">${t("pf.loss")}</button>
+            <button type="button" class="btn btn--quiet btn--sm" data-pf="undo" aria-label="${esc(t("pf.undo"))}">↺</button></div>
+        </div>
+        <div class="pf-next">
+          <span class="muted">${t("pf.nextLot", { sl: slPips, sp: ui.spread })}</span>
+          <b class="${c.lot >= 0.01 && c.state !== "stop" && c.state !== "out" ? "gold" : "down"}">${c.lot >= 0.01 ? fmt.num(c.lot, 2) : "–"}</b>
+          <small>${c.lot >= 0.01 ? t("pf.nextLot.d", { a: usd(c.oneLoss) }) : t("pf.noLot")}</small>
+        </div>
+        ${recent.length ? `<div class="pf-log" aria-label="${esc(t("pf.log"))}">${recent.map((e, i) => { const prev = i ? recent[i - 1].bal : (+a.phase_start || +a.size); const d = e.bal - prev; return `<span class="${d >= 0 ? "up" : "down"}" title="${esc(e.d + " " + usd(d, true))}"><i style="height:${Math.min(100, 12 + (Math.abs(d) / (a.size * 0.02)) * 88)}%"></i></span>`; }).join("")}</div>` : ""}
+      </section>`;
+    };
+    v.innerHTML = `
+      <div class="pf-top">
+        <div><h2 class="pf-title">${t("pf.title")}</h2><p class="muted">${t("pf.lead")}</p></div>
+        <button type="button" class="btn btn--gold" id="pf-add">${t("pf.add")}</button>
+      </div>
+      <section class="card pf-calc">
+        <div class="pf-calc__row">
+          <div class="seg seg--sm" role="group" aria-label="${esc(t("pf.slFor"))}">${[...PROP_SL.map((x) => x[0]), "custom"].map((k) => `<button type="button" data-sl="${k}" aria-pressed="${ui.sl === k}">${t("pf.sl." + k)}</button>`).join("")}</div>
+          ${ui.sl === "custom" ? `<label class="pf-mini">SL <input class="input" id="pf-cust" type="number" inputmode="decimal" value="${ui.custom}" min="1"> pips</label>` : ""}
+          <label class="pf-mini">${t("pf.risk")} <input class="input" id="pf-risk" type="number" inputmode="decimal" value="${ui.risk}" step="0.25" min="0.1" max="5"> %</label>
+          <label class="pf-mini">${t("pf.spread")} <input class="input" id="pf-spr" type="number" inputmode="decimal" value="${ui.spread}" step="1" min="0"> pips</label>
+        </div>
+        <p class="muted pf-calc__note">${t("pf.calcNote")}</p>
+      </section>
+      ${list.length ? `<div class="pf-grid">${list.map(card).join("")}</div>` : `<section class="card empty"><h3>${t("pf.empty.t")}</h3><p class="muted">${t("pf.empty.d")}</p><button type="button" class="btn btn--gold" id="pf-add2">${t("pf.add")}</button></section>`}
+      <p class="muted pf-foot">${t("pf.foot")}</p>`;
+    const redraw = () => prop(v);
+    const save = async (a, f) => { try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch (e) { fail(e); } redraw(); };
+    v.querySelectorAll("[data-sl]").forEach((b) => b.addEventListener("click", () => { ui.sl = b.dataset.sl; redraw(); }));
+    [["#pf-cust", "custom"], ["#pf-risk", "risk"], ["#pf-spr", "spread"]].forEach(([sel, k]) => { const el = $(sel, v); if (el) el.addEventListener("change", () => { ui[k] = Math.max(0, +el.value || 0); redraw(); }); });
+    [$("#pf-add", v), $("#pf-add2", v)].forEach((b) => b && b.addEventListener("click", () => propModal(null, redraw)));
+    v.querySelectorAll(".pf-card").forEach((el) => {
+      const a = list.find((x) => x.id === el.dataset.id);
+      el.querySelector('[data-pf="bal"]').addEventListener("submit", (e) => { e.preventDefault(); const n = +e.target.bal.value; if (n > 0) save(a, { balance: n }); });
+      el.querySelector('[data-pf="win"]').addEventListener("click", () => save(a, { trades_today: (a.trades_today || 0) + 1 }));
+      el.querySelector('[data-pf="loss"]').addEventListener("click", () => save(a, { trades_today: (a.trades_today || 0) + 1, losses_today: (a.losses_today || 0) + 1 }));
+      el.querySelector('[data-pf="undo"]').addEventListener("click", () => save(a, { trades_today: 0, losses_today: 0 }));
+      el.querySelector('[data-pf="menu"]').addEventListener("click", () => propModal(a, redraw));
+    });
+  }
+  // add or manage a prop account
+  function propModal(a, after) {
+    const editing = !!a, f0 = a || {};
+    const preset = editing ? PROP_FIRMS.find((p) => p.firm === f0.firm) || PROP_FIRMS[PROP_FIRMS.length - 1] : PROP_FIRMS[0];
+    const num = (name, val, step = "0.5") => `<input class="input" name="${name}" type="number" inputmode="decimal" step="${step}" value="${val}">`;
+    openModal(editing ? t("pf.manage") : t("pf.add"), `
+      <form class="form-grid form-grid--2" id="pf-form" novalidate>
+        <label class="field"><span>${t("pf.f.firm")}</span><select class="input" name="preset">${PROP_FIRMS.map((p) => `<option value="${p.id}" ${p === preset ? "selected" : ""}>${p.firm || t("pf.f.other")}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("pf.f.name")}</span><input class="input" name="firm" value="${esc(f0.firm ?? preset.firm)}" required></label>
+        <label class="field"><span>${t("pf.f.program")}</span><input class="input" name="program" value="${esc(f0.program ?? preset.program)}"></label>
+        <label class="field"><span>${t("pf.f.label")}</span><input class="input" name="label" value="${esc(f0.label || "")}" placeholder="${esc(t("pf.f.label.ph"))}"></label>
+        <label class="field"><span>${t("pf.f.size")}</span><select class="input" name="size">${PROP_SIZES.map((n) => `<option value="${n}" ${+(f0.size || 25000) === n ? "selected" : ""}>$${fmt.num(n, 0)}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("pf.f.phase")}</span><select class="input" name="phase">${["p1", "p2", "funded"].map((p) => `<option value="${p}" ${(f0.phase || "p1") === p ? "selected" : ""}>${t("pf.phase." + p)}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("pf.f.balance")}</span>${num("balance", f0.balance ?? "", "0.01")}<small>${t("pf.f.balance.h")}</small></label>
+        <label class="field"><span>${t("pf.f.dayStart")}</span>${num("day_start", f0.day_start ?? "", "0.01")}<small>${t("pf.f.dayStart.h")}</small></label>
+        <details class="span-2 add-more" ${editing ? "" : "open"}><summary>${t("pf.f.rules")}</summary>
+          <div class="form-grid form-grid--2" style="margin-top:10px">
+            <label class="field"><span>${t("pf.f.t1")}</span>${num("target1_pct", f0.target1_pct ?? preset.t1)}</label>
+            <label class="field"><span>${t("pf.f.t2")}</span>${num("target2_pct", f0.target2_pct ?? preset.t2)}</label>
+            <label class="field"><span>${t("pf.f.daily")}</span>${num("daily_pct", f0.daily_pct ?? preset.daily)}</label>
+            <label class="field"><span>${t("pf.f.max")}</span>${num("max_pct", f0.max_pct ?? preset.max)}</label>
+            <label class="field"><span>${t("pf.f.min")}</span>${num("min_days", f0.min_days ?? preset.min, "1")}</label>
+            <label class="field"><span>${t("pf.f.cap")}</span>${num("risk_cap_pct", f0.risk_cap_pct ?? preset.cap)}<small>${t("pf.f.cap.h")}</small></label>
+          </div>
+          <p class="muted" style="font-size:.84rem;margin-top:8px">${t("pf.f.check")}</p></details>
+        <p class="lv__err span-2" id="pf-err" hidden></p>
+        <div class="span-2 pf-mbtns">
+          ${editing ? `<button type="button" class="btn btn--ghost btn--sm" id="pf-next">${t("pf.nextPhase")}</button><button type="button" class="btn btn--quiet btn--sm pf-del" id="pf-del">${t("pf.delete")}</button>` : ""}
+          <button class="btn btn--gold" type="submit">${t("pf.save")}</button>
+        </div>
+      </form>`, (box) => {
+      const fm = $("#pf-form", box);
+      fm.preset.addEventListener("change", () => {
+        const p = PROP_FIRMS.find((x) => x.id === fm.preset.value);
+        fm.firm.value = p.firm; fm.program.value = p.program;
+        Object.entries({ target1_pct: p.t1, target2_pct: p.t2, daily_pct: p.daily, max_pct: p.max, min_days: p.min, risk_cap_pct: p.cap }).forEach(([k, val]) => { fm[k].value = val; });
+      });
+      fm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const size = +fm.size.value, bal = +fm.balance.value || size, err = $("#pf-err", box);
+        if (!fm.firm.value.trim()) { err.textContent = t("pf.f.needFirm"); err.hidden = false; return; }
+        const rec = { firm: fm.firm.value.trim().slice(0, 60), program: fm.program.value.trim().slice(0, 60), label: fm.label.value.trim().slice(0, 60), size, phase: fm.phase.value,
+          target1_pct: +fm.target1_pct.value || 0, target2_pct: +fm.target2_pct.value || 0, daily_pct: +fm.daily_pct.value || 5, max_pct: +fm.max_pct.value || 10,
+          min_days: Math.max(0, Math.round(+fm.min_days.value || 0)), risk_cap_pct: +fm.risk_cap_pct.value || 0, balance: bal, day_start: +fm.day_start.value || bal };
+        try {
+          if (editing) await state.store.updateProp(a.id, rec);
+          else await state.store.addProp({ ...rec, phase_start: size, day: propDay() });
+          closeModal(); toast(t("pf.saved")); after();
+        } catch (x) { err.textContent = x.message; err.hidden = false; }
+      });
+      const nx = $("#pf-next", box);
+      if (nx) nx.addEventListener("click", async () => {
+        const next = { p1: "p2", p2: "funded", funded: "funded" }[a.phase];
+        // a new phase is a fresh account at the starting size
+        try { await state.store.updateProp(a.id, { phase: next, phase_start: +a.size, balance: +a.size, day_start: +a.size, losses_today: 0, trades_today: 0 }); closeModal(); toast(t("pf.phase." + next)); after(); } catch (x) { fail(x); }
+      });
+      const del = $("#pf-del", box);
+      if (del) del.addEventListener("click", async () => {
+        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = t("pf.deleteSure"); return; }
+        try { await state.store.deleteProp(a.id); closeModal(); after(); } catch (x) { fail(x); }
+      });
+    });
   }
 
   // ------------------------------------------------------------ IB network

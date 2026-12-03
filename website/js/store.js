@@ -290,6 +290,18 @@
       db.accounts = db.accounts.filter((x) => !(x.id === id && x.user_id === db.session));
       db.trades = db.trades.filter((x) => !(x.account_id === id && x.user_id === db.session)); saveDemo();
     },
+    // prop firm challenge tracker (kept in this browser in the demo)
+    async listProp() { return (db.prop || []).filter((a) => a.user_id === db.session); },
+    async addProp(a) {
+      db.prop = db.prop || [];
+      const row = { id: uid(), user_id: db.session, label: "", program: "", phase: "p1", losses_today: 0, trades_today: 0, log: [], created_at: new Date().toISOString(), ...a };
+      db.prop.push(row); saveDemo(); return row;
+    },
+    async updateProp(id, f) {
+      const a = (db.prop || []).find((x) => x.id === id && x.user_id === db.session); if (!a) throw new Error("not-found");
+      Object.assign(a, f, { updated_at: new Date().toISOString() }); saveDemo(); return a;
+    },
+    async deleteProp(id) { db.prop = (db.prop || []).filter((x) => !(x.id === id && x.user_id === db.session)); saveDemo(); },
     // automatic history: the demo fills in sample trades instead of calling MetaApi
     async syncConnect(id, server, password) {
       const a = db.accounts.find((x) => x.id === id && x.user_id === db.session);
@@ -442,6 +454,10 @@
     async setAccountType(id, type) { must(await sb.rpc("set_account_type", { p_account: id, p_type: type })); },
     // through a function: an account's MT5 trades can only be removed together with the account
     async deleteAccount(id) { must(await sb.rpc("delete_account", { acc: id })); },
+    async listProp() { return must(await sb.from("prop_accounts").select("*").eq("user_id", profileCache.id).order("created_at")); },
+    async addProp(a) { return must(await sb.from("prop_accounts").insert({ ...a, user_id: profileCache.id }).select().single()); },
+    async updateProp(id, f) { return must(await sb.from("prop_accounts").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
+    async deleteProp(id) { must(await sb.from("prop_accounts").delete().eq("id", id)); },
     async listTrades() {
       const all = []; let from = 0;
       for (;;) {
