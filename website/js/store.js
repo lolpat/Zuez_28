@@ -118,6 +118,24 @@
       db.users.forEach((u) => { if ("country" in u) return; const k = /^s(\d+)$/.exec(u.id); if (C[u.id]) u.country = C[u.id]; else if (k) u.country = S[(+k[1] - 1) % 12]; });
       db.flags = 1; saveDemo();
     }
+    if (!db.deskSample) {   // demo: a sample gold desk (direction, two signals) and a sample USD calendar, dated from today
+      const at = new Date().toISOString(), day = (n, h, m = 0) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); d.setUTCHours(h, m, 0, 0); return d.toISOString(); };
+      const fri = (5 - new Date().getUTCDay() + 7) % 7 || 7;
+      db.desk = [
+        { kind: "direction", side: "buy", status: "none", entry: null, tp: null, sl: null, title: "M15 – H1 trend up", note: "Holding above the Asian range low. Buy dips only, no shorts before the news.", updated_at: at },
+        { kind: "intraday", side: "sell", status: "waiting", entry: 4212, tp: 4190, sl: 4228, title: "", note: "H4 supply zone. Waiting for price to come up into it.", updated_at: at },
+        { kind: "swing", side: "", status: "none", entry: null, tp: null, sl: null, title: "", note: "", updated_at: at }
+      ];
+      db.events = [
+        { id: uid(), at: day(fri, 13, 30), title: "Non-Farm Employment Change", forecast: "150K", previous: "120K", source: "ff", usd_bias: "bear", gold_bias: "buy", note: "" },
+        { id: uid(), at: day(fri, 13, 30), title: "Unemployment Rate", forecast: "4.2%", previous: "4.1%", source: "ff", usd_bias: "", gold_bias: "", note: "" },
+        { id: uid(), at: day(fri, 13, 30), title: "Average Hourly Earnings m/m", forecast: "0.3%", previous: "0.3%", source: "ff", usd_bias: "", gold_bias: "", note: "" },
+        { id: uid(), at: day(fri + 5, 13, 30), title: "CPI y/y", forecast: "2.9%", previous: "3.0%", source: "manual", usd_bias: "bear", gold_bias: "buy", note: "" },
+        { id: uid(), at: day(fri + 6, 13, 30), title: "PPI m/m", forecast: "0.2%", previous: "0.1%", source: "manual", usd_bias: "bull", gold_bias: "sell", note: "" },
+        { id: uid(), at: day(fri + 12, 19, 0), title: "Federal Funds Rate", forecast: "", previous: "", source: "manual", usd_bias: "", gold_bias: "", note: "" }
+      ].map((e) => ({ currency: "USD", impact: "High", updated_at: at, ...e }));
+      db.deskSample = 1; saveDemo();
+    }
     if (!db.setupsSample) {   // demo: two sample setups for the member login, with some of their trades tagged
       const at = new Date().toISOString();
       db.setups = db.setups || [];
@@ -311,6 +329,26 @@
       Object.assign(a, f, { updated_at: new Date().toISOString() }); saveDemo(); return a;
     },
     async deleteProp(id) { db.prop = (db.prop || []).filter((x) => !(x.id === id && x.user_id === db.session)); saveDemo(); },
+    // gold desk: everyone approved reads, only the owner writes
+    async listDesk() { return db.desk || []; },
+    async saveDesk(kind, f) {
+      if (me().role !== "owner") throw new Error("not-allowed");
+      db.desk = db.desk || []; let d = db.desk.find((x) => x.kind === kind);
+      if (!d) { d = { kind }; db.desk.push(d); }
+      Object.assign(d, f, { updated_at: new Date().toISOString() }); saveDemo(); return d;
+    },
+    async listEvents() { const from = Date.now() - 30 * 36e5; return (db.events || []).filter((e) => +new Date(e.at) >= from).sort((a, b) => +new Date(a.at) - +new Date(b.at)); },
+    async addEvent(f) {
+      if (me().role !== "owner") throw new Error("not-allowed");
+      const e = { id: uid(), currency: "USD", impact: "High", source: "manual", forecast: "", previous: "", usd_bias: "", gold_bias: "", note: "", ...f, updated_at: new Date().toISOString() };
+      (db.events = db.events || []).push(e); saveDemo(); return e;
+    },
+    async updateEvent(id, f) {
+      if (me().role !== "owner") throw new Error("not-allowed");
+      const e = (db.events || []).find((x) => x.id === id); if (!e) throw new Error("not-found");
+      Object.assign(e, f, { updated_at: new Date().toISOString() }); saveDemo(); return e;
+    },
+    async deleteEvent(id) { if (me().role !== "owner") throw new Error("not-allowed"); db.events = (db.events || []).filter((x) => x.id !== id); saveDemo(); },
     // journal: setups (playbook) and one diary entry per day, kept in this browser in the demo
     async listSetups() { return (db.setups || []).filter((x) => x.user_id === db.session); },
     async addSetup(f) {
@@ -489,6 +527,12 @@
     async addProp(a) { return must(await sb.from("prop_accounts").insert({ ...a, user_id: profileCache.id }).select().single()); },
     async updateProp(id, f) { return must(await sb.from("prop_accounts").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
     async deleteProp(id) { must(await sb.from("prop_accounts").delete().eq("id", id)); },
+    async listDesk() { return must(await sb.from("desk_posts").select("*")); },
+    async saveDesk(kind, f) { return must(await sb.from("desk_posts").upsert({ kind, ...f, updated_at: new Date().toISOString(), updated_by: profileCache.id }).select().single()); },
+    async listEvents() { return must(await sb.from("econ_events").select("*").gte("at", new Date(Date.now() - 30 * 36e5).toISOString()).order("at").limit(80)); },
+    async addEvent(f) { return must(await sb.from("econ_events").insert({ ...f, source: "manual" }).select().single()); },
+    async updateEvent(id, f) { return must(await sb.from("econ_events").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
+    async deleteEvent(id) { must(await sb.from("econ_events").delete().eq("id", id)); },
     async listSetups() { return must(await sb.from("journal_setups").select("*").eq("user_id", profileCache.id).order("created_at")); },
     async addSetup(f) { return must(await sb.from("journal_setups").insert({ ...f, user_id: profileCache.id }).select().single()); },
     async updateSetup(id, f) { return must(await sb.from("journal_setups").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },

@@ -7,7 +7,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   const state = {
-    store: null, me: null, accounts: [], trades: [], setups: [], days: [], upline: null, downline: null, links: [], teamLinks: [],
+    store: null, me: null, accounts: [], trades: [], setups: [], days: [], desk: [], events: [], upline: null, downline: null, links: [], teamLinks: [],
     f: { account: "all", broker: "all", period: "month", side: "all", outcome: "all", symbol: "all" },
     eq: "cum", cal: null, shown: 25, timer: null, netQuery: "", lb: { period: "week", type: "live", verified: true }
   };
@@ -21,6 +21,7 @@
     indicator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="5.6" y="9" width="2.8" height="5" rx=".6"/><rect x="10.6" y="10" width="2.8" height="5" rx=".6"/><rect x="15.6" y="6" width="2.8" height="6" rx=".6"/><path d="M7 9V6M7 14v2M12 10V8M12 15v1M17 6V4M17 12v2"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 7h8M8 11h1.5M11.3 11h1.5M14.6 11H16M8 14.5h1.5M11.3 14.5h1.5M14.6 14.5H16M8 18h8"/></svg>',
     network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M12 12H5v4.5M12 12h7v4.5"/></svg>',
+    desk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/></svg>',
     trades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h9M4 17.5h9"/><path d="M17.5 4v6M15.5 6l2-2 2 2"/><path d="M17.5 20v-6M15.5 18l2 2 2-2"/></svg>',
     playbook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M13 3v7l2-1.5L17 10V3"/></svg>',
     diary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="14" height="15" rx="2.5"/><path d="M3.5 10h14M7.5 3v4M13.5 3v4"/><path d="M14 20.5l1-3.5 5-5 2.5 2.5-5 5z"/></svg>',
@@ -69,7 +70,7 @@
   // ------------------------------------------------------------ shell
   // [id, label key, menu group]
   const routes = () => {
-    const r = [["dashboard", "app.dashboard", ""], ["signals", "app.signals", "sig"],
+    const r = [["dashboard", "app.dashboard", ""], ["signals", "app.signals", "sig"], ["desk", "app.desk", "sig"],
       ["journal", "app.jover", "jr"], ["trades", "app.trades", "jr"], ["playbook", "app.playbook", "jr"], ["diary", "app.diary", "jr"], ["share", "app.share", "jr"],
       ["prop", "app.prop", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
     if (window.OTMIndicators && window.OTMIndicators.has()) r.splice(r.length - 1, 0, ["indicator", "app.indicator", "tools"]);
@@ -130,7 +131,7 @@
     renderShell();
     const v = $("#view");
     const r = currentRoute();
-    ({ dashboard, signals, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
+    ({ dashboard, signals, desk, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
   }
 
@@ -143,6 +144,7 @@
     if (what.includes("downline") && isIB()) jobs.push(st.myDownline().then((d) => { state.downline = d; }), st.listTeamLinks().then((l) => { state.teamLinks = l; }));
     if (what.includes("links")) jobs.push(st.listMyLinks().then((l) => { state.links = l; }));
     // journal setups and diary days: a missing table must not stop the portal from opening
+    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }));
     if (what.includes("setups")) jobs.push(st.listSetups().then((x) => { state.setups = x || []; }, () => { state.setups = []; }));
     if (what.includes("days")) jobs.push(st.listDays().then((x) => { state.days = x || []; }, () => { state.days = []; }));
     await Promise.all(jobs);
@@ -1322,6 +1324,190 @@
     x.strokeStyle = T.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, 1250); x.lineTo(W - P, 1250); x.stroke();
     font(600, 26, HEAD); x.fillStyle = gold(1270, 1300); x.fillText("Your success is our mission", P, 1296);
     font(500, 22); x.fillStyle = T.mute; x.textAlign = "right"; x.fillText(t("sh.c.risk"), W - P, 1296); x.textAlign = "left";
+  }
+
+  // ------------------------------------------------------------ gold desk: today's direction, next big news, calendar, intraday + swing signal
+  // which kind of news an event is (for its short Thai/English description), in order of how much it moves gold
+  const EV_KINDS = [["fomc", /fomc|federal funds/i], ["nfp", /non-farm/i], ["cpi", /\bcpi\b/i], ["fed", /fed chair|powell/i], ["pce", /\bpce\b/i],
+    ["ppi", /\bppi\b/i], ["gdp", /\bgdp\b/i], ["unemp", /unemployment rate/i], ["ahe", /average hourly/i], ["retail", /retail sales/i],
+    ["ism", /\bism\b/i], ["jolts", /jolts/i], ["adp", /\badp\b/i], ["claims", /unemployment claims|jobless/i]];
+  const evKind = (title) => (EV_KINDS.find(([, r]) => r.test(title || "")) || ["other"])[0];
+  const evRank = (e) => { const i = EV_KINDS.findIndex(([k]) => k === evKind(e.title)); return i < 0 ? 99 : i; };
+  const deskOf = (k) => (state.desk || []).find((d) => d.kind === k) || { kind: k, side: "", status: "none", title: "", note: "" };
+  const isOwner = () => state.me && state.me.role === "owner";
+  const ARROW = { buy: '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', sell: '<path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/>', neutral: '<path d="M5 12h14M14 7l5 5-5 5"/>', "": '<path d="M7 12h10"/>' };
+  const num = (x) => (x == null || x === "" || isNaN(+x) ? "–" : fmt.num(+x, +x % 1 ? 2 : 0));
+  const biasChips = (e) => `${e.usd_bias ? `<span class="dk-chip dk-chip--${e.usd_bias === "bull" ? "up" : "down"}">${e.usd_bias === "bull" ? "▲" : "▼"} ${t("desk.usd." + e.usd_bias)}</span>` : ""}${e.gold_bias ? `<span class="dk-chip dk-chip--gold">XAUUSD <b class="${e.gold_bias === "buy" ? "up" : "down"}">${e.gold_bias === "buy" ? "Buy" : "Sell"}</b></span>` : ""}`;
+
+  function desk(v) {
+    if (!approved()) { v.innerHTML = statusCard() + riskNote(); return; }
+    const now = Date.now(), own = isOwner();
+    const events = (state.events || []).slice().sort((a, b) => +new Date(a.at) - +new Date(b.at));
+    const upcoming = events.filter((e) => +new Date(e.at) > now);
+    // the next release; several at the same minute (NFP, unemployment, earnings) count as one, led by the biggest
+    const nextAt = upcoming.length ? upcoming[0].at : null;
+    const same = nextAt ? upcoming.filter((e) => +new Date(e.at) === +new Date(nextAt)).sort((a, b) => evRank(a) - evRank(b)) : [];
+    const nx = same[0];
+    const dir = deskOf("direction"), dside = dir.side || "";
+    const editBtn = (attr, label) => (own ? `<button type="button" class="acc-edit dk-edit" ${attr} aria-label="${esc(label)}" title="${esc(label)}">${PENCIL}</button>` : "");
+    const when = (iso, o = { weekday: "long", day: "numeric", month: "short" }) => `${fmt.date(iso, o)} · ${new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(iso))}`;
+
+    const sigCard = (kind) => {
+      const d = deskOf(kind), on = d.side === "buy" || d.side === "sell";
+      const risk = on && d.entry != null && d.sl != null ? Math.abs(+d.entry - +d.sl) : 0, reward = on && d.entry != null && d.tp != null ? Math.abs(+d.tp - +d.entry) : 0;
+      return `<section class="card dk-sig ${on ? "dk-sig--" + d.side : "is-off"}">
+        <div class="dk-sig__h"><span class="dk-k">${t("desk." + kind)}</span>
+          <span class="dk-status dk-status--${esc(d.status || "none")}">${t("desk.st." + (d.status || "none"))}</span>${editBtn(`data-desk-edit="${kind}"`, t("desk.edit"))}</div>
+        <div class="dk-sig__side">${on ? `<b>${d.side === "buy" ? "BUY" : "SELL"}</b><span>XAUUSD</span>` : `<b class="muted">${t("desk.notOut")}</b>`}</div>
+        <div class="dk-lv">
+          <div><span>Entry</span><b>${on ? num(d.entry) : "–"}</b></div>
+          <div class="dk-lv--tp"><span>TP</span><b>${on ? num(d.tp) : "–"}</b></div>
+          <div class="dk-lv--sl"><span>SL</span><b>${on ? num(d.sl) : "–"}</b></div>
+        </div>
+        ${on && risk && reward ? `<p class="dk-rr">RR 1 : ${fmt.num(reward / risk, 1)}</p>` : ""}
+        ${d.note ? `<div class="dk-why"><span class="dk-k">${t("desk.why")}</span><p>${esc(d.note)}</p></div>` : on ? "" : `<p class="muted dk-wait">${t("desk.notOut.d")}</p>`}
+        ${d.updated_at && on ? `<small class="dk-upd">${t("desk.upd", { t: fmt.dateTime(d.updated_at) })}</small>` : ""}
+      </section>`;
+    };
+
+    // calendar grouped by day (local time), today's past releases stay, dimmed
+    const days = [];
+    events.forEach((e) => { const k = dayOf(new Date(e.at)); let g = days[days.length - 1]; if (!g || g.k !== k) days.push((g = { k, list: [] })); g.list.push(e); });
+    const evRow = (e) => {
+      const past = +new Date(e.at) <= now, kd = evKind(e.title);
+      return `<div class="dk-ev ${past ? "is-past" : ""} ${e === nx ? "is-next" : ""}">
+        <span class="dk-ev__t">${new Intl.DateTimeFormat(I.lang === "th" ? "th-TH" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(e.at))}</span>
+        <span class="dk-ev__m"><b>${esc(e.title)}</b><small>${kd !== "other" ? t("desk.ev." + kd) : "USD"}${e.forecast || e.previous ? ` · ${t("desk.fc")} ${esc(e.forecast || "–")} · ${t("desk.pv")} ${esc(e.previous || "–")}` : ""}</small>
+          ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}</span>
+        <span class="dk-ev__b">${biasChips(e) || (past ? `<span class="dk-chip">${t("desk.out")}</span>` : "")}</span>
+        ${editBtn(`data-ev-edit="${esc(e.id)}"`, t("desk.ev.edit"))}
+      </div>`;
+    };
+    const cd = nx ? +new Date(nx.at) - now : 0;
+
+    v.innerHTML = `
+      ${headOf("Gold desk", t("desk.title"), t("desk.sub"))}
+      <div class="dk-top">
+        <section class="card dk-dir dk-dir--${dside || "none"}">
+          <div class="dk-dir__h"><span class="dk-k">${t("desk.dir")}</span>${editBtn('data-desk-edit="direction"', t("desk.edit"))}</div>
+          <div class="dk-dir__main">
+            <span class="dk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ARROW[dside] || ARROW[""]}</svg></span>
+            <div><b class="dk-dir__side">${dside ? t("desk.side." + dside) : t("desk.noDir")}</b><span class="dk-dir__sym">XAUUSD</span></div>
+          </div>
+          ${dir.title ? `<p class="dk-dir__title">${esc(dir.title)}</p>` : ""}
+          ${dir.note ? `<p class="dk-dir__note">${esc(dir.note)}</p>` : ""}
+          ${dside && dir.updated_at ? `<small class="dk-upd">${t("desk.upd", { t: fmt.dateTime(dir.updated_at) })}</small>` : `<small class="dk-upd">${t("desk.noDir.d")}</small>`}
+        </section>
+        <section class="card dk-next">
+          ${nx ? `
+          <div class="dk-next__h"><span class="dk-k">${t("desk.next")}</span>
+            <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div></div>
+          <h3 class="dk-next__t">${esc(nx.title)}</h3>
+          <p class="dk-next__d">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${when(nx.at)} <span class="muted">${t("desk.local")}</span></p>
+          ${same.length > 1 ? `<p class="dk-next__also">${t("desk.also", { n: same.length - 1 })} ${same.slice(1).map((e) => esc(e.title)).join(", ")}</p>` : ""}
+          <div class="dk-next__k">
+            <div><span>${t("desk.fc")}</span><b>${esc(nx.forecast || "–")}</b></div>
+            <div><span>${t("desk.pv")}</span><b>${esc(nx.previous || "–")}</b></div>
+            <div><span>${t("desk.view.usd")}</span><b class="${nx.usd_bias === "bull" ? "up" : nx.usd_bias === "bear" ? "down" : "muted"}">${nx.usd_bias ? t("desk.usd." + nx.usd_bias) : t("desk.view.none")}</b></div>
+            <div><span>${t("desk.view.gold")}</span><b class="${nx.gold_bias === "buy" ? "up" : nx.gold_bias === "sell" ? "down" : "muted"}">${nx.gold_bias ? (nx.gold_bias === "buy" ? "Buy" : "Sell") : t("desk.view.none")}</b></div>
+          </div>` : `<span class="dk-k">${t("desk.next")}</span><p class="muted" style="margin:12px 0 0">${t("desk.noNext")}</p>`}
+        </section>
+      </div>
+      <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
+      <section class="card dk-cal">
+        <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
+        ${days.length ? days.map((g) => `<div class="dk-day"><p class="dk-day__h">${g.k === dayOf(new Date()) ? t("desk.today") + " · " : ""}${fmt.date(g.k + "T12:00:00", { weekday: "long", day: "numeric", month: "long" })}</p>${g.list.map(evRow).join("")}</div>`).join("")
+          : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
+        <p class="dk-src">${t("desk.src")}</p>
+      </section>
+      <p class="risk-note">${t("desk.risk")}</p>`;
+
+    // countdown to the next release; when it lands, the page moves on to the one after
+    if (nx) {
+      const end = +new Date(nx.at), box = $("#dk-cd", v);
+      const tick = () => {
+        const s = Math.max(0, Math.floor((end - Date.now()) / 1000)), parts = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
+        $$("[data-u]", box).forEach((b) => { b.textContent = String(parts[b.dataset.u]).padStart(2, "0"); });
+        if (!s) { clearInterval(state.timer); setTimeout(render, 1500); }
+      };
+      tick(); if (cd > 0) state.timer = setInterval(tick, 1000);
+    }
+    $$("[data-desk-edit]", v).forEach((b) => b.addEventListener("click", () => deskModal(b.dataset.deskEdit)));
+    $$("[data-ev-edit]", v).forEach((b) => b.addEventListener("click", () => eventModal((state.events || []).find((e) => e.id === b.dataset.evEdit))));
+    const ea = $("#ev-add", v); if (ea) ea.addEventListener("click", () => eventModal(null));
+  }
+
+  // the owner posts the direction or a signal
+  function deskModal(kind) {
+    const d = deskOf(kind), isDir = kind === "direction";
+    let side = d.side || "";
+    const sides = isDir ? ["buy", "sell", "neutral"] : ["buy", "sell"];
+    const val = (x) => (x == null ? "" : esc(String(x)));
+    openModal(t("desk.edit") + " · " + t(isDir ? "desk.dir" : "desk." + kind), `
+      <form class="form-grid" id="dk-form" novalidate>
+        <div class="field"><span>${t("desk.f.side")}</span><div class="chips" id="dk-side">${sides.map((s) => `<button type="button" class="chip" data-s="${s}" aria-pressed="${side === s}">${t("desk.side." + s)}</button>`).join("")}<button type="button" class="chip" data-s="" aria-pressed="${!side}">${t(isDir ? "desk.f.clear" : "desk.notOut")}</button></div></div>
+        ${isDir ? `<label class="field"><span>${t("desk.f.title")}</span><input class="input" name="title" maxlength="80" value="${val(d.title)}" placeholder="${esc(t("desk.f.title.ph"))}"></label>`
+        : `<label class="field"><span>${t("desk.f.status")}</span><select class="input" name="status">${["none", "waiting", "active", "tp", "sl", "closed"].map((s) => `<option value="${s}" ${d.status === s ? "selected" : ""}>${t("desk.st." + s)}</option>`).join("")}</select></label>
+        <div class="form-grid form-grid--3">
+          <label class="field"><span>Entry</span><input class="input" name="entry" inputmode="decimal" value="${val(d.entry)}"></label>
+          <label class="field"><span>TP</span><input class="input" name="tp" inputmode="decimal" value="${val(d.tp)}"></label>
+          <label class="field"><span>SL</span><input class="input" name="sl" inputmode="decimal" value="${val(d.sl)}"></label>
+        </div>`}
+        <label class="field"><span>${t("desk.f.note")}</span><textarea class="input" name="note" maxlength="600" rows="3" placeholder="${esc(t(isDir ? "desk.f.note.dir" : "desk.f.note.sig"))}">${esc(d.note || "")}</textarea></label>
+        <div class="modal__foot"><button type="button" class="btn btn--quiet" data-close>${t("app.cancel")}</button><button class="btn btn--gold" type="submit">${t("desk.f.post")}</button></div>
+      </form>`, (box) => {
+      $$("#dk-side [data-s]", box).forEach((b) => b.addEventListener("click", () => { side = b.dataset.s; $$("#dk-side [data-s]", box).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.s === side))); }));
+      $("#dk-form", box).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fm = e.target, n = (x) => { const s = String(x || "").trim().replace(",", "."); return s === "" || isNaN(+s) ? null : +s; };
+        const row = isDir ? { side, title: fm.title.value.trim().slice(0, 80), note: fm.note.value.trim().slice(0, 600), status: "none" }
+          : { side, status: side ? fm.status.value : "none", entry: side ? n(fm.entry.value) : null, tp: side ? n(fm.tp.value) : null, sl: side ? n(fm.sl.value) : null, note: fm.note.value.trim().slice(0, 600) };
+        try { await state.store.saveDesk(kind, row); await reload(["desk"]); closeModal(); toast(t("desk.posted")); render(); } catch (err) { fail(err); }
+      });
+    });
+  }
+
+  // the owner adds a later event by hand, or gives an event the team's view
+  function eventModal(ev) {
+    const isNew = !ev, auto = ev && ev.source === "ff";
+    const cur = ev || { title: "", at: "", forecast: "", previous: "", usd_bias: "", gold_bias: "", note: "" };
+    let usd = cur.usd_bias || "", gold = cur.gold_bias || "";
+    const local = (iso) => { if (!iso) return ""; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+    const seg = (id, opts, curV) => `<div class="chips" id="${id}">${opts.map(([v2, l]) => `<button type="button" class="chip" data-b="${v2}" aria-pressed="${curV === v2}">${l}</button>`).join("")}</div>`;
+    openModal(t(isNew ? "desk.ev.add" : "desk.ev.edit"), `
+      <form class="form-grid" id="ev-form" novalidate>
+        <label class="field"><span>${t("desk.f.evTitle")}</span><input class="input" name="title" maxlength="120" required value="${esc(cur.title)}" ${auto ? "readonly" : ""} placeholder="CPI y/y"></label>
+        <div class="form-grid form-grid--3">
+          <label class="field"><span>${t("desk.f.when")}</span><input class="input" type="datetime-local" name="at" value="${local(cur.at)}" ${auto ? "readonly" : ""} required></label>
+          <label class="field"><span>${t("desk.fc")}</span><input class="input" name="forecast" maxlength="20" value="${esc(cur.forecast || "")}" ${auto ? "readonly" : ""}></label>
+          <label class="field"><span>${t("desk.pv")}</span><input class="input" name="previous" maxlength="20" value="${esc(cur.previous || "")}" ${auto ? "readonly" : ""}></label>
+        </div>
+        ${auto ? `<p class="muted" style="margin:-6px 0 0;font-size:.82rem">${t("desk.f.auto")}</p>` : ""}
+        <div class="field"><span>${t("desk.view.usd")}</span>${seg("ev-usd", [["", t("desk.view.none")], ["bull", "▲ " + t("desk.usd.bull")], ["bear", "▼ " + t("desk.usd.bear")]], usd)}</div>
+        <div class="field"><span>${t("desk.view.gold")}</span>${seg("ev-gold", [["", t("desk.view.none")], ["buy", "Buy"], ["sell", "Sell"]], gold)}</div>
+        <label class="field"><span>${t("desk.f.note")}</span><textarea class="input" name="note" maxlength="400" rows="2">${esc(cur.note || "")}</textarea></label>
+        <div class="modal__foot" style="justify-content:space-between">
+          ${isNew || auto ? "<span></span>" : `<button type="button" class="btn btn--danger btn--sm" id="ev-del">${t("app.delete")}</button>`}
+          <span style="display:flex;gap:10px"><button type="button" class="btn btn--quiet" data-close>${t("app.cancel")}</button><button class="btn btn--gold" type="submit">${t("app.save")}</button></span>
+        </div>
+      </form>`, (box) => {
+      const wire = (id, set) => $$(`#${id} [data-b]`, box).forEach((b) => b.addEventListener("click", () => { set(b.dataset.b); $$(`#${id} [data-b]`, box).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+      wire("ev-usd", (x) => { usd = x; }); wire("ev-gold", (x) => { gold = x; });
+      $("#ev-form", box).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fm = e.target, title = fm.title.value.trim(), at = fm.at.value;
+        if (!title) { fm.title.focus(); return; }
+        if (!at) { fm.at.focus(); return; }
+        const row = { usd_bias: usd, gold_bias: gold, note: fm.note.value.trim().slice(0, 400) };
+        if (!auto) Object.assign(row, { title: title.slice(0, 120), at: new Date(at).toISOString(), forecast: fm.forecast.value.trim(), previous: fm.previous.value.trim() });
+        try { if (isNew) await state.store.addEvent(row); else await state.store.updateEvent(ev.id, row); await reload(["desk"]); closeModal(); toast(t("app.saved")); render(); } catch (err) { fail(err); }
+      });
+      const d = $("#ev-del", box);
+      if (d) d.addEventListener("click", async () => {
+        if (!d.dataset.armed) { d.dataset.armed = "1"; d.textContent = t("app.confirmDelete"); return; }
+        try { await state.store.deleteEvent(ev.id); await reload(["desk"]); closeModal(); render(); } catch (err) { fail(err); }
+      });
+    });
   }
 
   // ------------------------------------------------------------ client profit (member wins)
@@ -2585,7 +2771,7 @@
       if (!state.me) { location.replace("index.html"); return; }
       let saved = null; try { saved = localStorage.getItem("otm_lang"); } catch { /* blocked */ }
       if (state.me.language && !saved) I.setLang(state.me.language);
-      await reload(["accounts", "trades", "upline", "downline", "links", "setups", "days"]);
+      await reload(["accounts", "trades", "upline", "downline", "links", "setups", "days", "desk"]);
     } catch (err) {
       $("#view").innerHTML = `<p class="alert alert--err">${esc(t("app.error", { msg: err.message }))}</p>`;
       return;
