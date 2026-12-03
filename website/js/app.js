@@ -1411,21 +1411,22 @@
           </div>
           ${dir.title ? `<p class="dk-dir__title">${esc(dir.title)}</p>` : ""}
           ${dir.note ? `<p class="dk-dir__note">${esc(dir.note)}</p>` : ""}
-          <small class="dk-upd">${dside && dir.updated_at ? t("desk.upd", { t: fmt.dateTime(dir.updated_at) }) : t("desk.noDir.d")}</small>
+          <div class="dk-scale" aria-hidden="true">${["buy", "neutral", "sell"].map((k) => `<span class="dk-scale--${k} ${dside === k ? "is-on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ARROW[k]}</svg><small>${t("desk.side." + k)}</small></span>`).join("")}</div>
+          <div class="dk-foot"><span>${dside && dir.updated_at ? t("desk.upd", { t: fmt.dateTime(dir.updated_at) }) : t("desk.noDir.d")}</span></div>
         </section>
         <section class="card dk-next">
           <span class="dk-k">${t("desk.next")}</span>
           ${nx ? `
-          <div class="dk-next__id"><b class="dk-next__c">${esc(evCode(nx.title))}</b>
-            <div><p class="dk-next__t">${esc(nx.title)}</p>
-            <p class="dk-next__d">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${when(nx.at)} <span class="muted">${t("desk.local")}</span></p></div></div>
+          <div class="dk-dir__main">
+            <span class="dk-arrow dk-arrow--news" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg></span>
+            <div><b class="dk-dir__side dk-next__c">${esc(evCode(nx.title))}</b><span class="dk-dir__sym">${fmt.date(nx.at, { weekday: "short", day: "numeric", month: "short" })} · ${hm(nx.at)}</span></div>
+          </div>
+          <p class="dk-dir__title">${esc(nx.title)}</p>
+          <p class="dk-dir__note">${evKind(nx.title) !== "other" ? t("desk.ev." + evKind(nx.title)) + " · " : ""}${t("desk.local")}</p>
           <div class="dk-cd" id="dk-cd" aria-live="off">${["d", "h", "m", "s"].map((u) => `<span><b data-u="${u}">00</b><small>${t("desk.cd." + u)}</small></span>`).join("")}</div>
-          ${same.length > 1 ? `<p class="dk-next__also">${t("desk.also", { n: same.length - 1 })} ${same.slice(1).map((e) => esc(e.title)).join(", ")}</p>` : ""}
-          <div class="dk-next__k">
-            <div><span>${t("desk.fc")}</span><b>${esc(nx.forecast || "–")}</b></div>
-            <div><span>${t("desk.pv")}</span><b>${esc(nx.previous || "–")}</b></div>
-            <div><span>${t("desk.view.usd")}</span><b class="${nx.usd_bias === "bull" ? "up" : nx.usd_bias === "bear" ? "down" : "muted"}">${nx.usd_bias ? t("desk.usd." + nx.usd_bias) : t("desk.view.none")}</b></div>
-            <div><span>${t("desk.view.gold")}</span><b class="${nx.gold_bias === "buy" ? "up" : nx.gold_bias === "sell" ? "down" : "muted"}">${nx.gold_bias ? (nx.gold_bias === "buy" ? "BUY" : "SELL") : t("desk.view.none")}</b></div>
+          <div class="dk-foot">
+            <span>${t("desk.fc")} <b>${esc(nx.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(nx.previous || "–")}</b></span>
+            <span class="dk-foot__b">${biasChips(nx) || `<span class="dk-chip">${t("desk.viewSoon")}</span>`}</span>
           </div>` : `<p class="dk-wait">${t("desk.noNext")}</p>`}
         </section>
       </div>
