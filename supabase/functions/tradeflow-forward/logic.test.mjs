@@ -1,0 +1,54 @@
+// node supabase/functions/tradeflow-forward/logic.test.mjs
+import assert from "node:assert/strict";
+import { signalText, updates, outcome, tradeRow, tpsHit, cookieFrom, providerIds, isEnded } from "./logic.js";
+
+const base = { id: "a1", signal_code: "SIG-05408", provider_id: "p9", symbol: "XAUUSD", direction: "SHORT", entry_type: "MARKET",
+  entry_price: 3722, entry_range: null, sl_price: 3730, original_sl_price: 3730, sl_moved_to_be: false,
+  tp_prices: [3716, 3710, 3704, 3698, 3692], be_after_tp1: true, state: "PENDING", tps_hit: 0,
+  created_at: 1764816000000, closed_at: null, price_dp: 2 };
+const at = (o) => ({ ...base, ...o });
+
+const txt = signalText(base);
+assert.match(txt, /^🔴 #XAUUSD SELL\n/);
+assert.match(txt, /ENTRY: 3722\n🛑 SL: 3730/);
+assert.match(txt, /🎯 TP1: 3716\nTP2: 3710/);
+assert.doesNotMatch(txt, /SIG-|g_wolf|TradeFlow|demo/i);
+assert.match(signalText(at({ entry_range: { start: 3720.5, end: 3725 }, direction: "LONG" })), /BUY\n\n📍 ENTRY: 3720.5–3725/);
+
+// pending -> active -> TP2 -> BE moved -> closed at entry after TP2
+const p0 = { state: "PENDING", tps_hit: 0, be: false, ended: false };
+assert.deepEqual(updates(p0, at({ state: "ACTIVE" })), ["▶️ #XAUUSD entry reached, trade active"]);
+assert.deepEqual(updates({ ...p0, state: "ACTIVE" }, at({ state: "TP2_HIT", tps_hit: 2 })),
+  ["✅ #XAUUSD TP1 HIT +60 pips", "✅ #XAUUSD TP2 HIT +120 pips"]);
+assert.deepEqual(updates({ state: "TP2_HIT", tps_hit: 2, be: false, ended: false }, at({ state: "TP2_HIT", tps_hit: 2, sl_moved_to_be: true })),
+  ["🛡️ #XAUUSD SL moved to entry (break-even)"]);
+const closed = at({ state: "CLOSED_BE", tps_hit: 2, sl_moved_to_be: true, closed_at: 1764819600000 });
+assert.deepEqual(updates({ state: "TP2_HIT", tps_hit: 2, be: true, ended: false }, closed), ["🏁 #XAUUSD closed. Result +120 pips (TP2)"]);
+assert.deepEqual(outcome(closed), { status: "win", pips: 120 });
+assert.deepEqual(updates({ state: "CLOSED_BE", tps_hit: 2, be: true, ended: true }, closed), []);   // nothing new
+
+// straight to stop loss
+const sl = at({ state: "CLOSED_SL", closed_at: 1764819600000 });
+assert.deepEqual(updates({ ...p0, state: "ACTIVE" }, sl), ["❌ #XAUUSD SL HIT -80 pips"]);
+assert.deepEqual(outcome(sl), { status: "loss", pips: -80 });
+// all five at once, full target
+assert.equal(updates({ ...p0, state: "ACTIVE" }, at({ state: "TP5_HIT", tps_hit: 5, closed_at: 1 })).length, 6);
+assert.deepEqual(outcome(at({ state: "TP5_HIT", tps_hit: 5, closed_at: 1 })), { status: "win", pips: 300 });
+// cancelled before entry
+assert.deepEqual(updates(p0, at({ state: "CANCELLED", closed_at: 1 })), ["🚫 #XAUUSD cancelled, entry not reached"]);
+assert.equal(outcome(at({ state: "CANCELLED" })).status, "cancel");
+// break-even with no TP
+assert.deepEqual(outcome(at({ state: "BREAKEVEN_HIT", closed_at: 1 })), { status: "be", pips: 0 });
+// open trade keeps its running best
+assert.deepEqual(outcome(at({ state: "TP1_HIT", tps_hit: 1 })), { status: "open", pips: 60 });
+assert.equal(tpsHit(at({ state: "TP3_HIT", tps_hit: [1, 2] })), 3);
+assert.equal(isEnded(at({ state: "ACTIVE" })), false);
+
+const row = tradeRow(sl, -100, 55, "scalp");
+assert.equal(row.risk, 80); assert.equal(row.side, "sell"); assert.equal(row.status, "loss"); assert.equal(row.opened_at, new Date(1764816000000).toISOString());
+assert.ok(row.closed_at);
+assert.equal(tradeRow(base, -100, 55, "scalp").closed_at, null);
+
+assert.equal(cookieFrom(["sid=abc; Path=/; HttpOnly", "pv=1; Secure"]), "sid=abc; pv=1");
+assert.equal(providerIds({ providers: [{ id: "p9", name: "g_wolf" }], live_providers: [{ id: "p2", name: "fxedge" }] }).get("g_wolf"), "p9");
+console.log("tradeflow logic: all checks passed");
