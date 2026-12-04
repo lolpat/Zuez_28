@@ -11,7 +11,9 @@
 //
 // Secrets (Supabase dashboard -> Edge Functions -> Secrets):
 //   TF_USERNAME, TF_PASSWORD   the TradeFlow member login (typed there by the owner, never in chat or code)
-//   TG_BOT_TOKEN               OTM's Telegram bot (an admin of the VIP group)
+//   TF_BOT_TOKEN               the Telegram bot that posts these signals (@TF_OTM_BOT, an admin of the VIP group
+//                              allowed to post); falls back to TG_BOT_TOKEN. Messages from a bot are never seen by
+//                              other bots, so the results bot does not count them twice: they are recorded here.
 //   CRON_SECRET                the same value the other schedules use
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 //
@@ -23,7 +25,7 @@ import { signalText, updates, outcome, tradeRow, tpsHit, isEnded, cookieFrom, pr
 const BASE = "https://pvinsights.app";
 const USER = Deno.env.get("TF_USERNAME") ?? "";
 const PASS = Deno.env.get("TF_PASSWORD") ?? "";
-const TG = Deno.env.get("TG_BOT_TOKEN") ?? "";
+const TG = Deno.env.get("TF_BOT_TOKEN") || Deno.env.get("TG_BOT_TOKEN") || "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const UA = "Mozilla/5.0 (OTM signal relay)";
 const RETRY_LOGIN_AFTER = 30 * 60e3;
@@ -85,7 +87,7 @@ const stateOf = (s: any) => ({ state: s.state, tps_hit: tpsHit(s), be: !!s.sl_mo
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
   if (!CRON_SECRET || req.headers.get("x-cron-secret") !== CRON_SECRET) return json({ error: "forbidden" }, 403);
-  if (!USER || !PASS || !TG) return json({ error: "not-configured", missing: [!USER && "TF_USERNAME", !PASS && "TF_PASSWORD", !TG && "TG_BOT_TOKEN"].filter(Boolean) }, 503);
+  if (!USER || !PASS || !TG) return json({ error: "not-configured", missing: [!USER && "TF_USERNAME", !PASS && "TF_PASSWORD", !TG && "TF_BOT_TOKEN"].filter(Boolean) }, 503);
 
   const { data: routes } = await db.from("tf_routes").select("*").eq("enabled", true);
   if (!routes?.length) return json({ ok: true, routes: [] });
