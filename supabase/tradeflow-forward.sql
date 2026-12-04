@@ -77,3 +77,9 @@ update public.tf_routes set accept_new = false where provider = 'g_wolf' and tg_
 insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
 select 'mr777', '{XAUUSD}', -1003941112920, 2572, 'scalp'
 where not exists (select 1 from public.tf_routes where provider = 'mr777' and tg_topic = 2572);
+
+-- 4 Dec 2026: NAS100 in BTCUSD / NAS100 switches from fxedge (hardly sends NAS100) to g_wolf
+update public.tf_routes set accept_new = false where provider = 'fxedge' and tg_topic = 360 and symbols = '{NAS100}';
+insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
+select 'g_wolf', '{NAS100}', -1003941112920, 360, 'hype'
+where not exists (select 1 from public.tf_routes where provider = 'g_wolf' and tg_topic = 360);
