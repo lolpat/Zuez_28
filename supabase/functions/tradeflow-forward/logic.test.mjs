@@ -1,6 +1,6 @@
 // node supabase/functions/tradeflow-forward/logic.test.mjs
 import assert from "node:assert/strict";
-import { signalText, updates, outcome, tradeRow, tpsHit, cookieFrom, providerIds, isEnded } from "./logic.js";
+import { signalText, updates, outcome, tradeRow, tpsHit, cookieFrom, providerIds, isEnded, allRow } from "./logic.js";
 
 const base = { id: "a1", signal_code: "SIG-05408", provider_id: "p9", symbol: "XAUUSD", direction: "SHORT", entry_type: "MARKET",
   entry_price: 3722, entry_range: null, sl_price: 3730, original_sl_price: 3730, sl_moved_to_be: false,
@@ -71,4 +71,11 @@ assert.deepEqual(updates({ state: "TP2_HIT", tps_hit: 3, be: false, ended: false
   ["⚠️ #XAUUSD correction: TP3 was not reached (TradeFlow withdrew it). Counted at TP2 +100 pips."]);
 assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 1, be: false, ended: false }, live), ["✅ #XAUUSD TP2 HIT +100 pips"]);
 assert.deepEqual(outcome(live), { status: "open", pips: 100 });
+// every provider's row: R at the furthest confirmed target, and R if closed at TP1
+const done = { ...live, state: "CLOSED_WON", closed_at: 1, events: live.events.slice(0, 4) };
+const ar = allRow(done, "g_wolf");
+assert.equal(ar.status, "win"); assert.equal(ar.pips, 100); assert.equal(ar.r, 1.43); assert.equal(ar.r_tp1, 0.43); assert.equal(ar.provider, "g_wolf");
+const lost = allRow({ ...gold, state: "CLOSED_SL", closed_at: 1, events: [ev("ACTIVATED", "CONFIRMED")] }, "x");
+assert.equal(lost.r, -1); assert.equal(lost.r_tp1, -1);
+assert.equal(allRow(live, "g_wolf").r_tp1, null);
 console.log("tradeflow logic: all checks passed");

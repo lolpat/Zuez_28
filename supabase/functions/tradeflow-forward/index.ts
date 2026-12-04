@@ -20,7 +20,7 @@
 // TradeFlow allows 300 requests per 15 minutes; this checks every 5 seconds (180 per 15 minutes), plus a sign-in now and then.
 // After a failed sign-in it waits 30 minutes before trying again, so a wrong password can't lock the account.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { signalText, updates, outcome, tradeRow, tpsHit, isEnded, cookieFrom, providerIds, toMs } from "./logic.js";
+import { signalText, updates, outcome, tradeRow, tpsHit, isEnded, cookieFrom, providerIds, toMs, allRow } from "./logic.js";
 
 const BASE = "https://pvinsights.app";
 const USER = Deno.env.get("TF_USERNAME") ?? "";
@@ -113,23 +113,48 @@ Deno.serve(async (req) => {
   if (body.action === "peek") {
     const snap = await snapshot();
     const want = new Set(body.codes ?? []);
-    return json({ ok: true, keys: Object.keys(snap ?? {}), signals: (snap?.signals ?? []).filter((s: any) => want.has(s.signal_code)) });
+    const sample = (k: string) => (Array.isArray(snap?.[k]) ? { n: snap[k].length, first: snap[k][0] } : snap?.[k]);
+    return json({ ok: true, keys: Object.keys(snap ?? {}), signals: (snap?.signals ?? []).filter((s: any) => want.has(s.signal_code)),
+      ...(body.full ? { providers: snap?.providers, live_providers: sample("live_providers"), providers_weekly: sample("providers_weekly"), providers_monthly: sample("providers_monthly"), alerts: sample("alerts"),
+        span: (snap?.signals ?? []).map((s: any) => s.created_at).sort().filter((_: any, i: number, a: any[]) => i === 0 || i === a.length - 1),
+        bysym: (snap?.signals ?? []).reduce((m: any, s: any) => (m[s.symbol] = (m[s.symbol] ?? 0) + 1, m), {}) } : {}) });
   }
 
   // { action: "run" }: check TradeFlow every POLL_MS for about RUN_MS, so the schedule (every 30 seconds) gives a
   // new signal on Telegram within about 5 seconds, while TradeFlow sees 12 requests a minute (180 per 15 minutes).
   const until = Date.now() + RUN_MS;
-  let last: any = null;
+  let last: any = null, first = true;
   for (;;) {
     const t0 = Date.now();
-    last = await runOnce(routes);
+    last = await runOnce(routes, first);
+    first = false;
     if (Date.now() + POLL_MS > until) break;
     await new Promise((ok) => setTimeout(ok, Math.max(0, POLL_MS - (Date.now() - t0))));
   }
   return json(last);
 });
 
-async function runOnce(routes: any[]) {
+// Every provider's signals and TradeFlow's own provider stats, saved once per run (every 30 seconds), so OTM ranks
+// providers from what TradeFlow tracked, not from what was written in a chat.
+async function record(snap: any) {
+  const names = new Map([...providerIds(snap)].map(([n, id]) => [id, n]));
+  const sigs: any[] = snap?.signals ?? [];
+  const { data: have } = await db.from("tf_all").select("id,state,tps_hit,closed_at").in("id", sigs.map((s) => s.id));
+  const h = new Map((have ?? []).map((x) => [x.id, x]));
+  const rows = sigs.filter((s) => {
+    const x = h.get(s.id);
+    return !x || x.state !== s.state || x.tps_hit !== tpsHit(s) || !!x.closed_at !== (s.closed_at != null);
+  }).map((s) => allRow(s, names.get(s.provider_id)));
+  if (rows.length) await db.from("tf_all").upsert(rows);
+  const day = new Date().toISOString().slice(0, 10), st: any[] = [];
+  for (const [k, period] of [["providers", "90d"], ["providers_weekly", "week"], ["providers_monthly", "month"]]) {
+    for (const p of snap?.[k] ?? []) if (p?.name && p?.stats) st.push({ day, period, provider: p.name, markets: p.markets_label ?? null, label: p.followers_label ?? null, stats: p.stats, updated_at: new Date().toISOString() });
+  }
+  if (st.length) await db.from("tf_provider_daily").upsert(st, { onConflict: "day,period,provider" });
+  return rows.length;
+}
+
+async function runOnce(routes: any[], saveAll = false) {
   let snap: any;
   try { snap = await snapshot(); } catch (e) {
     const error = String((e as Error).message ?? e).slice(0, 300);
@@ -139,6 +164,8 @@ async function runOnce(routes: any[]) {
   const ids = providerIds(snap);
   const signals: any[] = snap?.signals ?? [];
   const out: unknown[] = [];
+  let recorded: number | string = 0;
+  if (saveAll) { try { recorded = await record(snap); } catch (e) { recorded = String((e as Error).message ?? e).slice(0, 200); } }
 
   for (const r of routes) {
     let posted = 0, replies = 0, error = "";
@@ -201,5 +228,5 @@ async function runOnce(routes: any[]) {
     }).eq("id", r.id);
     out.push({ provider: r.provider, posted, replies, ...(error ? { error } : {}) });
   }
-  return { ok: true, signals: signals.length, routes: out };
+  return { ok: true, signals: signals.length, ...(saveAll ? { recorded } : {}), routes: out };
 }

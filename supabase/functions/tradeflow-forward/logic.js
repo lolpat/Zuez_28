@@ -8,7 +8,7 @@
 // Pips follow OTM's rooms (what the results page counts): gold 1 pip = 0.10, BTCUSD / NAS100 1 pip = 10 points.
 // Messages show gold in pips and BTCUSD / NAS100 in points, the way OTM's BTCUSD / NAS100 room words them.
 
-export const PIP = { XAUUSD: 0.1, BTCUSD: 10, NAS100: 10, US30: 10 };
+export const PIP = { XAUUSD: 0.1, BTCUSD: 10, NAS100: 10, US30: 10, USOIL: 0.01 };
 const pipOf = (sym) => PIP[sym] ?? 0.1;
 const round1 = (n) => Math.round(n * 10) / 10;
 
@@ -120,6 +120,25 @@ export function tradeRow(s, chat, messageId, room) {
     risk: riskPips(s), tps: s.tp_prices ?? null, status: o.status, pips: o.pips,
     closed_at: o.status === "open" || o.status === "cancel" ? null : new Date(toMs(s.closed_at) ?? Date.now()).toISOString(),
     updated_at: new Date().toISOString(),
+  };
+}
+
+// Every provider's signal as recorded in public.tf_all (TradeFlow stats for all providers, not only the forwarded ones)
+// r: result in R at the furthest confirmed target; r_tp1: in R if closed at TP1 (a loss is -1, break-even 0)
+export function allRow(s, provider) {
+  const o = outcome(s), risk = riskPips(s), n = tpsHit(s);
+  const closed = o.status === "win" || o.status === "loss" || o.status === "be";
+  const tp1 = s.tp_prices?.[0] != null && risk ? Math.round((pipsTo(s, s.tp_prices[0]) / risk) * 100) / 100 : null;
+  return {
+    id: s.id, code: s.signal_code ?? null, provider: provider ?? null, symbol: s.symbol, side: side(s),
+    entry: entryOf(s), sl: slOf(s), tps: s.tp_prices ?? null, state: s.state ?? null, tps_hit: n,
+    status: o.status, pips: o.pips,
+    r: o.pips != null && risk ? Math.round((o.pips / risk) * 100) / 100 : null,
+    r_tp1: !closed ? null : n >= 1 ? tp1 : o.status === "loss" ? -1 : 0,
+    tf_result_pips: s.result_pips ?? null, tf_result_r: s.result_r ?? null, outcome_label: s.outcome_label ?? null,
+    created_at: s.created_at != null ? new Date(toMs(s.created_at)).toISOString() : null,
+    closed_at: s.closed_at != null ? new Date(toMs(s.closed_at)).toISOString() : null,
+    events: s.events ?? null, updated_at: new Date().toISOString(),
   };
 }
 
