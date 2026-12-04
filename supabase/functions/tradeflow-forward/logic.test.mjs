@@ -61,4 +61,14 @@ const btc = { ...base, symbol: "BTCUSD", entry_price: 64809, sl_price: 65409, or
 assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 0, be: false, ended: false }, { ...btc, state: "CLOSED_WON", tps_hit: 1, closed_at: 1 }),
   ["✅ #BTCUSD TP1 HIT +600 points", "🏁 #BTCUSD closed. Result +600 points (TP1)"]);
 assert.equal(tradeRow(btc, -1, 2, "hype").risk, 60);
+// TradeFlow's event log: a revoked target does not count, and a withdrawn target that was posted gets a correction
+const ev = (type, status) => ({ event_type: type, status });
+const gold = { ...base, symbol: "XAUUSD", direction: "SHORT", entry_price: 3731, sl_price: 3738, original_sl_price: 3738, tp_prices: [3728, 3721, 3701, 3651, 3601], price_dp: 2 };
+const live = { ...gold, state: "TP2_HIT", tps_hit: 3, events: [ev("OPENED", "CONFIRMED"), ev("ACTIVATED", "CONFIRMED"), ev("TP1_HIT", "CONFIRMED"), ev("TP2_HIT", "CONFIRMED"), ev("TP3_HIT", "REVOKED")] };
+assert.equal(tpsHit(live), 2);
+assert.equal(tpsHit({ ...live, events: [...live.events.slice(0, 4), ev("TP3_HIT", "PENDING")] }), 2);
+assert.deepEqual(updates({ state: "TP2_HIT", tps_hit: 3, be: false, ended: false }, live),
+  ["⚠️ #XAUUSD correction: TP3 was not reached (TradeFlow withdrew it). Counted at TP2 +100 pips."]);
+assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 1, be: false, ended: false }, live), ["✅ #XAUUSD TP2 HIT +100 pips"]);
+assert.deepEqual(outcome(live), { status: "open", pips: 100 });
 console.log("tradeflow logic: all checks passed");

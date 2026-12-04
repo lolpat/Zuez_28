@@ -19,8 +19,19 @@ export const side = (s) => (s.direction === "LONG" ? "buy" : "sell");
 export const entryOf = (s) => s.entry_price ?? s.entry_range?.start ?? null;
 export const slOf = (s) => s.original_sl_price ?? s.sl_price;
 
-// how many take-profits have been reached: the larger of tps_hit (a number or a list) and the state's TPn
+// how many take-profits have been reached.
+// When TradeFlow sends its event log, only CONFIRMED "TPn_HIT" events count: TradeFlow sometimes records a target
+// and then revokes it ("Not credited"), and its state and tps_hit show the unconfirmed target in between.
+// Without an event log: the larger of tps_hit (a number or a list) and the state's TPn.
 export function tpsHit(s) {
+  if (Array.isArray(s.events)) {
+    let n = 0;
+    for (const e of s.events) {
+      const m = /^TP(\d)_HIT$/.exec(e?.event_type ?? "");
+      if (m && e.status === "CONFIRMED") n = Math.max(n, +m[1]);
+    }
+    return n;
+  }
   const fromField = Array.isArray(s.tps_hit) ? s.tps_hit.length : Number(s.tps_hit) || 0;
   const m = /^TP(\d)_HIT$/.exec(s.state ?? "");
   return Math.max(fromField, m ? +m[1] : 0, s.state === "CLOSED_WON" && !fromField ? 1 : 0);
@@ -80,6 +91,10 @@ export function updates(prev, s) {
   const out = [];
   const n0 = prev.tps_hit ?? 0, n = tpsHit(s);
   if (prev.state === "PENDING" && wasActive(s) && s.state !== "PENDING") out.push(`▶️ #${s.symbol} entry reached, trade active`);
+  if (n < n0) {
+    const p = n > 0 ? s.tp_prices?.[n - 1] : null;
+    out.push(`⚠️ #${s.symbol} correction: TP${n0} was not reached (TradeFlow withdrew it). ${n > 0 ? `Counted at TP${n}${p != null ? ` +${moveText(s, p)}` : ""}.` : "No target reached yet."}`);
+  }
   for (let k = n0 + 1; k <= n; k++) {
     const p = s.tp_prices?.[k - 1];
     out.push(`✅ #${s.symbol} TP${k} HIT${p != null ? ` +${moveText(s, p)}` : ""}`);

@@ -109,6 +109,13 @@ Deno.serve(async (req) => {
     return json({ ok: true, check: res });
   }
 
+  // { action: "peek", codes: ["SIG-05445"] }: TradeFlow's own fields for those signals, to compare with what was posted
+  if (body.action === "peek") {
+    const snap = await snapshot();
+    const want = new Set(body.codes ?? []);
+    return json({ ok: true, keys: Object.keys(snap ?? {}), signals: (snap?.signals ?? []).filter((s: any) => want.has(s.signal_code)) });
+  }
+
   // { action: "run" }: check TradeFlow every POLL_MS for about RUN_MS, so the schedule (every 30 seconds) gives a
   // new signal on Telegram within about 5 seconds, while TradeFlow sees 12 requests a minute (180 per 15 minutes).
   const until = Date.now() + RUN_MS;
