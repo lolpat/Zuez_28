@@ -61,3 +61,9 @@ $$);
 --            select login_at, login_error, login_error_at from public.tf_session;
 -- Pause it:  update public.tf_routes set enabled = false;
 -- After changing the password in Supabase secrets, clear the wait:  update public.tf_session set login_error_at = null;
+
+-- kingfkg's BTCUSD and fxedge's NAS100 -> VIP group, topic BTCUSD / NAS100 (360), counted in that room ('hype')
+insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
+select v.p, v.s::text[], -1003941112920, 360, 'hype'
+from (values ('kingfkg', '{BTCUSD}'), ('fxedge', '{NAS100}')) v(p, s)
+where not exists (select 1 from public.tf_routes r where r.provider = v.p and r.symbols = v.s::text[]);

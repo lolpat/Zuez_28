@@ -51,4 +51,14 @@ assert.equal(tradeRow(base, -100, 55, "scalp").closed_at, null);
 
 assert.equal(cookieFrom(["sid=abc; Path=/; HttpOnly", "pv=1; Secure"]), "sid=abc; pv=1");
 assert.equal(providerIds({ providers: [{ id: "p9", name: "g_wolf" }], live_providers: [{ id: "p2", name: "fxedge" }] }).get("g_wolf"), "p9");
+// NAS100 / BTCUSD: messages in points, recorded in OTM pips (10 points = 1 pip)
+const nas = { ...base, symbol: "NAS100", direction: "LONG", entry_price: 26624, sl_price: 26544, original_sl_price: 26544, tp_prices: [26654, 26684], state: "ACTIVE" };
+assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 0, be: false, ended: false }, { ...nas, state: "TP1_HIT", tps_hit: 1 }), ["✅ #NAS100 TP1 HIT +30 points"]);
+assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 0, be: false, ended: false }, { ...nas, state: "CLOSED_SL", closed_at: 1 }), ["❌ #NAS100 SL HIT -80 points"]);
+assert.deepEqual(outcome({ ...nas, state: "CLOSED_SL", closed_at: 1 }), { status: "loss", pips: -8 });
+assert.equal(tradeRow({ ...nas, state: "CLOSED_WON", tps_hit: 2, closed_at: 1 }, -1, 2, "hype").pips, 6);
+const btc = { ...base, symbol: "BTCUSD", entry_price: 64809, sl_price: 65409, original_sl_price: 65409, tp_prices: [64209], state: "ACTIVE" };
+assert.deepEqual(updates({ state: "ACTIVE", tps_hit: 0, be: false, ended: false }, { ...btc, state: "CLOSED_WON", tps_hit: 1, closed_at: 1 }),
+  ["✅ #BTCUSD TP1 HIT +600 points", "🏁 #BTCUSD closed. Result +600 points (TP1)"]);
+assert.equal(tradeRow(btc, -1, 2, "hype").risk, 60);
 console.log("tradeflow logic: all checks passed");

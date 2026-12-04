@@ -5,9 +5,10 @@
 //     sl_price, original_sl_price, sl_moved_to_be, tp_prices: [..], be_after_tp1, state, tps_hit, created_at,
 //     closed_at, price_dp, ... }
 // state: PENDING, ACTIVE, TP1_HIT … TP5_HIT, SL_HIT, BREAKEVEN_HIT, CLOSED_WON, CLOSED_SL, CLOSED_BE, CANCELLED
-// Gold pips follow OTM's rooms: 1 pip = 0.10 (TP 3.0 away = 30 pips).
+// Pips follow OTM's rooms (what the results page counts): gold 1 pip = 0.10, BTCUSD / NAS100 1 pip = 10 points.
+// Messages show gold in pips and BTCUSD / NAS100 in points, the way OTM's BTCUSD / NAS100 room words them.
 
-export const PIP = { XAUUSD: 0.1 };
+export const PIP = { XAUUSD: 0.1, BTCUSD: 10, NAS100: 10, US30: 10 };
 const pipOf = (sym) => PIP[sym] ?? 0.1;
 const round1 = (n) => Math.round(n * 10) / 10;
 
@@ -27,6 +28,12 @@ export function tpsHit(s) {
 
 export const pipsTo = (s, price) => round1(Math.abs(price - entryOf(s)) / pipOf(s.symbol));
 export const riskPips = (s) => (entryOf(s) != null && slOf(s) != null ? pipsTo(s, slOf(s)) : null);
+const inPips = (sym) => sym === "XAUUSD";
+// a move from the entry as members read it: "60 pips" for gold, "600 points" for BTCUSD / NAS100
+export const moveText = (s, price) => {
+  const d = Math.abs(price - entryOf(s));
+  return inPips(s.symbol) ? `${pipsTo(s, price)} pips` : `${Math.round(d * 100) / 100} points`;
+};
 
 const ENDED = new Set(["SL_HIT", "BREAKEVEN_HIT", "CLOSED_WON", "CLOSED_SL", "CLOSED_BE", "CANCELLED", "EXPIRED"]);
 export const isEnded = (s) => ENDED.has(s.state) || s.closed_at != null;
@@ -75,15 +82,15 @@ export function updates(prev, s) {
   if (prev.state === "PENDING" && wasActive(s) && s.state !== "PENDING") out.push(`▶️ #${s.symbol} entry reached, trade active`);
   for (let k = n0 + 1; k <= n; k++) {
     const p = s.tp_prices?.[k - 1];
-    out.push(`✅ #${s.symbol} TP${k} HIT${p != null ? ` +${pipsTo(s, p)} pips` : ""}`);
+    out.push(`✅ #${s.symbol} TP${k} HIT${p != null ? ` +${moveText(s, p)}` : ""}`);
   }
   if (!prev.be && s.sl_moved_to_be && !isEnded(s)) out.push(`🛡️ #${s.symbol} SL moved to entry (break-even)`);
   if (isEnded(s) && !prev.ended) {
     const o = outcome(s);
     if (o.status === "cancel") out.push(`🚫 #${s.symbol} cancelled, entry not reached`);
-    else if (o.status === "loss") out.push(`❌ #${s.symbol} SL HIT ${o.pips != null ? `${o.pips} pips` : ""}`.trim());
+    else if (o.status === "loss") out.push(`❌ #${s.symbol} SL HIT${slOf(s) != null ? ` -${moveText(s, slOf(s))}` : ""}`);
     else if (o.status === "be") out.push(`🛡️ #${s.symbol} closed at entry (break-even)`);
-    else out.push(`🏁 #${s.symbol} closed. Result +${o.pips} pips (TP${n})`);
+    else out.push(`🏁 #${s.symbol} closed. Result +${moveText(s, s.tp_prices[n - 1])} (TP${n})`);
   }
   return out;
 }
