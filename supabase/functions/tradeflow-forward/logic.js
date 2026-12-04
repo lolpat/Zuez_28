@@ -46,16 +46,21 @@ export const moveText = (s, price) => {
   return inPips(s.symbol) ? `${pipsTo(s, price)} pips` : `${Math.round(d * 100) / 100} points`;
 };
 
-const ENDED = new Set(["SL_HIT", "BREAKEVEN_HIT", "CLOSED_WON", "CLOSED_SL", "CLOSED_BE", "CANCELLED", "EXPIRED"]);
+// INVALIDATED: TradeFlow's "idea expired before entry activation" (outcome MISSED), the same as cancelled
+const NOT_FILLED = new Set(["CANCELLED", "EXPIRED", "INVALIDATED"]);
+const ENDED = new Set(["SL_HIT", "BREAKEVEN_HIT", "CLOSED_WON", "CLOSED_SL", "CLOSED_BE", ...NOT_FILLED]);
 export const isEnded = (s) => ENDED.has(s.state) || s.closed_at != null;
-const wasActive = (s) => s.state !== "PENDING" && s.state !== "CANCELLED" && s.state !== "EXPIRED";
+// did the entry fill? With an event log, only a CONFIRMED "ACTIVATED" event says so
+export const wasActive = (s) => Array.isArray(s.events)
+  ? s.events.some((e) => e?.event_type === "ACTIVATED" && e.status === "CONFIRMED")
+  : s.state !== "PENDING" && !NOT_FILLED.has(s.state);
 
 // The result OTM records, the same rule as the other rooms: the furthest take-profit reached counts,
 // a stop loss with no take-profit is a loss of the full risk, closed at entry with no take-profit is break-even.
 export function outcome(s) {
   const n = tpsHit(s);
   const best = n > 0 && s.tp_prices?.[n - 1] != null ? pipsTo(s, s.tp_prices[n - 1]) : null;
-  if (s.state === "CANCELLED" || s.state === "EXPIRED" || s.state === "PENDING" && isEnded(s)) return { status: "cancel", pips: null };
+  if (NOT_FILLED.has(s.state) || isEnded(s) && !wasActive(s)) return { status: "cancel", pips: null };
   if (!isEnded(s)) return { status: "open", pips: best };
   if (best != null) return { status: "win", pips: best };
   if (s.state === "SL_HIT" || s.state === "CLOSED_SL") return { status: "loss", pips: riskPips(s) == null ? null : -riskPips(s) };

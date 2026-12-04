@@ -78,4 +78,13 @@ assert.equal(ar.status, "win"); assert.equal(ar.pips, 100); assert.equal(ar.r, 1
 const lost = allRow({ ...gold, state: "CLOSED_SL", closed_at: 1, events: [ev("ACTIVATED", "CONFIRMED")] }, "x");
 assert.equal(lost.r, -1); assert.equal(lost.r_tp1, -1);
 assert.equal(allRow(live, "g_wolf").r_tp1, null);
+// INVALIDATED (a limit that expired before its entry): no "entry reached", counted as cancelled
+const lim = { ...base, symbol: "BTCUSD", direction: "LONG", entry_type: "LIMIT", entry_price: 49200, sl_price: 47700, original_sl_price: 47700, tp_prices: [50700, 52200] };
+const inv = { ...lim, state: "INVALIDATED", closed_at: null, events: [ev("OPENED", "CONFIRMED"), ev("INVALIDATED", "CONFIRMED")] };
+assert.equal(isEnded(inv), true);
+assert.deepEqual(outcome(inv), { status: "cancel", pips: null });
+assert.deepEqual(updates({ state: "PENDING", tps_hit: 0, be: false, ended: false }, inv), ["🚫 #BTCUSD cancelled, entry not reached"]);
+assert.deepEqual(updates({ state: "PENDING", tps_hit: 0, be: false, ended: false }, { ...lim, state: "ACTIVE", events: [ev("OPENED", "CONFIRMED"), ev("ACTIVATED", "CONFIRMED")] }), ["▶️ #BTCUSD entry reached, trade active"]);
+assert.deepEqual(updates({ state: "PENDING", tps_hit: 0, be: false, ended: false }, { ...lim, state: "ACTIVE", events: [ev("OPENED", "CONFIRMED")] }), []);
+assert.equal(allRow(inv, "kingfkg").status, "cancel");
 console.log("tradeflow logic: all checks passed");
