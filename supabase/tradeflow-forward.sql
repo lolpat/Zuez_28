@@ -3,7 +3,7 @@
 -- 1. tf_routes: which TradeFlow provider goes to which Telegram chat / topic, and which OTM room it counts in.
 -- 2. tf_signals: what was posted for each TradeFlow signal (so every change is posted once, as a reply).
 -- 3. tf_session: the signed-in session (only the function reads it).
--- 4. A schedule that runs the function every 30 seconds.
+-- 4. A schedule that runs the function every 30 seconds (each run checks TradeFlow every 5 seconds).
 -- Only the function (service role) uses these tables.
 
 create table if not exists public.tf_routes (
@@ -54,7 +54,7 @@ select cron.schedule('otm-tradeflow-forward', '30 seconds', $$
                  'Authorization', 'Bearer YOUR-ANON-KEY',
                  'x-cron-secret', 'YOUR-CRON-SECRET'),
     body    := '{"action":"run"}'::jsonb,
-    timeout_milliseconds := 25000);
+    timeout_milliseconds := 45000);   -- one run keeps checking for 26 seconds
 $$);
 
 -- Check it:  select provider, started_at, last_run_at, last_sent_at, last_error from public.tf_routes;

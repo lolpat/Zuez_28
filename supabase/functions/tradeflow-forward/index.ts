@@ -7,7 +7,7 @@
 // Which provider goes where is in public.tf_routes. The first run for a route starts from that moment: signals
 // already on TradeFlow are not posted.
 //
-// POST { action: "run" }  from the schedule, with header x-cron-secret
+// POST { action: "run" }  from the schedule every 30 seconds, with header x-cron-secret; it checks every 5 seconds for 26 seconds
 //
 // Secrets (Supabase dashboard -> Edge Functions -> Secrets):
 //   TF_USERNAME, TF_PASSWORD   the TradeFlow member login (typed there by the owner, never in chat or code)
@@ -17,7 +17,7 @@
 //   CRON_SECRET                the same value the other schedules use
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 //
-// TradeFlow allows 300 requests per 15 minutes; one run is one request (two when it has to sign in again).
+// TradeFlow allows 300 requests per 15 minutes; this checks every 5 seconds (180 per 15 minutes), plus a sign-in now and then.
 // After a failed sign-in it waits 30 minutes before trying again, so a wrong password can't lock the account.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { signalText, updates, outcome, tradeRow, tpsHit, isEnded, cookieFrom, providerIds, toMs } from "./logic.js";
@@ -29,6 +29,8 @@ const TG = Deno.env.get("TF_BOT_TOKEN") || Deno.env.get("TG_BOT_TOKEN") || "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const UA = "Mozilla/5.0 (OTM signal relay)";
 const RETRY_LOGIN_AFTER = 30 * 60e3;
+const POLL_MS = 5000;    // how often one run checks TradeFlow
+const RUN_MS = 26000;    // how long one run keeps checking (the schedule starts a new run every 30 seconds)
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -107,11 +109,25 @@ Deno.serve(async (req) => {
     return json({ ok: true, check: res });
   }
 
+  // { action: "run" }: check TradeFlow every POLL_MS for about RUN_MS, so the schedule (every 30 seconds) gives a
+  // new signal on Telegram within about 5 seconds, while TradeFlow sees 12 requests a minute (180 per 15 minutes).
+  const until = Date.now() + RUN_MS;
+  let last: any = null;
+  for (;;) {
+    const t0 = Date.now();
+    last = await runOnce(routes);
+    if (Date.now() + POLL_MS > until) break;
+    await new Promise((ok) => setTimeout(ok, Math.max(0, POLL_MS - (Date.now() - t0))));
+  }
+  return json(last);
+});
+
+async function runOnce(routes: any[]) {
   let snap: any;
   try { snap = await snapshot(); } catch (e) {
     const error = String((e as Error).message ?? e).slice(0, 300);
     await db.from("tf_routes").update({ last_run_at: new Date().toISOString(), last_error: error }).eq("enabled", true);
-    return json({ ok: false, error });
+    return { ok: false, error };
   }
   const ids = providerIds(snap);
   const signals: any[] = snap?.signals ?? [];
@@ -122,8 +138,11 @@ Deno.serve(async (req) => {
     try {
       const pid = ids.get(String(r.provider).toLowerCase());
       if (!pid) throw new Error(`provider "${r.provider}" not on TradeFlow right now`);
-      const start = r.started_at ? new Date(r.started_at).getTime() : Date.now();
-      if (!r.started_at) await db.from("tf_routes").update({ started_at: new Date(start).toISOString() }).eq("id", r.id);
+      if (!r.started_at) {
+        r.started_at = new Date().toISOString();
+        await db.from("tf_routes").update({ started_at: r.started_at }).eq("id", r.id);
+      }
+      const start = new Date(r.started_at).getTime();
       const mine = signals
         .filter((s) => s.provider_id === pid && (!r.symbols?.length || r.symbols.includes(s.symbol)))
         .sort((a, b) => (toMs(a.created_at) ?? 0) - (toMs(b.created_at) ?? 0));
@@ -131,28 +150,35 @@ Deno.serve(async (req) => {
       const known = new Map((seen ?? []).map((x) => [x.signal_id, x]));
 
       for (const s of mine) {
-        const row = known.get(s.id);
+        let row = known.get(s.id);
         if (!row) {
           // older than the route, or already over when first seen: remember it without posting
           if ((toMs(s.created_at) ?? 0) < start || isEnded(s)) {
             await db.from("tf_signals").insert({ signal_id: s.id, route_id: r.id, code: s.signal_code, skipped: true, ...stateOf(s) });
             continue;
           }
-          const mid = await telegram(r.tg_chat, r.tg_topic, signalText(s));
-          await db.from("tf_signals").insert({ signal_id: s.id, route_id: r.id, code: s.signal_code, message_id: mid, state: "PENDING", tps_hit: 0, be: false, ended: false });
+          // claim it first, so two overlapping runs can never post the same signal twice
+          const fresh = { state: "PENDING", tps_hit: 0, be: false, ended: false };
+          const { error: taken } = await db.from("tf_signals").insert({ signal_id: s.id, route_id: r.id, code: s.signal_code, ...fresh });
+          if (taken) continue;
+          let mid: number;
+          try { mid = await telegram(r.tg_chat, r.tg_topic, signalText(s)); } catch (e) {
+            await db.from("tf_signals").delete().eq("signal_id", s.id);   // let the next run try again
+            throw e;
+          }
+          await db.from("tf_signals").update({ message_id: mid }).eq("signal_id", s.id);
           if (r.room) await db.from("signal_trades").upsert(tradeRow(s, r.tg_chat, mid, r.room), { onConflict: "chat_id,message_id" });
           posted++;
-          // the same run may already show it active or past TP1: post those as replies right away
-          const msgs = updates({ state: "PENDING", tps_hit: 0, be: false, ended: false }, s);
-          for (const m of msgs) { await telegram(r.tg_chat, r.tg_topic, m, mid); replies++; }
-          await db.from("tf_signals").update({ ...stateOf(s), updated_at: new Date().toISOString() }).eq("signal_id", s.id);
-          continue;
+          row = { ...fresh, message_id: mid };   // the same run may already show it active or past TP1: go on to the replies
         }
         if (row.skipped || !row.message_id) continue;
         const now = stateOf(s);
         if (now.state === row.state && now.tps_hit === row.tps_hit && now.be === row.be && now.ended === row.ended) continue;
+        // move the stored state on only if no other run did it first; only the run that moved it posts the replies
+        const { data: mine2 } = await db.from("tf_signals").update({ ...now, updated_at: new Date().toISOString() })
+          .eq("signal_id", s.id).eq("state", row.state).eq("tps_hit", row.tps_hit).eq("be", row.be).eq("ended", row.ended).select("signal_id");
+        if (!mine2?.length) continue;
         for (const m of updates(row, s)) { await telegram(r.tg_chat, r.tg_topic, m, row.message_id); replies++; }
-        await db.from("tf_signals").update({ ...now, updated_at: new Date().toISOString() }).eq("signal_id", s.id);
         if (r.room) {
           const o = outcome(s);
           await db.from("signal_trades").update({
@@ -168,5 +194,5 @@ Deno.serve(async (req) => {
     }).eq("id", r.id);
     out.push({ provider: r.provider, posted, replies, ...(error ? { error } : {}) });
   }
-  return json({ ok: true, signals: signals.length, routes: out });
-});
+  return { ok: true, signals: signals.length, routes: out };
+}
