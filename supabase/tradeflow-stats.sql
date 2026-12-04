@@ -50,3 +50,35 @@ revoke all on public.tf_ranking from anon, authenticated;
 
 -- See it:  select * from public.tf_ranking where closed >= 10 order by net_r_tp1 desc;
 --          select provider, stats->>'net_r_90d', stats->>'win_pct' from public.tf_provider_daily where day = current_date and period = '90d';
+
+-- tf_compare: for each instrument a room copies, every provider over the last 30 days next to the one in use.
+-- max_dd_r = the deepest fall from a peak in running R (furthest-target results), oldest trade first.
+-- better = has 40+ closed trades and beats the current provider on net R, on net R at TP1 and on max drawdown.
+create or replace view public.tf_compare with (security_invoker = true) as
+with cur as (
+  select distinct unnest(symbols) as symbol, provider as current_provider
+  from public.tf_routes where enabled and accept_new
+),
+t as (
+  select a.provider, a.symbol, a.r, a.r_tp1, a.created_at,
+         sum(a.r) over (partition by a.provider, a.symbol order by a.created_at rows unbounded preceding) as run
+  from public.tf_all a
+  where a.status in ('win', 'loss', 'be') and a.created_at > now() - interval '30 days' and a.provider is not null
+),
+d as (
+  select provider, symbol, r, r_tp1, run - greatest(0, max(run) over (partition by provider, symbol order by created_at rows unbounded preceding)) as dd
+  from t
+),
+s as (
+  select provider, symbol, count(*) as closed, round(sum(r), 2) as net_r, round(sum(r_tp1), 2) as net_r_tp1,
+         round(100.0 * avg((r > 0)::int)) as win_pct, round(least(0, min(dd)), 2) as max_dd_r
+  from d group by provider, symbol
+)
+select s.symbol, c.current_provider, s.provider, s.provider = c.current_provider as in_use,
+       s.closed, s.win_pct, s.net_r, s.net_r_tp1, s.max_dd_r,
+       (s.provider <> c.current_provider and s.closed >= 40
+        and s.net_r > coalesce(k.net_r, -1e9) and s.net_r_tp1 > coalesce(k.net_r_tp1, -1e9) and s.max_dd_r > coalesce(k.max_dd_r, -1e9)) as better
+from s join cur c on c.symbol = s.symbol
+left join s k on k.provider = c.current_provider and k.symbol = s.symbol;
+revoke all on public.tf_compare from anon, authenticated;
+-- See it:  select * from public.tf_compare order by symbol, net_r desc;
