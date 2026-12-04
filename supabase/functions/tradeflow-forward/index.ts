@@ -109,6 +109,16 @@ Deno.serve(async (req) => {
     return json({ ok: true, check: res });
   }
 
+  // { action: "reply", code: "SIG-05450", text: "…" }: a one-off message from the owner under a posted signal
+  // (e.g. a correction the owner approved); only under a signal this function posted
+  if (body.action === "reply") {
+    const { data: s } = await db.from("tf_signals").select("message_id, route_id").eq("code", body.code).not("message_id", "is", null).maybeSingle();
+    const r = s && routes.find((x) => x.id === s.route_id);
+    if (!s || !r || !body.text) return json({ ok: false, error: "no such posted signal, or no text" }, 400);
+    const mid = await telegram(r.tg_chat, r.tg_topic, String(body.text).slice(0, 1000), s.message_id);
+    return json({ ok: true, replied: body.code, message_id: mid });
+  }
+
   // { action: "peek", codes: ["SIG-05445"] }: TradeFlow's own fields for those signals, to compare with what was posted
   if (body.action === "peek") {
     const snap = await snapshot();
