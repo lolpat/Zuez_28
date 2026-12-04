@@ -67,3 +67,13 @@ insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
 select v.p, v.s::text[], -1003941112920, 360, 'hype'
 from (values ('kingfkg', '{BTCUSD}'), ('fxedge', '{NAS100}')) v(p, s)
 where not exists (select 1 from public.tf_routes r where r.provider = v.p and r.symbols = v.s::text[]);
+
+-- Switch provider without leaving open trades hanging: accept_new = false stops new signals from that route,
+-- while signals it already posted keep getting their TP / SL / closed replies until they end.
+alter table public.tf_routes add column if not exists accept_new boolean not null default true;
+
+-- 4 Dec 2026: gold in Scalping PRO switches from g_wolf to mr777 (chosen from TradeFlow-tracked results)
+update public.tf_routes set accept_new = false where provider = 'g_wolf' and tg_topic = 2572;
+insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
+select 'mr777', '{XAUUSD}', -1003941112920, 2572, 'scalp'
+where not exists (select 1 from public.tf_routes where provider = 'mr777' and tg_topic = 2572);

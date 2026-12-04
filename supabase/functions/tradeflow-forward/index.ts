@@ -186,8 +186,9 @@ async function runOnce(routes: any[], saveAll = false) {
       for (const s of mine) {
         let row = known.get(s.id);
         if (!row) {
-          // older than the route, or already over when first seen: remember it without posting
-          if ((toMs(s.created_at) ?? 0) < start || isEnded(s)) {
+          // older than the route, already over when first seen, or the route takes no new signals (accept_new false,
+          // e.g. after switching provider: its open trades still get their updates): remember it without posting
+          if ((toMs(s.created_at) ?? 0) < start || isEnded(s) || r.accept_new === false) {
             await db.from("tf_signals").insert({ signal_id: s.id, route_id: r.id, code: s.signal_code, skipped: true, ...stateOf(s) });
             continue;
           }
