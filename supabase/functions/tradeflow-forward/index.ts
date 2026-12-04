@@ -92,6 +92,21 @@ Deno.serve(async (req) => {
   const { data: routes } = await db.from("tf_routes").select("*").eq("enabled", true);
   if (!routes?.length) return json({ ok: true, routes: [] });
 
+  // { action: "check" }: can the bot post where each route points? (asks Telegram, posts nothing)
+  const body = await req.json().catch(() => ({}));
+  if (body.action === "check") {
+    const me = await (await fetch(`https://api.telegram.org/bot${TG}/getMe`)).json();
+    const res = [];
+    for (const r of routes) {
+      const m = await (await fetch(`https://api.telegram.org/bot${TG}/getChatMember?chat_id=${r.tg_chat}&user_id=${me.result?.id}`)).json();
+      const c = await (await fetch(`https://api.telegram.org/bot${TG}/getChat?chat_id=${r.tg_chat}`)).json();
+      res.push({ provider: r.provider, bot: me.result?.username, chat: c.result?.title ?? c.description, status: m.result?.status ?? m.description,
+        can_post: m.result?.status === "creator" || m.result?.status === "member" && c.result?.permissions?.can_send_messages !== false || m.result?.status === "administrator",
+        can_manage_topics: m.result?.can_manage_topics ?? null });
+    }
+    return json({ ok: true, check: res });
+  }
+
   let snap: any;
   try { snap = await snapshot(); } catch (e) {
     const error = String((e as Error).message ?? e).slice(0, 300);
