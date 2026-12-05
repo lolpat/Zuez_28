@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">ข้ามไปที่เนื้อหา</a>
   <header class="site-header">
     <div class="site-header__in">
       <a class="logo" href="home.html" aria-label="Order The Market">
@@ -40,7 +41,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
@@ -49,9 +50,8 @@
           <p class="lead" data-i18n="hero.lead">พอร์ทัลสำหรับเทรดเดอร์ที่เปิดบัญชีผ่าน IB ของ Order The Market ที่ Vantage, PU Prime และ VT Markets มี Journal ที่เปลี่ยนประวัติการเทรดของคุณเป็นตัวเลขที่เอาไปปรับได้จริง</p>
           <div class="hero__cta">
             <a class="btn btn--gold" href="register.html" data-i18n="hero.cta">สมัครสมาชิก</a>
-            <a class="btn btn--ghost" href="index.html" data-i18n="hero.cta2">เข้าสู่ระบบ</a>
           </div>
-          <p class="hero__note" data-i18n="hero.note">ฟรีสำหรับสมาชิกใต้ IB ของเรา</p>
+          <p class="hero__note"><span data-i18n="hero.note">ฟรีสำหรับสมาชิกใต้ IB ของเรา</span> · <a href="index.html" data-i18n="hero.login">เป็นสมาชิกอยู่แล้ว? เข้าสู่ระบบ</a></p>
           <div class="netcard" data-network hidden>
             <div class="netcard__txt">
               <p class="netcard__lbl" data-i18n="net.label">สมาชิกทั้งหมดในเครือข่าย</p>
@@ -124,6 +124,12 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="tagline" aria-label="Order The Market">
+      <div class="wrap">
+        <p class="tagline__text" data-tagline="tag.text">เทรดอย่างมีแผน จดทุกออเดอร์ แล้วให้ตัวเลขของคุณเอง บอกว่าต้องแก้อะไรต่อ</p>
       </div>
     </section>
 
@@ -204,7 +210,19 @@
           <details><summary data-i18n="faq.q3">เทรดของฉันเข้า Journal ได้อย่างไร</summary><p data-i18n="faq.a3">ใน MT5 เปิดแท็บ History คลิกขวาแล้วเลือก Report เซฟเป็นไฟล์ HTML แล้วกดนำเข้าในหน้า Journal (MT4 ใช้ Save as Detailed Report) หรือกรอกเทรดเองทีละรายการก็ได้</p></details>
           <details><summary data-i18n="faq.q4">ใครเห็นข้อมูลการเทรดของฉันได้บ้าง</summary><p data-i18n="faq.a4">คุณเห็นทุกอย่างของคุณเอง IB ที่แนะนำคุณและ IB ที่อยู่เหนือขึ้นไปในสายเดียวกันเห็นชื่อ บัญชี และสรุปผลการเทรดของคุณ คนนอกสายของคุณมองไม่เห็น เราไม่ขอรหัสผ่านบัญชีเทรดของคุณ</p></details>
           <details><summary data-i18n="faq.q5">Order The Market ให้คำแนะนำการลงทุนไหม</summary><p data-i18n="faq.a5">ไม่ เครื่องมือในพอร์ทัลช่วยให้คุณวัดผลการเทรดของตัวเอง ทุกการตัดสินใจเป็นของคุณ</p></details>
+          <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+          <details><summary data-i18n="faq.q7"></summary><p data-i18n="faq.a7"></p></details>
+          <details><summary data-i18n="faq.q8"></summary><p data-i18n="faq.a8"></p></details>
         </div>
+      </div>
+    </section>
+
+    <section class="endcta reveal" aria-labelledby="end-title">
+      <div class="wrap endcta__in">
+        <h2 id="end-title" data-i18n="end.title">พร้อมเริ่มจดทุกเทรดแล้วใช่ไหม</h2>
+        <p class="lead" data-i18n="end.lead">ฟรีสำหรับเทรดเดอร์ใต้ IB ของเรา สามขั้นตอน ใช้เวลาไม่ถึง 10 นาที</p>
+        <a class="btn btn--gold" href="register.html" data-i18n="hero.cta">สมัครสมาชิก</a>
+        <p class="hero__note"><a href="index.html" data-i18n="hero.login">เป็นสมาชิกอยู่แล้ว? เข้าสู่ระบบ</a></p>
       </div>
     </section>
 
@@ -220,6 +238,7 @@
       <div>
         <p data-i18n="footer.risk">คำเตือนความเสี่ยง: การเทรด Forex, ทองคำ และ CFD ใช้เลเวอเรจสูง คุณอาจขาดทุนเกินกว่าที่คาดไว้ได้อย่างรวดเร็ว ผลในอดีตไม่ได้รับประกันผลในอนาคต ข้อมูลในเว็บนี้ไม่ใช่คำแนะนำการลงทุน</p>
         <p data-i18n="footer.brokers">Vantage, PU Prime และ VT Markets เป็นเครื่องหมายของเจ้าของแต่ละราย Order The Market เป็น IB อิสระ</p>
+        <p class="footer-legal"><a href="privacy.html" data-i18n="footer.privacy">นโยบายความเป็นส่วนตัว</a><a href="terms.html" data-i18n="footer.terms">ข้อกำหนดการใช้งาน</a></p>
       </div>
     </div>
   </footer>

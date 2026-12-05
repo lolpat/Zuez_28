@@ -7,7 +7,11 @@ folder to any web host.
 
 | File | What it is |
 |---|---|
-| `index.html` | Public landing page (Thai / English) |
+| `index.html` | Member log in page (the first page people see) |
+| `home.html` | Public landing page (Thai / English): hero, how it works, features, tagline, signal results, wins, brokers, contact, FAQ, final sign-up button |
+| `privacy.html` | Privacy policy (Thai / English): what the portal stores, who sees it, how to have it deleted. Written from what the code actually does; have it checked before relying on it legally. |
+| `terms.html` | Terms of use (Thai / English): who can join, not investment advice, risk warning, brokers. Same note as above. |
+| `404.html` + `.htaccess` | Branded "page not found" page. `.htaccess` tells Hostinger to show it for any missing address. |
 | `register.html` | Sign-up: name, email, Telegram, broker, MT4/MT5 account number, referral code. `register.html?ref=CODE` fills the code in. |
 | `login.html` | Log in, forgotten password, and (demo mode only) one-click demo logins |
 | `app.html` | The portal: Dashboard, Journal, Tools, IB Network (IBs and owner only), Profile |

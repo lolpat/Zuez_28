@@ -145,11 +145,42 @@
     draw();
     document.addEventListener("otm:lang", () => draw());
   }
+  // Tagline: each word (a phrase in Thai) lights up in reading order as the section crosses the screen.
+  // One passive scroll listener, throttled to a frame; reduced motion shows the full text at once.
+  function tagline() {
+    const el = $("[data-tagline]");
+    if (!el) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let words = [], ticking = false;
+    const split = () => {
+      // spaces split English words; Thai has no spaces, so its copy marks phrase breaks with U+200B
+      const txt = window.OTMI18n.t(el.dataset.tagline).trim();
+      el.setAttribute("aria-label", txt.replace(/​/g, ""));
+      const esc = (w) => w.replace(/[<&]/g, (c) => (c === "<" ? "&lt;" : "&amp;"));
+      el.innerHTML = txt.split(/(\s+|​)/).map((w, i) => (i % 2 ? w : `<span class="tw" aria-hidden="true">${esc(w)}</span>`)).join("");
+      words = [...el.querySelectorAll(".tw")];
+      paint();
+    };
+    const paint = () => {
+      ticking = false;
+      if (still) { words.forEach((w) => w.classList.add("on")); return; }
+      const r = el.getBoundingClientRect(), vh = innerHeight;
+      // 0 when the text's top reaches 85% of the screen, 1 when its bottom reaches 45%
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.4 + r.height)));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    };
+    split();
+    document.addEventListener("otm:lang", split);
+    if (!still) addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  }
+
   function landing() {
     brokerPanel();
     indicators();
     network();
     members();
+    tagline();
     if (window.OTMWins) window.OTMWins.marquee($("[data-wins]"));
     if (window.OTMSignals) window.OTMSignals.render($("[data-signals]"));
     // sample journal card: a made-up month and equity line (labelled as samples on the card)

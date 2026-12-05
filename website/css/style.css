@@ -26,7 +26,7 @@
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 18px 50px rgba(0, 0, 0, .35);
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: dark;
 }
 
@@ -314,7 +314,7 @@ html[lang="th"] .netcard__lbl { letter-spacing: .02em; font-size: .82rem; }
 .site-footer p + p { margin-top: 10px; }
 
 /* entrances: visible by default, animated only when JS marks the page ready */
-.js-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js-ready .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .js-ready .reveal.in { opacity: 1; transform: none; }
 .js-ready .reveal.in > .stagger { animation: rise .7s var(--ease) both; }
 
@@ -2429,3 +2429,45 @@ html[lang="th"] .section h2 { max-width: 28ch; }
 /* the hero tagline signs off the copy with a short gold rule instead of floating on its own */
 .hero__slogan { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
 .hero__slogan::before { content: ""; width: 32px; height: 1px; flex: none; background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0)); }
+
+/* ---------------------------------------------------------------- landing page pass (landing-page-design skill, OTM look kept) */
+.skip-link { position: fixed; left: 16px; top: 12px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: #140f04; font-weight: 600; transform: translateY(-160%); transition: transform .3s var(--ease); }
+.skip-link:focus { transform: none; color: #140f04; }
+main:focus { outline: none; }
+
+.tagline { padding: 96px 0; }
+.tagline__text { max-width: 680px; margin: 0 auto; text-align: center; font: 600 clamp(2.25rem, 6vw, 3.75rem)/1.2 var(--font-head); text-wrap: balance; color: var(--accent-hi); }
+.tagline__text .tw { white-space: nowrap; word-break: keep-all; opacity: .28; transition: opacity .5s var(--ease); }
+.tagline__text .tw.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tagline__text .tw { opacity: 1; } }
+
+.endcta { padding: 96px 0 16px; text-align: center; }
+.endcta__in { display: grid; justify-items: center; gap: 16px; }
+.endcta h2 { font-size: clamp(1.875rem, 4vw, 3rem); max-width: 680px; text-wrap: balance; }
+.endcta .lead { margin: 0; text-wrap: pretty; }
+.endcta .btn { margin-top: 8px; }
+.endcta .hero__note { margin: 0; }
+
+.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(var(--accent-rgb), .4); }
+.footer-legal a:hover { color: var(--accent-hi); }
+.faq details p, .lead { text-wrap: pretty; }
+
+/* privacy, terms and 404 */
+.doc-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.doc-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; max-width: 880px; width: 100%; margin: 0 auto; }
+.legal { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; flex: 1; }
+.legal h1 { font-size: clamp(1.875rem, 5vw, 2.25rem); text-wrap: balance; }
+.legal .legal__date { color: var(--muted); font-size: .875rem; margin-top: 8px; }
+.legal h2 { font-size: 1.25rem; margin-top: 40px; }
+.legal p, .legal li { color: var(--muted); margin-top: 12px; text-wrap: pretty; }
+.legal ul { padding-left: 1.2em; margin: 0; }
+.legal strong { color: var(--text); font-weight: 600; }
+.legal__back { display: inline-block; margin-top: 48px; }
+html[lang="en"] [data-only="th"], html:not([lang="en"]) [data-only="en"] { display: none; }
+.nf { flex: 1; display: grid; place-items: center; text-align: center; padding: 48px 16px 96px; }
+.nf__in { display: grid; justify-items: center; gap: 16px; max-width: 520px; }
+.nf__code { font: 600 clamp(4.5rem, 18vw, 8rem)/1 var(--font-head); background: linear-gradient(180deg, var(--accent-hi), var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.nf p { color: var(--muted); }
+.nf__act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
