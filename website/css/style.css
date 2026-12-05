@@ -2354,6 +2354,40 @@ html.has-bg .view .dlast { background: var(--glass-card); }
   html.light { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .86)); }
 }
 
+/* clear glass: cards and menu turn see-through, with a light blur and a bright rim where the light catches */
+.bgp__glass { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .9rem; }
+html.has-bg.glass-clear {
+  --glass-sheen: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, .07) 36%, rgba(255, 255, 255, .02) 44%, transparent 52%);
+  --glass-card: var(--glass-sheen), linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 34%, rgba(255, 255, 255, .05)), rgba(12, 9, 10, .07);
+  --glass-bg: var(--glass-sheen), linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02) 45%, rgba(255, 255, 255, .05)), rgba(12, 9, 10, .08);
+  --glass-edge: rgba(255, 255, 255, .22);
+}
+html.light.has-bg.glass-clear {
+  --glass-sheen: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, .45) 36%, rgba(255, 255, 255, .1) 44%, transparent 52%);
+  --glass-card: var(--glass-sheen), linear-gradient(160deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .16) 45%, rgba(255, 255, 255, .28));
+  --glass-bg: var(--glass-sheen), linear-gradient(160deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .3));
+  --glass-edge: rgba(255, 255, 255, .8);
+}
+/* pop-up windows stay solid whatever the glass setting, so what is under them never shows through */
+html.has-bg .modal__box { background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+/* the panels inside a card clear up too, so the light reads through the whole card */
+html.has-bg.glass-clear .view { --surface: rgba(255, 255, 255, .045); --surface-2: rgba(255, 255, 255, .07); --bg-2: rgba(0, 0, 0, .18); --line: rgba(255, 255, 255, .12); }
+html.light.has-bg.glass-clear .view { --surface: rgba(255, 255, 255, .42); --surface-2: rgba(255, 255, 255, .5); --bg-2: rgba(255, 255, 255, .32); --line: rgba(255, 255, 255, .7); }
+html.has-bg.glass-clear .view .card, html.has-bg.glass-clear .view .kpi--hero, html.has-bg.glass-clear .view .dlast {
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .08), 0 22px 50px rgba(0, 0, 0, .22);
+}
+html.light.has-bg.glass-clear .view .card, html.light.has-bg.glass-clear .view .kpi--hero { box-shadow: inset 0 1px 0 #fff, 0 18px 44px rgba(60, 30, 20, .1); }
+@media (hover: hover) and (pointer: fine) {
+  html.has-bg.glass-clear .view .card, html.has-bg.glass-clear .view .kpi--hero { -webkit-backdrop-filter: blur(2.5px) saturate(1.5); backdrop-filter: blur(2.5px) saturate(1.5); }
+  html.has-bg.glass-clear .app .sidebar { -webkit-backdrop-filter: blur(5px) saturate(1.5); backdrop-filter: blur(5px) saturate(1.5); }
+}
+/* touch screens draw no live blur, so clear glass keeps a little more tint there to stay readable */
+@media (hover: none), (pointer: coarse) {
+  html.has-bg.glass-clear { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 45%), rgba(12, 9, 10, .5); }
+  html.light.has-bg.glass-clear { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .62)); }
+}
+
 /* aurora: big soft shapes of brand light, drifting slowly, for the glass to catch */
 .app-bg--aurora { background: #0b0708; overflow: hidden; }
 html.light .app-bg--aurora { background: #f5efe9; }
