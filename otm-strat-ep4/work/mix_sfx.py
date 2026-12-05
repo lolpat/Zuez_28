@@ -4,7 +4,7 @@ import json, os, numpy as np, soundfile as sf
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 base, sr = sf.read("work/base.wav", always_2d=True)
 out = base.copy()
-for c in json.load(open("work/cues.json")):
+for c in []:                                    # voice only, no kit sounds (TikTok rebuild, Dec 2026)
     x, s2 = sf.read(f"assets/kit/{c['snd']}.wav", always_2d=True)
     assert s2 == sr, (c, s2)
     if x.shape[1] == 1: x = np.repeat(x, 2, axis=1)

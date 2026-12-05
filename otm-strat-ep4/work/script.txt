@@ -3,7 +3,7 @@
 [touch] Two or three touches make a key level. [touch2] But a key level is obvious to everyone, so the more it gets tested, the more likely it breaks.
 [wait] So when price reaches a zone, don't rush in. [wait2] Wait for two things: a reaction from the zone, and a close through the last swing. A change of character.
 [flip] And when a level breaks with strength, it flips. [flip2] Old resistance becomes new support. Old support becomes new resistance. Enter on the retest, not on the breakout candle.
-[ex] On gold, resistance sat at thirty-nine twenty, tested three times. Price broke above it with a big candle, then came back to retest the zone. [ex2] It held and closed back up, so I bought at thirty-nine twenty-four, stop under the zone at thirty-nine twelve. Target: the next resistance at thirty-nine sixty. About one to three.
+[ex] Here's an example on a gold chart. Resistance was tested three times. Then price broke above it with a big candle, and came back to retest the zone. [ex2] The zone held, and price closed back up. That retest is the entry idea. The stop goes below the zone, and the target is the next resistance above. Around one to three.
 [save] Save this. [s1] Support and resistance are zones, not lines. [s2] More touches, weaker level. [s3] A broken level flips: trade the retest.
 [quiz] Now, think along. [q] Price leaves zone A with three big candles. It leaves zone B slowly, with small candles. [ask] Which zone is stronger, A or B? [ans] Comment your answer. Next episode: supply and demand.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

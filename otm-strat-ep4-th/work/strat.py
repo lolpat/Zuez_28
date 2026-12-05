@@ -275,7 +275,7 @@ def ep1():
     o, c = K("ex") - 0.1, K("next") - 0.1
     s = S(o, c)
     tag(s, 1)
-    hp = s.pill(540, 450, "XAUUSD  ·  15M  ·  EXAMPLE", WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
+    hp = s.pill(540, 450, L("GOLD  ·  EDUCATIONAL EXAMPLE", "ทองคำ  ·  ตัวอย่างเพื่อการศึกษา"), WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
     C = path_candles([(0, 3842), (4, 3866), (7, 3852), (11, 3880), (14, 3864), (17, 3889), (20, 3866), (24, 3900)], seed=9, noise=1.6, wick=2.2)
     ch = Chart(C, 27, 90, 900, 560, 1200, 3836, 3906, 0.62)
     rid = candles_clip(s, ch)
@@ -499,7 +499,7 @@ def ep2():
     o, c = K("ex") - 0.1, K("save") - 0.1
     s = S(o, c)
     tag(s, 2)
-    hp = s.pill(540, 450, "XAUUSD  ·  15M  ·  EXAMPLE", WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
+    hp = s.pill(540, 450, L("GOLD  ·  EDUCATIONAL EXAMPLE", "ทองคำ  ·  ตัวอย่างเพื่อการศึกษา"), WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
     C = path_candles([(0, 3818), (4, 3842), (7, 3832), (11, 3860), (13, 3840), (16, 3868), (19, 3834), (22, 3855), (26, 3824)], seed=8, noise=1.6, wick=2.2)
     ch = Chart(C, 29, 70, 880, 560, 1200, 3812, 3874, 0.62)
     rid = candles_clip(s, ch)
@@ -685,7 +685,7 @@ def ep3():
     o, c = K("ex") - 0.1, K("save") - 0.1
     s = S(o, c)
     tag(s, 3)
-    hp = s.pill(540, 450, "XAUUSD  ·  15M  ·  EXAMPLE", WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
+    hp = s.pill(540, 450, L("GOLD  ·  EDUCATIONAL EXAMPLE", "ทองคำ  ·  ตัวอย่างเพื่อการศึกษา"), WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
     C = path_candles([(0, 3858), (2, 3870), (5, 3838), (7, 3846), (10, 3810), (12, 3830), (15, 3810.3)], seed=33, noise=1.4, wick=2.0)
     C += [(3811, 3812, 3802, 3813), (3813, 3826, 3812, 3825), (3825, 3836, 3824, 3835), (3835, 3837, 3820, 3822), (3822, 3824, 3816.5, 3819), (3819, 3838, 3818, 3837), (3837, 3852, 3836, 3850), (3850, 3864, 3848, 3862)]
     connect(C)
@@ -889,18 +889,18 @@ def ep4():
     o, c = K("ex") - 0.1, K("save") - 0.1
     s = S(o, c)
     tag(s, 4)
-    hp = s.pill(540, 450, "XAUUSD  ·  15M  ·  EXAMPLE", WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
+    hp = s.pill(540, 450, L("GOLD  ·  EDUCATIONAL EXAMPLE", "ทองคำ  ·  ตัวอย่างเพื่อการศึกษา"), WHITE, "#0b0b0b", 26); s.pop(hp, o + 0.2, 0.4, 0.5)
     C = path_candles([(0, 3878), (3, 3920), (6, 3898), (9, 3919.6), (12, 3902), (15, 3920), (17, 3909)], seed=81, noise=1.4, wick=2.0)
     C += [(3909, 3914, 3907, 3913), (3913, 3941, 3911, 3939), (3939, 3945, 3934, 3936), (3936, 3937, 3926, 3928), (3928, 3929, 3917.5, 3924),
           (3924, 3936, 3922, 3934), (3934, 3946, 3932, 3944), (3944, 3954, 3941, 3951), (3951, 3960.5, 3949, 3958)]
     ch = Chart(C, 29, 70, 880, 560, 1200, 3866, 3972, 0.62)
     rid = candles_clip(s, ch)
     t_t, t_br, t_rt = FW("ex", "tested", "ทดสอบ"), FW("ex", "broke", "ทะลุ"), FW("ex", "retest", "retest")
-    t_b, t_sl, t_tp, t_ab = FW("ex2", "bought", "ซื้อ"), FW("ex2", "stop", "stop"), FW("ex2", "target", "เป้า"), FW("ex2", "about", "ประมาณ")
+    t_b, t_sl, t_tp, t_ab = FW("ex2", "entry", "จุดเข้า"), FW("ex2", "stop", "stop"), FW("ex2", "target", "เป้า"), FW("ex2", "around", "ประมาณ")
     reveal(rid, ch, [(o + 0.2, 17), (t_br - 0.2, 17), (t_br + 0.6, 19), (t_rt - 1.0, 19), (t_rt + 0.4, 22), (K("ex2") + 0.2, 22), (K("ex2") + 0.8, 23),
                      (t_tp - 0.6, 23), (t_tp + 1.6, 27)], o)
     zr = rbox(s, ch.x(0) - 10, ch.y(3920.6), ch.x(27), ch.y(3916.4), GOLD, 0.2, 0.8, 2); s.fade(zr, o + 0.4, 0.35)
-    zt = s.label(ch.x(0) - 10, ch.y(3920.6) - 32, L("RESISTANCE 3,920", "RESISTANCE 3,920"), 20, GOLD, 0, 800, 0.04, "start"); s.fade(zt, o + 0.5)
+    zt = s.label(ch.x(0) - 10, ch.y(3920.6) - 32, L("RESISTANCE", "RESISTANCE"), 20, GOLD, 0, 800, 0.04, "start"); s.fade(zt, o + 0.5)
     for k, i in enumerate((3, 9, 15)):
         r = ring(s, ch.x(i), ch.y(C[i][1]), 18, WHITE); s.pop(r, t_t + 0.25 * k, 0.3, 0.3)
     rb = ring(s, ch.x(19), ch.y(3939), 20, GOLD); s.pop(rb, t_br + 0.6, 0.35, 0.3)
@@ -908,14 +908,14 @@ def ep4():
     fl = s.pill(ch.x(15), ch.y(3888), L("RESISTANCE → SUPPORT", "RESISTANCE → SUPPORT"), GREEN, "#0b0b0b", 20); s.pop(fl, t_rt + 0.5, 0.35, 0.5)
     cue(t_br + 0.4, "whoosh-short_1", -22); cue(t_rt + 0.5, "bell_E5", -22)
     nl = hline(s, ch, 3960, 2, 28, LBLUE, 3); s.fade(nl, t_tp, 0.3)
-    nt = s.label(990, ch.y(3960) - 12, L("NEXT RESISTANCE 3,960", "RESISTANCE ถัดไป 3,960"), 20, LBLUE, 0, 800, 0.04, "end"); s.fade(nt, t_tp + 0.1)
+    nt = s.label(990, ch.y(3960) - 12, L("TARGET: NEXT RESISTANCE", "เป้า: RESISTANCE ถัดไป"), 20, LBLUE, 0, 800, 0.04, "end"); s.fade(nt, t_tp + 0.1)
     tp, slb = pos_box(s, ch.x(23), 990, ch.y(3924), ch.y(3960), ch.y(3912), t_b + 0.2)
-    e = s.label(990, ch.y(3924) + 28, "BUY 3,924", 20, WHITE, 0, 800, 0.04, "end"); s.fade(e, t_b + 0.3)
-    sl_ = s.label(990, ch.y(3912) + 26, "SL 3,912", 20, RED, 0, 800, 0.04, "end"); s.fade(sl_, t_sl + 0.1)
+    e = s.label(990, ch.y(3924) + 28, L("ENTRY IDEA: THE RETEST", "ไอเดียจุดเข้า: RETEST"), 20, WHITE, 0, 800, 0.04, "end"); s.fade(e, t_b + 0.3)
+    sl_ = s.label(990, ch.y(3912) + 26, L("STOP BELOW THE ZONE", "STOP ใต้โซน"), 20, RED, 0, 800, 0.04, "end"); s.fade(sl_, t_sl + 0.1)
     rr = s.pill(ch.x(8), ch.y(3948), "1 : 3", GREEN, "#0b0b0b", 26); s.pop(rr, t_ab, 0.35, 0.5)
     cue(t_b + 0.2, "bell_C5", -22)
     s.label(540, 1260, L("* ILLUSTRATION, NOT A REAL TRADE", "* ภาพตัวอย่าง ไม่ใช่เทรดจริง"), 20, GREY, 1, 600, 0.06)
-    captions(s, [(o + 0.1, L("3 TESTS, THEN THE BREAKOUT", "ทดสอบ 3 ครั้ง แล้ว BREAKOUT"), GOLD), (t_rt - 0.2, L("BUY THE RETEST OF THE ZONE", "ซื้อตอน RETEST โซน"), GREEN)], c, 1352 + 40)
+    captions(s, [(o + 0.1, L("3 TESTS, THEN THE BREAKOUT", "ทดสอบ 3 ครั้ง แล้ว BREAKOUT"), GOLD), (t_rt - 0.2, L("THE RETEST IS THE ENTRY IDEA", "จุด RETEST คือไอเดียจุดเข้า"), GREEN)], c, 1352 + 40)
 
     # 7  save this
     o, c = K("save") - 0.1, K("quiz") - 0.1
