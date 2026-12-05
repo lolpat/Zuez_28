@@ -2388,6 +2388,23 @@ html.light.has-bg.glass-clear .view .card, html.light.has-bg.glass-clear .view .
   html.light.has-bg.glass-clear { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .62)); }
 }
 
+/* OTM logo: the home page's animated logo, turning slowly in the middle of the page area behind the glass */
+.app-bg--logo { overflow: hidden; background: radial-gradient(55% 60% at 60% 50%, rgba(var(--crimson-rgb), .42), transparent 72%), #0a0708; }
+html.light .app-bg--logo { background: radial-gradient(55% 60% at 60% 50%, rgba(229, 33, 80, .12), transparent 72%), #f6f1ea; }
+.app-bg--logo .cosmos { position: absolute; top: 50%; left: calc(50% + (var(--side-w) + var(--side-gap) * 2) / 2); width: min(86vh, 60vw); height: auto; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); transition: left .32s var(--ease); }
+html.nav-mini .app-bg--logo .cosmos { left: calc(50% + (var(--side-mini) + var(--side-gap) * 2) / 2); }
+@media (max-width: 1023.98px) { .app-bg--logo .cosmos { left: calc(50% + (var(--side-mini) + var(--side-gap) * 2) / 2); width: min(80vh, 84vw); } }
+html.light .app-bg--logo .cosmos__stars { opacity: .35; }
+/* the mark is dimmed so small text on a card over it still reads */
+.app-bg--logo .orbit__mark { opacity: .5; }
+.app-bg--logo .orbit__glow { opacity: .7; }
+html.light .app-bg--logo .orbit__mark { opacity: .42; }
+html.has-bg.glass-clear:not(.light) .view .card { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 12px rgba(0, 0, 0, .35); }
+html.has-bg.glass-clear.light .view .card { text-shadow: 0 0 10px rgba(255, 255, 255, .7); }
+html.has-bg.glass-clear .view .card .btn { text-shadow: none; }
+.bgp__sw.app-bg--logo { background: url("../assets/img/mark.svg") center / 56% no-repeat, radial-gradient(circle, rgba(229, 33, 80, .35), transparent 62%), #0a0708; }
+html.light .bgp__sw.app-bg--logo { background: url("../assets/img/mark.svg") center / 56% no-repeat, radial-gradient(circle, rgba(229, 33, 80, .14), transparent 62%), #f6f1ea; }
+
 /* aurora: big soft shapes of brand light, drifting slowly, for the glass to catch */
 .app-bg--aurora { background: #0b0708; overflow: hidden; }
 html.light .app-bg--aurora { background: #f5efe9; }

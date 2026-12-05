@@ -637,17 +637,30 @@
 
   const LIGHT = () => document.documentElement.classList.contains("light");
   // ------------------------------------------------------------ fold the side menu, and the page background (both kept per browser)
-  const BG_PRESETS = ["none", "aurora", "silk", "gold", "crimson", "grid", "candles"];
+  const BG_PRESETS = ["none", "logo", "aurora", "silk", "gold", "crimson", "grid", "candles"];
+  // the animated logo from the home page, drawn behind the portal; it is the default until a member picks another background
+  const BG_DEFAULT = "logo";
+  const LOGO_BG = `<div class="orbit cosmos">
+      <div class="cosmos__stars"></div><div class="cosmos__stars cosmos__stars--2"></div>
+      <div class="orbit__ring orbit__ring--1"></div>
+      <div class="cosmos__orb cosmos__orb--a"><i class="cosmos__planet cosmos__planet--gold"></i></div>
+      <div class="cosmos__orb cosmos__orb--b"><i class="cosmos__planet cosmos__planet--red"></i><i class="cosmos__planet cosmos__planet--tiny"></i></div>
+      <div class="cosmos__orb cosmos__orb--c"><i class="cosmos__planet cosmos__planet--spark"></i></div>
+      <svg class="orbit__arc" viewBox="0 0 100 100"><defs><linearGradient id="arcg-bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E52150" stop-opacity="0"/><stop offset=".6" stop-color="#E52150"/><stop offset="1" stop-color="#F0D68C"/></linearGradient></defs><path d="M10 62 A41 41 0 0 1 72 13" fill="none" stroke="url(#arcg-bg)" stroke-width="1.1" stroke-linecap="round"/><circle cx="72" cy="13" r="1.4" fill="#F0D68C"/></svg>
+      <div class="cosmos__rays"></div><div class="orbit__glow"></div>
+      <img class="orbit__mark" src="assets/img/mark-anim.svg" alt="" width="260" height="260">
+    </div>`;
   const lsRaw = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const lsPut = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch { return false; } };
   function applyBg() {
     const el = $("#app-bg"); if (!el) return;
-    const id = lsRaw("otm_bg") || "none", img = id === "custom" ? lsRaw("otm_bg_img") : null;
+    const id = lsRaw("otm_bg") || BG_DEFAULT, img = id === "custom" ? lsRaw("otm_bg_img") : null;
+    if (id === "logo") { if (!el.querySelector(".cosmos")) el.innerHTML = LOGO_BG; } else if (el.firstChild) el.innerHTML = "";
     el.className = "app-bg" + (id !== "none" && id !== "custom" ? " app-bg--" + id : "") + (img ? " app-bg--img" : "");
     el.style.backgroundImage = img ? `url("${img}")` : "";
     el.style.setProperty("--veil", String((+(lsRaw("otm_bg_veil") ?? 55)) / 100));
     document.documentElement.classList.toggle("has-bg", id !== "none" && (id !== "custom" || !!img));
-    document.documentElement.classList.toggle("glass-clear", lsRaw("otm_glass") === "clear");
+    document.documentElement.classList.toggle("glass-clear", lsRaw("otm_glass") !== "frost"); // clear glass unless the member chose frosted
   }
   // a gold name chip beside each icon while the menu is folded to its icon rail
   function railTips() {
@@ -687,14 +700,14 @@
     im.src = url;
   });
   function bgModal() {
-    const cur = lsRaw("otm_bg") || "none", img = lsRaw("otm_bg_img"), veil = +(lsRaw("otm_bg_veil") ?? 55);
+    const cur = lsRaw("otm_bg") || BG_DEFAULT, img = lsRaw("otm_bg_img"), veil = +(lsRaw("otm_bg_veil") ?? 55);
     openModal(t("bg.title"), `
       <p class="muted" style="margin:0 0 14px">${t("bg.d")}</p>
       <div class="bgp">${BG_PRESETS.map((id) => `<button type="button" class="bgp__t ${cur === id ? "is-on" : ""}" data-bg="${id}"><span class="bgp__sw app-bg--${id}"></span><span>${t("bg." + id)}</span></button>`).join("")}
         <button type="button" class="bgp__t ${cur === "custom" ? "is-on" : ""}" data-bg="custom" ${img ? "" : "hidden"}><span class="bgp__sw bgp__sw--img" style="${img ? `background-image:url('${img}')` : ""}"></span><span>${t("bg.custom")}</span></button>
         <label class="bgp__t bgp__up"><input type="file" accept="image/*" id="bg-file" class="sr-only"><span class="bgp__sw bgp__sw--add" aria-hidden="true">+</span><span>${t("bg.upload")}</span></label>
       </div>
-      <div class="bgp__glass"><span>${t("bg.glass")}</span><div class="seg seg--sm" role="group" aria-label="${esc(t("bg.glass"))}">${["frost", "clear"].map((k) => `<button type="button" data-glass="${k}" aria-pressed="${(lsRaw("otm_glass") === "clear" ? "clear" : "frost") === k}">${t("bg.glass." + k)}</button>`).join("")}</div></div>
+      <div class="bgp__glass"><span>${t("bg.glass")}</span><div class="seg seg--sm" role="group" aria-label="${esc(t("bg.glass"))}">${["clear", "frost"].map((k) => `<button type="button" data-glass="${k}" aria-pressed="${(lsRaw("otm_glass") === "frost" ? "frost" : "clear") === k}">${t("bg.glass." + k)}</button>`).join("")}</div></div>
       <label class="field bgp__veil"><span>${t("bg.veil")} <b id="bg-veil-n">${veil}%</b></span><input type="range" min="0" max="90" step="5" value="${veil}" id="bg-veil"></label>
       <div class="pf-mbtns">${img ? `<button type="button" class="btn btn--ghost btn--sm" id="bg-del">${t("bg.remove")}</button>` : ""}<button type="button" class="btn btn--gold btn--sm" data-close>${t("bg.done")}</button></div>`, (box) => {
       const pick = (id) => { lsPut("otm_bg", id); applyBg(); $$("[data-bg]", box).forEach((b) => b.classList.toggle("is-on", b.dataset.bg === id)); };
@@ -702,7 +715,7 @@
       $$("[data-glass]", box).forEach((b) => b.addEventListener("click", () => {
         lsPut("otm_glass", b.dataset.glass); applyBg();
         $$("[data-glass]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        if (!document.documentElement.classList.contains("has-bg")) pick("aurora"); // glass needs something behind it
+        if (!document.documentElement.classList.contains("has-bg")) pick(BG_DEFAULT); // glass needs something behind it
       }));
       $("#bg-file", box).addEventListener("change", async (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
