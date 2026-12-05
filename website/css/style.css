@@ -2370,3 +2370,11 @@ html.light .app-bg--aurora::after { background: radial-gradient(closest-side, rg
 @media (prefers-reduced-motion: reduce) {
   .side-frame, .nav__pill, .nav__sub, .nav__grp svg, .side-note { transition: none; animation: none; }
 }
+
+/* ================================================================ review fixes: public home */
+/* headings break evenly, so a Thai title never leaves one word alone on its last line */
+.section h2 { text-wrap: balance; }
+html[lang="th"] .section h2 { max-width: 28ch; }
+/* the hero tagline signs off the copy with a short gold rule instead of floating on its own */
+.hero__slogan { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.hero__slogan::before { content: ""; width: 32px; height: 1px; flex: none; background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0)); }
