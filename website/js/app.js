@@ -99,12 +99,22 @@
       <div class="me__txt"><b>${esc(m.full_name || m.email)}</b><span class="me__meta"><span class="badge ${roleBadge}">${t("app.role." + m.role)}</span><small>${t("app.setup", { n: done, m: steps.length })}</small></span>
       <span class="me__bar" aria-hidden="true"><i style="width:${(done / steps.length) * 100}%"></i></span></div>`;
     const cur = currentRoute();
-    let grp = null;
-    $("#nav").innerHTML = routes().map(([id, key, g]) => {
-      const head = g && g !== grp ? `<p class="nav__grp">${t("app.grp." + g)}</p>` : "";
-      grp = g;
-      return `${head}<a href="#${id}" ${id === cur ? 'aria-current="page"' : ""}>${ICON[id]}<span>${t(key)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : ""}</a>`;
-    }).join("");
+    const nav = $("#nav"), list = routes(), closed = navClosed();
+    // the menu is rebuilt only when its items, language or open groups change, so the gold pill can glide
+    const key = [document.documentElement.lang, list.map((r) => r[0]).join(), [...closed].join()].join("|");
+    if (nav.dataset.key !== key) {
+      nav.dataset.key = key;
+      const link = ([id, k]) => `<a href="#${id}">${ICON[id]}<span>${t(k)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : ""}</a>`;
+      const groups = [];
+      list.forEach((r) => { const last = groups[groups.length - 1]; if (last && last.g === r[2]) last.items.push(r); else groups.push({ g: r[2], items: [r] }); });
+      nav.innerHTML = '<span class="nav__pill" aria-hidden="true"></span>' + groups.map(({ g, items }) => !g ? items.map(link).join("") :
+        `<div class="nav__g${closed.has(g) ? " is-closed" : ""}" data-g="${g}"><button type="button" class="nav__grp" aria-expanded="${!closed.has(g)}" aria-controls="ng-${g}" aria-label="${esc(t("nav.grp.toggle", { g: t("app.grp." + g) }))}"><span>${t("app.grp." + g)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>
+          <div class="nav__sub" id="ng-${g}"><div class="nav__in">${items.map(link).join("")}</div></div></div>`).join("");
+      nav.classList.add("has-pill");
+      if (navRO) { navRO.disconnect(); navRO.observe(nav); $$(".nav__g", nav).forEach((g) => navRO.observe(g)); }
+    }
+    $$("a", nav).forEach((a) => { if (a.getAttribute("href") === "#" + cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    pillTo(cur, false);
     $("#demo-badge").hidden = state.store.live;
     const r = routes().find(([id]) => id === cur);
     $("#page-title").textContent = r ? t(r[1]) : "";
@@ -134,6 +144,71 @@
     ({ dashboard, signals, desk, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
     if (r !== state.shownRoute) { state.shownRoute = r; if (!document.documentElement.classList.contains("intro")) enterView(v); }
+  }
+
+  // ---- side menu: groups that fold away, and a gold pill that glides to the open page ----
+  const navClosed = () => { try { return new Set(JSON.parse(lsRaw("otm_nav_closed") || "[]")); } catch { return new Set(); } };
+  const railNow = () => matchMedia("(max-width: 1023.98px)").matches || document.documentElement.classList.contains("nav-mini");
+  function pillTo(id, glide) {
+    const nav = $("#nav"), pill = nav && $(".nav__pill", nav);
+    if (!pill) return;
+    const a = nav.querySelector(`a[href="#${id}"]`);
+    const hidden = !a || (!railNow() && a.closest(".nav__g.is-closed"));
+    pill.style.opacity = hidden ? "0" : "1";
+    if (hidden) return;
+    const nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    const top = ar.top - nr.top + nav.scrollTop, h = ar.height;
+    // the list scrolls on short screens: bring the open page into view
+    if (top < nav.scrollTop || top + h > nav.scrollTop + nav.clientHeight) nav.scrollTo({ top: Math.max(0, top - nav.clientHeight / 3), behavior: glide && !STILL.matches ? "smooth" : "auto" });
+    const cs = getComputedStyle(pill), fromTop = parseFloat(cs.top) || 0, fromH = parseFloat(cs.height) || 0;
+    pill.style.top = top + "px"; pill.style.height = h + "px";
+    if (!glide || STILL.matches || !fromH || Math.abs(fromTop - top) < 2) return;
+    // the leading edge runs ahead and the trailing edge catches up, so the pill stretches as it moves
+    const down = top > fromTop, fromB = fromTop + fromH, toB = top + h, frames = [];
+    const out = (x) => 1 - Math.pow(1 - x, 3), io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    for (let k = 0; k <= 16; k++) {
+      const p = k / 16, lead = out(Math.min(1, p / 0.62)), trail = io(p);
+      const tp = fromTop + (top - fromTop) * (down ? trail : lead), bt = fromB + (toB - fromB) * (down ? lead : trail);
+      frames.push({ top: tp + "px", height: Math.max(h * 0.6, bt - tp) + "px" });
+    }
+    pill.animate(frames, { duration: 560 });
+  }
+  let navRO = null;
+  function navGroups() {
+    const nav = $("#nav");
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest(".nav__grp"); if (!b || railNow()) return;
+      const g = b.parentElement.dataset.g, closed = navClosed();
+      if (closed.has(g)) closed.delete(g); else closed.add(g);
+      lsPut("otm_nav_closed", JSON.stringify([...closed]));
+      b.parentElement.classList.toggle("is-closed", closed.has(g));
+      b.setAttribute("aria-expanded", String(!closed.has(g)));
+      nav.dataset.key = [document.documentElement.lang, routes().map((r) => r[0]).join(), [...closed].join()].join("|");
+    });
+    // keep the pill on its page while groups open and close or the menu folds
+    // and show a soft fade at the bottom while more of the list is below
+    const more = () => nav.classList.toggle("has-more", nav.scrollHeight - nav.scrollTop - nav.clientHeight > 4);
+    nav.addEventListener("scroll", more, { passive: true });
+    if (window.ResizeObserver) { navRO = new ResizeObserver(() => { pillTo(currentRoute(), false); more(); }); navRO.observe(nav); }
+    const note = $("#side-note");
+    if (note) {
+      if (lsRaw("otm_note_off") === "1") note.hidden = true;
+      $("#side-note-x").addEventListener("click", () => { note.hidden = true; lsPut("otm_note_off", "1"); });
+    }
+  }
+  // the panel's sides curve in a little; the clip and the hairline edge are drawn to its live size
+  function curveSidebar() {
+    const side = $("#sidebar"), frame = $("#side-frame"); if (!side || !frame || !window.ResizeObserver) return;
+    const path = $("path", frame);
+    const shape = (w, h, x0 = 0, y0 = 0) => {
+      const r = w < 100 ? 20 : 26, b = Math.min(7, w * 0.045), m = y0 + h / 2, R = x0 + w, B = y0 + h;
+      return `M${x0 + r} ${y0}H${R - r}Q${R} ${y0} ${R} ${y0 + r}Q${R - 2 * b} ${m} ${R} ${B - r}Q${R} ${B} ${R - r} ${B}H${x0 + r}Q${x0} ${B} ${x0} ${B - r}Q${x0 + 2 * b} ${m} ${x0} ${y0 + r}Q${x0} ${y0} ${x0 + r} ${y0}Z`;
+    };
+    new ResizeObserver(() => {
+      const w = side.offsetWidth, h = side.offsetHeight; if (!w || !h) return;
+      side.style.clipPath = `path("${shape(w, h)}")`;
+      path.setAttribute("d", shape(w - 1, h - 1, 0.5, 0.5));
+    }).observe(side);
   }
 
   // ---- motion: a page settles in card by card, its numbers count up, bars rise and lines draw ----
@@ -562,7 +637,7 @@
 
   const LIGHT = () => document.documentElement.classList.contains("light");
   // ------------------------------------------------------------ fold the side menu, and the page background (both kept per browser)
-  const BG_PRESETS = ["none", "silk", "gold", "crimson", "grid", "candles"];
+  const BG_PRESETS = ["none", "aurora", "silk", "gold", "crimson", "grid", "candles"];
   const lsRaw = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const lsPut = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch { return false; } };
   function applyBg() {
@@ -2871,7 +2946,7 @@
     themeLabel(); themeMeta();
     applyBg(); setFold(document.documentElement.classList.contains("nav-mini"));
     $("#fold-btn").addEventListener("click", () => setFold(!document.documentElement.classList.contains("nav-mini")));
-    railTips();
+    railTips(); navGroups(); curveSidebar();
     $("#bg-btn").addEventListener("click", bgModal);
     document.addEventListener("otm:lang", () => { if (state.me) render(); setFold(document.documentElement.classList.contains("nav-mini")); });
     $("#menu-btn").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
@@ -2894,7 +2969,7 @@
       return;
     }
     $("#signout").addEventListener("click", async () => { await state.store.signOut(); (/[?&]desk=1/.test(location.search) ? window.parent : window).location.href = "index.html"; });
-    window.addEventListener("hashchange", () => leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }));
+    window.addEventListener("hashchange", () => { pillTo(currentRoute(), true); leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }); });
     render();
     intro();
   });

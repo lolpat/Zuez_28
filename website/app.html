@@ -52,10 +52,18 @@
   </div>
   <div class="app-bg" id="app-bg" aria-hidden="true"></div>
   <div class="app">
+    <div class="side-frame" id="side-frame" aria-hidden="true"><svg><path/></svg></div>
     <aside class="sidebar" id="sidebar" aria-label="menu">
       <a class="logo" href="home.html" data-top aria-label="Order The Market"><img src="assets/img/mark.svg" alt="" width="40" height="40"><span class="logo__word">Order The Market<small data-i18n="brand.slogan">Your success is our mission</small></span></a>
       <div class="me" id="me"></div>
       <nav class="nav" id="nav"></nav>
+      <div class="side-note" id="side-note">
+        <button class="side-note__x" type="button" id="side-note-x" data-i18n-aria="vip.hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+        <span class="side-note__art" aria-hidden="true"><img src="assets/img/mark.svg" alt="" width="54" height="54"><i class="side-note__chip">VIP</i></span>
+        <b data-i18n="vip.title">อยากเข้าห้อง VIP?</b>
+        <p data-i18n="vip.d">สัญญาณทุกห้องส่งเข้า Telegram ทักแอดมินเพื่อขอเข้าห้อง</p>
+        <a class="btn btn--gold btn--sm side-note__go" data-telegram href="#" data-i18n="vip.cta">ทักแอดมิน</a>
+      </div>
       <div class="sidebar__foot nav">
         <a class="nav__admin" data-telegram href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg><span data-i18n="app.admin">ติดต่อแอดมิน</span></a>
         <button type="button" id="signout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span data-i18n="app.signout">ออกจากระบบ</span></button>

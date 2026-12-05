@@ -2262,3 +2262,111 @@ html.intro .splash { display: grid; }
   .view.is-enter .v-in { animation-name: view-in-soft; }
 }
 .count { font-variant-numeric: tabular-nums; }
+
+/* ================================================================ portal: curved glass menu, folding groups, gliding pill, VIP card */
+.app .sidebar, html.light .app .sidebar { border-color: transparent; box-shadow: none; }
+.side-frame { position: fixed; z-index: 51; pointer-events: none; inset: var(--side-gap) auto var(--side-gap) var(--side-gap); width: var(--side-w); border-radius: 26px; color: var(--glass-edge); box-shadow: var(--glass-drop); transition: width .32s var(--ease); }
+.side-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.side-frame path { fill: none; stroke: currentColor; stroke-width: 1.2; }
+:root { --glass-drop: 0 30px 80px rgba(0, 0, 0, .45); }
+html.light { --glass-drop: 0 24px 60px rgba(60, 30, 20, .13); }
+@media (min-width: 1024px) { html.nav-mini .side-frame { width: var(--side-mini); } }
+
+/* the pill that glides to the open page */
+.sidebar .nav { position: relative; }
+.nav__pill { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 0; border-radius: 15px; pointer-events: none; opacity: 0;
+  background: var(--glass-on); border: 1px solid var(--glass-on-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 22px rgba(0, 0, 0, .18); transition: opacity .2s; }
+.sidebar .nav a { z-index: 1; }
+.sidebar .nav.has-pill a[aria-current="page"], html.light .sidebar .nav.has-pill a[aria-current="page"] { background: transparent; border-color: transparent; box-shadow: none; }
+
+/* the page list scrolls on its own, so the VIP card and sign-out row stay in view on short screens */
+.app .sidebar, html.light .app .sidebar { overflow-y: hidden; }
+.sidebar > nav#nav { flex: 1 1 auto; min-height: 0; align-content: start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.sidebar > nav#nav::-webkit-scrollbar { display: none; }
+.sidebar > nav#nav.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
+
+/* groups open into their pages, with a thin gold guide line */
+.sidebar .nav .nav__grp { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 30px; height: 30px; margin: 8px 0 0; padding: 12px 10px 0 14px;
+  border: 0; border-radius: 8px; background: none; cursor: pointer; font: inherit; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a807c; }
+html[lang="th"] .sidebar .nav .nav__grp { letter-spacing: .04em; }
+.sidebar .nav .nav__grp:hover { color: var(--text); background: none; }
+.nav__grp svg { width: 15px; height: 15px; flex: none; transition: transform .3s var(--ease), opacity .2s; }
+.nav__g.is-closed .nav__grp svg { transform: rotate(-90deg); }
+.nav__sub { position: relative; display: grid; grid-template-rows: 1fr; transition: grid-template-rows .34s var(--ease); }
+.nav__g.is-closed .nav__sub { grid-template-rows: 0fr; }
+.nav__in { min-height: 0; overflow: hidden; display: grid; gap: 3px; padding-top: 3px; }
+.nav__g.is-closed .nav__in { visibility: hidden; transition: visibility 0s .34s; }
+.nav__in a:focus-visible { outline-offset: -2px; }
+.nav__sub::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1.5px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(rgba(var(--accent-rgb), .45), rgba(var(--accent-rgb), .06)); transition: opacity .22s; }
+.nav__g.is-closed .nav__sub::before { opacity: 0; }
+
+/* VIP notice card above the sign-out row */
+.side-note { position: relative; flex: none; width: calc(var(--side-w) - var(--side-pad) * 2 - 2px); margin: 16px 0 0; padding: 14px 14px 16px; border-radius: 18px; overflow: hidden;
+  display: grid; justify-items: start; gap: 6px; color: #f6efe6; border: 1px solid rgba(var(--accent-rgb), .3);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(var(--accent-rgb), .26), transparent 60%), linear-gradient(150deg, #5a0217, #22090d 80%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .3); animation: note-in .4s .12s var(--ease) both; }
+.side-note::after { content: ""; position: absolute; width: 140px; height: 140px; right: -60px; top: -60px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--accent-rgb), .35), transparent); animation: note-glow 6s ease-in-out -2s infinite alternate; }
+.side-note__art { position: relative; display: block; width: 54px; height: 54px; margin-bottom: 4px; }
+.side-note__art img { width: 54px; height: 54px; filter: drop-shadow(0 4px 14px rgba(var(--accent-rgb), .45)); }
+.side-note__chip { position: absolute; right: -14px; bottom: -2px; padding: 1px 7px; border-radius: 7px; font: 700 .7rem/1.5 var(--font-head); font-style: normal; letter-spacing: .08em; color: #1a0c00; background: linear-gradient(180deg, #fdf1c6, #d8b25a); }
+.side-note b { font-family: var(--font-head); font-size: 1rem; font-weight: 600; }
+.side-note p { margin: 0; font-size: .82rem; line-height: 1.5; color: rgba(246, 239, 230, .76); white-space: normal; }
+.side-note__go { margin-top: 6px; position: relative; z-index: 1; }
+.side-note__x { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: rgba(246, 239, 230, .8); background: rgba(255, 255, 255, .08); }
+.side-note__x::before { content: ""; position: absolute; inset: -8px; }
+.side-note__x:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.side-note__x svg { width: 14px; height: 14px; }
+@keyframes note-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes note-glow { from { transform: translate(0, 0); opacity: .7; } to { transform: translate(-18px, 14px); opacity: 1; } }
+@media (max-height: 860px) { .side-note__art { display: none; } .side-note { margin-top: 10px; padding-top: 12px; } .side-note b { padding-right: 28px; } }
+@media (max-height: 600px) { .side-note { display: none; } }
+@media (min-width: 1024px) {
+  html:not(.nav-mini) .sidebar:has(.side-note:not([hidden])) .nav__admin { display: none; }
+  html.nav-mini .side-note { display: none; }
+  html.nav-mini .nav__g.is-closed .nav__sub { grid-template-rows: 1fr; }
+  html.nav-mini .nav__g .nav__in { visibility: visible; }
+  html.nav-mini .sidebar .nav .nav__grp { pointer-events: none; }
+  html.nav-mini .nav__grp svg, html.nav-mini .nav__sub::before { opacity: 0; }
+}
+@media (max-width: 1023.98px) {
+  .side-frame { width: var(--side-mini); border-radius: 20px; }
+  .side-note { display: none; }
+  .sidebar .nav .nav__grp { height: 18px; min-height: 18px; margin: 4px 0 0; padding: 0; color: transparent; pointer-events: none; }
+  .nav__g.is-closed .nav__sub { grid-template-rows: 1fr; }
+  .nav__g .nav__in { visibility: visible; }
+  .nav__grp svg, .nav__sub::before { display: none; }
+}
+
+/* ================================================================ portal: glass pages over a chosen background */
+:root { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .02) 45%, rgba(109, 3, 23, .12)), rgba(14, 10, 11, .46); }
+html.light { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .6)); }
+html.has-bg { --metal-red: var(--glass-card); --metal-red-hi: radial-gradient(120% 100% at 0% 0%, rgba(var(--crimson-rgb), .22), rgba(var(--crimson-rgb), 0) 60%), var(--glass-card); }
+html.has-bg .view .card, html.has-bg .view .kpi--hero { border-color: var(--glass-edge); }
+html.has-bg .view .dlast { background: var(--glass-card); }
+@media (hover: hover) and (pointer: fine) {
+  html.has-bg .view .card, html.has-bg .view .kpi--hero { -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); }
+}
+/* touch screens skip the live blur and get a firmer glass instead */
+@media (hover: none), (pointer: coarse) {
+  :root { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02) 45%, rgba(109, 3, 23, .12)), rgba(14, 10, 11, .78); }
+  html.light { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .86)); }
+}
+
+/* aurora: big soft shapes of brand light, drifting slowly, for the glass to catch */
+.app-bg--aurora { background: #0b0708; overflow: hidden; }
+html.light .app-bg--aurora { background: #f5efe9; }
+.app-bg--aurora::before, .app-bg--aurora::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.app-bg--aurora::before { width: 70vmax; height: 70vmax; left: -18vmax; top: -24vmax; background: radial-gradient(closest-side, rgba(229, 33, 80, .42), rgba(109, 3, 23, .2) 55%, transparent); animation: aurora-a 26s ease-in-out -8s infinite alternate; }
+.app-bg--aurora::after { width: 64vmax; height: 64vmax; right: -16vmax; bottom: -26vmax; background: radial-gradient(closest-side, rgba(220, 184, 74, .38), rgba(184, 142, 74, .14) 55%, transparent); animation: aurora-b 32s ease-in-out -12s infinite alternate; }
+html.light .app-bg--aurora::before { background: radial-gradient(closest-side, rgba(229, 33, 80, .22), rgba(229, 33, 80, .08) 55%, transparent); }
+html.light .app-bg--aurora::after { background: radial-gradient(closest-side, rgba(220, 184, 74, .34), rgba(220, 184, 74, .1) 55%, transparent); }
+.bgp__sw.app-bg--aurora::before, .bgp__sw.app-bg--aurora::after { width: 120%; height: 160%; animation: none; }
+.bgp__sw.app-bg--aurora::before { left: -40%; top: -60%; } .bgp__sw.app-bg--aurora::after { right: -40%; bottom: -70%; left: auto; top: auto; }
+@keyframes aurora-a { to { transform: translate(14vmax, 10vmax) scale(1.08); } }
+@keyframes aurora-b { to { transform: translate(-12vmax, -8vmax) scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .side-frame, .nav__pill, .nav__sub, .nav__grp svg, .side-note { transition: none; animation: none; }
+}
