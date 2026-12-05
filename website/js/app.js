@@ -133,7 +133,81 @@
     const r = currentRoute();
     ({ dashboard, signals, desk, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
+    if (r !== state.shownRoute) { state.shownRoute = r; if (!document.documentElement.classList.contains("intro")) enterView(v); }
   }
+
+  // ---- motion: a page settles in card by card, its numbers count up, bars rise and lines draw ----
+  const STILL = matchMedia("(prefers-reduced-motion: reduce)");
+  const COUNT_SEL = ".kpi__val, .jt__val, .dlast__pips, .dlast__num b, .c-num, .dmc__score b, .lb-num, .bn-num, .gauge__num, .count";
+  function countUp(root) {
+    if (STILL.matches) return;
+    root.querySelectorAll(COUNT_SEL).forEach((el, i) => {
+      if (el.dataset.counted || el.children.length) return;
+      const txt = el.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/);
+      if (!m || txt.length > 28) return;
+      const target = parseFloat(m[0].replace(/,/g, ""));
+      if (!isFinite(target) || target === 0) return;
+      el.dataset.counted = "1";
+      const dec = m[1] ? m[1].length - 1 : 0, comma = m[0].includes(",");
+      const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+      const show = (x) => (comma ? x.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : x.toFixed(dec));
+      // timed by an empty Web Animation so it shares the page's animation clock
+      const clock = el.animate([], { duration: 1100 + Math.min(i, 6) * 70 });
+      const step = () => {
+        const p = clock.effect.getComputedTiming().progress;
+        if (p === null) return;
+        el.textContent = pre + show(target * (1 - Math.pow(1 - p, 3))) + post;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = pre + show(0) + post;
+      requestAnimationFrame(step);
+      clock.finished.then(() => { el.textContent = txt; }, () => { el.textContent = txt; });
+    });
+  }
+  function enterView(v) {
+    if (STILL.matches) return;
+    const parts = [];
+    [...v.children].forEach((c) => { if (c.classList.contains("grid")) parts.push(...c.children); else parts.push(c); });
+    parts.forEach((c, i) => { c.classList.add("v-in"); c.style.setProperty("--i", Math.min(i, 8)); });
+    v.classList.remove("is-enter"); void v.offsetWidth; v.classList.add("is-enter");
+    countUp(v);
+    // pages that fill in a moment later (signals, prop firms) still get their numbers counted
+    const mo = new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach((n) => { if (n.nodeType === 1) countUp(n.parentElement || n); })));
+    mo.observe(v, { childList: true, subtree: true });
+    const token = (enterView.n = (enterView.n || 0) + 1);
+    const done = () => { if (token !== enterView.n) return; mo.disconnect(); v.classList.remove("is-enter"); v.querySelectorAll(".v-in").forEach((c) => c.classList.remove("v-in")); };
+    const wait = v.animate([], { duration: 1800 });
+    wait.finished.then(done, done);
+  }
+  function leaveView(go) {
+    const v = $("#view");
+    if (STILL.matches || !v.firstElementChild) return go();
+    const soft = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const a = v.animate([{ opacity: 1 }, soft ? { opacity: 0, transform: "translateY(-8px)", filter: "blur(8px)" } : { opacity: 0, transform: "translateY(-8px)" }], { duration: 170, easing: "ease-in", fill: "forwards" });
+    let ran = false;
+    const once = () => { if (ran) return; ran = true; go(); a.cancel(); };
+    a.finished.then(once, once);
+  }
+  // first open in this browser session: the cover opens from the centre once the portal is ready
+  const T0 = performance.now();
+  function intro() {
+    const s = $("#splash"), html = document.documentElement;
+    if (!s) return;
+    if (!html.classList.contains("intro")) { s.remove(); return; }
+    try { sessionStorage.setItem("otm_intro", "1"); } catch { /* blocked */ }
+    const open = () => {
+      const w = innerWidth, h = innerHeight, cx = w / 2, cy = h / 2, R = Math.hypot(w, h) / 2 + 4;
+      const hole = (r) => `path(evenodd, "M0 0H${w}V${h}H0Z M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z")`;
+      s.classList.add("is-out");
+      enterView($("#view"));
+      const a = s.animate([{ clipPath: hole(0.5) }, { clipPath: hole(R) }], { duration: 950, delay: 120, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+      const end = () => { html.classList.remove("intro"); s.remove(); };
+      a.finished.then(end, end);
+    };
+    const wait = Math.max(0, 1300 - (performance.now() - T0));
+    if (wait) s.animate([], { duration: wait }).finished.then(open, open); else open();
+  }
+
 
   async function reload(what = ["accounts", "trades"]) {
     const st = state.store;
@@ -2816,10 +2890,12 @@
       await reload(["accounts", "trades", "upline", "downline", "links", "setups", "days", "desk"]);
     } catch (err) {
       $("#view").innerHTML = `<p class="alert alert--err">${esc(t("app.error", { msg: err.message }))}</p>`;
+      intro();
       return;
     }
     $("#signout").addEventListener("click", async () => { await state.store.signOut(); (/[?&]desk=1/.test(location.search) ? window.parent : window).location.href = "index.html"; });
-    window.addEventListener("hashchange", () => { state.shown = 25; render(); window.scrollTo(0, 0); });
+    window.addEventListener("hashchange", () => leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }));
     render();
+    intro();
   });
 })();

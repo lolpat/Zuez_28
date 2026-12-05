@@ -28,6 +28,10 @@
     (function () { var t = "light"; try { t = localStorage.getItem("otm_theme") || "light"; } catch (e) {}
       if (t === "light") document.documentElement.classList.add("light");
       try { if (localStorage.getItem("otm_nav_mini") === "1") document.documentElement.classList.add("nav-mini"); } catch (e) {} })();
+    // first open in this browser session: a short logo intro, then the portal opens from the centre
+    (function () { var seen = false; try { seen = sessionStorage.getItem("otm_intro") === "1"; } catch (e) {}
+      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!seen && !still && !/(^| )desk-host( |$)/.test(document.documentElement.className)) document.documentElement.classList.add("intro"); })();
   </script>
   <title>พอร์ทัลสมาชิก | Order The Market</title>
   <meta name="description" content="พอร์ทัลสมาชิกและ Trading Journal ของ Order The Market">
@@ -41,6 +45,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <svg class="splash__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" pathLength="1"/></svg>
+    <img src="assets/img/mark.svg" alt="" width="72" height="72">
+    <span class="splash__word">ORDER THE MARKET</span>
+  </div>
   <div class="app-bg" id="app-bg" aria-hidden="true"></div>
   <div class="app">
     <aside class="sidebar" id="sidebar" aria-label="menu">

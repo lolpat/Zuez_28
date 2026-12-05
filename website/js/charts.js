@@ -14,7 +14,7 @@
     return `<svg class="gauge" viewBox="0 0 180 160" role="img" aria-label="${esc(label)} ${v}">
       <defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E52150"/><stop offset=".55" stop-color="#F0D68C"/><stop offset="1" stop-color="#C89F3A"/></linearGradient></defs>
       <path d="${arc(a0, a1)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
-      ${v > 0 ? `<path class="gauge__val" d="${arc(a0, a0 + (a1 - a0) * (v / 100))}" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round"/>` : ""}
+      ${v > 0 ? `<path class="gauge__val" pathLength="1" d="${arc(a0, a0 + (a1 - a0) * (v / 100))}" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round"/>` : ""}
       <text x="90" y="98" text-anchor="middle" class="gauge__num">${v}</text>
       <text x="90" y="122" text-anchor="middle" class="gauge__lbl">/ 100</text>
     </svg>`;
@@ -59,7 +59,7 @@
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCB84A" stop-opacity=".32"/><stop offset="1" stop-color="#DCB84A" stop-opacity="0"/></linearGradient></defs>
       ${ticks}
       <path d="${area}" fill="url(#${id})"/>
-      <path d="${d}" fill="none" stroke="#DCB84A" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="line__stroke" pathLength="1" d="${d}" fill="none" stroke="#DCB84A" stroke-width="2.5" stroke-linejoin="round"/>
       <text x="${P.l}" y="${H - 6}" class="axis">${esc(dl(0))}</text>
       <text x="${W - P.r}" y="${H - 6}" text-anchor="end" class="axis">${esc(dl(points.length - 1))}</text>
     </svg>`;
