@@ -145,7 +145,7 @@ def scenes():
     tm1, tm2 = K("dec") - 0.25, K("eight") - 0.15
     tl(f'tl.to("#{gid}", {{x: -1000, duration: 1.0, ease: "power2.inOut"}}, {tm1:.3f});')
     cue(tm1, "whoosh-long_1", -26)
-    s.fade(cardB, kw("dec", 2, 1), 0.45, y=30)
+    s.fade(cardB, K("dec") + 0.9 if TH() else kw("dec", 2, 1), 0.45, y=30)
     s.pop(stamp, kw("dec", 12, 5) - 0.1, 0.3, 1.6)
     cue(kw("dec", 12, 5) - 0.1, "swell_1", -22)
     tl(f'tl.to("#{gid}", {{x: -2000, duration: 1.0, ease: "power2.inOut"}}, {tm2:.3f});')
