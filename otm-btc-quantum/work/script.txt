@@ -1,0 +1,11 @@
+[hook] Bitcoin just slid toward fifty thousand dollars. [h2] And the trigger wasn't the Fed. It was math.
+[nov] November thirtieth. Anthropic publishes research: a theoretical quantum attack on the math behind the new post-quantum standards.
+[calm] In their own words: no real-world impact on today's systems.
+[dec] December second. The NSA tells national security systems: move to post-quantum cryptography, now.
+[eight] Then eight big tech companies back the warning in a joint statement.
+[sell] Traders read "quantum" and "urgent", and hit sell. [drop] Bitcoin fell about ten to fifteen percent in roughly two days.
+[why] So why does Bitcoin care? [key] Every wallet has a private key, and a public key made from it with elliptic curve math. [easy] Easy one way. [hard] Practically impossible to reverse.
+[q] A large enough quantum computer could, in theory, run that math backwards, [steal] find the private key, and move the coins.
+[today] But that machine doesn't exist yet. Nothing was cracked. [fix] The real story is the race to upgrade, before it does.
+[lesson] The lesson for traders? [lesson2] Headlines move price faster than facts. [plan] Don't trade the panic. Trade your plan.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
