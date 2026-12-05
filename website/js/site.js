@@ -37,8 +37,13 @@
     num.textContent = fmt(total);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const run = () => {
-      const t0 = performance.now(), D = 1400;
-      const step = (now) => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); num.textContent = fmt(Math.round(total * e)); if (p < 1) requestAnimationFrame(step); };
+      // an empty animation is the clock, so the count follows the page's own animation timing
+      const D = 1400, clock = num.animate ? num.animate([], { duration: D }) : null, t0 = performance.now();
+      const step = () => {
+        const ms = clock ? clock.currentTime : performance.now() - t0;
+        const p = Math.min(1, Math.max(0, (ms == null ? D : ms) / D)), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = fmt(Math.round(total * e)); if (p < 1) requestAnimationFrame(step);
+      };
       requestAnimationFrame(step);
     };
     if ("IntersectionObserver" in window) {
