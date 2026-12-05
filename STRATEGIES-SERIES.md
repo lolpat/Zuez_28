@@ -13,7 +13,7 @@ Market outro (FOLLOW FOR MORE, handles, educational-only line), instead of endin
 | 2 | Change of Character (CHoCH): answer to ep 1's quiz, 3 rules (close; a real swing after the IDM sweep; a BOS to confirm), enter on the pullback into OB / FVG / 62-79%, gold example (sell 3,855, SL 3,865, TP 3,825, 1:3), save-this recap, quiz (breakdown or sweep?) and outro | WHEN | **otm-strat-ep2 / -th** |
 | 3 | Liquidity Sweep: answer to ep 2's quiz, BSL / SSL and equal highs / lows, valid liquidity (the low's move broke the previous high), run vs sweep, sweep -> CHoCH -> FVG / OB -> pullback, gold example (equal lows 3,810, sweep 3,802, buy 3,818, SL 3,800, TP BSL 3,870, about 1:3), save-this recap, quiz (support tested 3 times: stronger or weaker?) and outro | WHEN | **otm-strat-ep3 / -th** |
 | 4 | Support & Resistance: answer to ep 3's quiz (weaker: every touch uses up the orders, stops pile up beyond), floor / ceiling, zones not lines (wicks to bodies), 2-3 touches = key level but more tests = more likely to break, at the zone wait for a reaction + a close through the last swing (CHoCH), role reversal (enter on the retest, not the breakout candle), gold example (resistance tested 3 times, breakout, retest = the entry idea, stop below the zone, target the next resistance, about 1:3; rebuilt Dec 5 2026 after TikTok muted the sound: new voice take, voice only with no sound effects, and no buy / SL / TP prices so it can't read as a trading signal), save-this recap, quiz (fast vs slow departure: which zone is stronger?) and outro | WHERE | **otm-strat-ep4 / -th** |
-| 5 | Supply & Demand: answer to ep 4's quiz (zone A: a fast move leaves big orders unfilled), demand = buyers won (drop-base-rally), supply = sellers won (rally-base-drop), how to draw (strong move first, then the base, bodies to the furthest wick), a strong zone (fast departure, base of 1-3 candles, breaks structure), fresh zones (the first return is the best), gold example (drop, 2-candle base, rally breaks the last high; first return = the entry idea, stop below the zone, target the next supply zone, about 1:3; TikTok-safe from the start: voice only, no sound effects, no trade prices), save-this recap, quiz (which candle is the order block: the first or the last down candle?) and outro | WHERE | **otm-strat-ep5 / -th** |
+| 5 | Supply & Demand (rewritten Dec 5 2026 with techniques learned from the trader's reference videos, in our own words and drawings): answer to ep 4's quiz (zone A), big players can't hide (big candles up = demand, hard drop = supply, small candles = small traders), how to find a zone (3+ big candles in a row, then box the base where the move started from its high to its low and extend it right), is it valid (breaks structure, short base of 1-3 candles, fresh: the first return is best), the slow-return secret (a calm return beats a sharp crash), wait for confirmation at the zone (rejection wicks, then an engulfing candle), fake-outs (a poke below the zone that snaps back), gold example (3 big candles break the last high, slow return, wicks, bullish engulfing = confirmation, stop below the zone, target the next supply zone; no trade prices), save-this recap, quiz (which candle is the order block: first or last down candle?) and outro. TikTok-safe: voice only, no sound effects | WHERE | **otm-strat-ep5 / -th** |
 | 6 | Order Block (mean threshold) | WHERE / ENTRY | |
 | 7 | Breaker Block | WHERE | |
 | 8 | Fair Value Gap (FVG) | ENTRY | |
@@ -90,20 +90,20 @@ TikTok (TH): BOS หรือ CHoCH? คิดตามก่อนดูตอ�
 ### Ep 5: Supply & Demand
 
 Instagram (EN)
-1. Supply & demand, ep 5: find the strong move first, then draw the zone around the base before it 📌
+1. Supply & demand, ep 5: big players can't hide. Look for 3+ big candles, then box the base where the move started 📌
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
-2. A strong zone: fast departure, short base, breaks structure. And trade it fresh, the first return is the best. Not financial advice.
+2. Don't jump in on the first touch. Wait for rejection wicks, then an engulfing candle. And a poke below the zone is often a fake-out. Not financial advice.
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
 
 Instagram (TH)
-1. Supply & demand ตอนที่ 5: หาการวิ่งแรงๆ ก่อน แล้วตีโซนครอบ base ก่อนหน้านั้น 📌
+1. Supply & demand ตอนที่ 5: รายใหญ่ซ่อนออเดอร์ไม่ได้ หาแท่งใหญ่ 3 แท่งขึ้นไป แล้วตีกรอบ base ตรงจุดที่เริ่มวิ่ง 📌
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
-2. โซนที่แข็งแรง: วิ่งออกเร็ว base สั้น ทะลุโครงสร้าง และต้องเป็นโซนใหม่ กลับมาครั้งแรกดีที่สุด ไม่ใช่คำแนะนำทางการเงิน
+2. อย่าเข้าตั้งแต่แตะครั้งแรก รอไส้ปฏิเสธโซน แล้วตามด้วยแท่ง engulfing และถ้าทะลุใต้โซนนิดเดียวแล้วเด้งกลับ ส่วนใหญ่คือ fake-out ไม่ใช่คำแนะนำทางการเงิน
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
 
 TikTok
-EN: Supply and demand zones explained: strong move, base, fresh zone 📌 #forex #priceaction #forexeducation #OrderTheMarket
-TH: Supply demand ตีโซนยังไง: วิ่งแรง base และโซนใหม่ 📌 #forex #priceaction #forexeducation #OrderTheMarket
+EN: Supply and demand zones: how to find them, check them, and wait for confirmation 📌 #forex #priceaction #forexeducation #OrderTheMarket
+TH: Supply demand: หาโซน เช็คโซน แล้วรอการยืนยัน 📌 #forex #priceaction #forexeducation #OrderTheMarket
 
 ### Ep 4: Support & Resistance
 

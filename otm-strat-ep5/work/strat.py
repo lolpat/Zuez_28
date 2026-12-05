@@ -1165,6 +1165,7 @@ def ep5():
     ch = Chart(C, 13, 90, 960, 600, 1160, 46, 74, 0.62)
     rid = candles_clip(s, ch)
     t_p, t_s, t_f = FW("fake", "pokes", "ทะลุ"), FW("fake", "snaps", "เด้ง"), FW("fake", "fake", "fake")
+    t_s = max(t_s, t_p + 1.3)
     reveal(rid, ch, [(o + 0.1, 6), (t_p - 0.3, 7), (t_p + 0.4, 8), (t_s + 0.1, 8), (t_s + 1.1, 11)], o)
     zz = rbox(s, ch.x(0) - 12, ch.y(56.2), ch.x(12), ch.y(53.0), GREEN, 0.22, 0.85, 2); s.fade(zz, o + 0.3, 0.35)
     zt = s.label(ch.x(12), ch.y(56.2) - 12, "DEMAND ZONE", 20, GREEN, 0, 800, 0.06, "end"); s.fade(zt, o + 0.4)
