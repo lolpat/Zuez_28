@@ -95,7 +95,7 @@
     const m = state.me;
     const roleBadge = { member: "", ib: "badge--gold", owner: "badge--gold" }[m.role];
     const steps = setupSteps(), done = steps.filter((s) => s[1]).length;
-    $("#me").innerHTML = `<a class="me__av" href="#profile" title="${esc(m.full_name || m.email)}"><span class="avatar">${esc(initials(m.full_name))}</span></a>
+    $("#me").innerHTML = `<a class="me__av" href="#profile" aria-label="${esc(m.full_name || m.email)}"><span class="avatar">${esc(initials(m.full_name))}</span></a>
       <div class="me__txt"><b>${esc(m.full_name || m.email)}</b><span class="me__meta"><span class="badge ${roleBadge}">${t("app.role." + m.role)}</span><small>${t("app.setup", { n: done, m: steps.length })}</small></span>
       <span class="me__bar" aria-hidden="true"><i style="width:${(done / steps.length) * 100}%"></i></span></div>`;
     const cur = currentRoute();
@@ -103,7 +103,7 @@
     $("#nav").innerHTML = routes().map(([id, key, g]) => {
       const head = g && g !== grp ? `<p class="nav__grp">${t("app.grp." + g)}</p>` : "";
       grp = g;
-      return `${head}<a href="#${id}" title="${esc(t(key))}" ${id === cur ? 'aria-current="page"' : ""}>${ICON[id]}<span>${t(key)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : ""}</a>`;
+      return `${head}<a href="#${id}" ${id === cur ? 'aria-current="page"' : ""}>${ICON[id]}<span>${t(key)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : ""}</a>`;
     }).join("");
     $("#demo-badge").hidden = state.store.live;
     const r = routes().find(([id]) => id === cur);
@@ -498,6 +498,29 @@
     el.style.backgroundImage = img ? `url("${img}")` : "";
     el.style.setProperty("--veil", String((+(lsRaw("otm_bg_veil") ?? 55)) / 100));
     document.documentElement.classList.toggle("has-bg", id !== "none" && (id !== "custom" || !!img));
+  }
+  // a gold name chip beside each icon while the menu is folded to its icon rail
+  function railTips() {
+    const tip = $("#nav-tip"), side = $("#sidebar"); if (!tip || !side) return;
+    const narrow = matchMedia("(max-width: 1023.98px)");
+    const isRail = () => narrow.matches || document.documentElement.classList.contains("nav-mini");
+    const label = (el) => el.getAttribute("aria-label") || (el.querySelector(":scope > span") || el).textContent.trim();
+    const show = (el) => {
+      if (!isRail()) return hide();
+      const r = el.getBoundingClientRect(), s = side.getBoundingClientRect();
+      tip.textContent = label(el);
+      tip.style.left = `${s.right + 12}px`; tip.style.top = `${r.top + r.height / 2}px`;
+      tip.classList.add("show");
+    };
+    const hide = () => tip.classList.remove("show");
+    const target = (e) => e.target.closest && e.target.closest("#sidebar .nav a, #sidebar .nav button, #sidebar .me__av");
+    side.addEventListener("pointerover", (e) => { const el = target(e); if (el && e.pointerType === "mouse") show(el); });
+    side.addEventListener("pointerout", (e) => { const el = target(e); if (el && !el.contains(e.relatedTarget)) hide(); });
+    side.addEventListener("focusin", (e) => { const el = target(e); if (el && el.matches(":focus-visible")) show(el); });
+    side.addEventListener("focusout", hide);
+    side.addEventListener("scroll", hide, { passive: true });
+    side.addEventListener("click", hide);
+    $("#fold-btn").addEventListener("click", hide);
   }
   function setFold(mini) {
     document.documentElement.classList.toggle("nav-mini", mini);
@@ -2774,6 +2797,7 @@
     themeLabel(); themeMeta();
     applyBg(); setFold(document.documentElement.classList.contains("nav-mini"));
     $("#fold-btn").addEventListener("click", () => setFold(!document.documentElement.classList.contains("nav-mini")));
+    railTips();
     $("#bg-btn").addEventListener("click", bgModal);
     document.addEventListener("otm:lang", () => { if (state.me) render(); setFold(document.documentElement.classList.contains("nav-mini")); });
     $("#menu-btn").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
