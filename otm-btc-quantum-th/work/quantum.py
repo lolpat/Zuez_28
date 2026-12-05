@@ -68,7 +68,7 @@ def scenes():
     o, c = 0, K("nov") - 0.1
     s = S(o, c, first=True)
     s.spot(540, 0.35, "79,209,255", 40, 300, 1240)
-    cs = path_candles([(0, 80), (6, 72), (9, 76), (17, 54), (20, 59), (29, 30)], seed=5, noise=1.4, wick=1.4)
+    cs = path_candles([(0, 80), (4, 70), (6, 75), (11, 52), (13, 58), (19, 30)], seed=5, noise=2.0, wick=2.2)
     ch = Chart(cs, x0=90, x1=990, top=600, bot=1200, pmin=20, pmax=90, bwf=0.62)
     rid = candles_clip(s, ch)
     reveal(rid, ch, [(0.15, -1), (K("h2") - 0.3, len(cs) - 1)], 0)
@@ -77,7 +77,7 @@ def scenes():
     pr = s.pill(810, 512, L("≈ $50,000", "≈ $50,000"), RED, "#fff", 30); s.pop(pr, K("h2") - 0.4, 0.35, 0.5)
     cue(0.15, "whoosh-long_1", -26)
     th2 = K("h2") + 0.2
-    out(cg, th2, 0.4, 0.18); out(pr, th2, 0.4, 0.25); out(bt, th2, 0.4, 0.25)
+    out(cg, th2, 0.4, 0.06); out(pr, th2, 0.4, 0); out(bt, th2, 0.4, 0)
     fd = s.pill(540, 760, "FED", "#1b1e23", WHITE, 44); s.pop(fd, kw("h2", 4, 1) - 0.1, 0.35, 0.5)
     xf = xmark(s, 540, 760, 60, RED, 8); s.draw(xf, kw("h2", 5, 1) + 0.25, 0.3)
     mt = s.label(540, 960, "y² = x³ + 7", 84, GOLD, 0, 700, 0.02); s.pop(mt, kw("h2", 7, 2), 0.45, 0.5)
@@ -89,7 +89,7 @@ def scenes():
     o, c = K("nov") - 0.1, K("sell") - 0.1
     s = S(o, c)
     ty = 1190
-    xa, xb, xc = 540, 1340, 2140
+    xa, xb, xc = 540, 1540, 2540
     fam = "Kanit" if TH() else "Montserrat"
     def T_(x, y, txt, size, col, w=800, sp=0.1, anchor="middle"):
         th = TH() and any(0x0E00 <= ord(ch_) <= 0x0E7F for ch_ in txt)
@@ -134,7 +134,7 @@ def scenes():
           + T_(xc, 676, L("8 TECH COMPANIES", "บริษัทเทค 8 แห่ง"), 30, GOLD, 800, 0.12)
           + T_(xc, 740, L("JOINT STATEMENT", "แถลงการณ์ร่วม"), 40, WHITE, 800, 0.06)
           + T_(xc, 780, L("backing the warning", "สนับสนุนคำเตือน"), 22, "#7d838c", 600, 0.04) + '</g>')
-    line = (f'<line x1="-400" y1="{ty}" x2="2900" y2="{ty}" stroke="{CY}" stroke-width="3" style="filter:drop-shadow(0 0 8px {CY})"/>'
+    line = (f'<line x1="-400" y1="{ty}" x2="3400" y2="{ty}" stroke="{CY}" stroke-width="3" style="filter:drop-shadow(0 0 8px {CY})"/>'
             + node(xa, ty) + node(xb, ty) + node(xc, ty)
             + T_(xa, ty + 62, L("NOV 30", "30 พ.ย."), 24, LBL, 800, 0.16)
             + T_(xb, ty + 62, L("DEC 2", "2 ธ.ค."), 24, LBL, 800, 0.16)
@@ -143,12 +143,12 @@ def scenes():
     s.fade(cardA, K("nov") + 0.15, 0.45, y=30); cue(K("nov") + 0.15, "whoosh-short_1", -26)
     s.pop(calm, kw("calm", 4, 1), 0.4, 0.5); cue(kw("calm", 4, 1), "bell_C5", -22)
     tm1, tm2 = K("dec") - 0.25, K("eight") - 0.15
-    tl(f'tl.to("#{gid}", {{x: -800, duration: 1.0, ease: "power2.inOut"}}, {tm1:.3f});')
+    tl(f'tl.to("#{gid}", {{x: -1000, duration: 1.0, ease: "power2.inOut"}}, {tm1:.3f});')
     cue(tm1, "whoosh-long_1", -26)
     s.fade(cardB, kw("dec", 2, 1), 0.45, y=30)
     s.pop(stamp, kw("dec", 12, 5) - 0.1, 0.3, 1.6)
     cue(kw("dec", 12, 5) - 0.1, "swell_1", -22)
-    tl(f'tl.to("#{gid}", {{x: -1600, duration: 1.0, ease: "power2.inOut"}}, {tm2:.3f});')
+    tl(f'tl.to("#{gid}", {{x: -2000, duration: 1.0, ease: "power2.inOut"}}, {tm2:.3f});')
     cue(tm2, "whoosh-long_1", -26)
     s.fade(fanG, kw("eight", 1, 1), 0.5)
     s.fade(jst, kw("eight", 9, 2), 0.4, y=20)
@@ -162,7 +162,7 @@ def scenes():
     cue(kw("sell", 7, 4) - 0.05, "whoosh-short_2", -24)
     td = K("drop") - 0.1
     for i in (q1, q2, sl): out(i, td, 0.3)
-    cs = path_candles([(0, 86), (4, 81), (6, 84), (14, 52), (16, 58), (24, 24), (26, 30), (29, 20)], seed=9, noise=1.5, wick=1.6)
+    cs = path_candles([(0, 86), (3, 80), (5, 84), (10, 52), (12, 58), (17, 24), (18, 29), (20, 20)], seed=9, noise=2.0, wick=2.4)
     ch = Chart(cs, x0=90, x1=990, top=660, bot=1250, pmin=12, pmax=92, bwf=0.62)
     rid = candles_clip(s, ch)
     reveal(rid, ch, [(td + 0.1, -1), (kw("drop", 10, 2) + 0.4, len(cs) - 1)], o)
@@ -239,8 +239,8 @@ def scenes():
     t2 = K("lesson2") + 0.05
     h1 = s.label(150, 590, L("HEADLINES", "ข่าวพาดหัว"), 26, RED, 0, 800, 0.16, "start"); s.fade(h1, t2, 0.3)
     a1 = arrow(s, 150, 630, 940, 630, RED, 8, 28); show_arrow(s, a1, t2 + 0.15, 0.6)
-    f1 = s.label(150, 730, L("FACTS", "ข้อเท็จจริง"), 26, WHITE, 0, 800, 0.16, "start"); s.fade(f1, kw("lesson2", 5, 1) - 0.2, 0.3)
-    a2 = arrow(s, 150, 770, 500, 770, WHITE, 8, 28); show_arrow(s, a2, kw("lesson2", 5, 1), 1.6)
+    f1 = s.label(150, 730, L("FACTS", "ข้อเท็จจริง"), 26, WHITE, 0, 800, 0.16, "start"); s.fade(f1, t2 + 0.1, 0.3)
+    a2 = arrow(s, 150, 770, 500, 770, WHITE, 8, 28); show_arrow(s, a2, t2 + 0.15, 2.6)
     cue(t2 + 0.15, "whoosh-short_1", -26)
     tp = kw("plan", 3, 0) + (0.9 if TH() else 0)
     dp = lbl(s, 540, 930, "TRADE THE PANIC", "เทรดตามความตื่นตระหนก", 40, GREY, 0, 800, 0.1); s.fade(dp, K("plan") + 0.05, 0.3)
