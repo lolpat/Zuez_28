@@ -2588,3 +2588,31 @@ html[lang="en"] [data-only="th"], html:not([lang="en"]) [data-only="en"] { displ
   .sig-top .sig-kpis > div:nth-child(4):last-child { grid-column: 1 / -1; }
   .sig-top .sig-kpis > div:first-child { grid-column: 1 / span 2; }
 }
+
+/* signal results: one card for the extra numbers and the "if you had followed" money */
+.sig-sum { padding: 14px 16px; display: grid; gap: 14px; }
+.sig-stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.sig-stats > div { padding: 9px 4px; border-top: 1px solid var(--line); min-width: 0; }
+.sig-stats > div:nth-child(-n+2) { border-top: 0; padding-top: 2px; }
+.sig-stats > div:nth-child(2n) { padding-left: 14px; border-left: 1px solid var(--line); }
+.sig-stats dt { font-size: .74rem; color: var(--muted); line-height: 1.35; }
+.sig-stats dd { margin: 2px 0 0; font: 600 1.08rem var(--font-head); font-feature-settings: "tnum" 1; }
+.sig-stats dd.gold { color: var(--accent-hi); }
+.sig-stats dd small { margin-left: 6px; font: 400 .72rem var(--font); color: var(--muted); }
+.sig-follow { border-top: 1px solid var(--line); padding-top: 12px; }
+.sig-follow h4 { margin: 0 0 8px; font-size: .86rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.sig-follow h4 small { display: block; margin-top: 2px; font: 400 .72rem var(--font); color: var(--muted); }
+.sig-follow ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sig-follow li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--bg-2) 60%, transparent); border: 1px solid var(--line); font-size: .82rem; min-width: 0; }
+.sig-follow li span { color: var(--muted); white-space: nowrap; }
+.sig-follow li b { font-feature-settings: "tnum" 1; white-space: nowrap; }
+@media (min-width: 900px) {
+  .sig-sum { grid-template-columns: 3fr 2fr; gap: 24px; padding: 18px 22px; }
+  .sig-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sig-stats > div:nth-child(2n) { padding-left: 4px; border-left: 0; }
+  .sig-stats > div:nth-child(n+2) { padding-left: 14px; }
+  .sig-stats > div:nth-child(3n+1) { padding-left: 4px; }
+  .sig-stats > div:nth-child(3n+2), .sig-stats > div:nth-child(3n) { border-left: 1px solid var(--line); }
+  .sig-stats > div:nth-child(-n+3) { border-top: 0; padding-top: 2px; }
+  .sig-follow { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 22px; }
+}

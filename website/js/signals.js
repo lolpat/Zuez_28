@@ -148,6 +148,23 @@
     const perNone = () => `<p class="sig-soon">${t("sig.per.none")}</p>`;
     const months = (m) => new Date(m + "-15T12:00:00").toLocaleDateString(root.OTMI18n.lang === "th" ? "th-TH" : "en-GB", { month: "long", year: "numeric" });
     const mgo = (m) => `<button type="button" class="sig-mgo" data-mgo="${m}">${months(m)}</button>`;
+    // one card under the room's numbers: what the numbers above don't already say, then the "if you had followed" money
+    const stat = (label, value, cls = "", sub = "") => ({ label, value, cls, sub });
+    const shortD = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(root.OTMI18n.lang === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" });
+    const tradeStats = (s) => [
+      stat(t("sig.pips"), sgn(s.total), s.total >= 0 ? "up" : "down"),
+      ...(s.rr ? [stat(t("sig.rr.total"), sgn(s.rr.total, 1) + "R", "gold"), stat(t("sig.rr.win"), "1:" + num(s.rr.win, 1), "gold")] : []),
+      stat(t("sig.winStreak"), s.best, "gold"), stat(t("sig.lossStreak"), s.worst),
+      ...(s.bestDay ? [stat(t("sig.bestDayL"), sgn(s.bestDay[1]), "up", shortD(s.bestDay[0]))] : [])].concat([{ lots: s.lots }]);
+    const daysStats = (s) => [
+      stat(t("sig.d.won"), sgn(s.won), "up"), stat(t("sig.d.lost"), s.lost ? sgn(-s.lost) : "0", "down"),
+      stat(t("sig.d.avgWeek"), sgn(s.avgWeek)), ...(s.bestWeek ? [stat(t("sig.d.bestWeek"), sgn(s.bestWeek.net), "up")] : []),
+      stat(t("sig.d.noSl"), s.noSl, "gold"), ...(s.bestDay ? [stat(t("sig.bestDayL"), sgn(s.bestDay[1]), "up", shortD(s.bestDay[0]))] : [])].concat([{ lots: s.lots }]);
+    const summary = (list) => { const lots = list.pop().lots, D = root.OTM_SIGNALS || {};
+      return `<section class="card sig-sum">
+        <dl class="sig-stats">${list.map((x) => `<div><dt>${x.label}</dt><dd class="${x.cls}">${x.value}${x.sub ? `<small>${x.sub}</small>` : ""}</dd></div>`).join("")}</dl>
+        <div class="sig-follow"><h4>${t("sig.benefit")} <small>${t("sig.benefit.d", { p: num((D.deduct ?? 0.15) * 100) })}</small></h4>
+          <ul>${lots.map(([lot, v]) => `<li><span>${lot} lot</span><b class="${v >= 0 ? "up" : "down"}">${usd(v)}</b></li>`).join("")}</ul></div></section>`; };
     const draw = () => {
       const r0 = rooms[cur];
       if (per !== "all") return drawList(r0);
@@ -161,7 +178,7 @@
         ${isSample ? `<div class="sig-sample"><b>${t("sig.sample.t")}</b> ${t("sig.sample.d")}</div>` : ""}
         <div class="sig-head card">
           <span class="sig-head__b">${badge(r)}</span>
-          <div><h3>${esc(r.name)}</h3><small>${t("sig.source", { s: esc(r.source || "") })}${s.from ? ` · ${t("sig.range", { a: nb(s.from), b: nb(s.to) })}` : ""}</small></div>
+          <div><h3>${esc(r.name)}</h3><small>${t("sig.source", { s: esc(r.source || "") })}${s.from ? ` · ${t("sig.range", { a: shortD(s.from), b: shortD(s.to) })}` : ""}</small></div>
           ${isSample ? `<span class="sig-pill">${t("sig.sample.pill")}</span>` : ""}
         </div>
         ${s.n ? `
@@ -172,18 +189,7 @@
           <div><b>${s.l}</b><span>${t("sig.k.sl")}</span></div>
           <div><b class="gold">${s.pf === Infinity ? "∞" : num(s.pf, 2)}</b><span>${t("sig.k.pf")}</span></div>
         </div>
-        <div class="sig-row3${s.rr ? " sig-row4" : ""}">
-          <section class="card sig-card"><h4>${t("sig.pips")}</h4><b class="sig-big ${s.total >= 0 ? "up" : "down"}">${sgn(s.total)}</b>
-            ${s.bestDay ? `<small>↗ ${t("sig.bestDay", { p: sgn(s.bestDay[1]), d: s.bestDay[0] })}</small>` : ""}</section>
-          ${s.rr ? `<section class="card sig-card"><h4>${t("sig.rr")}</h4><b class="sig-big ${s.rr.total >= 0 ? "up" : "down"}">${sgn(s.rr.total, 1)}R</b>
-            <ul class="sig-lots"><li><span>${t("sig.rr.avg")}</span><b>${sgn(s.rr.avg, 2)}R</b></li><li><span>${t("sig.rr.win")}</span><b class="gold">1:${num(s.rr.win, 1)}</b></li><li><span>${t("sig.rr.best")}</span><b class="gold">1:${num(s.rr.best, 1)}</b></li></ul>
-            <small>${t("sig.rr.d", { n: s.rr.n })}</small></section>` : ""}
-          <section class="card sig-card"><h4>${t("sig.streaks")}</h4>
-            <div class="sig-2x2"><div><small>${t("sig.winStreak")}</small><b class="gold">${s.best}</b></div><div><small>${t("sig.lossStreak")}</small><b>${s.worst}</b></div>
-            <div><small>${t("sig.avgWin")}</small><b>${num(s.avgW, 1)}</b></div><div><small>${t("sig.avgLoss")}</small><b>${num(s.avgL, 1)}</b></div></div></section>
-          <section class="card sig-card"><h4>${t("sig.benefit")}</h4><small>${t("sig.benefit.d", { p: num((D.deduct ?? 0.15) * 100) })}</small>
-            <ul class="sig-lots">${s.lots.map(([lot, v]) => `<li><span>${lot} lot</span><b class="${v >= 0 ? "up" : "down"}">${usd(v)}</b></li>`).join("")}</ul></section>
-        </div>
+        ${summary(tradeStats(s))}
         <div class="sig-row2">
           <section class="card sig-card"><h4>${t("sig.monthly")}</h4>
             <div class="table-wrap"><table class="table sig-mtab"><thead><tr><th>${t("sig.col.month")}</th><th class="r">${t("sig.col.trades")}</th><th class="r">Win%</th><th class="r">TP</th><th class="r">SL</th>${s.rr ? `<th class="r">R</th>` : ""}<th class="r">Pips</th></tr></thead>
@@ -373,7 +379,7 @@
         ${perSeg()}
         <div class="sig-head card">
           <span class="sig-head__b">${badge(r)}</span>
-          <div><h3>${esc(r.name)}</h3><small>${t("sig.source", { s: esc(r.source || "") })} · ${t("sig.range", { a: nb(s.from), b: nb(s.to) })} · ${t("sig.fromWeekly", { n: s.weeks })}</small></div>
+          <div><h3>${esc(r.name)}</h3><small>${t("sig.source", { s: esc(r.source || "") })} · ${t("sig.range", { a: shortD(s.from), b: shortD(s.to) })}</small></div>
         </div>
         <div class="sig-kpis">
           <div><b class="gold">${sgn(s.net)}</b><span>${t("sig.d.net")}</span></div>
@@ -382,17 +388,7 @@
           <div><b>${s.sls}</b><span>${t("sig.d.sl")}</span></div>
           <div><b class="gold">${pf}</b><span>${t("sig.k.pf")}</span></div>
         </div>
-        <div class="sig-row3">
-          <section class="card sig-card"><h4>${t("sig.pips")}</h4><b class="sig-big up">${sgn(s.net)}</b>
-            <ul class="sig-lots"><li><span>${t("sig.d.won")}</span><b class="up">${sgn(s.won)}</b></li><li><span>${t("sig.d.lost")}</span><b class="down">${sgn(-s.lost)}</b></li>
-            <li><span>${t("sig.d.avgWeek")}</span><b>${sgn(s.avgWeek)}</b></li></ul>
-            ${s.bestDay ? `<small>↗ ${t("sig.bestDay", { p: sgn(s.bestDay[1]), d: s.bestDay[0] })}</small>` : ""}</section>
-          <section class="card sig-card"><h4>${t("sig.streaks")}</h4>
-            <div class="sig-2x2"><div><small>${t("sig.d.dayStreak")}</small><b class="gold">${s.dBest}</b></div><div><small>${t("sig.d.noSl")}</small><b class="gold">${s.noSl}</b></div>
-            <div><small>${t("sig.d.weeks")}</small><b>${s.weeks}</b></div><div><small>${t("sig.d.bestWeek")}</small><b>${s.bestWeek ? sgn(s.bestWeek.net) : "–"}</b></div></div></section>
-          <section class="card sig-card"><h4>${t("sig.benefit")}</h4><small>${t("sig.benefit.d", { p: num((D.deduct ?? 0.15) * 100) })}</small>
-            <ul class="sig-lots">${s.lots.map(([lot, v]) => `<li><span>${lot} lot</span><b class="${v >= 0 ? "up" : "down"}">${usd(v)}</b></li>`).join("")}</ul></section>
-        </div>
+        ${summary(daysStats(s))}
         <div class="sig-row2">
           <section class="card sig-card"><h4>${t("sig.monthly")}</h4>
             <div class="table-wrap"><table class="table sig-mtab"><thead><tr><th>${t("sig.col.month")}</th><th class="r">${t("sig.d.colDays")}</th><th class="r">SL</th><th class="r">${t("sig.d.colWon")}</th><th class="r">${t("sig.d.colLost")}</th><th class="r">${t("sig.d.colNet")}</th></tr></thead>
