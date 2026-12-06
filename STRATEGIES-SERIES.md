@@ -14,7 +14,7 @@ Market outro (FOLLOW FOR MORE, handles, educational-only line), instead of endin
 | 3 | Liquidity Sweep: answer to ep 2's quiz, BSL / SSL and equal highs / lows, valid liquidity (the low's move broke the previous high), run vs sweep, sweep -> CHoCH -> FVG / OB -> pullback, gold example (equal lows 3,810, sweep 3,802, buy 3,818, SL 3,800, TP BSL 3,870, about 1:3), save-this recap, quiz (support tested 3 times: stronger or weaker?) and outro | WHEN | **otm-strat-ep3 / -th** |
 | 4 | Support & Resistance: answer to ep 3's quiz (weaker: every touch uses up the orders, stops pile up beyond), floor / ceiling, zones not lines (wicks to bodies), 2-3 touches = key level but more tests = more likely to break, at the zone wait for a reaction + a close through the last swing (CHoCH), role reversal (enter on the retest, not the breakout candle), gold example (resistance tested 3 times, breakout, retest = the entry idea, stop below the zone, target the next resistance, about 1:3; rebuilt Dec 5 2026 after TikTok muted the sound: new voice take, voice only with no sound effects, and no buy / SL / TP prices so it can't read as a trading signal), save-this recap, quiz (fast vs slow departure: which zone is stronger?) and outro | WHERE | **otm-strat-ep4 / -th** |
 | 5 | Supply & Demand (rewritten Dec 5 2026 with techniques learned from the trader's reference videos, in our own words and drawings): answer to ep 4's quiz (zone A), big players can't hide (big candles up = demand, hard drop = supply, small candles = small traders), how to find a zone (3+ big candles in a row, then box the base where the move started from its high to its low and extend it right), is it valid (breaks structure, short base of 1-3 candles, fresh: the first return is best), the slow-return secret (a calm return beats a sharp crash), wait for confirmation at the zone (rejection wicks, then an engulfing candle), fake-outs (a poke below the zone that snaps back), gold example (3 big candles break the last high, slow return, wicks, bullish engulfing = confirmation, stop below the zone, target the next supply zone; no trade prices), save-this recap, quiz (which candle is the order block: first or last down candle?) and outro. TikTok-safe: voice only, no sound effects | WHERE | **otm-strat-ep5 / -th** |
-| 6 | Order Block (mean threshold) | WHERE / ENTRY | |
+| 6 | Order Block (mean threshold) | WHERE / ENTRY | Done (otm-strat-ep6 / -th): ep 5 quiz answer (last down candle), zone vs order block (same target, smaller stop), how to mark one (strong move, last opposite candle, high to low incl. a sweeping wick), 3 checks (gap, BOS body close, untouched), the best ones (swept liquidity, with trend, fresh), the equal-lows trap, two entries (limit at the edge / LTF CHoCH), gold example without prices, save-this, quiz (broken block: support or flipped?) → ep 7 breaker blocks. Voice only. |
 | 7 | Breaker Block | WHERE | |
 | 8 | Fair Value Gap (FVG) | ENTRY | |
 | 9 | Inverse FVG | ENTRY | |
@@ -86,6 +86,24 @@ Instagram (TH): คิดตาม 🤔 ราคากำลังลง แล
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
 TikTok (EN): BOS or CHoCH? Think along before ep 2 🤔 #forex #priceaction #forexeducation #OrderTheMarket
 TikTok (TH): BOS หรือ CHoCH? คิดตามก่อนดูตอนหน้า 🤔 #forex #priceaction #forexeducation #OrderTheMarket
+
+### Ep 6: Order Blocks
+
+Instagram (EN)
+1. Order blocks, ep 6: the zone shows you the area, the order block shows you the exact spot. It's the last opposite candle before the strong move 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. A real order block leaves a gap, breaks structure with a body close, and hasn't been touched yet. Watch for equal lows sitting under it. Not financial advice.
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+Instagram (TH)
+1. Order block ตอนที่ 6: โซนบอกพื้นที่ order block บอกจุดที่แม่นกว่า คือแท่งสวนสีแท่งสุดท้ายก่อนการวิ่งแรง 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. order block จริงต้องทิ้ง gap ทะลุโครงสร้างด้วยการปิดแท่ง และยังไม่ถูกแตะ ระวัง low เท่ากันที่อยู่ข้างใต้ ไม่ใช่คำแนะนำทางการเงิน
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+TikTok
+EN: Order blocks: how to mark one, check it, and avoid the trap 📌 #forex #priceaction #forexeducation #OrderTheMarket
+TH: Order block: วิธีตี วิธีเช็ค และกับดักที่ต้องระวัง 📌 #forex #priceaction #forexeducation #OrderTheMarket
 
 ### Ep 5: Supply & Demand
 
