@@ -203,6 +203,19 @@
       // pick a month: the arrows, the list, or a month in the monthly table
       el.querySelectorAll("[data-month]").forEach((b) => b.addEventListener("click", () => { monthPick = b.dataset.month; draw(); }));
       el.querySelectorAll("[data-mgo]").forEach((b) => b.addEventListener("click", () => { per = "month"; monthPick = b.dataset.mgo; draw(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+      el.querySelectorAll("[data-cal]").forEach((b) => b.addEventListener("click", () => {
+        el.querySelectorAll("[data-cal]").forEach((x) => x.classList.toggle("is-sel", x === b));
+        const f = el.querySelector(`.sig-dg[data-d="${b.dataset.cal}"]`); if (!f) return;
+        if (f.classList.contains("is-more")) { const mb = el.querySelector("[data-more]"); f.parentElement.classList.add("is-all"); if (mb) mb.setAttribute("aria-expanded", "true"); }
+        if (f.tagName === "DETAILS") f.open = true;
+        f.classList.remove("is-flash"); void f.offsetWidth; f.classList.add("is-flash");
+        f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }));
+      el.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
+        const list = b.parentElement, on = !list.classList.contains("is-all");
+        list.classList.toggle("is-all", on); b.setAttribute("aria-expanded", String(on));
+        if (!on) list.scrollIntoView({ block: "nearest" });
+      }));
       const ms = el.querySelector(".sig-month__pick"); if (ms) ms.addEventListener("change", () => { monthPick = ms.value; draw(); });
     };
 
@@ -232,6 +245,37 @@
       }
       return out.sort((a, b) => (a.d + (a.at || "")).localeCompare(b.d + (b.at || "")));
     };
+    // ---- week / month: one fold per day (latest open), and for a month a calendar above it
+    const thead = (showR, time) => `<thead><tr><th>${t(time ? "sig.l.time" : "sig.l.when")}</th><th>${t("sig.l.side")}</th><th class="r">${t("sig.l.entry")}</th><th class="r">${showR ? "Pips · R" : "Pips"}</th></tr></thead>`;
+    const byDayOf = (rows) => { const m = new Map(); for (const x of rows) { if (!m.has(x.d)) m.set(x.d, []); m.get(x.d).push(x); } return new Map([...m.entries()].sort((a, b) => b[0].localeCompare(a[0]))); };
+    const dayStat = (xs) => ({ n: xs.reduce((a, x) => a + (x.sum ? x.n || 0 : 1), 0), nU: xs.some((x) => x.sum && x.n == null), w: xs.filter((x) => !x.sum && x.pips > 0).length,
+      l: xs.reduce((a, x) => a + (x.sum ? x.sl : x.pips < 0 ? 1 : 0), 0), net: xs.reduce((a, x) => a + x.pips, 0) });
+    const dayLine = (s) => (s.nU ? t("sig.l.sumNoN", { sl: s.l }) : `${t(s.n === 1 ? "sig.g.n1" : "sig.g.n", { n: s.n })} · TP ${s.w} · SL ${s.l}`);
+    const SHOW_DAYS = 7;
+    const dayFolds = (rows, row, showR) => { const days = [...byDayOf(rows)]; return `<div class="sig-dg-list">${days.map(([d, xs], i) => {
+      const s = dayStat(xs), head = `<span class="sig-dg__d">${dayName(d, true)}</span><span class="sig-dg__m">${dayLine(s)}</span><b class="sig-dg__p ${s.net >= 0 ? "up" : "down"}">${sgn(s.net)}</b>`;
+      const more = i >= SHOW_DAYS ? " is-more" : "";
+      return xs.every((x) => x.sum) ? `<div class="sig-dg sig-dg--flat${more}" data-d="${d}"><div class="sig-dg__s">${head}</div></div>`
+        : `<details class="sig-dg${more}" data-d="${d}"${i === 0 ? " open" : ""}><summary class="sig-dg__s">${head}<i class="sig-dg__chev" aria-hidden="true"></i></summary>
+          <div class="table-wrap"><table class="table sig-ltab">${thead(showR, true)}<tbody>${xs.slice().reverse().map((x) => row(x, true)).join("")}</tbody></table></div></details>`; }).join("")}
+      ${days.length > SHOW_DAYS ? `<button type="button" class="sig-more" data-more aria-expanded="false"><span>${t("sig.g.more", { n: days.length - SHOW_DAYS })}</span><span>${t("sig.g.less")}</span><i class="sig-dg__chev" aria-hidden="true"></i></button>` : ""}</div>`; };
+    const kfmt = (v) => (Math.abs(v) >= 1000 ? sgn(v / 1000, 1) + "k" : sgn(v));
+    const calendar = (rows) => {
+      const gs = byDayOf(rows), m = monthPick, y = +m.slice(0, 4), mo = +m.slice(5, 7), latest = [...gs.keys()][0];
+      const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7, nd = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      const wd = [0, 1, 2, 3, 4, 5, 6].map((i) => new Date(Date.UTC(2024, 0, 1 + i, 12)).toLocaleDateString(L(), { weekday: root.OTMI18n.lang === "th" ? "narrow" : "short", timeZone: "UTC" }));
+      let cells = "";
+      for (let i = 0; i < lead; i++) cells += `<span class="sig-cal__c sig-cal__c--pad" aria-hidden="true"></span>`;
+      for (let d = 1; d <= nd; d++) {
+        const k = m + "-" + String(d).padStart(2, "0"), xs = gs.get(k);
+        if (!xs) { cells += `<span class="sig-cal__c sig-cal__c--off"><i>${d}</i></span>`; continue; }
+        const s = dayStat(xs);
+        cells += `<button type="button" class="sig-cal__c ${s.net >= 0 ? "is-up" : "is-down"}${k === latest ? " is-sel" : ""}" data-cal="${k}" aria-label="${esc(dayName(k) + ": " + sgn(s.net) + " pips")}">
+          <i>${d}</i><b>${kfmt(s.net)}</b><small>${s.nU ? "&nbsp;" : t("sig.cal.n", { n: s.n })}</small></button>`;
+      }
+      return `<section class="card sig-card sig-cal"><h4>${t("sig.cal.title")}</h4>
+        <div class="sig-cal__w" aria-hidden="true">${wd.map((x) => `<span>${x}</span>`).join("")}</div><div class="sig-cal__g">${cells}</div></section>`;
+    };
     const drawList = (r) => {
       const all = itemsOf(r), dates = [...new Set(all.map((x) => x.d))].sort();
       const today = new Date().toISOString().slice(0, 10);
@@ -256,9 +300,9 @@
           <button type="button" class="sig-day__b" ${pm ? `data-month="${pm}"` : "disabled"} aria-label="${esc(t("sig.m.prev"))}">‹</button>
           <label class="sig-month__wrap"><span class="sr-only">${t("sig.m.pick")}</span><select class="sig-month__pick">${mList.slice().reverse().map((m) => `<option value="${m}"${m === monthPick ? " selected" : ""}>${months(m)}${m === today.slice(0, 7) ? ` · ${t("sig.m.now")}` : ""}</option>`).join("")}</select></label>
           <button type="button" class="sig-day__b" ${nm ? `data-month="${nm}"` : "disabled"} aria-label="${esc(t("sig.m.next"))}">›</button></div>`; })() : "";
-      const row = (x) => x.sum
-        ? `<tr><td>${per === "day" ? "–" : dayName(x.d, true)}</td><td colspan="2" class="muted">${x.n == null ? t("sig.l.sumNoN", { sl: x.sl }) : t("sig.l.sum", { n: x.n })}</td><td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b></td></tr>`
-        : `<tr><td>${per === "day" ? "" : `<span class="sig-l__d">${dayName(x.d, true)}</span> `}${x.at ? hhmm(x.at) : ""}</td>
+      const row = (x, nd) => x.sum
+        ? `<tr><td>${per === "day" || nd ? "–" : dayName(x.d, true)}</td><td colspan="2" class="muted">${x.n == null ? t("sig.l.sumNoN", { sl: x.sl }) : t("sig.l.sum", { n: x.n })}</td><td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b></td></tr>`
+        : `<tr><td>${per === "day" || nd ? "" : `<span class="sig-l__d">${dayName(x.d, true)}</span> `}${x.at ? hhmm(x.at) : ""}</td>
             <td><span class="sig-side sig-side--${x.side}">${(x.side || "").toUpperCase()}</span>${r.id === "hype" && x.symbol ? ` <small>${esc(x.symbol)}</small>` : ""}</td>
             <td class="r">${x.entry == null ? (x.sl != null ? t("sig.l.market") : "–") : px(x.entry) + (x.entry2 != null && Number(x.entry2) !== Number(x.entry) ? "–" + px(x.entry2) : "")}${x.sl != null ? `<small class="sig-l__sl">SL ${px(x.sl)}</small>` : ""}</td>
             <td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b>${showR && x.risk > 0 ? `<small class="sig-l__r">${sgn(x.pips / x.risk, 1)}R</small>` : ""}</td></tr>`;
@@ -278,10 +322,11 @@
           <div><b class="${net >= 0 ? "gold" : ""}">${sgn(net)}</b><span>${t("sig.pips")}</span></div>
           ${showR && rs.length ? `<div><b class="gold">${sgn(R, 1)}R</b><span>${t("sig.rr")}</span></div>` : ""}
         </div>
+        ${per === "month" ? calendar(rows) : ""}
         <section class="card sig-card sig-l">
           <h4>${nUnknown ? t("sig.l.titleDays", { n: rows.length }) : t("sig.l.title", { n })}</h4>
-          <div class="table-wrap"><table class="table sig-ltab"><thead><tr><th>${t(per === "day" ? "sig.l.time" : "sig.l.when")}</th><th>${t("sig.l.side")}</th><th class="r">${t("sig.l.entry")}</th><th class="r">${showR ? "Pips · R" : "Pips"}</th></tr></thead>
-          <tbody>${rows.slice().reverse().map(row).join("")}</tbody></table></div>
+          ${per === "day" ? `<div class="table-wrap"><table class="table sig-ltab">${thead(showR, true)}<tbody>${rows.slice().reverse().map((x) => row(x)).join("")}</tbody></table></div>`
+            : dayFolds(rows, row, showR)}
         </section>` : perNone()}
         <p class="sig-note">${t("sig.l.note")}</p>`;
       wire();
