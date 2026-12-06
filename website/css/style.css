@@ -421,7 +421,7 @@ html[lang="th"] .netcard__lbl { letter-spacing: .02em; font-size: .82rem; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
 .filters .input { width: auto; min-height: 40px; padding: .35em .8em; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); overflow-x: auto; max-width: 100%; }
-.seg button { border: 0; background: none; color: var(--muted); padding: 6px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: .9rem; min-height: 34px; }
+.seg button { border: 0; background: none; color: color-mix(in srgb, var(--text) 72%, var(--muted)); padding: 6px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-size: .9rem; min-height: 34px; }
 .seg button[aria-pressed="true"] { background: rgba(var(--accent-2-rgb), .14); color: var(--accent-hi); }
 @media (pointer: coarse) { .seg button { min-height: 44px; } }
 
