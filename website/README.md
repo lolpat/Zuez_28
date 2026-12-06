@@ -236,7 +236,7 @@ shows "Problem" in Profile until they reconnect.
 The palette button in the header (home, log in, sign up) and in the portal's top bar lets a
 visitor pick the site colour: Order The Market (gold and red, the default), Midnight Emerald,
 Arctic Ice, Dusty Rose or Teal Ocean. The choice is kept in that browser only (`otm_pal` in
-localStorage) and works with the portal's light and dark modes. The colours live at the end of
+localStorage). The whole site, portal included, is dark only. The colours live at the end of
 `css/style.css` under "colour themes"; `js/palette.js` draws the picker. Profit stays green and
 loss / sell stay red in every theme, and the logo and room medals keep their own colours.
 
