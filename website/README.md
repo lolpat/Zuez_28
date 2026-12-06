@@ -231,6 +231,15 @@ shows "Problem" in Profile until they reconnect.
 - `../supabase/functions/tg-signals/`: the Telegram bot webhook for live signal results (`parse.js` reads the messages); `../supabase/signals.sql`: its tables and public views
 - `assets/img/`: logo mark (from `brand/logo/`), app icon, share image
 
+## Colour themes
+
+The palette button in the header (home, log in, sign up) and in the portal's top bar lets a
+visitor pick the site colour: Order The Market (gold and red, the default), Midnight Emerald,
+Arctic Ice, Dusty Rose or Teal Ocean. The choice is kept in that browser only (`otm_pal` in
+localStorage) and works with the portal's light and dark modes. The colours live at the end of
+`css/style.css` under "colour themes"; `js/palette.js` draws the picker. Profit stays green and
+loss / sell stay red in every theme, and the logo and room medals keep their own colours.
+
 ## Signal results (home page)
 
 - Four rooms (Swing Elite, Scalping Pro, RR High Reward, BTCUSD / NAS100) as tabs. Every figure

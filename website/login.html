@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
+  <script>try{var p=localStorage.getItem("otm_pal");if(p&&p!=="otm")document.documentElement.setAttribute("data-pal",p)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
     // the portal and its sign-in pages are light by default; the choice is kept per browser
@@ -28,6 +29,7 @@
     <main class="gate__main">
       <div class="auth__top">
         <a class="logo" href="index.html"><img src="assets/img/mark.svg" alt="" width="40" height="40"><span class="logo__word">Order The Market</span></a>
+        <button class="theme-btn pal-btn" type="button" data-pal-btn><svg class="pal-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="9" r="5.5" opacity=".9"/><circle cx="12" cy="14.5" r="5.5" opacity=".9"/></svg></button>
         <button class="btn btn--quiet lang-btn" type="button" data-lang-toggle data-i18n="lang.switch" data-i18n-aria="lang.label">EN</button>
       </div>
       <div class="auth__box gate__box">
@@ -79,6 +81,7 @@
   </div>
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/palette.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/store.js"></script>
   <script src="js/site.js"></script>

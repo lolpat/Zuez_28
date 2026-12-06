@@ -376,9 +376,9 @@
         <defs>
           <filter id="wmap-soft" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
           <linearGradient id="wmap-sun" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F0D68C" stop-opacity="0"/><stop offset=".5" stop-color="#F0D68C" stop-opacity=".85"/><stop offset="1" stop-color="#F0D68C" stop-opacity="0"/>
+            <stop offset="0" style="stop-color:var(--accent-hi)" stop-opacity="0"/><stop offset=".5" style="stop-color:var(--accent-hi)" stop-opacity=".85"/><stop offset="1" style="stop-color:var(--accent-hi)" stop-opacity="0"/>
           </linearGradient>
-          <radialGradient id="wmap-glow"><stop offset="0" stop-color="#F6E4A6"/><stop offset=".35" stop-color="#DCB84A" stop-opacity=".55"/><stop offset="1" stop-color="#DCB84A" stop-opacity="0"/></radialGradient>
+          <radialGradient id="wmap-glow"><stop offset="0" style="stop-color:var(--gold-pale)"/><stop offset=".35" style="stop-color:var(--accent)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient>
         </defs>
         <path class="wmap__land" d="${M.d}"/>
         <path class="wmap__night" d="${night}" filter="url(#wmap-soft)"/>
@@ -648,7 +648,7 @@
       <div class="cosmos__orb cosmos__orb--a"><i class="cosmos__planet cosmos__planet--gold"></i></div>
       <div class="cosmos__orb cosmos__orb--b"><i class="cosmos__planet cosmos__planet--red"></i><i class="cosmos__planet cosmos__planet--tiny"></i></div>
       <div class="cosmos__orb cosmos__orb--c"><i class="cosmos__planet cosmos__planet--spark"></i></div>
-      <svg class="orbit__arc" viewBox="0 0 100 100"><defs><linearGradient id="arcg-bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E52150" stop-opacity="0"/><stop offset=".6" stop-color="#E52150"/><stop offset="1" stop-color="#F0D68C"/></linearGradient></defs><path d="M10 62 A41 41 0 0 1 72 13" fill="none" stroke="url(#arcg-bg)" stroke-width="1.1" stroke-linecap="round"/><circle cx="72" cy="13" r="1.4" fill="#F0D68C"/></svg>
+      <svg class="orbit__arc" viewBox="0 0 100 100"><defs><linearGradient id="arcg-bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent-2)" stop-opacity="0"/><stop offset=".6" style="stop-color:var(--accent-2)"/><stop offset="1" style="stop-color:var(--accent-hi)"/></linearGradient></defs><path d="M10 62 A41 41 0 0 1 72 13" fill="none" stroke="url(#arcg-bg)" stroke-width="1.1" stroke-linecap="round"/><circle cx="72" cy="13" r="1.4" style="fill:var(--accent-hi)"/></svg>
       <div class="cosmos__rays"></div><div class="orbit__glow"></div>
       <img class="orbit__mark" src="assets/img/mark-anim.svg" alt="" width="260" height="260">
     </div>`;
@@ -2958,7 +2958,7 @@
     $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => I.setLang(I.lang === "th" ? "en" : "th")));
     const themeBtn = $("#theme-btn");
     const themeLabel = () => { if (!themeBtn) return; const k = document.documentElement.classList.contains("light") ? "theme.dark" : "theme.light"; themeBtn.setAttribute("aria-label", t(k)); themeBtn.title = t(k); };
-    const themeMeta = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = document.documentElement.classList.contains("light") ? "#f5f2ed" : "#0b0a0b"; };
+    const themeMeta = () => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0b0a0b"; };
     if (themeBtn) themeBtn.addEventListener("click", () => {
       const light = document.documentElement.classList.toggle("light");
       try { localStorage.setItem("otm_theme", light ? "light" : "dark"); } catch { /* not kept */ }
@@ -2970,6 +2970,7 @@
     $("#fold-btn").addEventListener("click", () => setFold(!document.documentElement.classList.contains("nav-mini")));
     railTips(); navGroups(); curveSidebar();
     $("#bg-btn").addEventListener("click", bgModal);
+    document.addEventListener("otm:pal", () => { if (state.me) render(); });   // charts read colours when drawn
     document.addEventListener("otm:lang", () => { if (state.me) render(); setFold(document.documentElement.classList.contains("nav-mini")); });
     $("#menu-btn").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
     $("#scrim").addEventListener("click", () => setMenu(false));

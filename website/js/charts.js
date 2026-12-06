@@ -12,7 +12,7 @@
     const v = Math.max(0, Math.min(100, score));
     const id = "g" + ++gid;
     return `<svg class="gauge" viewBox="0 0 180 160" role="img" aria-label="${esc(label)} ${v}">
-      <defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E52150"/><stop offset=".55" stop-color="#F0D68C"/><stop offset="1" stop-color="#C89F3A"/></linearGradient></defs>
+      <defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent-2)"/><stop offset=".55" style="stop-color:var(--accent-hi)"/><stop offset="1" style="stop-color:var(--gold-deep)"/></linearGradient></defs>
       <path d="${arc(a0, a1)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
       ${v > 0 ? `<path class="gauge__val" pathLength="1" d="${arc(a0, a0 + (a1 - a0) * (v / 100))}" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round"/>` : ""}
       <text x="90" y="98" text-anchor="middle" class="gauge__num">${v}</text>
@@ -34,7 +34,7 @@
     return `<svg class="radar" viewBox="-104 -6 508 248" role="img" aria-label="radar">
       ${[25, 50, 75, 100].map((v) => `<polygon points="${ring(v)}" fill="none" stroke="var(--line)" stroke-width="1"/>`).join("")}
       ${keys.map((_, i) => { const [x, y] = pt(i, 100); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/>`; }).join("")}
-      <polygon points="${shape}" fill="rgba(220,184,74,.2)" stroke="#DCB84A" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="${shape}" style="fill:rgba(var(--accent-rgb),.2)" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round"/>
       ${lbl}
     </svg>`;
   }
@@ -56,10 +56,10 @@
     const ticks = [max, (max + min) / 2, min].map((v) => `<text x="${P.l - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="axis">${esc(opts.fmt ? opts.fmt(v) : v.toFixed(0))}</text><line x1="${P.l}" x2="${W - P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-dasharray="${v === 0 ? "" : "3 5"}"/>`).join("");
     const dl = (i) => opts.dateFmt ? opts.dateFmt(points[i].x) : "";
     return `<svg class="linechart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "chart")}">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCB84A" stop-opacity=".32"/><stop offset="1" stop-color="#DCB84A" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
       ${ticks}
       <path d="${area}" fill="url(#${id})"/>
-      <path class="line__stroke" pathLength="1" d="${d}" fill="none" stroke="#DCB84A" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="line__stroke" pathLength="1" d="${d}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
       <text x="${P.l}" y="${H - 6}" class="axis">${esc(dl(0))}</text>
       <text x="${W - P.r}" y="${H - 6}" text-anchor="end" class="axis">${esc(dl(points.length - 1))}</text>
     </svg>`;

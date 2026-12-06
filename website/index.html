@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
+  <script>try{var p=localStorage.getItem("otm_pal");if(p&&p!=="otm")document.documentElement.setAttribute("data-pal",p)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Order The Market | พอร์ทัลสมาชิกและ Trading Journal</title>
   <meta name="description" content="พื้นที่สมาชิกสำหรับเทรดเดอร์ใต้ IB ของ Order The Market ที่ Vantage, PU Prime และ VT Markets พร้อม Trading Journal ที่วัดผลการเทรดของคุณ">
@@ -34,6 +35,7 @@
         <a href="#faq" data-i18n="nav.faq">คำถามที่พบบ่อย</a>
       </nav>
       <div class="site-header__act">
+        <button class="theme-btn pal-btn" type="button" data-pal-btn><svg class="pal-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="9" r="5.5" opacity=".9"/><circle cx="12" cy="14.5" r="5.5" opacity=".9"/></svg></button>
         <button class="btn btn--quiet lang-btn" type="button" data-lang-toggle data-i18n="lang.switch" data-i18n-aria="lang.label">EN</button>
         <a class="btn btn--ghost btn--sm" href="login.html" data-i18n="nav.login">เข้าสู่ระบบ</a>
         <a class="btn btn--gold btn--sm btn--join" href="register.html" data-i18n="nav.join">สมัครสมาชิก</a>
@@ -245,6 +247,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/palette.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/signals-data.js"></script>
   <script src="js/signals-recent.js"></script>

@@ -121,7 +121,7 @@
     const id = "sgm" + room.id;
     return `<svg class="sig-medal" viewBox="0 0 40 46" width="34" height="40" aria-hidden="true">
       <defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${pal[2]}"/><stop offset=".6" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[0]}"/></radialGradient></defs>
-      <path d="M12 0h7l-3 14h-7zM28 0h-7l3 14h7z" fill="#e52150" opacity=".85"/>
+      <path d="M12 0h7l-3 14h-7zM28 0h-7l3 14h7z" style="fill:var(--accent-2)" opacity=".85"/>
       <circle cx="20" cy="28" r="15" fill="url(#${id})" stroke="${pal[0]}"/>
       <circle cx="20" cy="28" r="10.5" fill="none" stroke="${pal[2]}" stroke-opacity=".6"/>
       <text x="20" y="33" text-anchor="middle" fill="#2a1a08" style="font:700 14px var(--font-head)">${room.medal}</text>

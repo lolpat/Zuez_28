@@ -208,9 +208,9 @@
         const lo = Math.min(...pts), hi = Math.max(...pts), Wd = 400, H = 130;
         const X = (i) => (i / (N - 1)) * (Wd - 8), Y = (y) => 8 + (1 - (y - lo) / (hi - lo)) * (H - 16);
         const d = pts.map((y, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join("");
-        eq.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}"><defs><linearGradient id="jxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb84a" stop-opacity=".35"/><stop offset="1" stop-color="#dcb84a" stop-opacity="0"/></linearGradient></defs>
-          <path d="${d}L${X(N - 1).toFixed(1)},${H}L0,${H}Z" fill="url(#jxg)"/><path d="${d}" fill="none" stroke="#dcb84a" stroke-width="2"/>
-          <circle cx="${X(N - 1).toFixed(1)}" cy="${Y(pts[N - 1]).toFixed(1)}" r="4" fill="#f0d68c"/></svg>`;
+        eq.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}"><defs><linearGradient id="jxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
+          <path d="${d}L${X(N - 1).toFixed(1)},${H}L0,${H}Z" fill="url(#jxg)"/><path d="${d}" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+          <circle cx="${X(N - 1).toFixed(1)}" cy="${Y(pts[N - 1]).toFixed(1)}" r="4" style="fill:var(--accent-hi)"/></svg>`;
       }
     }
   }
