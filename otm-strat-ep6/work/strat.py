@@ -1300,9 +1300,9 @@ def ep6():
     t_dz, t_ob = FW("what2", "demand", "demand"), FW("what2", "candle", "แท่งเดียว")
     zh, zl_ = zone_hl(C, (4, 5, 6, 7))
     zz = rbox(s, ch.x(4) - 22, ch.y(zh), ch.x(13), ch.y(zl_), GREEN, 0.18, 0.85, 2); s.fade(zz, t_dz, 0.4)
-    zt = s.label(ch.x(13), ch.y(zh) - 14, L("DEMAND ZONE = THE AREA", "DEMAND ZONE = พื้นที่"), 22, GREEN, 0, 800, 0.06, "end"); s.fade(zt, t_dz + 0.1)
+    zt = s.label(ch.x(4) - 22, ch.y(zl_) + 32, L("DEMAND ZONE = THE AREA", "DEMAND ZONE = พื้นที่"), 22, GREEN, 0, 800, 0.06, "start"); s.fade(zt, t_dz + 0.1)
     ob = ob_box(s, ch, 7, 13); s.fade(ob, t_ob, 0.4)
-    ot = s.label(ch.x(13), ch.y(C[7][2]) + 34, L("ORDER BLOCK = THE EXACT SPOT", "ORDER BLOCK = จุดที่แม่นกว่า"), 22, GOLD, 0, 800, 0.06, "end"); s.fade(ot, t_ob + 0.2)
+    ot = s.label(ch.x(13), ch.y(C[7][2]) + 70, L("ORDER BLOCK = THE EXACT SPOT", "ORDER BLOCK = จุดที่แม่นกว่า"), 22, GOLD, 0, 800, 0.06, "end"); s.fade(ot, t_ob + 0.2)
     captions(s, [(o + 0.1, L("WHAT'S THE DIFFERENCE?", "ต่างกันยังไง?"), WHITE), (t_dz - 0.1, L("THE ZONE: THE WHOLE BASE", "ZONE: BASE ทั้งหมด"), GREEN),
                  (t_ob - 0.1, L("THE ORDER BLOCK: ONE CANDLE", "ORDER BLOCK: แท่งเดียว"), GOLD)], c, 1352 + 60)
 
@@ -1383,7 +1383,7 @@ def ep6():
     fl = s.label(ch.x(15), ch.y(C[8][2]) + 36, L("1ST TOUCH", "แตะครั้งแรก"), 18, WHITE, 0, 800, 0.06); s.fade(fl, K("v3") + 1.5)
     t_u = FW("v3", "used", "ใช้ไปแล้ว")
     tl(f'tl.to("#{ob}", {{attr: {{"fill-opacity": 0.08, "stroke-opacity": 0.3}}, duration: 0.4}}, {t_u:.3f});')
-    ux = s.label(ch.x(17.5), ch.y(C[8][1]) - 14, L("USED UP", "ใช้ไปแล้ว"), 20, GREY, 0, 800, 0.08, "end"); s.fade(ux, t_u + 0.1)
+    ux = s.label(ch.x(18.6), ch.y(C[8][2]) + 36, L("USED UP", "ใช้ไปแล้ว"), 20, GREY, 0, 800, 0.08, "end"); s.fade(ux, t_u + 0.1)
     rows(s, [("LEAVES A GAP (IMBALANCE)", "ทิ้ง GAP (IMBALANCE)", WHITE), ("BREAKS STRUCTURE: BODY CLOSE", "ทะลุโครงสร้าง: ปิดแท่ง", WHITE),
              ("UNTOUCHED: IT WORKS ONCE", "ยังไม่ถูกแตะ: ใช้ได้ครั้งเดียว", GOLD)], [K("v1"), K("v2"), K("v3")], y0=1010, dy=120, size=26)
     captions(s, [(o + 0.1, L("THREE CHECKS", "เช็คสามข้อ"), WHITE), (FW("v2", "no", "ไม่ทะลุ") - 0.1, L("NO BREAK, NO ORDER BLOCK", "ไม่ทะลุ = ไม่ใช่ ORDER BLOCK"), RED)], c, 1352 + 100)
@@ -1491,14 +1491,13 @@ def ep6():
     gp_ = rbox(s, ch.x(9) - 12, ch.y(3923.8), ch.x(9) + 12, ch.y(3917), GOLD, 0.0, 0.9, 3, 0, "6 5"); s.fade(gp_, t_gp, 0.3)
     gt = s.label(ch.x(9) - 22, ch.y(3920.4) + 7, "GAP", 18, GOLD, 0, 800, 0.06, "end"); s.fade(gt, t_gp + 0.1)
     ob = ob_box(s, ch, 7, 20); s.fade(ob, t_ob, 0.4)
-    obt = s.label(ch.x(20), ch.y(3904.2) + 30, "ORDER BLOCK", 20, GOLD, 0, 800, 0.06, "end"); s.fade(obt, t_ob + 0.1)
+    obt = s.label(ch.x(20), ch.y(3912.8) - 12, "ORDER BLOCK", 20, GOLD, 0, 800, 0.06, "end"); s.fade(obt, t_ob + 0.1)
     rt = ring(s, ch.x(14), ch.y(3912.0) + 4, 16, WHITE); s.pop(rt, t_tp_ + 0.3, 0.35, 0.3)
-    tf = s.label(ch.x(14), ch.y(3904.2) + 64, L("1ST RETURN", "กลับมาครั้งแรก"), 18, WHITE, 0, 800, 0.06); s.fade(tf, t_tp_ + 0.4)
+    tf = s.label(ch.x(13), ch.y(3904.2) + 44, L("1ST RETURN", "กลับมาครั้งแรก"), 18, WHITE, 0, 800, 0.06); s.fade(tf, t_tp_ + 0.4)
     nh = hline(s, ch, 3937, 0, 20, LBLUE, 3); s.fade(nh, t_tg - 0.2, 0.3)
-    tp, slb = pos_box(s, ch.x(15) - 10, 890, ch.y(3912.8), ch.y(3937), ch.y(3902.6), t_sl - 0.2)
-    e = s.label(890, ch.y(3912.8) - 12, L("ENTRY IDEA: AT THE BLOCK", "ไอเดียจุดเข้า: ที่ BLOCK"), 17, WHITE, 0, 800, 0.04, "end"); s.fade(e, t_sl - 0.1)
-    sl_ = s.label(890, ch.y(3902.6) + 26, L("STOP BELOW THE WICK", "STOP ใต้ไส้"), 18, RED, 0, 800, 0.04, "end"); s.fade(sl_, t_sl + 0.1)
-    nt = s.label(890, ch.y(3937) - 12, L("TARGET: NEXT HIGH", "เป้า: HIGH ถัดไป"), 18, LBLUE, 0, 800, 0.04, "end"); s.fade(nt, t_tg + 0.1)
+    nt = s.label(ch.x(13), ch.y(3937) + 28, L("TARGET: NEXT HIGH", "เป้า: HIGH ถัดไป"), 18, LBLUE, 0, 800, 0.04); s.fade(nt, t_tg + 0.1)
+    sll = hline(s, ch, 3902.6, 6.5, 20, RED, 3, "10 8"); s.fade(sll, t_sl - 0.1, 0.3)
+    sl_ = s.label(ch.x(20), ch.y(3902.6) + 28, L("STOP BELOW THE WICK", "STOP ใต้ไส้"), 18, RED, 0, 800, 0.04, "end"); s.fade(sl_, t_sl + 0.1)
     s.label(540, 1262, L("* ILLUSTRATION, NOT A REAL TRADE", "* ภาพตัวอย่าง ไม่ใช่เทรดจริง"), 20, GREY, 1, 600, 0.06)
     captions(s, [(o + 0.1, L("PRICE SWEPT THE LAST LOW", "ราคากวาด LOW ล่าสุด"), WHITE), (t_3 - 0.1, L("3 BIG CANDLES, BOS AND A GAP", "แท่งใหญ่ 3 แท่ง BOS และ GAP"), GOLD),
                  (t_ob - 0.1, L("LAST DOWN CANDLE = ORDER BLOCK", "แท่งลงแท่งสุดท้าย = ORDER BLOCK"), GOLD),
