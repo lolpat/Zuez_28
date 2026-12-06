@@ -51,11 +51,11 @@ def bubbles(s):
     t1, t2, t3 = K("a1"), K("a2"), K("a3")
     b1 = bubble(s, 70, 560, 700, L("How much did you make?", "วันนี้ได้เท่าไหร่?"), "#e9e4dc", "#222", False); s.fade(b1, t1, 0.35, y=20)
     b2 = bubble(s, 250, 760, 760, L("Did you stick to your plan?", "วันนี้ทำตามแผนไหม?"), GOLD, "#141414", True); s.fade(b2, t2, 0.35, y=20)
-    l1 = s.label(100, 700, L("GRADES THE MARKET", "ให้คะแนนตลาด"), 24, RED, 0, 800, 0.08, "start"); s.fade(l1, t3 + 0.1)
+    l1 = s.label(100, 710, L("GRADES THE MARKET", "ให้คะแนนตลาด"), 32, RED, 0, 800, 0.08, "start"); s.fade(l1, t3 + 0.1)
     tl(f'tl.to("#{b1}", {{opacity: 0.45, duration: 0.4}}, {t3 + 0.2:.3f});')
     xm = xmark(s, 735, 604, 20, RED, 7); s.draw(xm, t3 + 0.2, 0.3)
     t_h = FWx("a3", "second", "ที่สอง")
-    l2 = s.label(980, 900, L("GRADES HIM", "ให้คะแนนตัวเขา"), 24, GREEN, 0, 800, 0.08, "end"); s.fade(l2, t_h + 0.2)
+    l2 = s.label(990, 912, L("GRADES HIM", "ให้คะแนนตัวเขา"), 32, GREEN, 0, 800, 0.08, "end"); s.fade(l2, t_h + 0.2)
     ck = check(s, 215, 804, 20, GREEN, 7); s.draw(ck, t_h + 0.2, 0.3)
 
 
@@ -77,9 +77,9 @@ def rules_card(s):
 
 def red_day(s):
     t3 = K("t3")
-    p = s.pill(540, 620, L("A RED DAY ≠ A BAD DAY", "วันที่แดง ≠ วันที่แย่"), "#1a1a1a", WHITE, 40); s.pop(p, t3 + 0.1, 0.4, 0.5)
+    p = s.pill(540, 200, L("A RED DAY ≠ A BAD DAY", "วันที่แดง ≠ วันที่แย่"), "#1a1a1a", WHITE, 44); s.pop(p, t3 + 0.1, 0.4, 0.5)
     t_b = FWx("t3", "breaking", "ทิ้งแผน")
-    p2 = s.pill(540, 730, L("BREAKING THE PLAN IS", "วันที่แย่คือวันที่ทิ้งแผน"), RED, "#ffffff", 32); s.pop(p2, t_b, 0.4, 0.5)
+    p2 = s.pill(540, 310, L("BREAKING THE PLAN IS", "วันที่แย่คือวันที่ทิ้งแผน"), RED, "#ffffff", 36); s.pop(p2, t_b, 0.4, 0.5)
 
 
 def FWx(key, en, th, span=40):
