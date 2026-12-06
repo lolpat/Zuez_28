@@ -187,7 +187,7 @@
     });
     // keep the pill on its page while groups open and close or the menu folds
     // and show a soft fade at the bottom while more of the list is below
-    const more = () => nav.classList.toggle("has-more", nav.scrollHeight - nav.scrollTop - nav.clientHeight > 4);
+    const more = () => { nav.classList.toggle("has-more", nav.scrollHeight - nav.scrollTop - nav.clientHeight > 4); nav.classList.toggle("is-cut-top", nav.scrollTop > 4); };
     nav.addEventListener("scroll", more, { passive: true });
     if (window.ResizeObserver) { navRO = new ResizeObserver(() => { pillTo(currentRoute(), false); more(); }); navRO.observe(nav); }
     const note = $("#side-note");
