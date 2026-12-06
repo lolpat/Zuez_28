@@ -270,7 +270,7 @@
     const once = () => {
       if (ran) return; ran = true;
       const bg = $("#app-bg");
-      if (bg) bg.animate([{ transform: "scale(1.035)" }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.2, .7, .2, 1)" });
+      if (bg && soft) bg.animate([{ transform: "scale(1.035)" }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.2, .7, .2, 1)" });
       go(); anims.forEach((a) => a.cancel());
     };
     // a short hold on the empty background before the new page comes in
@@ -656,6 +656,10 @@
   const BG_PRESETS = ["none", "logo", "aurora", "silk", "gold", "crimson", "grid", "candles"];
   // the animated logo from the home page, drawn behind the portal; it is the default until a member picks another background
   const BG_DEFAULT = "logo";
+  // phones get the still logo: the shining one redraws the whole mark every frame
+  const TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+  // and the background stops turning while the page is being scrolled, so scrolling gets the whole frame budget
+  if (TOUCH) { let still = 0; addEventListener("scroll", () => { document.documentElement.classList.add("is-scrolling"); clearTimeout(still); still = setTimeout(() => document.documentElement.classList.remove("is-scrolling"), 220); }, { passive: true }); }
   const LOGO_BG = `<div class="orbit cosmos">
       <div class="cosmos__stars"></div><div class="cosmos__stars cosmos__stars--2"></div>
       <div class="orbit__ring orbit__ring--1"></div>
@@ -664,7 +668,7 @@
       <div class="cosmos__orb cosmos__orb--c"><i class="cosmos__planet cosmos__planet--spark"></i></div>
       <svg class="orbit__arc" viewBox="0 0 100 100"><defs><linearGradient id="arcg-bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent-2)" stop-opacity="0"/><stop offset=".6" style="stop-color:var(--accent-2)"/><stop offset="1" style="stop-color:var(--accent-hi)"/></linearGradient></defs><path d="M10 62 A41 41 0 0 1 72 13" fill="none" stroke="url(#arcg-bg)" stroke-width="1.1" stroke-linecap="round"/><circle cx="72" cy="13" r="1.4" style="fill:var(--accent-hi)"/></svg>
       <div class="cosmos__rays"></div><div class="orbit__glow"></div>
-      <img class="orbit__mark" src="assets/img/mark-anim.svg" alt="" width="260" height="260">
+      <img class="orbit__mark" src="assets/img/${TOUCH ? "mark.svg" : "mark-anim.svg"}" alt="" width="260" height="260">
     </div>`;
   const lsRaw = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const lsPut = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch { return false; } };

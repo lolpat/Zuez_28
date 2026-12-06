@@ -7,6 +7,13 @@
 
   function common() {
     apply();
+    // phones: the background stops turning while the page is being scrolled, so scrolling gets the whole frame budget
+    if (matchMedia("(hover: none), (pointer: coarse)").matches) {
+      let still = 0;
+      addEventListener("scroll", () => { document.documentElement.classList.add("is-scrolling"); clearTimeout(still); still = setTimeout(() => document.documentElement.classList.remove("is-scrolling"), 220); }, { passive: true });
+    }
+    // phones get the still logo behind the page: the shining one redraws the whole mark every frame
+    if (matchMedia("(hover: none), (pointer: coarse)").matches) $$('.orbit__mark[src$="mark-anim.svg"]').forEach((m) => { m.src = "assets/img/mark.svg"; });
     $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => setLang(window.OTMI18n.lang === "th" ? "en" : "th")));
     $$("[data-telegram]").forEach((a) => { a.href = cfg.TELEGRAM_URL; a.target = "_blank"; a.rel = "noopener"; });
     $$("[data-signal]").forEach((a) => { if (cfg.SIGNAL_URL) { a.href = cfg.SIGNAL_URL; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true; });
