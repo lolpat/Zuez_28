@@ -27,18 +27,20 @@ npx hyperframes@0.8.214 render
 
 ## Captions
 
+Hashtags: the quotes / life-lessons sets in HASHTAGS.md (no trading tags: the video has no trading in it).
+
 Instagram (EN)
 1. "I'd rather sit down to dinner with Satan than with a priest who tells me to close my eyes and trust him." At least with Satan, you stay on guard 👁️
-   #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
-2. Trust should never mean switching off your own mind. Not for a priest, a politician, a billionaire, a friend... or a trading guru. Not financial advice.
-   #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
+   #quotes #philosophy #criticalthinking #machiavelli #OrderTheMarket
+2. Trust should never mean switching off your own mind. Not for a priest, a politician, a billionaire, a friend... or anyone who says "just trust me."
+   #quotes #philosophy #criticalthinking #machiavelli #OrderTheMarket
 
 Instagram (TH)
 1. "ฉันอยากนั่งกินข้าวกับซาตาน มากกว่าบาทหลวงที่บอกให้ฉันหลับหูหลับตาไว้ใจเขา" อย่างน้อยกับซาตาน เรายังรู้ว่าต้องระวังตัว 👁️
-   #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
-2. การไว้ใจ ไม่ควรหมายถึงการปิดสมองตัวเอง ไม่ว่าจะเป็นใคร รวมถึงกูรูเทรดที่บอกให้ "เชื่อผมเถอะ" ไม่ใช่คำแนะนำทางการเงิน
-   #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
+   #คำคม #ข้อคิด #ปรัชญา #machiavelli #OrderTheMarket
+2. การไว้ใจ ไม่ควรหมายถึงการปิดสมองตัวเอง ไม่ว่าคนตรงหน้าจะเป็นใคร หรือพูดว่า "เชื่อฉันเถอะ" แค่ไหนก็ตาม
+   #คำคม #ข้อคิด #ปรัชญา #machiavelli #OrderTheMarket
 
 TikTok
-EN: Trust should never mean switching off your mind 👁️ #forex #forextrading #tradingpsychology #OrderTheMarket
-TH: การไว้ใจ ไม่ควรหมายถึงการปิดสมองตัวเอง 👁️ #forex #forextrading #tradingpsychology #OrderTheMarket
+EN: Trust should never mean switching off your mind 👁️ #philosophy #criticalthinking #machiavelli #OrderTheMarket
+TH: การไว้ใจ ไม่ควรหมายถึงการปิดสมองตัวเอง 👁️ #คำคม #ข้อคิด #ปรัชญา #OrderTheMarket
