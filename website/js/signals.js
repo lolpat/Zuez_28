@@ -203,14 +203,7 @@
       // pick a month: the arrows, the list, or a month in the monthly table
       el.querySelectorAll("[data-month]").forEach((b) => b.addEventListener("click", () => { monthPick = b.dataset.month; draw(); }));
       el.querySelectorAll("[data-mgo]").forEach((b) => b.addEventListener("click", () => { per = "month"; monthPick = b.dataset.mgo; draw(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
-      el.querySelectorAll("[data-cal]").forEach((b) => b.addEventListener("click", () => {
-        el.querySelectorAll("[data-cal]").forEach((x) => x.classList.toggle("is-sel", x === b));
-        const f = el.querySelector(`.sig-dg[data-d="${b.dataset.cal}"]`); if (!f) return;
-        if (f.classList.contains("is-more")) { const mb = el.querySelector("[data-more]"); f.parentElement.classList.add("is-all"); if (mb) mb.setAttribute("aria-expanded", "true"); }
-        if (f.tagName === "DETAILS") f.open = true;
-        f.classList.remove("is-flash"); void f.offsetWidth; f.classList.add("is-flash");
-        f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      }));
+      el.querySelectorAll("[data-pop]").forEach((b) => b.addEventListener("click", () => openPop(b.dataset.pop)));
       el.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
         const list = b.parentElement, on = !list.classList.contains("is-all");
         list.classList.toggle("is-all", on); b.setAttribute("aria-expanded", String(on));
@@ -252,16 +245,39 @@
       l: xs.reduce((a, x) => a + (x.sum ? x.sl : x.pips < 0 ? 1 : 0), 0), net: xs.reduce((a, x) => a + x.pips, 0) });
     const dayLine = (s) => (s.nU ? t("sig.l.sumNoN", { sl: s.l }) : `${t(s.n === 1 ? "sig.g.n1" : "sig.g.n", { n: s.n })} · TP ${s.w} · SL ${s.l}`);
     const SHOW_DAYS = 7;
-    const dayFolds = (rows, row, showR) => { const days = [...byDayOf(rows)]; return `<div class="sig-dg-list">${days.map(([d, xs], i) => {
-      const s = dayStat(xs), head = `<span class="sig-dg__d">${dayName(d, true)}</span><span class="sig-dg__m">${dayLine(s)}</span><b class="sig-dg__p ${s.net >= 0 ? "up" : "down"}">${sgn(s.net)}</b>`;
-      const more = i >= SHOW_DAYS ? " is-more" : "";
-      return xs.every((x) => x.sum) ? `<div class="sig-dg sig-dg--flat${more}" data-d="${d}"><div class="sig-dg__s">${head}</div></div>`
-        : `<details class="sig-dg${more}" data-d="${d}"${i === 0 ? " open" : ""}><summary class="sig-dg__s">${head}<i class="sig-dg__chev" aria-hidden="true"></i></summary>
-          <div class="table-wrap"><table class="table sig-ltab">${thead(showR, true)}<tbody>${xs.slice().reverse().map((x) => row(x, true)).join("")}</tbody></table></div></details>`; }).join("")}
-      ${days.length > SHOW_DAYS ? `<button type="button" class="sig-more" data-more aria-expanded="false"><span>${t("sig.g.more", { n: days.length - SHOW_DAYS })}</span><span>${t("sig.g.less")}</span><i class="sig-dg__chev" aria-hidden="true"></i></button>` : ""}</div>`; };
+    const dayFolds = (rows) => { const days = [...byDayOf(rows)]; return `<div class="sig-dg-list">${days.map(([d, xs], i) => { const s = dayStat(xs);
+      return `<button type="button" class="sig-dg${i >= SHOW_DAYS ? " is-more" : ""}" data-pop="${d}"><span class="sig-dg__d">${dayName(d, true)}</span><span class="sig-dg__m">${dayLine(s)}</span>
+        <b class="sig-dg__p ${s.net >= 0 ? "up" : "down"}">${sgn(s.net)}</b><i class="sig-dg__chev" aria-hidden="true"></i></button>`; }).join("")}
+      ${days.length > SHOW_DAYS ? `<button type="button" class="sig-more" data-more aria-expanded="false"><span>${t("sig.g.more", { n: days.length - SHOW_DAYS })}</span><span>${t("sig.g.less")}</span><i class="sig-more__chev" aria-hidden="true"></i></button>` : ""}</div>`; };
+    // ---- a day's signals in a popup (a sheet from the bottom on phones), closed with the X, the backdrop or Esc
+    let pop = { days: new Map(), row: null, showR: false };
+    const openPop = (d) => {
+      const dlg = el.querySelector(".sig-pop"), xs = pop.days.get(d); if (!dlg || !xs) return;
+      const keys = [...pop.days.keys()], i = keys.indexOf(d), newer = keys[i - 1], older = keys[i + 1], s = dayStat(xs);
+      dlg.innerHTML = `<div class="sig-pop__head">
+          <button type="button" class="sig-pop__nav" ${older ? `data-pop-go="${older}"` : "disabled"} aria-label="${esc(t("sig.l.prev"))}">‹</button>
+          <div class="sig-pop__t"><b id="sig-pop-title">${dayName(d)}</b><small>${dayLine(s)}</small></div>
+          <button type="button" class="sig-pop__nav" ${newer ? `data-pop-go="${newer}"` : "disabled"} aria-label="${esc(t("sig.l.next"))}">›</button>
+          <button type="button" class="sig-pop__x" data-pop-x aria-label="${esc(t("sig.pop.close"))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="sig-pop__sum"><span>${t("sig.pips")}</span><b class="${s.net >= 0 ? "up" : "down"}">${sgn(s.net)}</b></div>
+        <div class="sig-pop__body">${xs.every((x) => x.sum) ? `<p class="muted sig-pop__note">${t("sig.pop.sumOnly")}</p>`
+          : `<div class="table-wrap"><table class="table sig-ltab">${thead(pop.showR, true)}<tbody>${xs.slice().reverse().map((x) => pop.row(x, true)).join("")}</tbody></table></div>`}</div>`;
+      dlg.setAttribute("aria-labelledby", "sig-pop-title");
+      el.querySelectorAll(".sig-cal__c[data-pop]").forEach((c) => c.classList.toggle("is-sel", c.dataset.pop === d));
+      dlg.querySelectorAll("[data-pop-go]").forEach((b) => b.addEventListener("click", () => openPop(b.dataset.popGo)));
+      dlg.querySelector("[data-pop-x]").addEventListener("click", () => dlg.close());
+      if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("sig-pop-open"); }
+      dlg.querySelector("[data-pop-x]").focus({ preventScroll: true });
+    };
+    const popShell = () => `<dialog class="sig-pop"></dialog>`;
+    const wirePop = () => {
+      const dlg = el.querySelector(".sig-pop"); if (!dlg) return;
+      dlg.addEventListener("close", () => document.documentElement.classList.remove("sig-pop-open"));
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });   // a tap on the backdrop
+    };
     const kfmt = (v) => (Math.abs(v) >= 1000 ? sgn(v / 1000, 1) + "k" : sgn(v));
     const calendar = (rows) => {
-      const gs = byDayOf(rows), m = monthPick, y = +m.slice(0, 4), mo = +m.slice(5, 7), latest = [...gs.keys()][0];
+      const gs = byDayOf(rows), m = monthPick, y = +m.slice(0, 4), mo = +m.slice(5, 7);
       const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7, nd = new Date(Date.UTC(y, mo, 0)).getUTCDate();
       const wd = [0, 1, 2, 3, 4, 5, 6].map((i) => new Date(Date.UTC(2024, 0, 1 + i, 12)).toLocaleDateString(L(), { weekday: root.OTMI18n.lang === "th" ? "narrow" : "short", timeZone: "UTC" }));
       let cells = "";
@@ -270,7 +286,7 @@
         const k = m + "-" + String(d).padStart(2, "0"), xs = gs.get(k);
         if (!xs) { cells += `<span class="sig-cal__c sig-cal__c--off"><i>${d}</i></span>`; continue; }
         const s = dayStat(xs);
-        cells += `<button type="button" class="sig-cal__c ${s.net >= 0 ? "is-up" : "is-down"}${k === latest ? " is-sel" : ""}" data-cal="${k}" aria-label="${esc(dayName(k) + ": " + sgn(s.net) + " pips")}">
+        cells += `<button type="button" class="sig-cal__c ${s.net >= 0 ? "is-up" : "is-down"}" data-pop="${k}" aria-label="${esc(dayName(k) + ": " + sgn(s.net) + " pips")}">
           <i>${d}</i><b>${kfmt(s.net)}</b><small>${s.nU ? "&nbsp;" : t("sig.cal.n", { n: s.n })}</small></button>`;
       }
       return `<section class="card sig-card sig-cal"><h4>${t("sig.cal.title")}</h4>
@@ -326,9 +342,12 @@
         <section class="card sig-card sig-l">
           <h4>${nUnknown ? t("sig.l.titleDays", { n: rows.length }) : t("sig.l.title", { n })}</h4>
           ${per === "day" ? `<div class="table-wrap"><table class="table sig-ltab">${thead(showR, true)}<tbody>${rows.slice().reverse().map((x) => row(x)).join("")}</tbody></table></div>`
-            : dayFolds(rows, row, showR)}
-        </section>` : perNone()}
+            : dayFolds(rows)}
+        </section>${per === "day" ? "" : popShell()}` : perNone()}
         <p class="sig-note">${t("sig.l.note")}</p>`;
+      pop = { days: byDayOf(rows), row, showR };
+      document.documentElement.classList.remove("sig-pop-open");
+      wirePop();
       wire();
     };
     const tabs = () => `<div class="sig-tabs" role="tablist" aria-label="${esc(t("sig.rooms"))}">${rooms.map((x, i) => `
