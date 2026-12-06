@@ -254,14 +254,28 @@
     const wait = v.animate([], { duration: 1800 });
     wait.finished.then(done, done);
   }
+  // page change: the cards on screen melt into the background one after another (blurred on a computer,
+  // a plain fade on touch screens), the empty background breathes in for a beat, then the new page settles in
   function leaveView(go) {
     const v = $("#view");
     if (STILL.matches || !v.firstElementChild) return go();
     const soft = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const a = v.animate([{ opacity: 1 }, soft ? { opacity: 0, transform: "translateY(-8px)", filter: "blur(8px)" } : { opacity: 0, transform: "translateY(-8px)" }], { duration: 170, easing: "ease-in", fill: "forwards" });
+    const parts = [];
+    [...v.children].forEach((c) => { if (c.classList.contains("grid")) parts.push(...c.children); else parts.push(c); });
+    const seen = parts.filter((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; }).slice(0, 10);
+    const to = soft ? { opacity: 0, transform: "translateY(-6px) scale(.97)", filter: "blur(14px)" } : { opacity: 0, transform: "translateY(-6px) scale(.98)" };
+    const anims = seen.map((c, i) => c.animate([{ opacity: 1, transform: "none", filter: "none" }, to], { duration: 200, delay: Math.min(i, 5) * 22, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" }));
+    const total = 200 + Math.min(Math.max(seen.length - 1, 0), 5) * 22;
     let ran = false;
-    const once = () => { if (ran) return; ran = true; go(); a.cancel(); };
-    a.finished.then(once, once);
+    const once = () => {
+      if (ran) return; ran = true;
+      const bg = $("#app-bg");
+      if (bg) bg.animate([{ transform: "scale(1.035)" }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.2, .7, .2, 1)" });
+      go(); anims.forEach((a) => a.cancel());
+    };
+    // a short hold on the empty background before the new page comes in
+    const hold = v.animate([], { duration: total + (soft ? 70 : 30) });
+    hold.finished.then(once, once);
   }
   // first open in this browser session: the cover opens from the centre once the portal is ready
   const T0 = performance.now();
