@@ -1,0 +1,10 @@
+[hook] Dinner's getting cold. His phone lies face up beside the plate. [h2] Every few seconds, his eyes drop to the chart.
+[ask] His partner asks, "Good day?" [h3] He shrugs. "Down a little." [h4] And the whole table goes quiet.
+[turn] This one isn't for him. [turn2] It's for the people at that table.
+[truth] Here's what most families never see. [t2] A trader can do everything right, and still end the day red. [t3] A red day isn't a bad day. Breaking the plan is.
+[two] So try changing one question. [a1] Not, "How much did you make?" [a2] But, "Did you stick to your plan?" [a3] The first one grades the market. The second one grades him.
+[bag] He already replays every loss in his head at night. [bag2] He doesn't need a second scoreboard at home.
+[rules] Worried about the money? That's fair. [r0] Then talk about the rules, on a calm day, not right after a loss. [r1] Which money can he trade? [r2] What's the most he can lose in a month? [r3] And is the money for the bills kept apart?
+[end] Your support won't move the market. [end2] But it can steady the hand that trades it.
+[send] If you trade, let someone at home watch this.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
