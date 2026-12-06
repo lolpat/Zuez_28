@@ -8,12 +8,12 @@ doesn't need a second scoreboard at home. Worried about money? Talk rules on a c
 most he can lose in a month, bills money kept apart. Support won't move the market, but it can steady the hand that
 trades it. Ends on the Order the Market outro (no end card).
 
-Style: techniques learned from a Thai illustrated-story TikTok the trader shared (warm painted storybook stills, a story
-told from the family's side, two ways to ask shown as chat bubbles, coloured keywords, a short rules list). The look
-only: the script, story and every picture are original; no words, images or audio were reused. No presenter avatar.
-
-Pictures: 8 stills generated for this video with Higgsfield (gpt_image_2_6), warm watercolour/gouache storybook style,
-assets/f1..f8.jpg. Everyone shown is a fictional person, not a likeness of anyone real.
+Style: OTM motivation look (like otm-lesson-once / otm-behind-profit): dark page, glowing minimal symbols (plate and
+phone with the chart, chat bubbles, the people at the table, the plan checklist vs the red day, the two questions, the
+replay loop and the home scoreboard, the three rules, the chart vs a steady line, the house), phrase captions with the
+spoken word in gold. Techniques learned from a Thai illustrated-story TikTok the trader shared (a story told from the
+family's side, two ways to ask as chat bubbles, a short rules list); the script, drawings and voice are our own; no
+words, images or audio were reused.
 
 Voice: ElevenLabs eleven_v4, "Quentin - Narrator and Educator" (EN) and "Patinya - Calm Thai Narrator & Explainer" (TH).
 Timing: work/align.py. Mix: de-esser, gentle compressor, one static gain to -16 LUFS, limiter. Voice only: no music,
