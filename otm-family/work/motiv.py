@@ -80,10 +80,11 @@ def scenes():
     t_q = K("h4")
     for i in (pl, ph, b1, b2):
         tl(f'tl.to("#{i}", {{opacity: 0.25, duration: 0.8}}, {t_q + 0.3:.3f});')
+    out(tm, t_q + 0.2, 0.3)
     for k in range(3):
-        d = s.raw(f'<circle id="@ID@" cx="{470 + 70 * k}" cy="560" r="14" fill="#7d838c" style="opacity:0"/>', "dt")
+        d = s.raw(f'<circle id="@ID@" cx="{470 + 70 * k}" cy="440" r="14" fill="#7d838c" style="opacity:0"/>', "dt")
         s.fade(d, t_q + 0.5 + 0.2 * k, 0.2)
-    qt = lbl(s, 540, 640, "SILENCE", "เงียบ", 30, GREY, 0, 800, 0.3); s.fade(qt, t_q + 1.1, 0.4)
+    qt = lbl(s, 540, 530, "SILENCE", "เงียบ", 30, GREY, 0, 800, 0.3); s.fade(qt, t_q + 1.1, 0.4)
 
     # 2  this one isn't for him: it's for the people at that table
     o, c = K("turn") - 0.1, K("truth") - 0.1
@@ -109,6 +110,7 @@ def scenes():
     cardp = s.raw('<rect id="@ID@" x="140" y="560" width="380" height="360" rx="22" fill="#14171c" stroke="#3a3f47" stroke-width="2" style="opacity:0"/>', "cp")
     s.fade(cardp, t_r, 0.3)
     pt = lbl(s, 330, 615, "THE PLAN", "แผน", 26, GREY, 0, 800, 0.2); s.fade(pt, t_r + 0.05, 0.3)
+    parts = []
     for k in range(4):
         y = 690 + 62 * k
         bx = s.raw(f'<rect id="@ID@" x="190" y="{y - 22}" width="40" height="40" rx="8" fill="none" stroke="#7d838c" stroke-width="3" style="opacity:0"/>', "cb")
@@ -116,13 +118,14 @@ def scenes():
         ln = s.raw(f'<line id="@ID@" x1="260" y1="{y - 2}" x2="470" y2="{y - 2}" stroke="#3a3f47" stroke-width="10" stroke-linecap="round" style="opacity:0"/>', "cl")
         s.fade(ln, t_r + 0.1, 0.2)
         ck = check(s, 210, y - 2, 16, GOLD, 6); s.draw(ck, t_r + 0.4 + 0.25 * k, 0.25)
+        parts += [bx, ln, ck]
     t_red = FWx("t2", "red", "แดง")
     dc = s.raw('<rect id="@ID@" x="560" y="560" width="380" height="360" rx="22" fill="#14171c" stroke="#3a3f47" stroke-width="2" style="opacity:0"/>', "cp")
     s.fade(dc, t_red - 0.4, 0.3)
     dt = lbl(s, 750, 615, "THE DAY", "ผลวันนี้", 26, GREY, 0, 800, 0.2); s.fade(dt, t_red - 0.35, 0.3)
     dv = s.label(750, 790, L("RED", "แดง"), 96, RED, 0, 800, 0.04); s.pop(dv, t_red, 0.4, 0.5)
     t3 = K("t3")
-    for i in (cardp, dc, pt, dt, dv): out(i, t3 - 0.15, 0.25)
+    for i in [cardp, dc, pt, dt, dv] + parts: out(i, t3 - 0.15, 0.25)
     p1 = s.label(540, 720, L("RED DAY ≠ BAD DAY", "วันที่แดง ≠ วันที่แย่"), 64, WHITE, 0, 800, 0.03); s.pop(p1, t3 + 0.1, 0.45, 0.5)
     t_b = FWx("t3", "breaking", "ทิ้งแผน")
     p2 = pill(s, 540, 860, "BAD DAY = BREAKING THE PLAN", "วันที่แย่ = วันที่ทิ้งแผน", RED, "#ffffff", 34); s.pop(p2, t_b, 0.4, 0.5)
