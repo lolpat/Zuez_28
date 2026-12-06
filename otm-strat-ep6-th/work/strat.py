@@ -1493,7 +1493,7 @@ def ep6():
     ob = ob_box(s, ch, 7, 20); s.fade(ob, t_ob, 0.4)
     obt = s.label(ch.x(20), ch.y(3912.8) - 12, "ORDER BLOCK", 20, GOLD, 0, 800, 0.06, "end"); s.fade(obt, t_ob + 0.1)
     rt = ring(s, ch.x(14), ch.y(3912.0) + 4, 16, WHITE); s.pop(rt, t_tp_ + 0.3, 0.35, 0.3)
-    tf = s.label(ch.x(13), ch.y(3904.2) + 44, L("1ST RETURN", "กลับมาครั้งแรก"), 18, WHITE, 0, 800, 0.06); s.fade(tf, t_tp_ + 0.4)
+    tf = s.label(ch.x(14), ch.y(3908.2), L("1ST RETURN", "กลับมาครั้งแรก"), 18, WHITE, 0, 800, 0.06); s.fade(tf, t_tp_ + 0.4)
     nh = hline(s, ch, 3937, 0, 20, LBLUE, 3); s.fade(nh, t_tg - 0.2, 0.3)
     nt = s.label(ch.x(13), ch.y(3937) + 28, L("TARGET: NEXT HIGH", "เป้า: HIGH ถัดไป"), 18, LBLUE, 0, 800, 0.04); s.fade(nt, t_tg + 0.1)
     sll = hline(s, ch, 3902.6, 6.5, 20, RED, 3, "10 8"); s.fade(sll, t_sl - 0.1, 0.3)
