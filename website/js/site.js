@@ -175,7 +175,18 @@
     if (!still) addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
   }
 
+  // the endless wins marquee, and any clip playing in it, pause while the section is off screen
+  function pauseOffscreen() {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle("is-offscreen", !e.isIntersecting);
+      e.target.querySelectorAll("video[autoplay]").forEach((v) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    }), { rootMargin: "100px 0px" });
+    $$(".wins-sec").forEach((el) => io.observe(el));
+  }
+
   function landing() {
+    pauseOffscreen();
     brokerPanel();
     indicators();
     network();

@@ -2979,7 +2979,7 @@
     try {
       state.store = await window.OTMStore.init();
       state.me = await state.store.getSession();
-      if (!state.me) { location.replace("index.html"); return; }
+      if (!state.me) { location.replace("login.html"); return; }
       let saved = null; try { saved = localStorage.getItem("otm_lang"); } catch { /* blocked */ }
       if (state.me.language && !saved) I.setLang(state.me.language);
       await reload(["accounts", "trades", "upline", "downline", "links", "setups", "days", "desk"]);
@@ -2988,7 +2988,7 @@
       intro();
       return;
     }
-    $("#signout").addEventListener("click", async () => { await state.store.signOut(); (/[?&]desk=1/.test(location.search) ? window.parent : window).location.href = "index.html"; });
+    $("#signout").addEventListener("click", async () => { await state.store.signOut(); (/[?&]desk=1/.test(location.search) ? window.parent : window).location.href = "login.html"; });
     window.addEventListener("hashchange", () => { pillTo(currentRoute(), true); leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }); });
     render();
     intro();

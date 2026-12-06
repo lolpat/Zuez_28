@@ -15,7 +15,11 @@
 
   const isVid = (w) => /\.(mp4|webm|mov)$/i.test(w.src);
   // videos play muted and looped in the rows; they carry no sound
-  function media(w) {
+  // on phones and in the looped copy of each row a clip shows its still frame (it plays in the viewer on tap),
+  // so the strip never decodes several videos at once
+  const lite = matchMedia("(hover: none), (pointer: coarse)").matches;
+  function media(w, copy) {
+    if (isVid(w) && w.poster && (copy || lite)) return `<img src="${esc(w.poster)}"${w.w && w.h ? ` width="${w.w}" height="${w.h}"` : ""} alt="${esc(w.alt || t("wins.alt"))}" loading="lazy" decoding="async"><span class="win__play" aria-hidden="true">▶</span>`;
     if (isVid(w)) return `<video src="${esc(w.src)}"${w.w && w.h ? ` width="${w.w}" height="${w.h}"` : ""}${w.poster ? ` poster="${esc(w.poster)}"` : ""} muted loop playsinline preload="metadata" autoplay aria-label="${esc(w.alt || t("wins.alt"))}"></video><span class="win__play" aria-hidden="true">▶</span>`;
     const wh = w.w && w.h ? ` width="${w.w}" height="${w.h}"` : "";
     return `<img src="${esc(w.thumb || w.src)}"${wh} alt="${esc(w.alt || t("wins.alt"))}" loading="lazy" decoding="async">`;
@@ -23,7 +27,7 @@
   function tile(w, copy) {
     const hide = copy ? ' aria-hidden="true" tabindex="-1"' : "";
     if (w.ph) return `<div class="win win--ph" style="--w:${w.w}px"${copy ? ' aria-hidden="true"' : ""}><span>${esc(t("wins.ph", { n: w.n }))}</span></div>`;
-    return `<button type="button" class="win" data-win="${w.k}"${hide}>${media(w)}</button>`;
+    return `<button type="button" class="win" data-win="${w.k}"${hide}>${media(w, copy)}</button>`;
   }
 
   function marquee(el) {
