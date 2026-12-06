@@ -574,6 +574,8 @@
     let shown = "";
     if (window.OTMSignals) window.OTMSignals.render(v.querySelector("[data-signals]"), { room: state.sigRoom, onRoom: (room, from, to) => {
       if (!box || shown === room + "|" + from + "|" + to) return;
+      box.hidden = room === "all";   // the position charts are per room
+      if (room === "all") { shown = "all"; if (posCleanup) { posCleanup(); posCleanup = null; } box.innerHTML = ""; return; }
       shown = room + "|" + from + "|" + to; positions(box, room, from, to);
     } });
   }
