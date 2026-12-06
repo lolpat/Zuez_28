@@ -195,7 +195,15 @@
         <p class="sig-note">${t("sig.note")}</p>`;
       wire();
     };
+    // the room name and its numbers share one compact card
+    const combineTop = () => {
+      const h = el.querySelector(".sig-head"), k = h && h.nextElementSibling;
+      if (!h || !k || !k.classList.contains("sig-kpis")) return;
+      const box = document.createElement("div"); box.className = "card sig-top";
+      h.classList.remove("card"); h.replaceWith(box); box.append(h, k);
+    };
     const wire = () => {
+      combineTop();
       if (opts.onRoom) opts.onRoom(rooms[cur].id, periodFrom(per), periodTo(per));
       el.querySelectorAll("[data-room]").forEach((b) => b.addEventListener("click", () => { cur = +b.dataset.room; draw(); }));
       el.querySelectorAll("[data-per]").forEach((b) => b.addEventListener("click", () => { per = b.dataset.per; if (per !== "day") dayPick = ""; draw(); }));
