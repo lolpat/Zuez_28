@@ -67,20 +67,38 @@
 
   // vertical bars, green up / red down. items: [{label, value, sub}]
   function bars(items, opts = {}) {
-    const W = opts.w || 640, H = opts.h || 220, P = { l: 12, r: 12, t: 24, b: 54 };
+    const W = opts.w || 640, H = opts.h || 220;
     const vals = items.map((i) => i.value), max = Math.max(0, ...vals), min = Math.min(0, ...vals), span = max - min || 1;
-    const bw = (W - P.l - P.r) / Math.max(1, items.length);
+    const bw = (W - 24) / Math.max(1, items.length);
+    const short = (v) => (opts.short ? String(opts.short(v)) : "");
+    const lw = (str) => str.length * 7 + 4;   // 12px digits are about 7 units wide
+    const crowded = items.some((it) => lw(short(it.value)) > bw);
+    const P = { l: 12, r: 12, t: crowded ? 50 : 24, b: 54 };
     const Y = (v) => P.t + (1 - (v - min) / span) * (H - P.t - P.b);
     const zero = Y(0);
+    // value labels: each takes the lowest row above (or below) its bar where it touches no other label;
+    // if none is free within three rows it is left off and stays in the bar's tooltip
+    const placed = [];
+    const geo = items.map((it, i) => {
+      const x = P.l + i * bw + bw * 0.2, w = bw * 0.6, y = Math.min(Y(it.value), zero), h = Math.max(2, Math.abs(Y(it.value) - zero));
+      const txt = short(it.value), cx = x + w / 2, half = lw(txt) / 2;
+      let ly = null;
+      if (txt) for (let k = 0; k < 3 && ly === null; k++) {
+        const ty = it.value >= 0 ? y - 6 - k * 13 : y + h + 13 + k * 13;
+        const box = [cx - half, ty - 11, cx + half, ty + 2];
+        if (box[1] < 0 || box[3] > H - 32) continue;
+        if (!placed.some((q) => box[0] < q[2] && q[0] < box[2] && box[1] < q[3] && q[1] < box[3])) { placed.push(box); ly = ty; }
+      }
+      return { it, x, w, y, h, txt, cx, ly };
+    });
     return `<svg class="barchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "bars")}">
       <line x1="${P.l}" x2="${W - P.r}" y1="${zero}" y2="${zero}" stroke="var(--line)"/>
-      ${items.map((it, i) => {
-        const x = P.l + i * bw + bw * 0.2, w = bw * 0.6, y = Math.min(Y(it.value), zero), h = Math.max(2, Math.abs(Y(it.value) - zero));
+      ${geo.map(({ it, x, w, y, h, txt, cx, ly }) => {
         const cls = it.value > 0 ? "bar--up" : it.value < 0 ? "bar--down" : "bar--flat";
         return `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3"><title>${esc(it.label)}: ${esc(opts.fmt ? opts.fmt(it.value) : it.value)}</title></rect>
-          <text x="${(x + w / 2).toFixed(1)}" y="${(it.value >= 0 ? y - 6 : y + h + 13).toFixed(1)}" text-anchor="middle" class="bar__v">${esc(opts.short ? opts.short(it.value) : "")}</text>
-          <text x="${(x + w / 2).toFixed(1)}" y="${H - 20}" text-anchor="middle" class="axis axis--strong">${esc(it.label)}</text>
-          <text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="axis">${esc(it.sub || "")}</text>`;
+          ${ly !== null ? `<text x="${cx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="bar__v">${esc(txt)}</text>` : ""}
+          <text x="${cx.toFixed(1)}" y="${H - 20}" text-anchor="middle" class="axis axis--strong">${esc(it.label)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" class="axis">${esc(it.sub || "")}</text>`;
       }).join("")}
     </svg>`;
   }

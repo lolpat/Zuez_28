@@ -2564,7 +2564,7 @@
       $("#cmp-out", v).innerHTML = `<div class="card kpi kpi--hero"><span class="kpi__lbl">${t("tools.final")}</span><span class="kpi__val">${money(bal, false)}</span></div>
         <div class="card kpi"><span class="kpi__lbl">${t("tools.profit")}</span><span class="kpi__val ${cls(bal - deposited)}">${money(bal - deposited)}</span></div>
         <div class="card kpi"><span class="kpi__lbl">${t("tools.deposited")}</span><span class="kpi__val">${money(deposited, false)}</span></div>`;
-      $("#cmp-chart", v).innerHTML = C.line(pts, { fmt: (x) => money(x, false), dateFmt: (x) => (I.lang === "th" ? `เดือน ${x}` : `Month ${x}`), label: t("tools.compound") });
+      $("#cmp-chart", v).innerHTML = C.line(pts, { fmt: (x) => money(x, false), dateFmt: (x) => (I.lang === "th" ? `เดือน ${x}` : `Month ${x}`), label: t("tools.compound"), w: 520, h: 260 });
     };
     lot.addEventListener("input", calcLot); cmp.addEventListener("input", calcCmp);
     calcLot(); calcCmp();
