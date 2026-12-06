@@ -245,6 +245,12 @@ shows "Problem" in Profile until they reconnect.
   room says how many under its table.
 - With empty logs the demo shows clearly labelled sample numbers; the live site shows
   "results coming soon" instead. Sample numbers never appear on the live site.
+- Periods: All, Today, This week and By month. By month opens on the current month and has arrows
+  plus a list of every month that has signals; a month in the monthly table opens it too. In the
+  portal the position charts follow the chosen month.
+- `js/signals-recent.js` is a saved copy of the bot's closed results (from the public view), so the
+  preview and offline views show the latest months. The live site fetches fresh results and uses
+  those instead. Refresh the copy whenever the site is rebuilt.
 
 ## Live signal results (Telegram bot)
 

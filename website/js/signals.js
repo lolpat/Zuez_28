@@ -128,22 +128,26 @@
     if (!el) return;
     const D = root.OTM_SIGNALS || { rooms: [] };
     const hasData = (r) => (r.trades && r.trades.length) || (r.days && r.days.length);
-    const rooms = D.rooms.map((r, k) => hasData(r) ? { ...r, real: true } : { ...r, real: false, trades: live ? [] : sample(r, k) });
+    // the room history, plus the bot's closed results after it (a saved copy first, then the fresh ones when connected)
+    const build = (rows) => { const rs = D.rooms.map((r, k) => hasData(r) ? { ...r, real: true } : { ...r, real: false, trades: live ? [] : sample(r, k) }); mergeLive(rs, rows); return rs; };
+    let rooms = build(liveRows);
     let cur = Math.max(0, rooms.findIndex((r) => r.id === opts.room));
     // period filter (signal dates are UTC days, like the rest of the site; weeks start on Monday)
     let per = opts.per || "all";
-    let dayPick = "";
+    let dayPick = "", monthPick = opts.month || "";
     const periodFrom = (p) => {
       if (p === "all") return "";
       const now = new Date(), today = now.toISOString().slice(0, 10);
       if (p === "day") return dayPick || today;
-      if (p === "month") return today.slice(0, 8) + "01";
+      if (p === "month") return (monthPick || today.slice(0, 7)) + "-01";
       const m = new Date(now); m.setUTCDate(m.getUTCDate() - ((m.getUTCDay() + 6) % 7)); return m.toISOString().slice(0, 10);
     };
+    const periodTo = (p) => (p === "day" ? dayPick : p === "month" && monthPick ? monthPick + "-31" : "9999");
     const inPer = (r) => { const f = periodFrom(per); return f ? { ...r, trades: (r.trades || []).filter((x) => x[0] >= f), days: r.days ? r.days.filter((x) => x[0] >= f) : r.days } : r; };
     const perSeg = () => `<div class="sig-per"><div class="seg seg--sm" role="group" aria-label="${esc(t("sig.per"))}">${["all", "day", "week", "month"].map((k) => `<button type="button" data-per="${k}" aria-pressed="${per === k}">${t("sig.per." + k)}</button>`).join("")}</div></div>`;
     const perNone = () => `<p class="sig-soon">${t("sig.per.none")}</p>`;
     const months = (m) => new Date(m + "-15T12:00:00").toLocaleDateString(root.OTMI18n.lang === "th" ? "th-TH" : "en-GB", { month: "long", year: "numeric" });
+    const mgo = (m) => `<button type="button" class="sig-mgo" data-mgo="${m}">${months(m)}</button>`;
     const draw = () => {
       const r0 = rooms[cur];
       if (per !== "all") return drawList(r0);
@@ -183,7 +187,7 @@
         <div class="sig-row2">
           <section class="card sig-card"><h4>${t("sig.monthly")}</h4>
             <div class="table-wrap"><table class="table sig-mtab"><thead><tr><th>${t("sig.col.month")}</th><th class="r">${t("sig.col.trades")}</th><th class="r">Win%</th><th class="r">TP</th><th class="r">SL</th>${s.rr ? `<th class="r">R</th>` : ""}<th class="r">Pips</th></tr></thead>
-            <tbody>${s.months.map((g) => `<tr><td>${months(g.m)}</td><td class="r">${g.n}</td><td class="r gold">${num((g.w / g.n) * 100, 0)}%</td><td class="r">${g.w}</td><td class="r">${g.l}</td>${s.rr ? `<td class="r">${g.rn ? sgn(g.r, 1) : "–"}</td>` : ""}<td class="r ${g.pips >= 0 ? "up" : "down"}">${sgn(g.pips)}</td></tr>`).join("")}</tbody></table></div></section>
+            <tbody>${s.months.map((g) => `<tr><td>${mgo(g.m)}</td><td class="r">${g.n}</td><td class="r gold">${num((g.w / g.n) * 100, 0)}%</td><td class="r">${g.w}</td><td class="r">${g.l}</td>${s.rr ? `<td class="r">${g.rn ? sgn(g.r, 1) : "–"}</td>` : ""}<td class="r ${g.pips >= 0 ? "up" : "down"}">${sgn(g.pips)}</td></tr>`).join("")}</tbody></table></div></section>
           <section class="card sig-card"><h4>${t("sig.byMonth")}</h4>
             ${root.OTMCharts ? root.OTMCharts.bars(bars.map((g) => ({ label: bars.length > 7 ? new Date(g.m + "-15T12:00:00").toLocaleDateString(root.OTMI18n.lang === "th" ? "th-TH" : "en-GB", { month: "short" }) : months(g.m).replace(/\s*\d{4}$/, ""), value: g.pips, sub: bars.length > 7 ? "" : String(g.m.slice(0, 4)) })), { fmt: (x) => sgn(x) + " pips", short: (x) => (Math.abs(x) >= 1000 ? sgn(x / 1000, 1) + "k" : sgn(x)), label: t("sig.byMonth"), w: 420, h: 230 }) : ""}</section>
         </div>` : per !== "all" && (r0.trades || []).length ? perNone() : `<p class="sig-soon">${t("sig.soon")}</p>`}
@@ -192,15 +196,19 @@
       wire();
     };
     const wire = () => {
-      if (opts.onRoom) opts.onRoom(rooms[cur].id, periodFrom(per));
+      if (opts.onRoom) opts.onRoom(rooms[cur].id, periodFrom(per), periodTo(per));
       el.querySelectorAll("[data-room]").forEach((b) => b.addEventListener("click", () => { cur = +b.dataset.room; draw(); }));
       el.querySelectorAll("[data-per]").forEach((b) => b.addEventListener("click", () => { per = b.dataset.per; if (per !== "day") dayPick = ""; draw(); }));
       el.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { dayPick = b.dataset.day; draw(); }));
+      // pick a month: the arrows, the list, or a month in the monthly table
+      el.querySelectorAll("[data-month]").forEach((b) => b.addEventListener("click", () => { monthPick = b.dataset.month; draw(); }));
+      el.querySelectorAll("[data-mgo]").forEach((b) => b.addEventListener("click", () => { per = "month"; monthPick = b.dataset.mgo; draw(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+      const ms = el.querySelector(".sig-month__pick"); if (ms) ms.addEventListener("change", () => { monthPick = ms.value; draw(); });
     };
 
     // ---- day / week / month: how many signals and each one with its prices
     const L = () => (root.OTMI18n.lang === "th" ? "th-TH" : "en-GB");
-    const dayName = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(L(), { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const dayName = (d, short) => new Date(d + "T12:00:00Z").toLocaleDateString(L(), { weekday: "short", day: "numeric", month: "short", ...(short ? {} : { year: "numeric" }), timeZone: "UTC" });
     const hhmm = (iso) => new Date(iso).toLocaleTimeString(L(), { hour: "2-digit", minute: "2-digit" });
     const px = (v) => (v == null ? "–" : num(v, Number(v) % 1 ? 2 : 0).replace(/(\.\d)0$/, "$1"));
     // every signal of a room: [{ d, at, side, symbol, pips, risk, entry, entry2, sl }] or day summaries { d, sum: true, pips, n, sl }
@@ -228,10 +236,13 @@
       const all = itemsOf(r), dates = [...new Set(all.map((x) => x.d))].sort();
       const today = new Date().toISOString().slice(0, 10);
       if (per === "day" && !dayPick) dayPick = dates.includes(today) || !dates.length ? today : dates[dates.length - 1];
-      const from = periodFrom(per), to = per === "day" ? dayPick : "9999";
+      // months that have signals, newest last; the current month is always offered
+      const mList = [...new Set([...dates.map((d) => d.slice(0, 7)), today.slice(0, 7)])].sort();
+      if (per === "month" && (!monthPick || !mList.includes(monthPick))) monthPick = dates.some((d) => d.startsWith(today.slice(0, 7))) || !dates.length ? today.slice(0, 7) : dates[dates.length - 1].slice(0, 7);
+      const from = periodFrom(per), to = periodTo(per);
       const rows = all.filter((x) => x.d >= from && x.d <= to);
       const showR = !(r.days && r.days.length);
-      const n = rows.reduce((a, x) => a + (x.sum ? x.n : 1), 0);
+      const n = rows.reduce((a, x) => a + (x.sum ? x.n || 0 : 1), 0), nUnknown = rows.some((x) => x.sum && x.n == null);
       const w = rows.filter((x) => !x.sum && x.pips > 0).length, l = rows.reduce((a, x) => a + (x.sum ? x.sl : x.pips < 0 ? 1 : 0), 0);
       const net = rows.reduce((a, x) => a + x.pips, 0);
       const rs = rows.filter((x) => !x.sum && x.risk > 0), R = rs.reduce((a, x) => a + x.pips / x.risk, 0);
@@ -239,10 +250,15 @@
       const nav = per === "day" ? `<div class="sig-day">
           <button type="button" class="sig-day__b" ${prev ? `data-day="${prev}"` : "disabled"} aria-label="${esc(t("sig.l.prev"))}">‹</button>
           <b>${dayName(dayPick)}${dayPick === today ? ` · ${t("sig.per.day")}` : ""}</b>
-          <button type="button" class="sig-day__b" ${next ? `data-day="${next}"` : "disabled"} aria-label="${esc(t("sig.l.next"))}">›</button></div>` : "";
+          <button type="button" class="sig-day__b" ${next ? `data-day="${next}"` : "disabled"} aria-label="${esc(t("sig.l.next"))}">›</button></div>`
+        : per === "month" ? (() => { const i = mList.indexOf(monthPick), pm = mList[i - 1], nm = mList[i + 1];
+          return `<div class="sig-day sig-month">
+          <button type="button" class="sig-day__b" ${pm ? `data-month="${pm}"` : "disabled"} aria-label="${esc(t("sig.m.prev"))}">‹</button>
+          <label class="sig-month__wrap"><span class="sr-only">${t("sig.m.pick")}</span><select class="sig-month__pick">${mList.slice().reverse().map((m) => `<option value="${m}"${m === monthPick ? " selected" : ""}>${months(m)}${m === today.slice(0, 7) ? ` · ${t("sig.m.now")}` : ""}</option>`).join("")}</select></label>
+          <button type="button" class="sig-day__b" ${nm ? `data-month="${nm}"` : "disabled"} aria-label="${esc(t("sig.m.next"))}">›</button></div>`; })() : "";
       const row = (x) => x.sum
-        ? `<tr><td>${per === "day" ? "–" : dayName(x.d)}</td><td colspan="2" class="muted">${t("sig.l.sum", { n: x.n })}</td><td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b></td></tr>`
-        : `<tr><td>${per === "day" ? "" : `<span class="sig-l__d">${dayName(x.d)}</span> `}${x.at ? hhmm(x.at) : ""}</td>
+        ? `<tr><td>${per === "day" ? "–" : dayName(x.d, true)}</td><td colspan="2" class="muted">${x.n == null ? t("sig.l.sumNoN", { sl: x.sl }) : t("sig.l.sum", { n: x.n })}</td><td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b></td></tr>`
+        : `<tr><td>${per === "day" ? "" : `<span class="sig-l__d">${dayName(x.d, true)}</span> `}${x.at ? hhmm(x.at) : ""}</td>
             <td><span class="sig-side sig-side--${x.side}">${(x.side || "").toUpperCase()}</span>${r.id === "hype" && x.symbol ? ` <small>${esc(x.symbol)}</small>` : ""}</td>
             <td class="r">${x.entry == null ? (x.sl != null ? t("sig.l.market") : "–") : px(x.entry) + (x.entry2 != null && Number(x.entry2) !== Number(x.entry) ? "–" + px(x.entry2) : "")}${x.sl != null ? `<small class="sig-l__sl">SL ${px(x.sl)}</small>` : ""}</td>
             <td class="r ${x.pips >= 0 ? "up" : "down"}"><b>${sgn(x.pips)}</b>${showR && x.risk > 0 ? `<small class="sig-l__r">${sgn(x.pips / x.risk, 1)}R</small>` : ""}</td></tr>`;
@@ -256,14 +272,14 @@
         </div>
         ${rows.length ? `
         <div class="sig-kpis">
-          <div><b>${n}</b><span>${t("sig.l.n")}</span></div>
+          <div><b>${nUnknown ? "–" : n}</b><span>${t("sig.l.n")}</span></div>
           <div><b class="gold">${w || (rows.some((x) => x.sum) ? "–" : 0)}</b><span>${t("sig.k.tp")}</span></div>
           <div><b>${l}</b><span>${t("sig.k.sl")}</span></div>
           <div><b class="${net >= 0 ? "gold" : ""}">${sgn(net)}</b><span>${t("sig.pips")}</span></div>
           ${showR && rs.length ? `<div><b class="gold">${sgn(R, 1)}R</b><span>${t("sig.rr")}</span></div>` : ""}
         </div>
         <section class="card sig-card sig-l">
-          <h4>${t("sig.l.title", { n })}</h4>
+          <h4>${nUnknown ? t("sig.l.titleDays", { n: rows.length }) : t("sig.l.title", { n })}</h4>
           <div class="table-wrap"><table class="table sig-ltab"><thead><tr><th>${t(per === "day" ? "sig.l.time" : "sig.l.when")}</th><th>${t("sig.l.side")}</th><th class="r">${t("sig.l.entry")}</th><th class="r">${showR ? "Pips · R" : "Pips"}</th></tr></thead>
           <tbody>${rows.slice().reverse().map(row).join("")}</tbody></table></div>
         </section>` : perNone()}
@@ -308,7 +324,7 @@
         <div class="sig-row2">
           <section class="card sig-card"><h4>${t("sig.monthly")}</h4>
             <div class="table-wrap"><table class="table sig-mtab"><thead><tr><th>${t("sig.col.month")}</th><th class="r">${t("sig.d.colDays")}</th><th class="r">SL</th><th class="r">${t("sig.d.colWon")}</th><th class="r">${t("sig.d.colLost")}</th><th class="r">${t("sig.d.colNet")}</th></tr></thead>
-            <tbody>${s.months.map((g) => `<tr><td>${months(g.m)}</td><td class="r">${g.days}</td><td class="r">${g.sl}</td><td class="r up">${sgn(g.won)}</td><td class="r down">${g.lost ? sgn(-g.lost) : "0"}</td><td class="r gold"><b>${sgn(g.pips)}</b></td></tr>`).join("")}</tbody></table></div></section>
+            <tbody>${s.months.map((g) => `<tr><td>${mgo(g.m)}</td><td class="r">${g.days}</td><td class="r">${g.sl}</td><td class="r up">${sgn(g.won)}</td><td class="r down">${g.lost ? sgn(-g.lost) : "0"}</td><td class="r gold"><b>${sgn(g.pips)}</b></td></tr>`).join("")}</tbody></table></div></section>
           <section class="card sig-card"><h4>${t("sig.byMonth")}</h4>
             ${root.OTMCharts ? root.OTMCharts.bars(bars.map((g) => ({ label: months(g.m).replace(/\s*\d{4}$/, "").slice(0, 3), value: g.pips, sub: "" })), { fmt: (x) => sgn(x) + " pips", short: (x) => (Math.abs(x) >= 1000 ? sgn(x / 1000, 0) + "k" : sgn(x)), label: t("sig.byMonth"), w: 460, h: 230 }) : ""}</section>
         </div>
@@ -318,7 +334,7 @@
     draw();
     document.addEventListener("otm:lang", draw);
     // live results from the Telegram bot (closed trades only), added after the last day already in signals-data.js
-    if (live) fetchLive().then((rows) => { liveRows = rows || []; mergeLive(rooms, rows); draw(); }).catch(() => {});
+    if (live) fetchLive().then((rows) => { liveRows = rows || []; rooms = build(liveRows); draw(); }).catch(() => {});
   }
 
   async function fetchLive() {
@@ -358,7 +374,9 @@
   async function overview() {
     const D = root.OTM_SIGNALS || { rooms: [] };
     const rooms = D.rooms.filter((r) => (r.trades && r.trades.length) || (r.days && r.days.length)).map((r) => ({ ...r, real: true }));
-    if (live) { try { mergeLive(rooms, await fetchLive()); } catch (e) { /* history only */ } }
+    let rows = root.OTM_SIGNALS_LIVE || [];
+    if (live) { try { rows = await fetchLive(); } catch (e) { /* the saved copy */ } }
+    mergeLive(rooms, rows);
     return rooms.map((r) => {
       const base = { id: r.id, name: r.name, medal: r.medal, hype: !!r.hype, flash: !!r.flash };
       if (r.days && r.days.length) {

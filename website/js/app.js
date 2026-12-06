@@ -572,22 +572,22 @@
       ${approved() && window.OTMPosChart ? `<section class="card sp" id="sig-pos"></section>` : ""}${riskNote()}`;
     const box = $("#sig-pos", v);
     let shown = "";
-    if (window.OTMSignals) window.OTMSignals.render(v.querySelector("[data-signals]"), { room: state.sigRoom, onRoom: (room, from) => {
-      if (!box || shown === room + "|" + from) return;
-      shown = room + "|" + from; positions(box, room, from);
+    if (window.OTMSignals) window.OTMSignals.render(v.querySelector("[data-signals]"), { room: state.sigRoom, onRoom: (room, from, to) => {
+      if (!box || shown === room + "|" + from + "|" + to) return;
+      shown = room + "|" + from + "|" + to; positions(box, room, from, to);
     } });
   }
 
   // each closed signal of a room, drawn as a position on gold candles
   let posCleanup = null;
-  async function positions(box, room, from) {
+  async function positions(box, room, from, to = "9999") {
     if (posCleanup) { posCleanup(); posCleanup = null; }
     box.innerHTML = `<div class="sp__head"><h3>${t("sp.title")}</h3><small class="muted">${t("sp.lead")}</small></div><p class="muted">${t("gc.loading")}</p>`;
     let list;
     try { list = await state.store.signalPositions(room); }
     catch (e) { box.innerHTML = `<div class="sp__head"><h3>${t("sp.title")}</h3></div><p class="muted">${t(e.message === "not-configured" ? "sp.notReady" : "sp.fail")}</p>`; return; }
     if (currentRoute() !== "signals") return;
-    list = list.filter((p) => !from || p.opened_at.slice(0, 10) >= from).sort((a, b) => b.opened_at.localeCompare(a.opened_at));
+    list = list.filter((p) => (!from || p.opened_at.slice(0, 10) >= from) && p.opened_at.slice(0, 10) <= to).sort((a, b) => b.opened_at.localeCompare(a.opened_at));
     if (!list.length) { box.innerHTML = `<div class="sp__head"><h3>${t("sp.title")}</h3></div><p class="muted">${t("sp.none")}</p>`; return; }
     const P = window.OTMPosChart, n2 = (x) => (x == null ? "–" : fmt.num(+x, 2));
     const when = (iso) => fmt.date(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });

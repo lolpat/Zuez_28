@@ -1455,12 +1455,19 @@ th.ibr-pcol { color: var(--accent-hi); }
 .sig-day b { font-weight: 600; min-width: 0; text-align: center; }
 .sig-day__b { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
 .sig-day__b:disabled { opacity: .35; cursor: default; }
+/* month picker: arrows around a list of every month that has signals */
+.sig-month__wrap { position: relative; display: inline-flex; min-width: 0; }
+.sig-month__pick { appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 100%; padding: 0 40px 0 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--surface); color: var(--text); font: 600 15px var(--font); cursor: pointer; }
+.sig-month__wrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.sig-month__pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sig-mgo { background: none; border: 0; padding: 6px 0; color: inherit; font: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 4px; }
+.sig-mgo:hover { color: var(--accent); }
 .sig-ltab td, .sig-ltab th { white-space: nowrap; }
 .sig-ltab .muted { color: var(--muted); }
 .sig-l__d { color: var(--muted); }
 .sig-l__sl, .sig-l__r { display: block; margin-top: 2px; font-size: .78rem; font-weight: 400; color: var(--muted); }
 .sig-ltab td { vertical-align: middle; }
-@media (max-width: 560px) { .sig-ltab th, .sig-ltab td { padding-left: 6px; padding-right: 6px; } .sig-l__d { display: block; } }
+@media (max-width: 560px) { .sig-ltab { font-size: .84rem; } .sig-ltab th, .sig-ltab td { padding-left: 5px; padding-right: 5px; } .sig-l__d { display: block; } .sig-ltab .sig-side { min-width: 0; padding: 3px 6px; font-size: 11px; } .sig-month__pick { font-size: 14px; padding: 0 34px 0 12px; } }
 .sig-side { display: inline-block; min-width: 52px; text-align: center; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
 .sig-side--buy { color: #8fe3a9; background: rgba(90, 209, 127, .12); border: 1px solid rgba(90, 209, 127, .3); }
 .sig-side--sell { color: #ff9cb0; background: rgba(229, 33, 80, .12); border: 1px solid rgba(229, 33, 80, .35); }
