@@ -2151,6 +2151,17 @@ html[lang="th"] .dk-next .dk-dir__h .dk-k { letter-spacing: .02em; }
 .dk-ev__note { color: var(--text) !important; font-style: italic; }
 .dk-ev__b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .dk-ev .dk-chip { font-size: .86rem; padding: 6px 12px; }
+.dk-subs { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); display: grid; gap: 10px; }
+.dk-sub { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
+.dk-sub em { font-style: normal; font-weight: 600; font-size: .78rem; text-align: center; padding: 4px 0; border-radius: 8px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); color: color-mix(in srgb, var(--text) 82%, transparent); }
+.dk-sub__m { min-width: 0; }
+.dk-sub__m b { display: block; font-weight: 600; font-size: .88rem; color: color-mix(in srgb, var(--text) 90%, transparent); }
+.dk-sub__m small { display: block; margin-top: 2px; font-size: .76rem; color: color-mix(in srgb, var(--text) 62%, var(--muted)); }
+.dk-sub__b { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dk-ev .dk-sub .dk-chip { font-size: .72rem; padding: 3px 9px; }
+.dk-sub__b.is-inh { opacity: .72; }
+.dk-sub .dk-edit { transform: scale(.85); }
+.dk-sub.is-past { opacity: .55; }
 .dk-chip { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); white-space: nowrap; }
 .dk-chip--up { color: var(--profit); font-weight: 600; border-color: color-mix(in srgb, var(--profit) 55%, transparent); background: color-mix(in srgb, var(--profit) 14%, transparent); }
 .dk-chip--down { color: var(--loss); font-weight: 600; border-color: color-mix(in srgb, var(--loss) 55%, transparent); background: color-mix(in srgb, var(--loss) 14%, transparent); }
@@ -2164,6 +2175,8 @@ html[lang="th"] .dk-next .dk-dir__h .dk-k { letter-spacing: .02em; }
   .dk-dir, .dk-next, .dk-sig, .dk-cal { padding-left: 20px; padding-right: 20px; }
   .dk-next__k { grid-template-columns: 1fr 1fr; }
   .dk-ev { grid-template-columns: 70px minmax(0, 1fr) auto; gap: 14px; }
+  .dk-sub { grid-template-columns: 50px minmax(0, 1fr) auto; gap: 10px; }
+  .dk-sub__b { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; }
 }
 
 /* ================================================================ portal: glass sidebar

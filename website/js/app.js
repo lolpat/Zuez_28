@@ -1597,7 +1597,18 @@
 
     // calendar: one card per release with a big date, the stripe shows the team's gold view; past ones dim
     const today = dayOf(new Date());
-    const evRow = (e) => {
+    // the other releases of the same news (statement, projections, press conference; y/y and core of CPI; jobs
+    // numbers that come with NFP) sit under the one that matters most, smaller; without their own view they follow it
+    const subRow = (s, lead) => {
+      const past = +new Date(s.at) <= now, own = s.usd_bias || s.gold_bias;
+      return `<li class="dk-sub ${past ? "is-past" : ""}">
+        <em>${hm(s.at)}</em>
+        <span class="dk-sub__m"><b>${esc(s.title)}</b>${s.forecast || s.previous ? `<small>${t("desk.fc")} ${esc(s.forecast || "–")} · ${t("desk.pv")} ${esc(s.previous || "–")}</small>` : ""}</span>
+        <span class="dk-sub__b ${own ? "" : "is-inh"}">${own ? biasChips(s) : biasChips(lead)}</span>
+        ${editBtn(`data-ev-edit="${esc(s.id)}"`, t("desk.ev.edit"))}
+      </li>`;
+    };
+    const evRow = (e, subs = []) => {
       const past = +new Date(e.at) <= now, kd = evKind(e.title), d = new Date(e.at), isToday = dayOf(d) === today;
       const view = e.gold_bias === "buy" ? "buy" : e.gold_bias === "sell" ? "sell" : "none";
       return `<div class="dk-ev dk-ev--${view} ${past ? "is-past" : ""} ${e === nx ? "is-next" : ""}">
@@ -1608,10 +1619,23 @@
           ${e.forecast || e.previous ? `<small class="dk-ev__fp">${t("desk.fc")} <b>${esc(e.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(e.previous || "–")}</b></small>` : ""}
           ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}
           <span class="dk-ev__b">${biasChips(e) || `<span class="dk-chip">${past ? t("desk.out") : t("desk.viewSoon")}</span>`}</span>
+          ${subs.length ? `<ul class="dk-subs">${subs.map((s) => subRow(s, e)).join("")}</ul>` : ""}
         </span>
         ${editBtn(`data-ev-edit="${esc(e.id)}"`, t("desk.ev.edit"))}
       </div>`;
     };
+    // one card per news: same family within 6 hours; the lead is the one with the team's view, then the headline number
+    const FAMILY = { unemp: "nfp", ahe: "nfp" };
+    const LEAD = [/federal funds/i, /^cpi m\/m/i, /^core cpi m\/m/i, /non-farm/i, /^ppi m\/m/i, /^core pce/i, /gdp/i];
+    const leadRank = (e) => { const i = LEAD.findIndex((r) => r.test(e.title || "")); return i < 0 ? 99 : i; };
+    const groups = [];
+    for (const e of events) {
+      const k = evKind(e.title), f = FAMILY[k] || k;
+      const g = f !== "other" && groups.find((x) => x.f === f && Math.abs(+new Date(x[0].at) - +new Date(e.at)) < 6 * 36e5);
+      if (g) g.push(e); else { const n = [e]; n.f = f; groups.push(n); }
+    }
+    groups.forEach((g) => g.sort((a, b) => viewed(a) - viewed(b) || leadRank(a) - leadRank(b) || evRank(a) - evRank(b) || +new Date(a.at) - +new Date(b.at)));
+    groups.sort((a, b) => Math.min(...a.map((e) => +new Date(e.at))) - Math.min(...b.map((e) => +new Date(e.at))));
     const cd = nx ? +new Date(nx.at) - now : 0;
 
     v.innerHTML = `
@@ -1649,7 +1673,7 @@
       <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
       <section class="card dk-cal">
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
-        ${events.length ? `<div class="dk-evs">${events.map(evRow).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
+        ${events.length ? `<div class="dk-evs">${groups.map((g) => evRow(g[0], g.slice(1).sort((a, b) => +new Date(a.at) - +new Date(b.at)))).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
         <p class="dk-src">${t("desk.src")}</p>
         ${own && state.nx ? `<p class="dk-sync${state.nx.login_error || state.nx.last_error ? " is-bad" : ""}">${state.nx.login_error || state.nx.last_error ? t("desk.nx.bad", { e: esc(state.nx.login_error || state.nx.last_error) }) : state.nx.pulled_at ? t("desk.nx.ok", { t: fmt.dateTime(state.nx.pulled_at) }) : t("desk.nx.wait")}</p>` : ""}
       </section>
