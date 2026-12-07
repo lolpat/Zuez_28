@@ -27,7 +27,7 @@ Photos (Wikimedia Commons, resized to 1600 px wide in assets/photos):
 
 Music: none (voice and soft sound effects only).
 
-Voice: Higgsfield "Text to Speech V2" (ElevenLabs engine), preset voice "Callum", sped up 1.03x with ffmpeg atempo. English version of otm-nfp-th: same facts and layout, English narration and on-screen text (Montserrat).
+Voice: ElevenLabs (Eleven Multilingual v2), voice "Quentin - Narrator and Educator" (Aa6nEBJJMKJwJkCx8VU2), sped up 1.08x with ffmpeg atempo. English version of otm-nfp-th: same facts and layout, English narration and on-screen text (Montserrat).
 
 ## Instagram captions (pick one)
 

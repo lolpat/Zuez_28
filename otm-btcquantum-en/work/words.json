@@ -2,286 +2,286 @@
 {
 "text": "Bitcoin fell from almost fifty-nine thousand dollars",
 "start": 0.03,
-"end": 1.22
+"end": 1.27
 },
 {
 "text": "to around forty-four thousand",
-"start": 2.36,
-"end": 2.92
+"start": 2.61,
+"end": 3.44
 },
 {
 "text": "in just a few days.",
-"start": 4.14,
-"end": 5.15
+"start": 4.5,
+"end": 5.5
 },
 {
 "text": "Yet nobody had been hacked.",
-"start": 5.72,
-"end": 7.29
+"start": 6.32,
+"end": 7.65
 },
 {
 "text": "It fell on the fear that someone could.",
-"start": 8.02,
-"end": 10.02
+"start": 8.55,
+"end": 10.17
 },
 {
 "text": "Bitcoin's security lives in its private keys.",
-"start": 10.89,
-"end": 13.49
+"start": 11.35,
+"end": 13.57
 },
 {
 "text": "Whoever holds the key",
-"start": 14.19,
-"end": 15.14
+"start": 14.55,
+"end": 15.48
 },
 {
 "text": "can move the coins.",
-"start": 15.24,
-"end": 16.34
+"start": 15.6,
+"end": 16.67
 },
 {
 "text": "A private key makes a public key, in one direction only.",
-"start": 17.21,
-"end": 20.88
+"start": 17.59,
+"end": 20.57
 },
 {
 "text": "It's like mixing blue and yellow.",
-"start": 21.47,
-"end": 22.85
+"start": 21.54,
+"end": 23.0
 },
 {
 "text": "Getting green is easy.",
-"start": 23.31,
-"end": 24.52
+"start": 23.93,
+"end": 24.92
 },
 {
 "text": "Unmixing it is almost impossible.",
-"start": 25.15,
-"end": 26.93
+"start": 25.79,
+"end": 27.41
 },
 {
 "text": "The old fear is quantum computers,",
-"start": 27.63,
-"end": 29.73
+"start": 28.21,
+"end": 30.09
 },
 {
 "text": "which might run it backwards.",
-"start": 30.0,
-"end": 31.06
+"start": 30.75,
+"end": 31.74
 },
 {
 "text": "And about six point nine million bitcoin",
-"start": 31.83,
-"end": 33.88
+"start": 32.66,
+"end": 34.49
 },
 {
 "text": "already have their public keys out in the open.",
-"start": 33.96,
-"end": 36.48
+"start": 34.55,
+"end": 36.57
 },
 {
 "text": "But most people thought",
-"start": 37.3,
-"end": 38.06
+"start": 37.55,
+"end": 38.42
 },
 {
 "text": "a machine like that was still years away.",
-"start": 38.14,
-"end": 40.18
+"start": 38.51,
+"end": 40.35
 },
 {
 "text": "Then, on December second,",
-"start": 40.91,
-"end": 42.25
+"start": 41.48,
+"end": 43.21
 },
 {
 "text": "the NSA issued a warning,",
-"start": 42.51,
-"end": 43.86
+"start": 43.52,
+"end": 44.82
 },
 {
 "text": "telling critical systems to move faster to new, quantum-safe encryption.",
-"start": 43.92,
-"end": 48.39
+"start": 44.9,
+"end": 49.2
 },
 {
 "text": "So the market began to fear",
-"start": 49.22,
-"end": 50.41
+"start": 50.07,
+"end": 51.36
 },
 {
 "text": "that A.I. might find a shortcut,",
-"start": 50.47,
-"end": 52.25
+"start": 51.4,
+"end": 53.02
 },
 {
 "text": "without waiting for quantum.",
-"start": 52.32,
-"end": 53.8
+"start": 53.09,
+"end": 54.64
 },
 {
 "text": "The price fell hard.",
-"start": 54.46,
-"end": 55.88
+"start": 55.45,
+"end": 56.53
 },
 {
 "text": "Sellers locked in billions of dollars in losses,",
-"start": 56.55,
-"end": 58.74
+"start": 57.53,
+"end": 59.38
 },
 {
 "text": "a record.",
-"start": 59.16,
-"end": 59.55
+"start": 60.1,
+"end": 60.4
 },
 {
 "text": "Early coins that had sat still for almost seventeen years moved,",
-"start": 60.43,
-"end": 63.82
+"start": 61.31,
+"end": 64.46
 },
 {
 "text": "though there was no evidence anyone had cracked a key.",
-"start": 63.93,
-"end": 66.5
+"start": 65.19,
+"end": 67.23
 },
 {
 "text": "Bitcoin broke below fifty thousand dollars,",
-"start": 67.74,
-"end": 68.46
+"start": 68.28,
+"end": 69.09
 },
 {
 "text": "its lowest in more than two years.",
-"start": 69.96,
-"end": 71.71
+"start": 70.69,
+"end": 72.24
 },
 {
 "text": "Then came a rumor",
-"start": 72.53,
-"end": 73.27
+"start": 73.21,
+"end": 73.96
 },
 {
 "text": "that OpenAI had proved",
-"start": 73.32,
-"end": 74.75
+"start": 74.06,
+"end": 75.7
 },
 {
 "text": "ordinary computers can do what quantum ones can.",
-"start": 74.81,
-"end": 77.52
+"start": 75.75,
+"end": 78.66
 },
 {
 "text": "No proof was attached.",
-"start": 78.22,
-"end": 79.33
+"start": 79.44,
+"end": 80.5
 },
 {
 "text": "But the price kept falling,",
-"start": 79.71,
-"end": 81.03
+"start": 81.22,
+"end": 82.47
 },
 {
 "text": "to below forty-two thousand.",
-"start": 81.16,
-"end": 81.71
+"start": 82.66,
+"end": 83.39
 },
 {
 "text": "People at OpenAI denied it right away:",
-"start": 83.58,
-"end": 85.9
+"start": 85.14,
+"end": 86.98
 },
 {
 "text": "\"We do not have such a result.\"",
-"start": 86.52,
-"end": 87.81
+"start": 87.9,
+"end": 89.1
 },
 {
 "text": "The rumor",
-"start": 88.74,
-"end": 88.96
+"start": 90.19,
+"end": 90.44
 },
 {
 "text": "moved the price faster than the real warning did.",
-"start": 89.02,
-"end": 91.48
+"start": 90.49,
+"end": 92.61
 },
 {
 "text": "In times like this,",
-"start": 92.28,
-"end": 93.08
+"start": 93.38,
+"end": 94.24
 },
 {
 "text": "your feed fills up with bad news,",
-"start": 93.45,
-"end": 95.21
+"start": 94.56,
+"end": 96.12
 },
 {
 "text": "and the pressure pushes you to sell when you're most afraid.",
-"start": 95.34,
-"end": 98.25
+"start": 96.7,
+"end": 98.87
 },
 {
 "text": "Before you hit sell,",
-"start": 99.2,
-"end": 100.04
+"start": 99.92,
+"end": 100.7
 },
 {
 "text": "ask yourself two questions.",
-"start": 100.53,
-"end": 101.93
+"start": 101.33,
+"end": 102.46
 },
 {
 "text": "One.",
-"start": 102.78,
-"end": 102.84
+"start": 103.16,
+"end": 103.48
 },
 {
 "text": "Is the drop about something real,",
-"start": 103.63,
-"end": 104.96
+"start": 104.49,
+"end": 105.88
 },
 {
 "text": "or just a story?",
-"start": 105.1,
-"end": 106.02
+"start": 106.02,
+"end": 106.94
 },
 {
 "text": "Two.",
-"start": 106.81,
-"end": 107.03
+"start": 107.63,
+"end": 107.93
 },
 {
 "text": "Is the reason you bought on day one",
-"start": 107.73,
-"end": 109.4
+"start": 108.92,
+"end": 110.3
 },
 {
 "text": "still the same?",
-"start": 109.49,
-"end": 110.18
+"start": 110.36,
+"end": 110.98
 },
 {
 "text": "Order",
-"start": 110.78,
-"end": 111.03
+"start": 111.95,
+"end": 112.01
 },
 {
 "text": "the",
-"start": 111.09,
-"end": 111.23
+"start": 112.05,
+"end": 112.17
 },
 {
 "text": "market.",
-"start": 111.29,
-"end": 111.55
+"start": 112.22,
+"end": 112.44
 },
 {
 "text": "Don't let the market order you.",
-"start": 112.12,
-"end": 113.44
+"start": 113.22,
+"end": 114.47
 },
 {
 "text": "Hit follow.",
-"start": 113.98,
-"end": 114.45
+"start": 115.04,
+"end": 115.43
 }
 ]

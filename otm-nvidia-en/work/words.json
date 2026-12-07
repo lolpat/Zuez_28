@@ -2,326 +2,326 @@
 {
 "text": "Last Friday,",
 "start": 0.04,
-"end": 0.78
+"end": 0.65
 },
 {
 "text": "Nvidia stock fell twice in one day.",
-"start": 1.02,
-"end": 3.54
+"start": 1.23,
+"end": 2.88
 },
 {
 "text": "First, it fell with the whole chip sector.",
-"start": 3.97,
-"end": 6.06
+"start": 3.6,
+"end": 5.57
 },
 {
 "text": "But the second time,",
-"start": 6.39,
-"end": 7.23
+"start": 6.34,
+"end": 7.14
 },
 {
 "text": "after the close,",
-"start": 7.45,
-"end": 8.21
+"start": 7.68,
+"end": 8.25
 },
 {
 "text": "it fell alone,",
-"start": 8.58,
-"end": 9.32
+"start": 8.79,
+"end": 9.43
 },
 {
 "text": "because of a document Nvidia filed itself.",
-"start": 9.67,
-"end": 12.18
+"start": 10.06,
+"end": 12.01
 },
 {
 "text": "That morning,",
-"start": 12.6,
-"end": 13.06
+"start": 13.01,
+"end": 13.48
 },
 {
 "text": "chip stocks were dumped across the board,",
-"start": 13.39,
-"end": 15.23
+"start": 14.11,
+"end": 15.61
 },
 {
 "text": "after a report that OpenAI's sales",
-"start": 15.3,
-"end": 17.63
+"start": 15.71,
+"end": 17.71
 },
 {
 "text": "were falling short of target.",
-"start": 17.7,
-"end": 19.23
+"start": 17.77,
+"end": 18.94
 },
 {
 "text": "If a big AI customer slows down,",
-"start": 19.6,
-"end": 21.67
+"start": 19.77,
+"end": 21.42
 },
 {
 "text": "chip sellers get hit too.",
-"start": 22.06,
-"end": 23.28
+"start": 21.97,
+"end": 22.96
 },
 {
 "text": "At the close,",
-"start": 23.61,
-"end": 24.15
+"start": 23.85,
+"end": 24.47
 },
 {
 "text": "Nvidia was down almost eight percent,",
-"start": 24.44,
-"end": 25.66
+"start": 24.9,
+"end": 25.91
 },
 {
 "text": "close to the other chip stocks.",
-"start": 26.56,
-"end": 28.23
+"start": 26.65,
+"end": 28.25
 },
 {
 "text": "Looking only at the close,",
-"start": 28.3,
-"end": 29.59
+"start": 28.83,
+"end": 30.11
 },
 {
 "text": "you can't tell which part was Nvidia's own problem.",
-"start": 29.97,
-"end": 32.7
+"start": 30.59,
+"end": 32.73
 },
 {
 "text": "Then, after the close,",
-"start": 33.12,
-"end": 34.3
+"start": 33.62,
+"end": 34.59
 },
 {
 "text": "Nvidia asked to delay its quarterly report,",
-"start": 34.7,
-"end": 36.93
+"start": 35.22,
+"end": 37.04
 },
 {
 "text": "the filing every US company must make each quarter.",
-"start": 37.26,
-"end": 40.17
+"start": 37.62,
+"end": 39.9
 },
 {
 "text": "It asked for five more days,",
-"start": 40.49,
-"end": 41.93
+"start": 40.66,
+"end": 42.08
 },
 {
 "text": "until December ninth,",
-"start": 42.03,
-"end": 42.88
+"start": 42.17,
+"end": 43.55
 },
 {
 "text": "and the stock kept falling, alone,",
-"start": 43.62,
-"end": 45.48
+"start": 43.84,
+"end": 45.66
 },
 {
 "text": "more than eleven percent in total.",
-"start": 45.86,
-"end": 47.46
+"start": 45.78,
+"end": 47.67
 },
 {
 "text": "Reason one:",
-"start": 47.96,
-"end": 47.96
+"start": 49.23,
+"end": 49.62
 },
 {
 "text": "since November eighth, the board has run an independent investigation,",
-"start": 48.72,
-"end": 52.21
+"start": 50.34,
+"end": 53.61
 },
 {
 "text": "covering CEO Jensen Huang's relationship",
-"start": 52.28,
-"end": 55.2
+"start": 53.69,
+"end": 56.4
 },
 {
 "text": "with a former MegaSpeed executive in Singapore,",
-"start": 55.26,
-"end": 58.03
+"start": 56.48,
+"end": 58.89
 },
 {
 "text": "suspected of being a route for chips into China,",
-"start": 58.41,
-"end": 60.75
+"start": 59.61,
+"end": 61.55
 },
 {
 "text": "relationships with employees,",
-"start": 61.18,
-"end": 62.33
+"start": 62.24,
+"end": 63.31
 },
 {
 "text": "a former head of sales,",
-"start": 62.82,
-"end": 63.79
+"start": 63.98,
+"end": 64.83
 },
 {
 "text": "and possible breaches of chip export rules.",
-"start": 64.15,
-"end": 66.51
+"start": 65.45,
+"end": 67.54
 },
 {
 "text": "Reason two:",
-"start": 67.02,
-"end": 67.02
+"start": 69.08,
+"end": 69.36
 },
 {
 "text": "Nvidia admitted",
-"start": 68.06,
-"end": 68.55
+"start": 70.18,
+"end": 70.87
 },
 {
 "text": "its internal controls have material weaknesses,",
-"start": 68.63,
-"end": 71.19
+"start": 70.95,
+"end": 73.0
 },
 {
 "text": "but it says",
-"start": 71.61,
-"end": 72.02
+"start": 73.63,
+"end": 74.08
 },
 {
 "text": "the numbers in the reports it has already published",
-"start": 72.08,
-"end": 74.39
+"start": 74.13,
+"end": 76.23
 },
 {
 "text": "are still correct.",
-"start": 74.48,
-"end": 75.43
+"start": 76.3,
+"end": 77.04
 },
 {
 "text": "So what should shareholders worry about?",
-"start": 75.9,
-"end": 77.77
+"start": 77.9,
+"end": 79.48
 },
 {
 "text": "One:",
-"start": 77.82,
-"end": 78.66
-},
-{
-"text": "trust in the numbers.",
-"start": 78.71,
-"end": 79.62
-},
-{
-"text": "Two:",
-"start": 79.67,
+"start": 80.37,
 "end": 80.47
 },
 {
+"text": "trust in the numbers.",
+"start": 81.16,
+"end": 81.88
+},
+{
+"text": "Two:",
+"start": 82.64,
+"end": 82.88
+},
+{
 "text": "if export rules were broken,",
-"start": 80.52,
-"end": 81.93
+"start": 83.7,
+"end": 85.09
 },
 {
 "text": "there could be fines.",
-"start": 82.21,
-"end": 82.97
+"start": 85.18,
+"end": 86.44
 },
 {
 "text": "Three:",
-"start": 83.02,
-"end": 83.99
+"start": 87.6,
+"end": 87.6
 },
 {
 "text": "the problem may not stop at the CEO.",
-"start": 84.04,
-"end": 85.87
+"start": 88.6,
+"end": 90.26
 },
 {
 "text": "And if the report is late again,",
-"start": 86.29,
-"end": 87.7
+"start": 91.35,
+"end": 92.65
 },
 {
 "text": "Nasdaq will send a warning letter.",
-"start": 88.08,
-"end": 89.6
+"start": 93.34,
+"end": 94.63
 },
 {
 "text": "The lesson from Super Micro in twenty twenty-four:",
-"start": 89.92,
-"end": 91.33
+"start": 95.55,
+"end": 96.7
 },
 {
 "text": "a late filing,",
-"start": 92.81,
-"end": 93.45
+"start": 98.29,
+"end": 98.87
 },
 {
 "text": "and the stock fell more than twenty-five percent intraday.",
-"start": 93.85,
-"end": 96.64
+"start": 99.43,
+"end": 101.83
 },
 {
 "text": "When the auditor quit,",
-"start": 96.92,
-"end": 97.83
+"start": 102.67,
+"end": 103.51
 },
 {
 "text": "it fell another thirty-three percent in one day.",
-"start": 98.16,
-"end": 100.6
+"start": 103.99,
+"end": 106.12
 },
 {
 "text": "So what to watch isn't the headlines.",
-"start": 100.92,
-"end": 102.68
+"start": 106.96,
+"end": 108.68
 },
 {
 "text": "It's whether the auditor stays,",
-"start": 103.1,
-"end": 104.4
+"start": 109.39,
+"end": 110.56
 },
 {
 "text": "and whether the report is filed on time.",
-"start": 104.53,
-"end": 106.76
+"start": 111.12,
+"end": 112.94
 },
 {
 "text": "Right now,",
-"start": 106.85,
-"end": 107.58
+"start": 113.75,
+"end": 114.28
 },
 {
 "text": "PwC is still Nvidia's auditor.",
-"start": 108.06,
-"end": 109.98
+"start": 114.93,
+"end": 117.02
 },
 {
 "text": "Watch whether the report lands by the ninth.",
-"start": 110.53,
-"end": 112.72
+"start": 118.07,
+"end": 119.64
 },
 {
 "text": "Order",
-"start": 113.01,
-"end": 113.07
+"start": 120.53,
+"end": 120.63
 },
 {
 "text": "the",
-"start": 113.11,
-"end": 113.25
+"start": 120.67,
+"end": 120.81
 },
 {
 "text": "market.",
-"start": 113.31,
-"end": 113.59
+"start": 120.86,
+"end": 121.02
 },
 {
 "text": "Don't let the market order you.",
-"start": 114.02,
-"end": 115.37
+"start": 121.96,
+"end": 123.14
 },
 {
 "text": "Hit follow.",
-"start": 115.68,
-"end": 116.07
+"start": 123.84,
+"end": 124.2
 }
 ]
