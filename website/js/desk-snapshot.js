@@ -1,8 +1,19 @@
 // The team's gold desk and USD calendar as last posted, for demo mode only (previews that cannot reach
 // the database). The live portal reads desk_posts and econ_events instead and ignores this file.
 window.OTM_DESK_SNAPSHOT = {
- "v": "2026-12-07a",
+ "v": "2026-12-07b",
  "desk": [
+  {
+   "kind": "direction",
+   "side": "sell",
+   "status": "none",
+   "entry": null,
+   "tp": null,
+   "sl": null,
+   "title": "M15 – H1 Sell Trend",
+   "note": "",
+   "updated_at": "2026-12-07T02:05:21.683Z"
+  },
   {
    "kind": "intraday",
    "side": "",
@@ -12,7 +23,7 @@ window.OTM_DESK_SNAPSHOT = {
    "sl": null,
    "title": "",
    "note": "",
-   "updated_at": "2026-12-03T15:32:17.105241Z"
+   "updated_at": "2026-12-07T02:07:19.66Z"
   },
   {
    "kind": "swing",
@@ -23,18 +34,7 @@ window.OTM_DESK_SNAPSHOT = {
    "sl": null,
    "title": "",
    "note": "",
-   "updated_at": "2026-12-03T15:32:17.105241Z"
-  },
-  {
-   "kind": "direction",
-   "side": "sell",
-   "status": "none",
-   "entry": null,
-   "tp": null,
-   "sl": null,
-   "title": "M15 – H1 Sell Trend",
-   "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
+   "updated_at": "2026-12-07T02:07:21.066Z"
   }
  ],
  "events": [
@@ -78,7 +78,7 @@ window.OTM_DESK_SNAPSHOT = {
    "usd_bias": "bear",
    "gold_bias": "buy",
    "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
+   "updated_at": "2026-12-07T02:05:22.194Z"
   },
   {
    "id": "3717df27-2499-40ae-ace9-412728cbb3e9",
@@ -93,6 +93,20 @@ window.OTM_DESK_SNAPSHOT = {
    "gold_bias": "",
    "note": "",
    "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "127dcd58-e27a-4d32-8849-cecbc2b3c32e",
+   "at": "2026-12-10T13:30:00Z",
+   "title": "CPI m/m",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "-0.1%",
+   "previous": "0.4%",
+   "source": "ff",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
+   "note": "",
+   "updated_at": "2026-12-07T02:05:22.128Z"
   },
   {
    "id": "e383d323-9230-4049-8136-71e43ed914e3",
@@ -117,10 +131,10 @@ window.OTM_DESK_SNAPSHOT = {
    "forecast": "0.2%",
    "previous": "0.3%",
    "source": "ff",
-   "usd_bias": "",
-   "gold_bias": "",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
    "note": "",
-   "updated_at": "2026-12-07T01:17:00.015854Z"
+   "updated_at": "2026-12-07T02:05:22.128Z"
   },
   {
    "id": "1d0a9164-dfcc-460b-b7a5-fbde10f5cfa8",
@@ -134,21 +148,7 @@ window.OTM_DESK_SNAPSHOT = {
    "usd_bias": "bear",
    "gold_bias": "buy",
    "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
-  },
-  {
-   "id": "127dcd58-e27a-4d32-8849-cecbc2b3c32e",
-   "at": "2026-12-10T13:30:00Z",
-   "title": "CPI m/m",
-   "currency": "USD",
-   "impact": "High",
-   "forecast": "-0.1%",
-   "previous": "0.4%",
-   "source": "ff",
-   "usd_bias": "bear",
-   "gold_bias": "buy",
-   "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
+   "updated_at": "2026-12-07T02:05:22.128Z"
   },
   {
    "id": "0068a3d1-f15b-43a8-a561-ac507a29124e",
@@ -162,7 +162,7 @@ window.OTM_DESK_SNAPSHOT = {
    "usd_bias": "bull",
    "gold_bias": "sell",
    "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
+   "updated_at": "2026-12-07T02:05:22.415Z"
   },
   {
    "id": "ef4c6831-6e43-4a82-96a1-bcdc5dbcf969",
@@ -176,7 +176,7 @@ window.OTM_DESK_SNAPSHOT = {
    "usd_bias": "bull",
    "gold_bias": "sell",
    "note": "",
-   "updated_at": "2026-12-07T01:19:55.900566Z"
+   "updated_at": "2026-12-07T02:05:22.247Z"
   }
  ]
 };
