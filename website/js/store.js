@@ -333,6 +333,7 @@
     async deleteProp(id) { db.prop = (db.prop || []).filter((x) => !(x.id === id && x.user_id === db.session)); saveDemo(); },
     // gold desk: everyone approved reads, only the owner writes
     async listDesk() { return db.desk || []; },
+    async newsxStatus() { return null; },   // demo: no NewsX sync
     async saveDesk(kind, f) {
       if (me().role !== "owner") throw new Error("not-allowed");
       db.desk = db.desk || []; let d = db.desk.find((x) => x.kind === kind);
@@ -530,6 +531,7 @@
     async updateProp(id, f) { return must(await sb.from("prop_accounts").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
     async deleteProp(id) { must(await sb.from("prop_accounts").delete().eq("id", id)); },
     async listDesk() { return must(await sb.from("desk_posts").select("*")); },
+    async newsxStatus() { const r = await sb.rpc("newsx_status"); return r.error ? null : (r.data || [])[0] || null; },
     async saveDesk(kind, f) { return must(await sb.from("desk_posts").upsert({ kind, ...f, updated_at: new Date().toISOString(), updated_by: profileCache.id }).select().single()); },
     async listEvents() { return must(await sb.from("econ_events").select("*").gte("at", new Date(Date.now() - 30 * 36e5).toISOString()).order("at").limit(80)); },
     async addEvent(f) { return must(await sb.from("econ_events").insert({ ...f, source: "manual" }).select().single()); },

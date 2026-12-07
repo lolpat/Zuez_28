@@ -2158,6 +2158,8 @@ html[lang="th"] .dk-next .dk-dir__h .dk-k { letter-spacing: .02em; }
 .dk-chip--buy { background: var(--profit); } .dk-chip--sell { background: var(--loss); }
 .dk-chip--buy b, .dk-chip--sell b { color: #0b0a0b; }
 .dk-src { margin: 16px 0 0; font-size: .78rem; color: var(--muted); }
+.dk-sync { margin: 8px 0 0; font-size: .78rem; color: color-mix(in srgb, var(--text) 62%, var(--muted)); }
+.dk-sync.is-bad { color: #ff8a7e; }
 @media (max-width: 640px) {
   .dk-dir, .dk-next, .dk-sig, .dk-cal { padding-left: 20px; padding-right: 20px; }
   .dk-next__k { grid-template-columns: 1fr 1fr; }

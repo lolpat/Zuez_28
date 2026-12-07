@@ -307,7 +307,7 @@
     if (what.includes("downline") && isIB()) jobs.push(st.myDownline().then((d) => { state.downline = d; }), st.listTeamLinks().then((l) => { state.teamLinks = l; }));
     if (what.includes("links")) jobs.push(st.listMyLinks().then((l) => { state.links = l; }));
     // journal setups and diary days: a missing table must not stop the portal from opening
-    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }));
+    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }), state.me && state.me.role === "owner" && st.newsxStatus ? st.newsxStatus().then((x) => { state.nx = x; }, () => { state.nx = null; }) : Promise.resolve());
     if (what.includes("setups")) jobs.push(st.listSetups().then((x) => { state.setups = x || []; }, () => { state.setups = []; }));
     if (what.includes("days")) jobs.push(st.listDays().then((x) => { state.days = x || []; }, () => { state.days = []; }));
     await Promise.all(jobs);
@@ -1651,6 +1651,7 @@
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
         ${events.length ? `<div class="dk-evs">${events.map(evRow).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
         <p class="dk-src">${t("desk.src")}</p>
+        ${own && state.nx ? `<p class="dk-sync${state.nx.login_error || state.nx.last_error ? " is-bad" : ""}">${state.nx.login_error || state.nx.last_error ? t("desk.nx.bad", { e: esc(state.nx.login_error || state.nx.last_error) }) : state.nx.pulled_at ? t("desk.nx.ok", { t: fmt.dateTime(state.nx.pulled_at) }) : t("desk.nx.wait")}</p>` : ""}
       </section>
       <p class="risk-note">${t("desk.risk")}</p>`;
 

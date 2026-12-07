@@ -1,0 +1,45 @@
+// node supabase/functions/newsx-pull/logic.test.mjs
+import assert from "node:assert/strict";
+import { fields, directionRow, signalRow, nextAt, eventViews, num, tidy } from "./logic.js";
+
+const s = (x) => ({ stringValue: x });
+const doc = (id, f) => ({ name: `projects/newsx-ai/databases/(default)/documents/events/${id}`, fields: f });
+
+// Firestore values
+assert.deepEqual(fields({ fields: { a: s("x"), b: { integerValue: "5" }, c: { doubleValue: 1.5 } } }), { a: "x", b: 5, c: 1.5 });
+
+// direction
+assert.deepEqual(directionRow({ direction: "sell", note: "M15 -H1 Sell Trend" }),
+  { kind: "direction", side: "sell", status: "none", entry: null, tp: null, sl: null, title: "M15 – H1 Sell Trend", note: "" });
+assert.equal(directionRow({ direction: "pending" }).side, "");
+assert.equal(tidy("H1-H4 Buy"), "H1 – H4 Buy");
+
+// signals
+assert.equal(num("4,180.5"), 4180.5); assert.equal(num("4180-4185"), 4180); assert.equal(num(""), null);
+const d = signalRow("intraday", { direction: "buy", entry: "4180", tp: "4200", sl: "4170", status: "hit_tp", note: "London", reason: "OB retest" });
+assert.deepEqual(d, { kind: "intraday", side: "buy", status: "tp", entry: 4180, tp: 4200, sl: 4170, title: "", note: "London · OB retest" });
+assert.equal(signalRow("intraday", { direction: "waiting_next", entry: "1" }).status, "none");
+assert.equal(signalRow("intraday", { direction: "waiting_next", entry: "1" }).entry, null);
+assert.equal(signalRow("swing", { direction: "sell", entry: "4300" }).status, "active");
+
+// calendar: 7 Dec 2026 02:00 UTC
+const now = Date.parse("2026-12-07T02:00:00Z");
+assert.equal(new Date(nextAt("fomc", {}, now)).toISOString(), "2026-12-09T19:00:00.000Z");
+assert.equal(new Date(nextAt("cpi", {}, now)).toISOString(), "2026-12-10T13:30:00.000Z");
+assert.equal(new Date(nextAt("ppi", {}, now)).toISOString(), "2026-12-15T13:30:00.000Z");
+assert.equal(new Date(nextAt("gdp", {}, now)).toISOString(), "2026-12-23T13:30:00.000Z");
+assert.equal(new Date(nextAt("nfp", {}, now)).toISOString(), "2027-01-01T13:30:00.000Z");  // first Friday of Jan, as NewsX computes it
+assert.equal(new Date(nextAt("cpi", { nextDate: "2026-12-11", nextTime: "21:30" }, now)).toISOString(), "2026-12-11T13:30:00.000Z");
+assert.equal(new Date(nextAt("cpi", { nextDate: "2026-12-01", nextTime: "21:30" }, now)).toISOString(), "2026-12-10T13:30:00.000Z"); // past override ignored
+
+const views = eventViews([
+  doc("cpi", { bias: s("bear"), signal: s("buy") }),
+  doc("ppi", { bias: s("bull"), signal: s("sell") }),
+  doc("ism", { bias: s("pending"), signal: s("pending") }),
+  doc("other", { bias: s("bull"), signal: s("sell") }),
+], now);
+assert.deepEqual(views.map((v) => [v.id, v.at, v.usd_bias, v.gold_bias]), [
+  ["cpi", "2026-12-10T13:30:00.000Z", "bear", "buy"],
+  ["ppi", "2026-12-15T13:30:00.000Z", "bull", "sell"],
+]);
+console.log("newsx-pull logic: all tests pass");
