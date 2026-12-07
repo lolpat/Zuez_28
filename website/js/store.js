@@ -333,7 +333,7 @@
     async deleteProp(id) { db.prop = (db.prop || []).filter((x) => !(x.id === id && x.user_id === db.session)); saveDemo(); },
     // gold desk: everyone approved reads, only the owner writes
     async listDesk() { return db.desk || []; },
-    async newsxStatus() { return null; },   // demo: no NewsX sync
+    async newsxStatus() { return root.OTM_NX_STATUS || null; },   // demo: no NewsX sync (a screenshot can set one)
     async saveDesk(kind, f) {
       if (me().role !== "owner") throw new Error("not-allowed");
       db.desk = db.desk || []; let d = db.desk.find((x) => x.kind === kind);
