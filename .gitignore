@@ -2,3 +2,4 @@ __pycache__/
 renders/
 .hyperframes/
 otm-fedgold-th/work/base.wav
+**/work/base.wav
