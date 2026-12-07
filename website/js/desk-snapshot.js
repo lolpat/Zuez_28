@@ -1,0 +1,182 @@
+// The team's gold desk and USD calendar as last posted, for demo mode only (previews that cannot reach
+// the database). The live portal reads desk_posts and econ_events instead and ignores this file.
+window.OTM_DESK_SNAPSHOT = {
+ "v": "2026-12-07a",
+ "desk": [
+  {
+   "kind": "intraday",
+   "side": "",
+   "status": "none",
+   "entry": null,
+   "tp": null,
+   "sl": null,
+   "title": "",
+   "note": "",
+   "updated_at": "2026-12-03T15:32:17.105241Z"
+  },
+  {
+   "kind": "swing",
+   "side": "",
+   "status": "none",
+   "entry": null,
+   "tp": null,
+   "sl": null,
+   "title": "",
+   "note": "",
+   "updated_at": "2026-12-03T15:32:17.105241Z"
+  },
+  {
+   "kind": "direction",
+   "side": "sell",
+   "status": "none",
+   "entry": null,
+   "tp": null,
+   "sl": null,
+   "title": "M15 – H1 Sell Trend",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  }
+ ],
+ "events": [
+  {
+   "id": "1c870973-ae44-413d-b079-a39475db627d",
+   "at": "2026-12-09T19:00:00Z",
+   "title": "FOMC Economic Projections",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "ff",
+   "usd_bias": "",
+   "gold_bias": "",
+   "note": "",
+   "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "edb5d86d-4a36-40e2-817e-a143e681312c",
+   "at": "2026-12-09T19:00:00Z",
+   "title": "FOMC Statement",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "ff",
+   "usd_bias": "",
+   "gold_bias": "",
+   "note": "",
+   "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "bb9b0c5a-ef72-4ffd-bfce-803e950cdb6d",
+   "at": "2026-12-09T19:00:00Z",
+   "title": "Federal Funds Rate",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "4.25%",
+   "previous": "4.00%",
+   "source": "ff",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  },
+  {
+   "id": "3717df27-2499-40ae-ace9-412728cbb3e9",
+   "at": "2026-12-09T19:30:00Z",
+   "title": "FOMC Press Conference",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "ff",
+   "usd_bias": "",
+   "gold_bias": "",
+   "note": "",
+   "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "e383d323-9230-4049-8136-71e43ed914e3",
+   "at": "2026-12-10T13:30:00Z",
+   "title": "Core CPI y/y",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "2.9%",
+   "previous": "2.6%",
+   "source": "ff",
+   "usd_bias": "",
+   "gold_bias": "",
+   "note": "",
+   "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "b3f994f9-b707-47db-bddf-0d2ec345c37d",
+   "at": "2026-12-10T13:30:00Z",
+   "title": "Core CPI m/m",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "source": "ff",
+   "usd_bias": "",
+   "gold_bias": "",
+   "note": "",
+   "updated_at": "2026-12-07T01:17:00.015854Z"
+  },
+  {
+   "id": "1d0a9164-dfcc-460b-b7a5-fbde10f5cfa8",
+   "at": "2026-12-10T13:30:00Z",
+   "title": "CPI y/y",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "3.7%",
+   "previous": "3.7%",
+   "source": "ff",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  },
+  {
+   "id": "127dcd58-e27a-4d32-8849-cecbc2b3c32e",
+   "at": "2026-12-10T13:30:00Z",
+   "title": "CPI m/m",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "-0.1%",
+   "previous": "0.4%",
+   "source": "ff",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  },
+  {
+   "id": "0068a3d1-f15b-43a8-a561-ac507a29124e",
+   "at": "2026-12-15T13:30:00Z",
+   "title": "PPI m/m",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "manual",
+   "usd_bias": "bull",
+   "gold_bias": "sell",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  },
+  {
+   "id": "ef4c6831-6e43-4a82-96a1-bcdc5dbcf969",
+   "at": "2026-12-23T13:30:00Z",
+   "title": "Final GDP q/q",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "manual",
+   "usd_bias": "bull",
+   "gold_bias": "sell",
+   "note": "",
+   "updated_at": "2026-12-07T01:19:55.900566Z"
+  }
+ ]
+};
