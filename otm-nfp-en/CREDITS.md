@@ -42,3 +42,15 @@ Voice: ElevenLabs (Eleven Multilingual v2), voice "Quentin - Narrator and Educat
 > Next up: the Fed decision this Wednesday 📌
 >
 > #forex #xauusd #forexeducation #financialeducation #OrderTheMarket
+
+## TikTok captions (pick one; the user asked for these)
+
+1.
+> US jobs report explained: −6,000 jobs and gold, dollar and yields all moved 📉
+>
+> #forex #xauusd #goldtrading #OrderTheMarket
+
+2.
+> How to read NFP: the surprise moves prices, not the number. Fed decides Wednesday 📌
+>
+> #forex #xauusd #forexeducation #OrderTheMarket

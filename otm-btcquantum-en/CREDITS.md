@@ -51,3 +51,15 @@ Voice: ElevenLabs (Eleven Multilingual v2), voice "Quentin - Narrator and Educat
 > Is the drop real or just a story? Is your day-one reason still the same? 📌
 >
 > #bitcoin #investing #tradingpsychology #financialeducation #OrderTheMarket
+
+## TikTok captions (pick one; the user asked for these)
+
+1.
+> Bitcoin crash explained: no hack, just fear of a cracked key 🔐 Real risk or rumor? 👇
+>
+> #bitcoin #investing #financialeducation #OrderTheMarket
+
+2.
+> Bitcoin panic selling: ask these 2 questions before you hit sell 📌
+>
+> #bitcoin #tradingpsychology #financialeducation #OrderTheMarket

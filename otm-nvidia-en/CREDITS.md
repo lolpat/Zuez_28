@@ -48,3 +48,15 @@ Voice: ElevenLabs (Eleven Multilingual v2), voice "Quentin - Narrator and Educat
 > The lesson from Super Micro, 2024 📌
 >
 > #nvidia #investing #tradingpsychology #financialeducation #OrderTheMarket
+
+## TikTok captions (pick one; the user asked for these)
+
+1.
+> Nvidia stock fell twice in one day: the chip selloff, then its own late filing 📉
+>
+> #nvidia #investing #financialeducation #OrderTheMarket
+
+2.
+> Nvidia late 10-Q: watch the auditor and the Dec 9 deadline, not the headlines 📌
+>
+> #nvidia #investing #financialliteracy #OrderTheMarket
