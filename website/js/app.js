@@ -1598,13 +1598,13 @@
     // calendar: one card per release with a big date, the stripe shows the team's gold view; past ones dim
     const today = dayOf(new Date());
     // the other releases of the same news (statement, projections, press conference; y/y and core of CPI; jobs
-    // numbers that come with NFP) sit under the one that matters most, smaller; without their own view they follow it
-    const subRow = (s, lead) => {
+    // numbers that come with NFP) fold away under the one that matters most; the main release's view covers them
+    const subRow = (s) => {
       const past = +new Date(s.at) <= now, own = s.usd_bias || s.gold_bias;
       return `<li class="dk-sub ${past ? "is-past" : ""}">
         <em>${hm(s.at)}</em>
         <span class="dk-sub__m"><b>${esc(s.title)}</b>${s.forecast || s.previous ? `<small>${t("desk.fc")} ${esc(s.forecast || "–")} · ${t("desk.pv")} ${esc(s.previous || "–")}</small>` : ""}</span>
-        <span class="dk-sub__b ${own ? "" : "is-inh"}">${own ? biasChips(s) : biasChips(lead)}</span>
+        <span class="dk-sub__b">${own ? biasChips(s) : ""}</span>
         ${editBtn(`data-ev-edit="${esc(s.id)}"`, t("desk.ev.edit"))}
       </li>`;
     };
@@ -1619,7 +1619,7 @@
           ${e.forecast || e.previous ? `<small class="dk-ev__fp">${t("desk.fc")} <b>${esc(e.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(e.previous || "–")}</b></small>` : ""}
           ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}
           <span class="dk-ev__b">${biasChips(e) || `<span class="dk-chip">${past ? t("desk.out") : t("desk.viewSoon")}</span>`}</span>
-          ${subs.length ? `<ul class="dk-subs">${subs.map((s) => subRow(s, e)).join("")}</ul>` : ""}
+          ${subs.length ? `<details class="dk-more"><summary><span class="dk-more__s">${t("desk.more.show", { n: subs.length })}</span><span class="dk-more__h">${t("desk.more.hide", { n: subs.length })}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="dk-subs">${subs.map(subRow).join("")}</ul></details>` : ""}
         </span>
         ${editBtn(`data-ev-edit="${esc(e.id)}"`, t("desk.ev.edit"))}
       </div>`;
