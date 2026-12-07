@@ -47,4 +47,4 @@ Voice: ElevenLabs (Eleven Multilingual v2), voice "Quentin - Narrator and Educat
 > Forget the headlines. Watch two things: does the auditor stay, and is the filing on time?
 > The lesson from Super Micro, 2024 📌
 >
-> #nvidia #investing #stockmarket #financialeducation #OrderTheMarket
+> #nvidia #investing #tradingpsychology #financialeducation #OrderTheMarket
