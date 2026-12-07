@@ -1,0 +1,57 @@
+Bitcoin fell from almost fifty-nine thousand dollars
+to around forty-four thousand
+in just a few days.
+Yet nobody had been hacked.
+It fell on the fear that someone could.
+Bitcoin's security lives in its private keys.
+Whoever holds the key
+can move the coins.
+A private key makes a public key, in one direction only.
+It's like mixing blue and yellow.
+Getting green is easy.
+Unmixing it is almost impossible.
+The old fear is quantum computers,
+which might run it backwards.
+And about six point nine million bitcoin
+already have their public keys out in the open.
+But most people thought
+a machine like that was still years away.
+Then, on December second,
+the NSA issued a warning,
+telling critical systems to move faster to new, quantum-safe encryption.
+So the market began to fear
+that A.I. might find a shortcut,
+without waiting for quantum.
+The price fell hard.
+Sellers locked in billions of dollars in losses,
+a record.
+Early coins that had sat still for almost seventeen years moved,
+though there was no evidence anyone had cracked a key.
+Bitcoin broke below fifty thousand dollars,
+its lowest in more than two years.
+Then came a rumor
+that OpenAI had proved
+ordinary computers can do what quantum ones can.
+No proof was attached.
+But the price kept falling,
+to below forty-two thousand.
+People at OpenAI denied it right away:
+"We do not have such a result."
+The rumor
+moved the price faster than the real warning did.
+In times like this,
+your feed fills up with bad news,
+and the pressure pushes you to sell when you're most afraid.
+Before you hit sell,
+ask yourself two questions.
+One.
+Is the drop about something real,
+or just a story?
+Two.
+Is the reason you bought on day one
+still the same?
+Order
+the
+market.
+Don't let the market order you.
+Hit follow.

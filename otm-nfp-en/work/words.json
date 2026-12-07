@@ -1,0 +1,352 @@
+[
+{
+"text": "Last Friday,",
+"start": 0.03,
+"end": 0.55
+},
+{
+"text": "the US jobs report for November",
+"start": 0.74,
+"end": 2.16
+},
+{
+"text": "came in at minus six thousand,",
+"start": 2.22,
+"end": 3.07
+},
+{
+"text": "when the market expected a gain of more than eighty thousand.",
+"start": 4.22,
+"end": 6.24
+},
+{
+"text": "In one night,",
+"start": 7.62,
+"end": 8.31
+},
+{
+"text": "gold,",
+"start": 8.66,
+"end": 8.78
+},
+{
+"text": "the dollar,",
+"start": 9.14,
+"end": 9.51
+},
+{
+"text": "and bond yields",
+"start": 9.78,
+"end": 10.45
+},
+{
+"text": "all moved together.",
+"start": 10.56,
+"end": 11.61
+},
+{
+"text": "This number is",
+"start": 12.28,
+"end": 12.98
+},
+{
+"text": "Nonfarm Payrolls,",
+"start": 13.11,
+"end": 14.36
+},
+{
+"text": "jobs outside of farming.",
+"start": 14.61,
+"end": 15.82
+},
+{
+"text": "It comes out on the first Friday of every month,",
+"start": 16.43,
+"end": 18.67
+},
+{
+"text": "at eight thirty a.m., Eastern time.",
+"start": 18.77,
+"end": 20.75
+},
+{
+"text": "It covers about eighty percent of all US workers:",
+"start": 21.34,
+"end": 23.83
+},
+{
+"text": "offices,",
+"start": 24.41,
+"end": 24.77
+},
+{
+"text": "factories,",
+"start": 25.24,
+"end": 25.52
+},
+{
+"text": "shops,",
+"start": 26.02,
+"end": 26.2
+},
+{
+"text": "and hospitals.",
+"start": 26.65,
+"end": 27.12
+},
+{
+"text": "Why it matters:",
+"start": 28.24,
+"end": 28.78
+},
+{
+"text": "people with jobs earn paychecks,",
+"start": 29.48,
+"end": 31.31
+},
+{
+"text": "paychecks get spent,",
+"start": 31.82,
+"end": 32.66
+},
+{
+"text": "and spending",
+"start": 33.21,
+"end": 33.62
+},
+{
+"text": "is the main engine of the US economy.",
+"start": 33.71,
+"end": 35.65
+},
+{
+"text": "The Fed has two jobs:",
+"start": 36.52,
+"end": 37.8
+},
+{
+"text": "keep people employed,",
+"start": 38.34,
+"end": 39.21
+},
+{
+"text": "and keep prices from rising too fast.",
+"start": 39.75,
+"end": 41.75
+},
+{
+"text": "So this is a key number for rate decisions.",
+"start": 42.59,
+"end": 44.6
+},
+{
+"text": "How to read it, rule one:",
+"start": 45.52,
+"end": 46.78
+},
+{
+"text": "don't just look at the number.",
+"start": 47.63,
+"end": 48.64
+},
+{
+"text": "Look at how far it is from what the market expected.",
+"start": 49.13,
+"end": 51.09
+},
+{
+"text": "The surprise",
+"start": 51.73,
+"end": 52.35
+},
+{
+"text": "is what makes prices jump.",
+"start": 52.46,
+"end": 54.02
+},
+{
+"text": "Rule two:",
+"start": 55.14,
+"end": 55.24
+},
+{
+"text": "check the three numbers released with it:",
+"start": 55.75,
+"end": 58.12
+},
+{
+"text": "last month's revision,",
+"start": 58.46,
+"end": 59.36
+},
+{
+"text": "the unemployment rate,",
+"start": 59.79,
+"end": 60.66
+},
+{
+"text": "and wages.",
+"start": 61.03,
+"end": 61.42
+},
+{
+"text": "If jobs come in worse than expected,",
+"start": 62.38,
+"end": 64.07
+},
+{
+"text": "the market often thinks the Fed can ease up.",
+"start": 64.52,
+"end": 66.84
+},
+{
+"text": "Yields fall,",
+"start": 67.75,
+"end": 68.23
+},
+{
+"text": "the dollar weakens,",
+"start": 68.62,
+"end": 69.5
+},
+{
+"text": "and gold rises.",
+"start": 69.66,
+"end": 70.67
+},
+{
+"text": "That's what happened this time.",
+"start": 71.39,
+"end": 72.48
+},
+{
+"text": "The ten-year yield fell,",
+"start": 72.93,
+"end": 74.2
+},
+{
+"text": "the dollar weakened,",
+"start": 74.6,
+"end": 75.33
+},
+{
+"text": "gold jumped about two and a half percent,",
+"start": 75.9,
+"end": 76.63
+},
+{
+"text": "and unemployment was four percent.",
+"start": 78.09,
+"end": 79.2
+},
+{
+"text": "But if the number is too weak,",
+"start": 80.39,
+"end": 82.07
+},
+{
+"text": "the story flips.",
+"start": 82.38,
+"end": 83.12
+},
+{
+"text": "The market stops cheering about rates",
+"start": 83.72,
+"end": 85.66
+},
+{
+"text": "and starts fearing a recession instead.",
+"start": 85.75,
+"end": 87.74
+},
+{
+"text": "So the market likes a number that's just right:",
+"start": 88.74,
+"end": 90.7
+},
+{
+"text": "the economy keeps going,",
+"start": 91.22,
+"end": 92.42
+},
+{
+"text": "but not so hot that the Fed has to hit the brakes.",
+"start": 92.74,
+"end": 95.32
+},
+{
+"text": "The problem is,",
+"start": 96.15,
+"end": 96.72
+},
+{
+"text": "inflation is still above the two percent target,",
+"start": 97.12,
+"end": 99.32
+},
+{
+"text": "so the market still expects the Fed to hike this time.",
+"start": 99.78,
+"end": 102.46
+},
+{
+"text": "Jobs slowing,",
+"start": 103.44,
+"end": 104.07
+},
+{
+"text": "but rates still rising:",
+"start": 104.35,
+"end": 105.46
+},
+{
+"text": "that's the pair the market hates most.",
+"start": 105.92,
+"end": 107.64
+},
+{
+"text": "Watch the Fed's rate decision",
+"start": 108.4,
+"end": 109.54
+},
+{
+"text": "this Wednesday at two p.m.,",
+"start": 109.6,
+"end": 111.03
+},
+{
+"text": "Eastern time,",
+"start": 111.33,
+"end": 111.84
+},
+{
+"text": "and whether it mentions a weaker job market.",
+"start": 112.17,
+"end": 114.17
+},
+{
+"text": "Order",
+"start": 115.13,
+"end": 115.25
+},
+{
+"text": "the",
+"start": 115.29,
+"end": 115.43
+},
+{
+"text": "market.",
+"start": 115.49,
+"end": 115.79
+},
+{
+"text": "Don't let the market order you.",
+"start": 116.22,
+"end": 117.58
+},
+{
+"text": "Hit follow.",
+"start": 118.06,
+"end": 118.45
+}
+]
