@@ -200,14 +200,14 @@ for j, (a0, a1, col, nm) in enumerate(segs):
     p1 = (GX + GR * math.cos(math.radians(a1)), GY + GR * math.sin(math.radians(a1)))
     arc = s.path(f"M {p0[0]:.0f} {p0[1]:.0f} A {GR} {GR} 0 0 1 {p1[0]:.0f} {p1[1]:.0f}", col, 46, style="stroke-linecap:butt")
     s.draw(arc, K(52, 0.3 + j * 0.25), 0.4)
-    am = math.radians((a0 + a1) / 2)
-    lt = s.tx(GX + (GR + 80) * math.cos(am), GY + (GR + 80) * math.sin(am) + 14, nm, 38, col); s.fade(lt, K(52, 0.5 + j * 0.25), 0.3)
+    lx, ly = [(GX - GR, GY + 80), (GX, GY - GR - 60), (GX + GR, GY + 80)][j]  # under the arc ends / above the top
+    lt = s.tx(lx, ly, nm, 38, col); s.fade(lt, K(52, 0.5 + j * 0.25), 0.3)
 nd = s.raw(f'<g id="@ID@" style="opacity:0"><path d="M {GX - 12} {GY} L {GX} {GY - GR + 60} L {GX + 12} {GY} Z" fill="{WHITE}"/><circle cx="{GX}" cy="{GY}" r="22" fill="{WHITE}"/></g>', "nd")
 s.fade(nd, K(52, 1.0), 0.2)
 tl(f'tl.fromTo("#{nd}", {{rotation: -80, svgOrigin: "{GX} {GY}"}}, {{rotation: 0, duration: 1.0, ease: "elastic.out(1, 0.5)", immediateRender: false}}, {K(52, 1.0):.3f});')
 cue(K(52, 1.0), "bell_E5", -20)
-k1 = s.tx(540, 1080, "The economy keeps going", 48, GREEN); s.fade(k1, K(53), 0.3, y=10)
-k2 = s.tx(540, 1160, "Not so hot the Fed brakes", 48, WHITE); s.fade(k2, K(54), 0.3, y=10)
+k1 = s.tx(540, 1150, "The economy keeps going", 48, GREEN); s.fade(k1, K(53), 0.3, y=10)
+k2 = s.tx(540, 1225, "Not so hot the Fed brakes", 48, WHITE); s.fade(k2, K(54), 0.3, y=10)
 
 # 13  problem: inflation above 2%, hike expected
 o, c = c, K(58, -0.1)
