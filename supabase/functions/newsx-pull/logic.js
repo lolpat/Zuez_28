@@ -108,7 +108,11 @@ export function eventViews(docs, now) {
     if (!usd || !gold) continue;
     const ms = nextAt(id, base, now);
     if (!ms) continue;
-    out.push({ id, at: new Date(ms).toISOString(), usd_bias: usd, gold_bias: gold, titles: TITLES[id] });
+    // NFP and ISM dates are computed by rule (first Friday / first business day), which misses holidays, and NewsX
+    // keeps last month's view on them until it posts a new one: those only update a release already in the calendar
+    const ov = /^\d{4}-\d{2}-\d{2}$/.test(base.nextDate || "") ? at8(base.nextDate, /^\d{2}:\d{2}$/.test(base.nextTime || "") ? base.nextTime : "21:30") : 0;
+    const insert = !!SCHEDULE[id] || ov > now;
+    out.push({ id, at: new Date(ms).toISOString(), usd_bias: usd, gold_bias: gold, titles: TITLES[id], insert });
   }
   return out;
 }

@@ -102,12 +102,12 @@ async function run() {
       if (rows && rows.length) {
         const { error: e2 } = await db.from("econ_events").update({ usd_bias: v.usd_bias, gold_bias: v.gold_bias, updated_at: new Date().toISOString() }).in("id", rows.map((r: any) => r.id));
         if (e2) throw new Error(`econ_events: ${e2.message}`);
-      } else {
+      } else if (v.insert) {
         const { error: e3 } = await db.from("econ_events").upsert(
           { at: v.at, title: v.titles[0], currency: "USD", impact: "High", source: "manual", usd_bias: v.usd_bias, gold_bias: v.gold_bias, updated_at: new Date().toISOString() },
           { onConflict: "title,at" });
         if (e3) throw new Error(`econ_events: ${e3.message}`);
-      }
+      } else continue;                                 // not in the calendar yet: try again next run
       seen["ev:" + v.id] = k; changed.push(v.id);
     }
   }

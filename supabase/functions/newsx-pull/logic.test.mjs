@@ -42,4 +42,8 @@ assert.deepEqual(views.map((v) => [v.id, v.at, v.usd_bias, v.gold_bias]), [
   ["cpi", "2026-12-10T13:30:00.000Z", "bear", "buy"],
   ["ppi", "2026-12-15T13:30:00.000Z", "bull", "sell"],
 ]);
+const nfp = eventViews([doc("nfp", { bias: s("bear"), signal: s("buy") })], now)[0];
+assert.equal(nfp.insert, false);                              // rule-computed date: only updates a calendar row
+assert.equal(views[0].insert, true);
+assert.equal(eventViews([doc("nfp", { bias: s("bear"), signal: s("buy"), nextDate: s("2027-01-08"), nextTime: s("21:30") })], now)[0].insert, true);
 console.log("newsx-pull logic: all tests pass");
