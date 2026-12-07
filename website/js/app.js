@@ -1558,9 +1558,11 @@
     const now = Date.now(), own = isOwner();
     const events = (state.events || []).slice().sort((a, b) => +new Date(a.at) - +new Date(b.at));
     const upcoming = events.filter((e) => +new Date(e.at) > now);
-    // the next release; several at the same minute (NFP, unemployment, earnings) count as one, led by the biggest
+    // the next release; several at the same minute (NFP, unemployment, earnings) count as one, led by the one
+    // the team has given a view on, then by the biggest
     const nextAt = upcoming.length ? upcoming[0].at : null;
-    const same = nextAt ? upcoming.filter((e) => +new Date(e.at) === +new Date(nextAt)).sort((a, b) => evRank(a) - evRank(b)) : [];
+    const viewed = (e) => (e.usd_bias || e.gold_bias ? 0 : 1);
+    const same = nextAt ? upcoming.filter((e) => +new Date(e.at) === +new Date(nextAt)).sort((a, b) => viewed(a) - viewed(b) || evRank(a) - evRank(b)) : [];
     const nx = same[0];
     const dir = deskOf("direction"), dside = dir.side || "";
     const editBtn = (attr, label) => (own ? `<button type="button" class="acc-edit dk-edit" ${attr} aria-label="${esc(label)}" title="${esc(label)}">${PENCIL}</button>` : "");
