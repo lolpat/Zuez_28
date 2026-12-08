@@ -2617,15 +2617,21 @@
 
 
   // ------------------------------------------------------------ prop firm challenge tracker
-  // Firm presets (2-step programs). Members can change every number when they add an account.
+  // Firm presets. Members can change every number when they add an account.
+  // t2 = 0 is a one-step program (evaluation, then funded). dd: "static" = max loss is a fixed line under the starting
+  // size; "eod_lock" = the line trails the highest end-of-day balance and locks at the starting balance once it gets
+  // there. cons = the evaluation's consistency limit (best day ÷ total profit, %). micro = futures contract limit by size.
   const PROP_FIRMS = [
     { id: "fn", firm: "FundedNext", program: "Stellar 2-Step", t1: 8, t2: 5, daily: 5, max: 10, min: 5, cap: 3 },
     { id: "ftmo", firm: "FTMO", program: "2-Step", t1: 10, t2: 5, daily: 5, max: 10, min: 4, cap: 0 },
     { id: "fp", firm: "FundingPips", program: "2-Step", t1: 8, t2: 5, daily: 5, max: 10, min: 3, cap: 0 },
     { id: "goat", firm: "Goat Funded Trader", program: "2-Step", t1: 10, t2: 5, daily: 3, max: 8, min: 0, cap: 0 },
+    { id: "alphaflex", firm: "AlphaFunded", program: "Futures One-Step Flex", t1: 6, t2: 0, daily: 3, max: 5, min: 0, cap: 0, dd: "eod_lock", cons: 50, market: "futures",
+      micro: { 50000: 40, 100000: 80, 150000: 120, 300000: 150, 450000: 150 } },
     { id: "other", firm: "", program: "", t1: 8, t2: 5, daily: 5, max: 10, min: 0, cap: 0 }
   ];
-  const PROP_SIZES = [5000, 6000, 10000, 15000, 25000, 50000, 100000, 200000];
+  const PROP_SIZES = [5000, 6000, 10000, 15000, 25000, 50000, 100000, 150000, 200000, 300000, 450000];
+  const nextPhaseOf = (a) => (a.phase === "p1" && +a.target2_pct > 0 ? "p2" : "funded");
   // stop-loss presets for the next-lot calculator: the OTM rooms' usual stops
   const PROP_SL = [["swing", 200], ["rr", 35], ["scalp", 40]];
   // most prop firms start a new trading day at midnight server time (GMT+2 in winter)
@@ -2635,18 +2641,31 @@
     const S = +a.size, bal = +a.balance, ps = +(a.phase_start ?? S), dayStart = +(a.day_start ?? bal);
     const target = a.phase === "p1" ? +a.target1_pct : a.phase === "p2" ? +a.target2_pct : null;
     const targetAmt = target ? (S * target) / 100 : null, profit = bal - ps;
-    const dailyAmt = (S * a.daily_pct) / 100, dayFloor = dayStart - dailyAmt, maxFloor = S * (1 - a.max_pct / 100);
+    const dailyAmt = (S * a.daily_pct) / 100, dayFloor = dayStart - dailyAmt, maxAmt = (S * a.max_pct) / 100;
+    // max loss line: fixed under the starting size, or trailing the best end-of-day balance of this phase until it
+    // reaches the starting balance, where it stays (today's start is yesterday's close)
+    const eod = a.dd_mode === "eod_lock", mine = (a.log || []).filter((e) => e.phase === a.phase);
+    const peak = eod ? Math.max(ps, dayStart, ...mine.map((e) => +e.bal)) : S;
+    const maxFloor = eod ? Math.min(S, peak - maxAmt) : S - maxAmt, locked = eod && maxFloor >= S;
     const dayRoom = bal - dayFloor, maxRoom = bal - maxFloor, room = Math.min(dayRoom, maxRoom);
+    // consistency (evaluation only): the best day's profit may be at most cons% of the phase's total profit
+    const consPct = a.phase !== "funded" ? +a.consistency_pct || 0 : 0;
+    let best = 0;
+    if (consPct) { let prev = ps; for (const e of mine) { best = Math.max(best, +e.bal - prev); prev = +e.bal; } best = Math.max(best, bal - dayStart); }
+    const consScore = consPct && profit > 0 ? (best / profit) * 100 : 0, consNeed = consScore > consPct ? (best * 100) / consPct - profit : 0;
     const daysDone = (a.log || []).filter((e) => e.phase === a.phase && e.trades > 0).length + (a.trades_today > 0 ? 1 : 0);
-    // next lot: the member's risk per trade, never more than 90% of today's room or the funded risk cap
-    const perLot = (slPips + spread) * 10;                         // gold: $10 a pip per lot
+    // next size: the member's risk per trade, never more than 90% of today's room or the funded risk cap.
+    // gold CFD: $10 a pip per lot, in 0.01 lots; gold futures: micro gold (MGC) is $1 a pip, whole contracts, up to the limit
+    const fut = a.market === "futures", minLot = fut ? 1 : 0.01;
+    const perLot = (slPips + spread) * (fut ? 1 : 10);
     let budget = Math.min((S * riskPct) / 100, room * 0.9);
     if (a.phase === "funded" && +a.risk_cap_pct > 0) budget = Math.min(budget, (S * a.risk_cap_pct) / 100);
-    const lot = Math.max(0, Math.floor((budget / perLot) * 100) / 100);
+    let lot = fut ? Math.max(0, Math.floor(budget / perLot)) : Math.max(0, Math.floor((budget / perLot) * 100) / 100);
+    if (fut && +a.max_micro > 0) lot = Math.min(lot, +a.max_micro);
     const oneLoss = lot * perLot, more = oneLoss > 0 ? Math.floor(room / oneLoss) : 0;
     let state = "ok";
-    if (room <= 0) state = "out"; else if (a.losses_today >= 2) state = "stop"; else if (lot < 0.01 || more < 1) state = "low"; else if (more < 2) state = "warn";
-    return { S, bal, profit, target, targetAmt, dailyAmt, dayLoss: Math.max(0, dayStart - bal), dayRoom, maxRoom, room, maxFloor, daysDone, lot, oneLoss, more, state };
+    if (room <= 0) state = "out"; else if (a.losses_today >= 2) state = "stop"; else if (lot < minLot || more < 1) state = "low"; else if (more < 2) state = "warn";
+    return { S, bal, profit, target, targetAmt, dailyAmt, dayLoss: Math.max(0, dayStart - bal), dayRoom, maxRoom, room, maxAmt, maxFloor, eod, locked, peak, consPct, best, consScore, consNeed, fut, minLot, daysDone, lot, oneLoss, more, state };
   }
   // carry the account into the prop firm's new day: log yesterday, today's start = last balance, counters to 0
   async function propRollover(list) {
@@ -2689,7 +2708,9 @@
         <div class="pf-rows">
           ${c.target ? `<div class="pf-row"><span>${t("pf.target")} ${a.phase === "p1" ? a.target1_pct : a.target2_pct}%</span><b>${usd(Math.max(0, c.profit))} / ${usd(c.targetAmt)}</b>${bar((c.profit / c.targetAmt) * 100, "pf-bar--up", t("pf.target"))}</div>` : ""}
           <div class="pf-row"><span>${t("pf.daily")} ${a.daily_pct}%</span><b>${t("pf.used", { a: usd(c.dayLoss), b: usd(c.dailyAmt) })}</b>${bar((c.dayLoss / c.dailyAmt) * 100, "pf-bar--risk", t("pf.daily"))}<small>${t("pf.roomToday", { a: usd(Math.max(0, c.dayRoom)) })}</small></div>
-          <div class="pf-row"><span>${t("pf.max")} ${a.max_pct}%</span><b>${t("pf.floor", { a: "$" + fmt.num(c.maxFloor, 0) })}</b>${bar(((c.S - c.bal) / (c.S - c.maxFloor)) * 100, "pf-bar--risk", t("pf.max"))}<small>${t("pf.roomMax", { a: usd(Math.max(0, c.maxRoom)) })}</small></div>
+          <div class="pf-row"><span>${t("pf.max")} ${a.max_pct}%${c.eod ? " · EOD" : ""}</span><b>${t("pf.floor", { a: "$" + fmt.num(c.maxFloor, 0) })}</b>${bar((1 - c.maxRoom / c.maxAmt) * 100, "pf-bar--risk", t("pf.max"))}<small>${t("pf.roomMax", { a: usd(Math.max(0, c.maxRoom)) })}${c.eod ? " · " + (c.locked ? t("pf.eodLocked") : t("pf.eodTrail", { a: "$" + fmt.num(c.S + c.maxAmt, 0) })) : ""}</small></div>
+          ${c.consPct ? `<div class="pf-row"><span>${t("pf.cons", { p: c.consPct })}</span><b>${c.profit > 0 ? fmt.num(c.consScore, 1) + "%" : "–"}</b>${bar((c.consScore / c.consPct) * 100, c.consScore > c.consPct ? "pf-bar--risk" : "pf-bar--up", t("pf.cons", { p: c.consPct }))}<small>${c.profit > 0 ? t("pf.consBest", { a: usd(c.best) }) + " · " + (c.consNeed > 0 ? t("pf.consNeed", { a: usd(c.consNeed) }) : t("pf.consOk")) : t("pf.consHow", { p: c.consPct })}</small></div>` : ""}
+          ${c.fut && +a.max_micro > 0 ? `<div class="pf-row"><span>${t("pf.contracts")}</span><b>${fmt.num(Math.floor(+a.max_micro / 10), 0)} Mini / ${fmt.num(+a.max_micro, 0)} Micro</b></div>` : ""}
           ${a.min_days > 0 && a.phase !== "funded" ? `<div class="pf-row"><span>${t("pf.days")}</span><b>${Math.min(c.daysDone, a.min_days)} / ${a.min_days}</b>${bar((c.daysDone / a.min_days) * 100, "pf-bar--up", t("pf.days"))}</div>` : ""}
         </div>
         <div class="pf-today">
@@ -2699,9 +2720,9 @@
             <button type="button" class="btn btn--quiet btn--sm" data-pf="undo" aria-label="${esc(t("pf.undo"))}">↺</button></div>
         </div>
         <div class="pf-next">
-          <span class="muted">${t("pf.nextLot", { sl: slPips, sp: ui.spread })}</span>
-          <b class="${c.lot >= 0.01 && c.state !== "stop" && c.state !== "out" ? "gold" : "down"}">${c.lot >= 0.01 ? fmt.num(c.lot, 2) : "–"}</b>
-          <small>${c.lot >= 0.01 ? t("pf.nextLot.d", { a: usd(c.oneLoss) }) : t("pf.noLot")}</small>
+          <span class="muted">${t(c.fut ? "pf.nextMgc" : "pf.nextLot", { sl: slPips, sp: ui.spread })}</span>
+          <b class="${c.lot >= c.minLot && c.state !== "stop" && c.state !== "out" ? "gold" : "down"}">${c.lot >= c.minLot ? (c.fut ? fmt.num(c.lot, 0) + " MGC" : fmt.num(c.lot, 2)) : "–"}</b>
+          <small>${c.lot >= c.minLot ? t("pf.nextLot.d", { a: usd(c.oneLoss) }) : t("pf.noLot")}</small>
         </div>
         ${recent.length ? `<div class="pf-log" aria-label="${esc(t("pf.log"))}">${recent.map((e, i) => { const prev = i ? recent[i - 1].bal : (+a.phase_start || +a.size); const d = e.bal - prev; return `<span class="${d >= 0 ? "up" : "down"}" title="${esc(e.d + " " + usd(d, true))}"><i style="height:${Math.min(100, 12 + (Math.abs(d) / (a.size * 0.02)) * 88)}%"></i></span>`; }).join("")}</div>` : ""}
       </section>`;
@@ -2747,7 +2768,7 @@
         <label class="field"><span>${t("pf.f.name")}</span><input class="input" name="firm" value="${esc(f0.firm ?? preset.firm)}" required></label>
         <label class="field"><span>${t("pf.f.program")}</span><input class="input" name="program" value="${esc(f0.program ?? preset.program)}"></label>
         <label class="field"><span>${t("pf.f.label")}</span><input class="input" name="label" value="${esc(f0.label || "")}" placeholder="${esc(t("pf.f.label.ph"))}"></label>
-        <label class="field"><span>${t("pf.f.size")}</span><select class="input" name="size">${PROP_SIZES.map((n) => `<option value="${n}" ${+(f0.size || 25000) === n ? "selected" : ""}>$${fmt.num(n, 0)}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("pf.f.size")}</span><select class="input" name="size">${PROP_SIZES.map((n) => `<option value="${n}" ${+(f0.size || (preset.micro ? 50000 : 25000)) === n ? "selected" : ""}>$${fmt.num(n, 0)}</option>`).join("")}</select></label>
         <label class="field"><span>${t("pf.f.phase")}</span><select class="input" name="phase">${["p1", "p2", "funded"].map((p) => `<option value="${p}" ${(f0.phase || "p1") === p ? "selected" : ""}>${t("pf.phase." + p)}</option>`).join("")}</select></label>
         <label class="field"><span>${t("pf.f.balance")}</span>${num("balance", f0.balance ?? "", "0.01")}<small>${t("pf.f.balance.h")}</small></label>
         <label class="field"><span>${t("pf.f.dayStart")}</span>${num("day_start", f0.day_start ?? "", "0.01")}<small>${t("pf.f.dayStart.h")}</small></label>
@@ -2759,6 +2780,10 @@
             <label class="field"><span>${t("pf.f.max")}</span>${num("max_pct", f0.max_pct ?? preset.max)}</label>
             <label class="field"><span>${t("pf.f.min")}</span>${num("min_days", f0.min_days ?? preset.min, "1")}</label>
             <label class="field"><span>${t("pf.f.cap")}</span>${num("risk_cap_pct", f0.risk_cap_pct ?? preset.cap)}<small>${t("pf.f.cap.h")}</small></label>
+            <label class="field"><span>${t("pf.f.dd")}</span><select class="input" name="dd_mode">${["static", "eod_lock"].map((m) => `<option value="${m}" ${(f0.dd_mode ?? preset.dd ?? "static") === m ? "selected" : ""}>${t("pf.dd." + m)}</option>`).join("")}</select></label>
+            <label class="field"><span>${t("pf.f.cons")}</span>${num("consistency_pct", f0.consistency_pct ?? preset.cons ?? 0, "1")}<small>${t("pf.f.cons.h")}</small></label>
+            <label class="field"><span>${t("pf.f.market")}</span><select class="input" name="market">${["cfd", "futures"].map((m) => `<option value="${m}" ${(f0.market ?? preset.market ?? "cfd") === m ? "selected" : ""}>${t("pf.mk." + m)}</option>`).join("")}</select></label>
+            <label class="field"><span>${t("pf.f.micro")}</span>${num("max_micro", f0.max_micro ?? (preset.micro ? preset.micro[+(f0.size || 50000)] || 0 : 0), "1")}<small>${t("pf.f.micro.h")}</small></label>
           </div>
           <p class="muted" style="font-size:.84rem;margin-top:8px">${t("pf.f.check")}</p></details>
         <p class="lv__err span-2" id="pf-err" hidden></p>
@@ -2768,18 +2793,25 @@
         </div>
       </form>`, (box) => {
       const fm = $("#pf-form", box);
+      const pick = () => PROP_FIRMS.find((x) => x.id === fm.preset.value);
+      const sizeLimit = () => { const p = pick(); if (p.micro) fm.max_micro.value = p.micro[+fm.size.value] || 0; };
       fm.preset.addEventListener("change", () => {
-        const p = PROP_FIRMS.find((x) => x.id === fm.preset.value);
+        const p = pick();
         fm.firm.value = p.firm; fm.program.value = p.program;
-        Object.entries({ target1_pct: p.t1, target2_pct: p.t2, daily_pct: p.daily, max_pct: p.max, min_days: p.min, risk_cap_pct: p.cap }).forEach(([k, val]) => { fm[k].value = val; });
+        Object.entries({ target1_pct: p.t1, target2_pct: p.t2, daily_pct: p.daily, max_pct: p.max, min_days: p.min, risk_cap_pct: p.cap, dd_mode: p.dd || "static", consistency_pct: p.cons || 0, market: p.market || "cfd", max_micro: 0 }).forEach(([k, val]) => { fm[k].value = val; });
+        if (p.micro && !p.micro[+fm.size.value]) fm.size.value = String(Object.keys(p.micro)[0]);
+        sizeLimit();
       });
+      fm.size.addEventListener("change", sizeLimit);
       fm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const size = +fm.size.value, bal = +fm.balance.value || size, err = $("#pf-err", box);
         if (!fm.firm.value.trim()) { err.textContent = t("pf.f.needFirm"); err.hidden = false; return; }
         const rec = { firm: fm.firm.value.trim().slice(0, 60), program: fm.program.value.trim().slice(0, 60), label: fm.label.value.trim().slice(0, 60), size, phase: fm.phase.value,
           target1_pct: +fm.target1_pct.value || 0, target2_pct: +fm.target2_pct.value || 0, daily_pct: +fm.daily_pct.value || 5, max_pct: +fm.max_pct.value || 10,
-          min_days: Math.max(0, Math.round(+fm.min_days.value || 0)), risk_cap_pct: +fm.risk_cap_pct.value || 0, balance: bal, day_start: +fm.day_start.value || bal };
+          min_days: Math.max(0, Math.round(+fm.min_days.value || 0)), risk_cap_pct: +fm.risk_cap_pct.value || 0, balance: bal, day_start: +fm.day_start.value || bal,
+          dd_mode: fm.dd_mode.value === "eod_lock" ? "eod_lock" : "static", consistency_pct: Math.max(0, Math.min(100, +fm.consistency_pct.value || 0)),
+          market: fm.market.value === "futures" ? "futures" : "cfd", max_micro: Math.max(0, Math.round(+fm.max_micro.value || 0)) };
         try {
           if (editing) await state.store.updateProp(a.id, rec);
           else await state.store.addProp({ ...rec, phase_start: size, day: propDay() });
@@ -2788,7 +2820,7 @@
       });
       const nx = $("#pf-next", box);
       if (nx) nx.addEventListener("click", async () => {
-        const next = { p1: "p2", p2: "funded", funded: "funded" }[a.phase];
+        const next = nextPhaseOf(a);
         // a new phase is a fresh account at the starting size
         try { await state.store.updateProp(a.id, { phase: next, phase_start: +a.size, balance: +a.size, day_start: +a.size, losses_today: 0, trades_today: 0 }); closeModal(); toast(t("pf.phase." + next)); after(); } catch (x) { fail(x); }
       });

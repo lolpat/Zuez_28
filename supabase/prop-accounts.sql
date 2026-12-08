@@ -31,3 +31,13 @@ drop policy if exists prop_own on public.prop_accounts;
 create policy prop_own on public.prop_accounts for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update, delete on public.prop_accounts to authenticated;
 revoke all on public.prop_accounts from anon;
+
+-- 8 Dec 2026: one-step futures programs (AlphaFunded Futures One-Step Flex and similar)
+--   dd_mode 'eod_lock': max loss trails the best end-of-day balance and locks at the starting balance
+--   consistency_pct: evaluation rule, best day's profit at most this % of the phase's total profit (0 = none)
+--   market 'futures': next size in micro gold contracts; max_micro = the firm's contract limit (0 = none)
+--   a one-step program has target2_pct = 0 and goes from phase 1 straight to funded
+alter table public.prop_accounts add column if not exists dd_mode text not null default 'static' check (dd_mode in ('static', 'eod_lock'));
+alter table public.prop_accounts add column if not exists consistency_pct numeric(5, 2) not null default 0;
+alter table public.prop_accounts add column if not exists market text not null default 'cfd' check (market in ('cfd', 'futures'));
+alter table public.prop_accounts add column if not exists max_micro int not null default 0;
