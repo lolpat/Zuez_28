@@ -2829,3 +2829,10 @@ html.light .palp { box-shadow: 0 24px 60px rgba(60, 30, 20, .16); }
 /* sidebar menu: when it scrolls, items fade out at the top edge too, instead of being cut by the card above */
 .sidebar > nav#nav.is-cut-top { -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
 .sidebar > nav#nav.is-cut-top.has-more { -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 44px), transparent); }
+
+/* Prop Firm: add-ons bought at checkout (remove consistency / daily loss) */
+.pf-addons { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.pf-addons legend { padding: 0 6px; font-size: .86rem; color: var(--text); font-weight: 600; }
+.pf-addons .check span { color: var(--text); }
+.pf-addons small { font-size: .8rem; }
+.pf-addons[hidden] { display: none; }
