@@ -15,6 +15,8 @@ carousel and four Thai TikTok lessons. Two YouTube links could not be watched (Y
 overloaded on every model). All charts are synthetic drawings in our own style (candles up #2962ff, down white); the gold
 example is an illustration, not a real trade.
 
+TikTok-native version (December 2026): rendered with OTM_TIKTOK=1 (content at 90% inside TikTok safe zone, full-bleed background).
+
 Voice: ElevenLabs eleven_v4 (Quentin EN, Patinya TH). Voice only, no music and no sound effects (TikTok-safe), one static
 gain to -16 LUFS. Scenes: work/ep7.py (engine: work/otm.py, work/strat.py).
 
