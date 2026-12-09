@@ -1,7 +1,7 @@
 // The team's gold desk and USD calendar as last posted, for demo mode only (previews that cannot reach
 // the database). The live portal reads desk_posts and econ_events instead and ignores this file.
 window.OTM_DESK_SNAPSHOT = {
- "v": "2026-12-09a",
+ "v": "2026-12-09b",
  "desk": [
   {
    "kind": "direction",
@@ -16,25 +16,25 @@ window.OTM_DESK_SNAPSHOT = {
   },
   {
    "kind": "intraday",
-   "side": "",
-   "status": "none",
-   "entry": null,
-   "tp": null,
-   "sl": null,
+   "side": "buy",
+   "status": "tp",
+   "entry": 3725,
+   "tp": 3740,
+   "sl": 3710,
    "title": "",
-   "note": "",
-   "updated_at": "2026-12-07T02:07:19.66Z"
+   "note": "Mid Level H1 + Base M15",
+   "updated_at": "2026-12-09T19:40:00Z"
   },
   {
    "kind": "swing",
-   "side": "",
-   "status": "none",
-   "entry": null,
-   "tp": null,
-   "sl": null,
+   "side": "sell",
+   "status": "active",
+   "entry": 3928,
+   "tp": 3877,
+   "sl": 3970,
    "title": "",
-   "note": "",
-   "updated_at": "2026-12-07T02:07:21.066Z"
+   "note": "Take Profit 500Pips",
+   "updated_at": "2026-12-09T19:40:00Z"
   }
  ],
  "events": [
@@ -197,6 +197,32 @@ window.OTM_DESK_SNAPSHOT = {
    "gold_bias": "sell",
    "note": "",
    "updated_at": "2026-12-07T02:05:22.247Z"
+  }
+ ],
+ "sigLog": [
+  {
+   "id": "sl-d-3725",
+   "kind": "intraday",
+   "side": "buy",
+   "entry": 3725,
+   "tp": 3740,
+   "sl": 3710,
+   "status": "tp",
+   "opened_at": "2026-12-09T03:00:00Z",
+   "closed_at": "2026-12-09T19:40:00Z",
+   "by_owner": false
+  },
+  {
+   "id": "sl-s-3928",
+   "kind": "swing",
+   "side": "sell",
+   "entry": 3928,
+   "tp": 3877,
+   "sl": 3970,
+   "status": "active",
+   "opened_at": "2026-12-09T03:00:00Z",
+   "closed_at": null,
+   "by_owner": false
   }
  ]
 };

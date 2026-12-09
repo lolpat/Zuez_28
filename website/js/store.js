@@ -137,7 +137,7 @@
       db.deskSample = 1; saveDemo();
     }
     const snap = root.OTM_DESK_SNAPSHOT;   // demo: show the team's last real desk and calendar when a snapshot is bundled
-    if (snap && db.deskSnap !== snap.v) { db.desk = snap.desk; db.events = snap.events; db.deskSnap = snap.v; saveDemo(); }
+    if (snap && db.deskSnap !== snap.v) { db.desk = snap.desk; db.events = snap.events; db.sigLog = snap.sigLog || db.sigLog; db.deskSnap = snap.v; saveDemo(); }
     if (!db.setupsSample) {   // demo: two sample setups for the member login, with some of their trades tagged
       const at = new Date().toISOString();
       db.setups = db.setups || [];
