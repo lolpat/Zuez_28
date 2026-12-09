@@ -199,6 +199,18 @@
   }
   function saveDemo() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* private mode: keep in memory */ } }
   const me = () => db.users.find((u) => u.id === db.session);
+  // demo copy of the database trigger desk_signal_log_sync (gold-desk.sql section 5)
+  function logSignal(d) {
+    if (d.kind !== "intraday" && d.kind !== "swing") return;
+    const log = (db.sigLog = db.sigLog || []), now = new Date().toISOString(), fin = ["tp", "sl", "closed"].includes(d.status);
+    const live = (d.side === "buy" || d.side === "sell") && d.entry != null && d.entry !== "" && d.status && d.status !== "none";
+    const r = live ? log.filter((l) => l.kind === d.kind && l.side === d.side && +l.entry === +d.entry && (["waiting", "active"].includes(l.status) || (l.closed_at && Date.now() - +new Date(l.closed_at) < 864e5)))
+      .sort((a, b) => +new Date(b.opened_at) - +new Date(a.opened_at))[0] : null;
+    log.forEach((l) => { if (l.kind === d.kind && ["waiting", "active"].includes(l.status) && !l.by_owner && l !== r) { l.status = l.status === "waiting" ? "void" : "closed"; l.closed_at = now; } });
+    if (!live) return;
+    if (!r) log.push({ id: "sl" + Date.now().toString(36), kind: d.kind, side: d.side, entry: +d.entry, tp: d.tp, sl: d.sl, status: d.status, opened_at: now, closed_at: fin ? now : null, by_owner: false });
+    else if (!r.by_owner) Object.assign(r, { tp: d.tp, sl: d.sl, status: d.status, closed_at: fin ? r.closed_at || now : null });
+  }
   function isAncestor(a, target) {
     let u = db.users.find((x) => x.id === target);
     for (let i = 0; u && u.upline_id && i < 50; i++) { if (u.upline_id === a) return true; u = db.users.find((x) => x.id === u.upline_id); }
@@ -338,7 +350,13 @@
       if (me().role !== "owner") throw new Error("not-allowed");
       db.desk = db.desk || []; let d = db.desk.find((x) => x.kind === kind);
       if (!d) { d = { kind }; db.desk.push(d); }
-      Object.assign(d, f, { updated_at: new Date().toISOString() }); saveDemo(); return d;
+      Object.assign(d, f, { updated_at: new Date().toISOString() }); logSignal(d); saveDemo(); return d;
+    },
+    async listSignalLog() { return (db.sigLog || []).slice().sort((a, b) => +new Date(b.opened_at) - +new Date(a.opened_at)).slice(0, 60); },
+    async updateSignalLog(id, f) {
+      if (me().role !== "owner") throw new Error("not-allowed");
+      const l = (db.sigLog || []).find((x) => x.id === id); if (!l) throw new Error("not-found");
+      Object.assign(l, f, { by_owner: true }); saveDemo(); return l;
     },
     async listEvents() { const from = Date.now() - 30 * 36e5; return (db.events || []).filter((e) => +new Date(e.at) >= from).sort((a, b) => +new Date(a.at) - +new Date(b.at)); },
     async addEvent(f) {
@@ -540,6 +558,8 @@
     async listDesk() { return must(await sb.from("desk_posts").select("*")); },
     async newsxStatus() { const r = await sb.rpc("newsx_status"); return r.error ? null : (r.data || [])[0] || null; },
     async saveDesk(kind, f) { return must(await sb.from("desk_posts").upsert({ kind, ...f, updated_at: new Date().toISOString(), updated_by: profileCache.id }).select().single()); },
+    async listSignalLog() { const r = await sb.from("desk_signal_log").select("*").order("opened_at", { ascending: false }).limit(60); return r.error ? [] : r.data || []; },
+    async updateSignalLog(id, f) { return must(await sb.from("desk_signal_log").update({ ...f, by_owner: true }).eq("id", id).select().single()); },
     async listEvents() { return must(await sb.from("econ_events").select("*").gte("at", new Date(Date.now() - 30 * 36e5).toISOString()).order("at").limit(80)); },
     async addEvent(f) { return must(await sb.from("econ_events").insert({ ...f, source: "manual" }).select().single()); },
     async updateEvent(id, f) { return must(await sb.from("econ_events").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },

@@ -94,3 +94,59 @@ revoke all on function public.econ_pull() from public, anon, authenticated;
 
 select cron.unschedule('otm-econ-pull') where exists (select 1 from cron.job where jobname = 'otm-econ-pull');
 select cron.schedule('otm-econ-pull', '17 * * * *', $$ select public.econ_pull(); $$);
+
+-- ---------------------------------------------------------------- 5. signal record: every intraday / swing signal and how it ended
+-- A trigger on desk_posts writes one line per signal (same side + entry = same signal; TP/SL moves update it).
+-- It works the same whether NewsX posted the signal or the owner typed it. When a new signal replaces one that
+-- never filled, the old one becomes 'void'; one that ran without TP/SL news becomes 'closed'.
+-- The owner can correct a result on the page; a corrected line is never touched by the trigger again.
+create table if not exists public.desk_signal_log (
+  id         uuid primary key default gen_random_uuid(),
+  kind       text not null check (kind in ('intraday', 'swing')),
+  side       text not null check (side in ('buy', 'sell')),
+  entry      numeric not null, tp numeric, sl numeric,
+  status     text not null default 'active' check (status in ('waiting', 'active', 'tp', 'sl', 'closed', 'void')),
+  opened_at  timestamptz not null default now(),
+  closed_at  timestamptz,
+  by_owner   boolean not null default false
+);
+create index if not exists desk_signal_log_open on public.desk_signal_log (kind, opened_at desc);
+alter table public.desk_signal_log enable row level security;
+drop policy if exists sig_log_read on public.desk_signal_log;
+create policy sig_log_read on public.desk_signal_log for select
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.status = 'approved'));
+drop policy if exists sig_log_write on public.desk_signal_log;
+create policy sig_log_write on public.desk_signal_log for all using (public.is_owner(auth.uid())) with check (public.is_owner(auth.uid()));
+grant select, insert, update, delete on public.desk_signal_log to authenticated;
+revoke all on public.desk_signal_log from anon;
+
+create or replace function public.desk_signal_log_sync() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare r public.desk_signal_log; fin boolean := new.status in ('tp', 'sl', 'closed');
+begin
+  if new.kind not in ('intraday', 'swing') then return new; end if;
+  if new.side in ('buy', 'sell') and new.entry is not null and new.status <> 'none' then
+    select * into r from public.desk_signal_log l
+      where l.kind = new.kind and l.side = new.side and l.entry = new.entry
+        and (l.status in ('waiting', 'active') or l.closed_at > now() - interval '24 hours')
+      order by l.opened_at desc limit 1;
+  end if;
+  -- a different signal (or none) is up now: close what was still open
+  update public.desk_signal_log l set status = case when l.status = 'waiting' then 'void' else 'closed' end, closed_at = now()
+    where l.kind = new.kind and l.status in ('waiting', 'active') and not l.by_owner and (r.id is null or l.id <> r.id);
+  if new.side not in ('buy', 'sell') or new.entry is null or new.status = 'none' then return new; end if;
+  if r.id is null then
+    insert into public.desk_signal_log (kind, side, entry, tp, sl, status, closed_at)
+      values (new.kind, new.side, new.entry, new.tp, new.sl, new.status, case when fin then now() end);
+  elsif not r.by_owner then
+    update public.desk_signal_log set tp = new.tp, sl = new.sl, status = new.status,
+      closed_at = case when fin then coalesce(r.closed_at, now()) end where id = r.id;
+  end if;
+  return new;
+end $$;
+drop trigger if exists desk_signal_log_sync on public.desk_posts;
+create trigger desk_signal_log_sync after insert or update on public.desk_posts
+  for each row execute function public.desk_signal_log_sync();
+
+-- turn on the NewsX daily and swing signals (they fill desk_posts, the trigger above logs them)
+update public.newsx_sync set sync_intraday = true, sync_swing = true where id = 1;

@@ -307,7 +307,7 @@
     if (what.includes("downline") && isIB()) jobs.push(st.myDownline().then((d) => { state.downline = d; }), st.listTeamLinks().then((l) => { state.teamLinks = l; }));
     if (what.includes("links")) jobs.push(st.listMyLinks().then((l) => { state.links = l; }));
     // journal setups and diary days: a missing table must not stop the portal from opening
-    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }), st.listRecord ? st.listRecord().then((x) => { state.record = x || []; }, () => { state.record = []; }) : Promise.resolve(), state.me && state.me.role === "owner" && st.newsxStatus ? st.newsxStatus().then((x) => { state.nx = x; }, () => { state.nx = null; }) : Promise.resolve());
+    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }), st.listRecord ? st.listRecord().then((x) => { state.record = x || []; }, () => { state.record = []; }) : Promise.resolve(), st.listSignalLog ? st.listSignalLog().then((x) => { state.sigLog = x || []; }, () => { state.sigLog = []; }) : Promise.resolve(), state.me && state.me.role === "owner" && st.newsxStatus ? st.newsxStatus().then((x) => { state.nx = x; }, () => { state.nx = null; }) : Promise.resolve());
     if (what.includes("setups")) jobs.push(st.listSetups().then((x) => { state.setups = x || []; }, () => { state.setups = []; }));
     if (what.includes("days")) jobs.push(st.listDays().then((x) => { state.days = x || []; }, () => { state.days = []; }));
     await Promise.all(jobs);
@@ -1668,6 +1668,34 @@
       <ul class="dk-rec__list">${[...pend, ...done.slice(0, 12)].map(recItem).join("")}</ul>
     </section>` : "";
 
+    // signal record: every intraday / swing signal and how it ended (a database trigger logs them; the owner can correct)
+    const slog = state.sigLog || [], sDone = slog.filter((l) => l.status === "tp" || l.status === "sl");
+    const pts = (l) => l.status === "tp" && l.tp != null ? Math.abs(l.tp - l.entry) : l.status === "sl" && l.sl != null ? -Math.abs(l.entry - l.sl) : null;
+    const ptsTxt = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n * 10) / 10);
+    const sTp = sDone.filter((l) => l.status === "tp").length, sSl = sDone.length - sTp, sNet = sDone.reduce((a, l) => a + (pts(l) || 0), 0);
+    const sBadge = (l) => { const p = pts(l);
+      if (l.status === "tp") return `<span class="dk-res dk-res--win">✓ TP${p != null ? " " + ptsTxt(p) : ""}</span>`;
+      if (l.status === "sl") return `<span class="dk-res dk-res--loss">✗ SL${p != null ? " " + ptsTxt(p) : ""}</span>`;
+      return `<span class="dk-res dk-res--pend">${t(l.status === "void" ? "desk.slog.void" : l.status === "closed" ? "desk.slog.be" : "desk.st." + l.status)}</span>`; };
+    const sItem = (l) => { const d = new Date(l.opened_at), cls = l.status === "tp" ? "win" : l.status === "sl" ? "loss" : "pend";
+      return `<li class="dk-rec__i is-${cls}">
+      <span class="dk-rec__d"><b>${d.getDate()}</b><small>${fmt.date(d, { month: "short" })}</small></span>
+      <span class="dk-rec__m"><b>${t("desk." + l.kind)}</b><small>${[l.tp != null ? "TP " + l.tp : "", l.sl != null ? "SL " + l.sl : ""].filter(Boolean).join(" · ")}</small></span>
+      <span class="dk-rec__b"><span class="dk-chip dk-chip--${l.side}">${l.side.toUpperCase()} <b>${esc(String(l.entry))}</b></span></span>
+      ${sBadge(l)}
+      ${own ? `<span class="dk-rec__own">${[["tp", "TP"], ["sl", "SL"], ["closed", "BE"]].map(([r, lb]) => `<button type="button" class="dk-rb dk-rb--${r === "tp" ? "win" : r === "sl" ? "loss" : "be"}" data-slres="${r}" data-id="${esc(l.id)}" aria-pressed="${l.status === r}" aria-label="${esc(t("desk.slog.mark", { s: lb }))}" title="${esc(t("desk.slog.mark", { s: lb }))}">${lb}</button>`).join("")}</span>` : ""}
+    </li>`; };
+    const sigRecCard = `<section class="card dk-rec dk-rec--sig">
+      <div class="dk-cal__h"><div><h3>${t("desk.slog")}</h3><p class="muted">${t("desk.slog.d")}</p></div></div>
+      ${sDone.length ? `<div class="dk-rec__stats">
+        <div class="is-win"><b>${sTp}</b><span>${t("desk.st.tp")}</span></div>
+        <div class="is-loss"><b>${sSl}</b><span>${t("desk.st.sl")}</span></div>
+        <div><b>${Math.round((sTp * 100) / sDone.length)}%</b><span>${t("desk.slog.rate")}</span></div>
+        <div class="${sNet > 0 ? "is-win" : sNet < 0 ? "is-loss" : ""}"><b>${ptsTxt(sNet)}</b><span>${t("desk.slog.pts")}</span></div>
+      </div>` : ""}
+      ${slog.length ? `<ul class="dk-rec__list">${slog.slice(0, 15).map(sItem).join("")}</ul>` : `<p class="muted dk-rec__none">${t("desk.slog.none")}</p>`}
+    </section>`;
+
     v.innerHTML = `
       ${headOf("News Direction", t("desk.title"), t("desk.sub"))}
       <div class="dk-top">
@@ -1702,6 +1730,7 @@
       </div>
       <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
       ${recCard}
+      ${sigRecCard}
       <section class="card dk-cal">
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
         ${events.length ? `<div class="dk-evs">${groups.map((g) => evRow(g[0], g.slice(1).sort((a, b) => +new Date(a.at) - +new Date(b.at)))).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
@@ -1723,6 +1752,12 @@
     $$("[data-desk-edit]", v).forEach((b) => b.addEventListener("click", () => deskModal(b.dataset.deskEdit)));
     $$("[data-ev-edit]", v).forEach((b) => b.addEventListener("click", () => eventModal((state.events || []).find((e) => e.id === b.dataset.evEdit))));
     const ea = $("#ev-add", v); if (ea) ea.addEventListener("click", () => eventModal(null));
+    // owner: correct how a signal ended
+    $$("[data-slres]", v).forEach((b) => b.addEventListener("click", async () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
+      b.disabled = true;
+      try { await state.store.updateSignalLog(b.dataset.id, { status: b.dataset.slres, closed_at: new Date().toISOString() }); await reload(["desk"]); render(); } catch (err) { b.disabled = false; fail(err); }
+    }));
     // owner: mark a view right or wrong; pressing the marked one again clears it
     $$("[data-res]", v).forEach((b) => b.addEventListener("click", async () => {
       const e = (state.record || []).find((x) => x.id === b.dataset.id), r = e && e.result === b.dataset.res ? "" : b.dataset.res;
