@@ -352,6 +352,13 @@
       Object.assign(e, f, { updated_at: new Date().toISOString() }); saveDemo(); return e;
     },
     async deleteEvent(id) { if (me().role !== "owner") throw new Error("not-allowed"); db.events = (db.events || []).filter((x) => x.id !== id); saveDemo(); },
+    // track record: releases whose gold view has a result, newest first
+    // track record: releases whose gold view has a result, plus the last three weeks' past views still without one
+    async listRecord() {
+      const now = Date.now(), since = now - 21 * 864e5;
+      return (db.events || []).filter((e) => e.result === "win" || e.result === "loss" || (e.gold_bias && +new Date(e.at) <= now && +new Date(e.at) >= since))
+        .sort((a, b) => +new Date(b.at) - +new Date(a.at)).slice(0, 80);
+    },
     // journal: setups (playbook) and one diary entry per day, kept in this browser in the demo
     async listSetups() { return (db.setups || []).filter((x) => x.user_id === db.session); },
     async addSetup(f) {
@@ -537,6 +544,12 @@
     async addEvent(f) { return must(await sb.from("econ_events").insert({ ...f, source: "manual" }).select().single()); },
     async updateEvent(id, f) { return must(await sb.from("econ_events").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },
     async deleteEvent(id) { must(await sb.from("econ_events").delete().eq("id", id)); },
+    async listRecord() {
+      const since = new Date(Date.now() - 21 * 864e5).toISOString(), now = new Date().toISOString();
+      const r = await sb.from("econ_events").select("id, at, title, usd_bias, gold_bias, result, result_note, result_by")
+        .or(`result.in.(win,loss),and(gold_bias.in.(buy,sell),at.gte."${since}",at.lte."${now}")`).order("at", { ascending: false }).limit(80);
+      return r.error ? [] : r.data || [];   // before the result columns exist: no record, the page still works
+    },
     async listSetups() { return must(await sb.from("journal_setups").select("*").eq("user_id", profileCache.id).order("created_at")); },
     async addSetup(f) { return must(await sb.from("journal_setups").insert({ ...f, user_id: profileCache.id }).select().single()); },
     async updateSetup(id, f) { return must(await sb.from("journal_setups").update({ ...f, updated_at: new Date().toISOString() }).eq("id", id).select().single()); },

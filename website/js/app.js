@@ -307,7 +307,7 @@
     if (what.includes("downline") && isIB()) jobs.push(st.myDownline().then((d) => { state.downline = d; }), st.listTeamLinks().then((l) => { state.teamLinks = l; }));
     if (what.includes("links")) jobs.push(st.listMyLinks().then((l) => { state.links = l; }));
     // journal setups and diary days: a missing table must not stop the portal from opening
-    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }), state.me && state.me.role === "owner" && st.newsxStatus ? st.newsxStatus().then((x) => { state.nx = x; }, () => { state.nx = null; }) : Promise.resolve());
+    if (what.includes("desk")) jobs.push(st.listDesk().then((x) => { state.desk = x || []; }, () => { state.desk = []; }), st.listEvents().then((x) => { state.events = x || []; }, () => { state.events = []; }), st.listRecord ? st.listRecord().then((x) => { state.record = x || []; }, () => { state.record = []; }) : Promise.resolve(), state.me && state.me.role === "owner" && st.newsxStatus ? st.newsxStatus().then((x) => { state.nx = x; }, () => { state.nx = null; }) : Promise.resolve());
     if (what.includes("setups")) jobs.push(st.listSetups().then((x) => { state.setups = x || []; }, () => { state.setups = []; }));
     if (what.includes("days")) jobs.push(st.listDays().then((x) => { state.days = x || []; }, () => { state.days = []; }));
     await Promise.all(jobs);
@@ -1551,6 +1551,7 @@
   const isOwner = () => state.me && state.me.role === "owner";
   const ARROW = { buy: '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>', sell: '<path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/>', neutral: '<path d="M5 12h14M14 7l5 5-5 5"/>', "": '<path d="M7 12h10"/>' };
   const num = (x) => (x == null || x === "" || isNaN(+x) ? "–" : fmt.num(+x, +x % 1 ? 2 : 0));
+  const resBadge = (r) => `<span class="dk-res dk-res--${r}">${r === "win" ? "✓" : "✗"} ${t("desk.rec." + r)}</span>`;
   const biasChips = (e) => `${e.usd_bias ? `<span class="dk-chip dk-chip--${e.usd_bias === "bull" ? "up" : "down"}">${e.usd_bias === "bull" ? "▲" : "▼"} ${t("desk.usd." + e.usd_bias)}</span>` : ""}${e.gold_bias ? `<span class="dk-chip dk-chip--${e.gold_bias}">XAUUSD <b>${e.gold_bias === "buy" ? "BUY" : "SELL"}</b></span>` : ""}`;
 
   function desk(v) {
@@ -1618,7 +1619,7 @@
           <small>${kd !== "other" ? t("desk.ev." + kd) : "USD"} · ${fmt.date(d, { weekday: "long" })}</small>
           ${e.forecast || e.previous ? `<small class="dk-ev__fp">${t("desk.fc")} <b>${esc(e.forecast || "–")}</b> · ${t("desk.pv")} <b>${esc(e.previous || "–")}</b></small>` : ""}
           ${e.note ? `<small class="dk-ev__note">${esc(e.note)}</small>` : ""}
-          <span class="dk-ev__b">${biasChips(e) || `<span class="dk-chip">${past ? t("desk.out") : t("desk.viewSoon")}</span>`}</span>
+          <span class="dk-ev__b">${biasChips(e) || `<span class="dk-chip">${past ? t("desk.out") : t("desk.viewSoon")}</span>`}${e.result ? resBadge(e.result) : ""}</span>
           ${subs.length ? `<details class="dk-more"><summary><span class="dk-more__s">${t("desk.more.show", { n: subs.length })}</span><span class="dk-more__h">${t("desk.more.hide", { n: subs.length })}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="dk-subs">${subs.map(subRow).join("")}</ul></details>` : ""}
         </span>
         ${editBtn(`data-ev-edit="${esc(e.id)}"`, t("desk.ev.edit"))}
@@ -1637,6 +1638,35 @@
     groups.forEach((g) => g.sort((a, b) => viewed(a) - viewed(b) || leadRank(a) - leadRank(b) || evRank(a) - evRank(b) || +new Date(a.at) - +new Date(b.at)));
     groups.sort((a, b) => Math.min(...a.map((e) => +new Date(e.at))) - Math.min(...b.map((e) => +new Date(e.at))));
     const cd = nx ? +new Date(nx.at) - now : 0;
+
+    // track record: was the gold view right? one line per news; the owner also sees past views still waiting for a result
+    const rec = state.record || [], done = rec.filter((e) => e.result === "win" || e.result === "loss");
+    const sameNews = (a, b) => { const fa = FAMILY[evKind(a.title)] || evKind(a.title), fb = FAMILY[evKind(b.title)] || evKind(b.title); return fa !== "other" && fa === fb && Math.abs(+new Date(a.at) - +new Date(b.at)) < 6 * 36e5; };
+    const pend = [];
+    if (own) for (const e of rec) {
+      if (e.result || !e.gold_bias || +new Date(e.at) > now || done.some((d) => sameNews(d, e))) continue;
+      const i = pend.findIndex((p) => sameNews(p, e));
+      if (i < 0) pend.push(e); else if (leadRank(e) < leadRank(pend[i])) pend[i] = e;
+    }
+    const wins = done.filter((e) => e.result === "win").length, losses = done.length - wins;
+    let streak = 0; for (const e of done) { if (e.result !== "win") break; streak++; }
+    const recItem = (e) => { const d = new Date(e.at); return `<li class="dk-rec__i is-${e.result || "pend"}">
+      <span class="dk-rec__d"><b>${d.getDate()}</b><small>${fmt.date(d, { month: "short" })}</small></span>
+      <span class="dk-rec__m"><b>${esc(evCode(e.title))}</b><small>${esc(e.title)}</small>${e.result_note ? `<small class="dk-rec__note">${esc(e.result_note)}</small>` : ""}</span>
+      <span class="dk-rec__b">${biasChips(e)}</span>
+      ${e.result ? resBadge(e.result) : `<span class="dk-res dk-res--pend">${t("desk.rec.pend")}</span>`}
+      ${own ? `<span class="dk-rec__own">${["win", "loss"].map((r) => `<button type="button" class="dk-rb dk-rb--${r}" data-res="${r}" data-id="${esc(e.id)}" aria-pressed="${e.result === r}" title="${esc(t("desk.rec.mark." + r))}" aria-label="${esc(t("desk.rec.mark." + r))}">${r === "win" ? "✓" : "✗"}</button>`).join("")}</span>` : ""}
+    </li>`; };
+    const recCard = done.length || pend.length ? `<section class="card dk-rec">
+      <div class="dk-cal__h"><div><h3>${t("desk.rec")}</h3><p class="muted">${t("desk.rec.d")}</p></div></div>
+      ${done.length ? `<div class="dk-rec__stats">
+        <div class="is-win"><b>${wins}</b><span>${t("desk.rec.win")}</span></div>
+        <div class="is-loss"><b>${losses}</b><span>${t("desk.rec.loss")}</span></div>
+        <div><b>${Math.round((wins * 100) / done.length)}%</b><span>${t("desk.rec.rate")}</span></div>
+        <div><b>${streak}</b><span>${t("desk.rec.streak")}</span></div>
+      </div>` : ""}
+      <ul class="dk-rec__list">${[...pend, ...done.slice(0, 12)].map(recItem).join("")}</ul>
+    </section>` : "";
 
     v.innerHTML = `
       ${headOf("News Direction", t("desk.title"), t("desk.sub"))}
@@ -1671,6 +1701,7 @@
         </section>
       </div>
       <div class="dk-sigs">${sigCard("intraday")}${sigCard("swing")}</div>
+      ${recCard}
       <section class="card dk-cal">
         <div class="dk-cal__h"><div><h3>${t("desk.cal")}</h3><p class="muted">${t("desk.cal.d")}</p></div>${own ? `<button type="button" class="btn btn--ghost btn--sm" id="ev-add">+ ${t("desk.ev.add")}</button>` : ""}</div>
         ${events.length ? `<div class="dk-evs">${groups.map((g) => evRow(g[0], g.slice(1).sort((a, b) => +new Date(a.at) - +new Date(b.at)))).join("")}</div>` : `<p class="muted" style="padding:8px 0">${t("desk.cal.none")}</p>`}
@@ -1692,6 +1723,12 @@
     $$("[data-desk-edit]", v).forEach((b) => b.addEventListener("click", () => deskModal(b.dataset.deskEdit)));
     $$("[data-ev-edit]", v).forEach((b) => b.addEventListener("click", () => eventModal((state.events || []).find((e) => e.id === b.dataset.evEdit))));
     const ea = $("#ev-add", v); if (ea) ea.addEventListener("click", () => eventModal(null));
+    // owner: mark a view right or wrong; pressing the marked one again clears it
+    $$("[data-res]", v).forEach((b) => b.addEventListener("click", async () => {
+      const e = (state.record || []).find((x) => x.id === b.dataset.id), r = e && e.result === b.dataset.res ? "" : b.dataset.res;
+      b.disabled = true;
+      try { await state.store.updateEvent(b.dataset.id, { result: r, result_by: r ? "owner" : "" }); await reload(["desk"]); render(); } catch (err) { b.disabled = false; fail(err); }
+    }));
   }
 
   // the owner posts the direction or a signal

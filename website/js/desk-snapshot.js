@@ -1,7 +1,7 @@
 // The team's gold desk and USD calendar as last posted, for demo mode only (previews that cannot reach
 // the database). The live portal reads desk_posts and econ_events instead and ignores this file.
 window.OTM_DESK_SNAPSHOT = {
- "v": "2026-12-07b",
+ "v": "2026-12-09a",
  "desk": [
   {
    "kind": "direction",
@@ -39,6 +39,23 @@ window.OTM_DESK_SNAPSHOT = {
  ],
  "events": [
   {
+   "id": "cf274c01-86ec-424c-8ba6-bcd9976f775a",
+   "at": "2026-12-04T13:30:00Z",
+   "title": "Non-Farm Employment Change",
+   "currency": "USD",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "source": "ff",
+   "usd_bias": "bear",
+   "gold_bias": "buy",
+   "note": "",
+   "result": "win",
+   "result_note": "",
+   "result_by": "owner",
+   "updated_at": "2026-12-04T15:00:00Z"
+  },
+  {
    "id": "1c870973-ae44-413d-b079-a39475db627d",
    "at": "2026-12-09T19:00:00Z",
    "title": "FOMC Economic Projections",
@@ -75,10 +92,13 @@ window.OTM_DESK_SNAPSHOT = {
    "forecast": "4.25%",
    "previous": "4.00%",
    "source": "ff",
-   "usd_bias": "bear",
-   "gold_bias": "buy",
+   "usd_bias": "bull",
+   "gold_bias": "sell",
    "note": "",
-   "updated_at": "2026-12-07T02:05:22.194Z"
+   "updated_at": "2026-12-07T02:05:22.194Z",
+   "result": "win",
+   "result_note": "",
+   "result_by": "owner"
   },
   {
    "id": "3717df27-2499-40ae-ace9-412728cbb3e9",
