@@ -16,7 +16,7 @@ Market outro (FOLLOW FOR MORE, handles, educational-only line), instead of endin
 | 5 | Supply & Demand (rewritten Dec 5 2026 with techniques learned from the trader's reference videos, in our own words and drawings): answer to ep 4's quiz (zone A), big players can't hide (big candles up = demand, hard drop = supply, small candles = small traders), how to find a zone (3+ big candles in a row, then box the base where the move started from its high to its low and extend it right), is it valid (breaks structure, short base of 1-3 candles, fresh: the first return is best), the slow-return secret (a calm return beats a sharp crash), wait for confirmation at the zone (rejection wicks, then an engulfing candle), fake-outs (a poke below the zone that snaps back), gold example (3 big candles break the last high, slow return, wicks, bullish engulfing = confirmation, stop below the zone, target the next supply zone; no trade prices), save-this recap, quiz (which candle is the order block: first or last down candle?) and outro. TikTok-safe: voice only, no sound effects | WHERE | **otm-strat-ep5 / -th** |
 | 6 | Order Block (mean threshold) | WHERE / ENTRY | Done (otm-strat-ep6 / -th): ep 5 quiz answer (last down candle), zone vs order block (same target, smaller stop), how to mark one (strong move, last opposite candle, high to low incl. a sweeping wick), 3 checks (gap, BOS body close, untouched), the best ones (swept liquidity, with trend, fresh), the equal-lows trap, two entries (limit at the edge / LTF CHoCH), gold example without prices, save-this, quiz (broken block: support or flipped?) → ep 7 breaker blocks. Voice only. |
 | bonus | Quarterly Theory (time): Q1 range, Q2 trap, Q3 real move, Q4 continue / reverse; day from 18:00 New York in four 6-hour quarters, micro quarters of 90 min, drawn with a Gann box; key level in Q3 / Q4 after the trap; time is a filter, not a signal. Not numbered (ep 7 stays Breaker Blocks). Voice only. | WHEN | **otm-strat-qt / -th** |
-| 7 | Breaker Block | WHERE | |
+| 7 | Breaker Block: ep 6 quiz answer (flipped: old support = resistance), a breaker = an order block that failed (trapped traders exit at break even), both directions, don't delete a broken zone (change its colour), bullish breaker step by step (lower high + sell OB, sweep of the low, body close above, flip), 4 checks (real OB, body close not wick, retest, reaction: wick / engulfing / LTF CHoCH), the best ones (after a sweep, with a gap), how to trade it (limit or confirmation, stop beyond the breaker or the swept low, next liquidity ~1:3, wider stop = smaller lot), 4 common mistakes, gold example without prices, save-this, quiz (3 candles, the gap between candle 1's high and candle 3's low) → ep 8 FVG. Voice only. | WHERE | **otm-strat-ep7 / -th** |
 | 8 | Fair Value Gap (FVG) | ENTRY | |
 | 9 | Inverse FVG | ENTRY | |
 | 10 | Optimal Trade Entry (62-79%, 70.5) | ENTRY | |
@@ -49,6 +49,8 @@ swing, enter on the retest of the flipped zone, stop beyond it, 1-2% risk) and a
 2-3 touches, breakout with displacement, retest where resistance turns support, confirmation, stop below the retest).
 Four YouTube links (8-x2S8owxYQ, XsiFcZMBKmQ, WtunB3RhqBk, -QkFsIBmqSA) could not be watched: Gemini was overloaded
 on every model and YouTube blocks direct downloads from the build machine.
+
+For breaker blocks: a 5-slide carousel (definition, bullish / bearish breaker, 4 validity checks, how to trade it with BSL / SSL targets and 1:2-1:3), and four Thai TikToks (a breaker as a failed order block that flips role; CISD + breaker after a liquidity sweep, entry at the open or 50% of the candle; choosing breaker zones with M / W retests and an imbalance; four common mistakes and keeping broken zones in a new colour). Two YouTube links (7JU3m9BZASM, 8WVAA6pZBN4) could not be watched: YouTube blocks downloads from the build machine and Gemini was overloaded on every model.
 
 Voice: ElevenLabs eleven_v4, "Quentin - Narrator and Educator" (EN) and "Patinya - Calm Thai Narrator & Explainer"
 (TH). Timing: work/align.py, marks snapped to the real pauses. Mix (work/mix.sh): de-esser, gentle compressor, one
@@ -87,6 +89,24 @@ Instagram (TH): คิดตาม 🤔 ราคากำลังลง แล
    #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
 TikTok (EN): BOS or CHoCH? Think along before ep 2 🤔 #forex #priceaction #forexeducation #OrderTheMarket
 TikTok (TH): BOS หรือ CHoCH? คิดตามก่อนดูตอนหน้า 🤔 #forex #priceaction #forexeducation #OrderTheMarket
+
+### Ep 7: Breaker Blocks
+
+Instagram (EN)
+1. Breaker blocks, ep 7: an order block that failed doesn't disappear. It flips. Old support becomes resistance, and old resistance becomes support 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. Body close through the block, not a wick. Then wait for the retest and a reaction. If price closes back through, get out. Not financial advice.
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+Instagram (TH)
+1. Breaker block ตอนที่ 7: order block ที่ล้มเหลวไม่ได้หายไป มันสลับบทบาท แนวรับเดิมกลายเป็นแนวต้าน แนวต้านเดิมกลายเป็นแนวรับ 📌
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+2. ต้องปิดเนื้อทะลุ ไม่ใช่แค่ไส้ แล้วรอ retest กับปฏิกิริยาก่อนเข้า ถ้าราคาปิดกลับทะลุ ให้ออก ไม่ใช่คำแนะนำทางการเงิน
+   #forex #forextrading #priceaction #technicalanalysis #OrderTheMarket
+
+TikTok
+EN: Breaker blocks: when an order block fails, it flips 📌 #forex #priceaction #forexeducation #OrderTheMarket
+TH: Breaker block: order block ที่โดนทะลุ จะสลับบทบาท 📌 #forex #priceaction #forexeducation #OrderTheMarket
 
 ### Ep 6: Order Blocks
 
