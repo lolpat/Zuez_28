@@ -83,3 +83,7 @@ update public.tf_routes set accept_new = false where provider = 'fxedge' and tg_
 insert into public.tf_routes (provider, symbols, tg_chat, tg_topic, room)
 select 'g_wolf', '{NAS100}', -1003941112920, 360, 'hype'
 where not exists (select 1 from public.tf_routes where provider = 'g_wolf' and tg_topic = 360);
+
+-- 9 Dec 2026: stop forwarding into Scalping PRO (topic 2572). No open signals were left on these routes.
+-- Turn it back on:  update public.tf_routes set enabled = true, accept_new = true where provider = 'mr777' and tg_topic = 2572;
+update public.tf_routes set enabled = false, accept_new = false where tg_topic = 2572 and room = 'scalp';
