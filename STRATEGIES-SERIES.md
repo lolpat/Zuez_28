@@ -108,6 +108,16 @@ TikTok
 EN: Breaker blocks: when an order block fails, it flips 📌 #forex #priceaction #forexeducation #OrderTheMarket
 TH: Breaker block: order block ที่โดนทะลุ จะสลับบทบาท 📌 #forex #priceaction #forexeducation #OrderTheMarket
 
+TikTok-native remake (December 2026): one TikTok + one Instagram caption per language
+- TikTok EN: Breaker block explained: when an order block fails, it flips. Old support becomes new resistance. Save this for your next chart 📌 Not financial advice.
+  #breakerblock #smartmoneyconcepts #forextrading #xauusd #OrderTheMarket
+- Instagram EN: Breaker blocks, ep 7: a failed order block doesn't disappear, it flips. Body close through, wait for the retest, stop beyond the zone 📌 Not financial advice.
+  #forex #forextrading #smartmoneyconcepts #priceaction #OrderTheMarket
+- TikTok TH: สอน breaker block: order block ที่โดนทะลุ จะสลับบทบาท แนวรับเดิมกลายเป็นแนวต้านใหม่ เซฟไว้ดูตอนเทรด 📌 ไม่ใช่คำแนะนำทางการเงิน
+  #สอนเทรดforex #เทรดทอง #smc #breakerblock #OrderTheMarket
+- Instagram TH: Breaker block ตอนที่ 7: order block ที่ล้มเหลวไม่ได้หายไป มันสลับบทบาท ปิดเนื้อทะลุ รอ retest วาง stop นอกโซน 📌 ไม่ใช่คำแนะนำทางการเงิน
+  #เทรดforex #สอนเทรด #forextrading #smartmoneyconcepts #OrderTheMarket
+
 ### Ep 6: Order Blocks
 
 Instagram (EN)

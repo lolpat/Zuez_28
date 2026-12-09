@@ -353,14 +353,19 @@ def write():
         dust += f'<circle id="d{k}" cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#fff" opacity="{op:.2f}"/>'
         tl(f'tl.fromTo("#d{k}", {{x: 0, y: 0}}, {{x: {rnd.uniform(-70, 70):.0f}, y: {-rnd.uniform(150, 480):.0f}, duration: {TOTAL}, ease: "none"}}, 0);')
     scenes_svg = "\n".join(f'<g id="{x.id}" style="opacity:0;visibility:hidden" data-layout-allow-overlap>' + "".join(x.items) + "</g>" for x in S.scenes)
+    TT = os.environ.get("OTM_TIKTOK") == "1"   # TikTok-native: full-bleed background, content at 90% inside TikTok's safe zone
+    if TT:
+        scenes_svg = '<g transform="translate(2,-120) scale(0.9)">' + scenes_svg + "</g>"
+    mk = "left: 447.5px; top: 1284px; width: 81px;" if TT else "left: 495px; top: 1560px; width: 90px;"
     css = (_FONTS if TH() else "") + """
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
 #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
 #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(40,44,52,0.35) 0%, transparent 55%, rgba(0,0,0,0.6) 100%); }
-#mark { position: absolute; left: 495px; top: 1560px; width: 90px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+#mark { position: absolute; MARKPOS opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
 """
+    css = css.replace("MARKPOS", mk)
     html = f"""<!doctype html>
 <html lang="{G['LANG']}" data-resolution="portrait">
   <head>

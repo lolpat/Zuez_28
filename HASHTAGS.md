@@ -47,6 +47,33 @@ a big campaign.
 For these topics, also avoid #financialfreedom, #wealthbuilding and #getrichquick: like #money / #wealth, they read as
 promises of riches, which is a compliance risk for education content.
 
+## Strategy deep-dives (SMC / ICT concepts), split by platform (December 2026)
+
+TikTok works like a search engine for niche concepts: people type the concept name ("breaker block"), and creators in
+the ICT / SMC niche tag the exact concept (#breakerblock, #orderblock, #fvg) plus #smartmoneyconcepts. So on TikTok
+lead with the concept tag. Instagram search favours bigger, broader tags and the 5-tag cap is strict, so keep the
+proven core and use #smartmoneyconcepts (~419K) as the niche slot; tiny concept tags have little search volume there.
+
+| Platform | EN | TH |
+|---|---|---|
+| TikTok (5) | #breakerblock #smartmoneyconcepts #forextrading #xauusd #OrderTheMarket | #สอนเทรดforex #เทรดทอง #smc #breakerblock #OrderTheMarket |
+| Instagram (5) | #forex #forextrading #smartmoneyconcepts #priceaction #OrderTheMarket | #เทรดforex #สอนเทรด #forextrading #smartmoneyconcepts #OrderTheMarket |
+
+Swap #breakerblock for the episode's concept (#orderblock, #fairvaluegap, #liquidity). Use #xauusd / #เทรดทอง only
+when the video shows a gold chart. Thai creators mix Thai and English tags (#เทรดforex, #สอนเทรดforex, #เทรดทอง are
+common on Thai trading TikTok); no public counts exist, so check them in the apps' own search. Avoid #ซิกแนลforex
+(signal selling, same risk as #forexsignals) and #fyp / #viral.
+
+Sources (December 2026): [TikTok: ICT breaker block](https://www.tiktok.com/discover/ict-breaker-block),
+[TikTok: breaker block](https://www.tiktok.com/discover/breaker-block?lang=en),
+[TikTok tag #เทรด](https://www.tiktok.com/tag/%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%94),
+[TikTok tag #เทรดทองคำ](https://www.tiktok.com/tag/%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%94%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B9%8D%E0%B8%B2),
+[Gramhir: #เทรดฟอเร็กซ์](https://gramhir.com/explore-hashtag/เทรดฟอเร็กซ์),
+[Later: Instagram 5-tag limit](https://later.com/blog/ultimate-guide-to-using-instagram-hashtags/),
+[Creator Lane: 5-hashtag rule](https://creatorlanehq.com/blog/instagram-5-hashtag-limit-2026),
+[Sotrender: TikTok hashtags 2026](https://www.sotrender.com/blog/2026/05/tiktok-hashtags/),
+[Hookest: do TikTok hashtags still work](https://hookest.com/guides/do-tiktok-hashtags-still-work).
+
 ## Caption shape
 
 1. Hook line with the keyword in plain words ("Forex trading mindset: start before you're ready").
