@@ -127,7 +127,7 @@ def build():
     ti = FW("fever", "three", "สามจุด")
     bar(s, 380, 1300, 300, 190, RED2, ti, L("INFLATION (YoY)", "เงินเฟ้อ (YoY)"), val="~3.7%")
     bar(s, 720, 1300, 162, 190, GRN2, FW("fever", "two", "เป้า"), L("FED TARGET", "เป้าเฟด"), val="2%")
-    dbl = tagbox(s, 550, 1000, L("ALMOST 2X", "เกือบ 2 เท่า"), NAVY, "#fff", 28); s.pop(dbl, FW("fever", "double", "สองเท่า"), 0.35, 0.5)
+    dbl = tagbox(s, 720, 1010, L("ALMOST 2X", "เกือบ 2 เท่า"), NAVY, "#fff", 28); s.pop(dbl, FW("fever", "double", "สองเท่า"), 0.35, 0.5)
     cue(ti + 0.3, "bell_A4", -22)
 
     # 6  the medicine: higher rates
