@@ -1,29 +1,29 @@
 // The team's gold desk and USD calendar as last posted, for demo mode only (previews that cannot reach
 // the database). The live portal reads desk_posts and econ_events instead and ignores this file.
 window.OTM_DESK_SNAPSHOT = {
- "v": "2026-12-09b",
+ "v": "2026-12-10a",
  "desk": [
   {
    "kind": "direction",
-   "side": "sell",
+   "side": "buy",
    "status": "none",
    "entry": null,
    "tp": null,
    "sl": null,
-   "title": "M15 – H1 Sell Trend",
+   "title": "M15 – H1 Buy Trend",
    "note": "",
-   "updated_at": "2026-12-07T02:05:21.683Z"
+   "updated_at": "2026-12-09T15:30:12.099Z"
   },
   {
    "kind": "intraday",
-   "side": "buy",
-   "status": "tp",
-   "entry": 3725,
-   "tp": 3740,
-   "sl": 3710,
+   "side": "",
+   "status": "none",
+   "entry": null,
+   "tp": null,
+   "sl": null,
    "title": "",
-   "note": "Mid Level H1 + Base M15",
-   "updated_at": "2026-12-09T19:40:00Z"
+   "note": "",
+   "updated_at": "2026-12-10T06:45:03.036Z"
   },
   {
    "kind": "swing",
