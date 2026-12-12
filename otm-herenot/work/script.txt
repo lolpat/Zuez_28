@@ -1,0 +1,6 @@
+[stop] Your stop loss goes here. [stop2] Not here.
+[entry] Your entry goes here. [entry2] Not here.
+[tp] Take profit goes here. [tp2] Not here.
+[eyes] Your eyes go here. [eyes2] Not here.
+[news] And nothing goes here.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
