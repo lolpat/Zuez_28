@@ -87,3 +87,6 @@ where not exists (select 1 from public.tf_routes where provider = 'g_wolf' and t
 -- 9 Dec 2026: stop forwarding into Scalping PRO (topic 2572). No open signals were left on these routes.
 -- Turn it back on:  update public.tf_routes set enabled = true, accept_new = true where provider = 'mr777' and tg_topic = 2572;
 update public.tf_routes set enabled = false, accept_new = false where tg_topic = 2572 and room = 'scalp';
+
+-- 12 Dec 2026: the owner stopped forwarding BTCUSD and NAS100 into the BTCUSD / NAS100 topic (360).
+update public.tf_routes set enabled = false, accept_new = false where tg_topic = 360 and room = 'hype';
