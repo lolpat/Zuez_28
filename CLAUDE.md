@@ -8,3 +8,5 @@
 - In the outro scene (emblem + "ORDER THE MARKET" + "FOLLOW FOR MORE"), show the social handles under the follow
   button: Instagram @fxzuez_28 and TikTok @zuez_28, with small icons, and a small grey
   "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line under them.
+- Screen layout: follow `REELS-LAYOUT.md` (title band, subtitle band, safe box) for every video.
+- When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
