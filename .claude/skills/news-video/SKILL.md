@@ -17,7 +17,7 @@ pipeline. Read this whole file first.
   "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE"). No end card. `paper.outro_navy()` does this.
 - Deliver two files per language: `<name>.mp4` (Instagram, full frame) and `<name>-tiktok.mp4` (paper texture full
   bleed, content at 80%: TikTok crops the sides on tall phones). Never pad with a flat colour or black bars.
-- No music unless asked; soft kit sounds only (whoosh / swell / bell); the voice mix is one static gain to -16 LUFS.
+- Background music: an original instrumental made for each video (see CLAUDE.md), under the voice; soft kit sounds only (whoosh / swell / bell); final mix -16 LUFS.
 - Send all finished files in one message, with captions.
 - Commit and push the project folders when done (branch rules in the system prompt).
 
