@@ -17,10 +17,16 @@ example is an illustration, not a real trade.
 
 TikTok-native version (December 2026): rendered with OTM_TIKTOK=1 (content at 90% inside TikTok safe zone, full-bleed background).
 
-Voice: ElevenLabs eleven_v4 (Quentin EN, Patinya TH). Voice only, no music and no sound effects (TikTok-safe), one static
-gain to -16 LUFS. Scenes: work/ep7.py (engine: work/otm.py, work/strat.py).
+Voice: ElevenLabs eleven_v4 (Quentin EN, Patinya TH), one static gain to -16 LUFS, no sound effects.
 
-Rebuild (in each folder): python3 work/gen.py && bash work/mix.sh && python3 work/mix_sfx.py, then
+Background music (December 2026 version): an original instrumental made for OTM for this episode (Higgsfield, ElevenLabs
+Music v2.5, 176 s, calm lo-fi: Rhodes, soft bass, light beat), file otm-strat-ep7/assets/music/ep7_bed.mp3, shared by EN
+and TH. Mixed 19 dB under the voice and ducked further while the voice speaks, final mix -16 LUFS
+(.claude/skills/news-video/scripts/add_music.sh). No credit line needed in the captions. Scenes: work/ep7.py (engine: work/otm.py, work/strat.py).
+
+Rebuild (in each folder): OTM_TIKTOK=1 python3 work/gen.py && bash work/mix.sh && python3 work/mix_sfx.py, then
+bash ../.claude/skills/news-video/scripts/add_music.sh assets/audio/MIX.wav ../otm-strat-ep7/assets/music/ep7_bed.mp3 assets/audio/MIX.wav
+(MIX = mix_st7 / mix_st7th; run it right after mix_sfx.py, which rewrites the voice-only mix), then
 npx hyperframes@0.8.214 render
 
 Captions: see STRATEGIES-SERIES.md, "Ep 7: Breaker Blocks".
