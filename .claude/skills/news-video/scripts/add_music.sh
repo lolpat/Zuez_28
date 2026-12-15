@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: add_music.sh <voice mix .wav> <music file> <out .wav> [music dB under voice, default 26]
 # Lays an original instrumental bed under a finished voice mix (the -16 LUFS voice-only wav from mix.sh / mix_sfx.py):
-#   - the music is trimmed to the voice length, high-passed at 120 Hz (no boomy bass), faded in (1.5 s) and out (3 s),
+#   - the music is trimmed to the voice length, high-passed at 150 Hz (no boomy bass), faded in (1.5 s) and out (3 s),
 #   - set by one static gain to sit DB below the voice (measured LUFS vs LUFS),
 #   - ducked a few dB more while the voice speaks (sidechain compressor keyed by the voice),
 #   - then the sum gets one static gain back to -16 LUFS and a -1 dBFS look-ahead limiter.
@@ -11,7 +11,7 @@ lufs() { ffmpeg -nostats -i "$1" -af ebur128 -f null - 2>&1 | grep -A1 "Integrat
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
 FO=$(python3 -c "print(max(0.0, $DUR - 3.0))")
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-ffmpeg -v error -y -i "$M" -af "aresample=48000,aformat=channel_layouts=stereo,atrim=end=$DUR,highpass=f=120,afade=t=in:d=1.5,afade=t=out:st=$FO:d=3,apad=whole_dur=$DUR" \
+ffmpeg -v error -y -i "$M" -af "aresample=48000,aformat=channel_layouts=stereo,atrim=end=$DUR,highpass=f=150,afade=t=in:d=1.5,afade=t=out:st=$FO:d=3,apad=whole_dur=$DUR" \
   -ar 48000 -c:a pcm_f32le "$T/m.wav"
 LV=$(lufs "$V"); LM=$(lufs "$T/m.wav")
 GM=$(python3 -c "print(round(($LV) - $UNDER - ($LM), 2))")

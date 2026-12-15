@@ -20,9 +20,9 @@ TikTok-native version (December 2026): rendered with OTM_TIKTOK=1 (content at 90
 Voice: ElevenLabs eleven_v4 (Quentin EN, Patinya TH), one static gain to -16 LUFS, no sound effects.
 
 Background music (December 2026 version): an original instrumental made for OTM for this episode (Higgsfield, ElevenLabs
-Music v2.5, 176 s, soft ambient: warm pads and sparse felt piano, no drums or bass; it replaced a first lo-fi track that
-was too big), file otm-strat-ep7/assets/music/ep7_bed.mp3, shared by EN and TH. Mixed 26 dB under the voice, bass cut
-below 120 Hz, ducked further while the voice speaks, final mix -16 LUFS
+Music v2.5, 176 s, smooth ambient pads only: no melody, piano, bells, drums or beat; third try: a lo-fi beat was too
+big and a pad + piano track had high notes that sounded like pips), file otm-strat-ep7/assets/music/ep7_bed.mp3, shared
+by EN and TH. scan_beeps.py: 0 beep-like notes. Mixed 26 dB under the voice, bass cut below 150 Hz, ducked further while the voice speaks, final mix -16 LUFS
 (.claude/skills/news-video/scripts/add_music.sh). No credit line needed in the captions. Scenes: work/ep7.py (engine: work/otm.py, work/strat.py).
 
 Rebuild (in each folder): OTM_TIKTOK=1 python3 work/gen.py && bash work/mix.sh && python3 work/mix_sfx.py, then

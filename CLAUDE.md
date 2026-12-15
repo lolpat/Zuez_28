@@ -12,7 +12,8 @@
 - When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
 - Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.
   Make it with Higgsfield `elevenlabs_music_v2_5` (force_instrumental, duration = video length + 2 s; about 9 credits a
-  minute). Keep it SOFT: quiet ambient pads and sparse piano, no drums, no beat, no heavy bass (the user found a lo-fi
-  beat with bass too big). Mix with `.claude/skills/news-video/scripts/add_music.sh` (26 dB under the voice, bass cut,
+  minute). Keep it SOFT: smooth sustained pads only, no melody, no piano, bells or plucks (their high notes sound like
+  "pips"), no drums, no beat, no heavy bass (a lo-fi beat with bass was too big). Before mixing, run
+  `.claude/skills/news-video/scripts/scan_beeps.py <track>`; it must report 0 beep-like notes. Mix with `.claude/skills/news-video/scripts/add_music.sh` (26 dB under the voice, bass cut,
   dips further while the voice speaks), final mix -16 LUFS, and also send the music alone as a separate file.
   Note in CREDITS.md that the track was made for OTM (no credit line needed in the captions).
