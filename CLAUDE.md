@@ -11,7 +11,8 @@
 - Screen layout: follow `REELS-LAYOUT.md` (title band, subtitle band, safe box) for every video.
 - When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
 - Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.
-  Make it with Higgsfield `elevenlabs_music_v2_5` (force_instrumental, duration = video length + 2 s, mood matched to the
-  video; about 9 credits a minute). Mix it under the voice (about 18-20 dB below, dipping further while the voice
-  speaks, fade in and out), keep the final mix at -16 LUFS, and also send the music alone as a separate file.
+  Make it with Higgsfield `elevenlabs_music_v2_5` (force_instrumental, duration = video length + 2 s; about 9 credits a
+  minute). Keep it SOFT: quiet ambient pads and sparse piano, no drums, no beat, no heavy bass (the user found a lo-fi
+  beat with bass too big). Mix with `.claude/skills/news-video/scripts/add_music.sh` (26 dB under the voice, bass cut,
+  dips further while the voice speaks), final mix -16 LUFS, and also send the music alone as a separate file.
   Note in CREDITS.md that the track was made for OTM (no credit line needed in the captions).
