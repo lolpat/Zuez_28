@@ -163,15 +163,9 @@
     const cs = getComputedStyle(pill), fromTop = parseFloat(cs.top) || 0, fromH = parseFloat(cs.height) || 0;
     pill.style.top = top + "px"; pill.style.height = h + "px";
     if (!glide || STILL.matches || !fromH || Math.abs(fromTop - top) < 2) return;
-    // the leading edge runs ahead and the trailing edge catches up, so the pill stretches as it moves
-    const down = top > fromTop, fromB = fromTop + fromH, toB = top + h, frames = [];
-    const out = (x) => 1 - Math.pow(1 - x, 3), io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-    for (let k = 0; k <= 16; k++) {
-      const p = k / 16, lead = out(Math.min(1, p / 0.62)), trail = io(p);
-      const tp = fromTop + (top - fromTop) * (down ? trail : lead), bt = fromB + (toB - fromB) * (down ? lead : trail);
-      frames.push({ top: tp + "px", height: Math.max(h * 0.6, bt - tp) + "px" });
-    }
-    pill.animate(frames, { duration: 560 });
+    // glide on transform only (no layout work per frame), short and interruptible
+    pill.getAnimations().forEach((x) => x.cancel());
+    pill.animate([{ transform: `translateY(${fromTop - top}px)` }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
   }
   let navRO = null;
   function navGroups() {
@@ -215,7 +209,7 @@
   const STILL = matchMedia("(prefers-reduced-motion: reduce)");
   const COUNT_SEL = ".kpi__val, .jt__val, .dlast__pips, .dlast__num b, .c-num, .dmc__score b, .lb-num, .bn-num, .gauge__num, .count";
   function countUp(root) {
-    if (STILL.matches) return;
+    if (STILL.matches || !countOn) return;
     root.querySelectorAll(COUNT_SEL).forEach((el, i) => {
       if (el.dataset.counted || el.children.length) return;
       const txt = el.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/);
@@ -227,7 +221,7 @@
       const pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
       const show = (x) => (comma ? x.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : x.toFixed(dec));
       // timed by an empty Web Animation so it shares the page's animation clock
-      const clock = el.animate([], { duration: 1100 + Math.min(i, 6) * 70 });
+      const clock = el.animate([], { duration: 700 + Math.min(i, 6) * 40 });
       const step = () => {
         const p = clock.effect.getComputedTiming().progress;
         if (p === null) return;
@@ -239,8 +233,12 @@
       clock.finished.then(() => { el.textContent = txt; }, () => { el.textContent = txt; });
     });
   }
+  // numbers count up only the first time each page is opened in this visit; after that they show at once
+  const seenViews = new Set();
+  let countOn = true;
   function enterView(v) {
     if (STILL.matches) return;
+    countOn = !seenViews.has(location.hash); seenViews.add(location.hash);
     const parts = [];
     [...v.children].forEach((c) => { if (c.classList.contains("grid")) parts.push(...c.children); else parts.push(c); });
     parts.forEach((c, i) => { c.classList.add("v-in"); c.style.setProperty("--i", Math.min(i, 8)); });
@@ -251,32 +249,12 @@
     mo.observe(v, { childList: true, subtree: true });
     const token = (enterView.n = (enterView.n || 0) + 1);
     const done = () => { if (token !== enterView.n) return; mo.disconnect(); v.classList.remove("is-enter"); v.querySelectorAll(".v-in").forEach((c) => c.classList.remove("v-in")); };
-    const wait = v.animate([], { duration: 1800 });
+    const wait = v.animate([], { duration: 1000 });
     wait.finished.then(done, done);
   }
-  // page change: the cards on screen melt into the background one after another (blurred on a computer,
-  // a plain fade on touch screens), the empty background breathes in for a beat, then the new page settles in
-  function leaveView(go) {
-    const v = $("#view");
-    if (STILL.matches || !v.firstElementChild) return go();
-    const soft = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const parts = [];
-    [...v.children].forEach((c) => { if (c.classList.contains("grid")) parts.push(...c.children); else parts.push(c); });
-    const seen = parts.filter((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; }).slice(0, 10);
-    const to = soft ? { opacity: 0, transform: "translateY(-6px) scale(.97)", filter: "blur(14px)" } : { opacity: 0, transform: "translateY(-6px) scale(.98)" };
-    const anims = seen.map((c, i) => c.animate([{ opacity: 1, transform: "none", filter: "none" }, to], { duration: 200, delay: Math.min(i, 5) * 22, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" }));
-    const total = 200 + Math.min(Math.max(seen.length - 1, 0), 5) * 22;
-    let ran = false;
-    const once = () => {
-      if (ran) return; ran = true;
-      const bg = $("#app-bg");
-      if (bg && soft) bg.animate([{ transform: "scale(1.035)" }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.2, .7, .2, 1)" });
-      go(); anims.forEach((a) => a.cancel());
-    };
-    // a short hold on the empty background before the new page comes in
-    const hold = v.animate([], { duration: total + (soft ? 70 : 30) });
-    hold.finished.then(once, once);
-  }
+  // page change: swap straight away. Members change pages many times a day, so the old page doesn't
+  // animate out; only the new page settles in (enterView)
+  function leaveView(go) { go(); }
   // first open in this browser session: the cover opens from the centre once the portal is ready
   const T0 = performance.now();
   function intro() {
