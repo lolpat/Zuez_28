@@ -30,6 +30,27 @@
     }
   }
 
+  // Home hero: the orbit is a fixed backdrop. It starts in the stage slot between the spread brand
+  // name, then settles to the middle of the screen and dims as the page scrolls past the hero.
+  function heroStage() {
+    const slot = $(".hx-slot"), cos = $(".hero--stage .cosmos");
+    if (!slot || !cos) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let top0 = 0, tk = 0;
+    const frame = () => {
+      tk = 0;
+      const w = slot.offsetWidth || 400, p = Math.min(1, scrollY / (w * 0.75));
+      const drift = still.matches ? 0 : ((innerHeight - w) / 2 - top0) * p;
+      cos.style.transform = drift ? `translate3d(0, ${drift.toFixed(1)}px, 0)` : "";
+      cos.style.opacity = (1 - p * 0.78).toFixed(3);
+    };
+    const place = () => { top0 = slot.getBoundingClientRect().top + scrollY; cos.style.top = top0 + "px"; frame(); };
+    addEventListener("scroll", () => { if (!tk) tk = requestAnimationFrame(frame); }, { passive: true });
+    addEventListener("resize", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    place();
+  }
+
   // Network total card (numbers from config, set by the owner); counts up once when it scrolls into view.
   function network() {
     const box = $("[data-network]"), n = cfg.NETWORK;
@@ -196,7 +217,7 @@
     pauseOffscreen();
     brokerPanel();
     indicators();
-    network();
+    network(); heroStage();
     members();
     tagline();
     if (window.OTMWins) window.OTMWins.marquee($("[data-wins]"));

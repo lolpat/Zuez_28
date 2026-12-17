@@ -58,6 +58,7 @@
             <section class="card hq-card"><div class="hq-card__h"><h3>${t("hq.brokers")}</h3></div><div id="hq-brokers"></div></section>
           </div>
         </div>
+        <div id="hq-map"></div>
         <div class="hq__lists">
           <section class="card hq-card"><div class="hq-card__h"><h3>${t("hq.recent")}</h3><a class="hq-more" href="#network">${t("hq.toNetwork")} →</a></div><ul class="hq-feed" id="hq-feed"></ul></section>
           <section class="card hq-card"><div class="hq-card__h"><h3>${t("hq.top")}</h3><span class="hq-now">${t("hq.now")}</span></div><div id="hq-top"></div></section>
@@ -262,6 +263,7 @@
     const syncRanges = () => el.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === S.range)));
 
     syncRanges(); hist(); paint(); top();
+    if (root.OTMTeamMap) root.OTMTeamMap.render($("#hq-map"), ctx);
 
     // broker reports arrive a moment later
     if (ctx.store && ctx.store.ibLoad) ctx.store.ibLoad().then((D) => {

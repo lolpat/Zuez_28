@@ -2897,7 +2897,8 @@
   // IB HQ: the whole network on one screen with a timeline (js/ibhq.js); IBs and the owner only
   function ibhq(v) {
     if (!window.OTMIBHQ) { v.innerHTML = `<p class="empty">${t("hq.empty")}</p>`; return; }
-    window.OTMIBHQ.render(v, { t, esc, money, fmtDate: (d) => fmt.date(d), initials, brokerName, list: state.downline || [], store: state.store });
+    window.OTMIBHQ.render(v, { t, esc, money, fmtDate: (d) => fmt.date(d), initials, brokerName, list: state.downline || [], store: state.store,
+      me: state.me, goNetwork: (q) => { state.netQuery = q; location.hash = "#network"; } });
   }
 
   function network(v) {
