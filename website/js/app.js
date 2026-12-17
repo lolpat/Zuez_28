@@ -20,6 +20,7 @@
     wins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="11" height="14" rx="2"/><path d="M17.5 7.5l3 1-3.5 10.5-2.5-.8"/><path d="M6.5 15l2.5-3 2 2 2-3"/></svg>',
     indicator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="5.6" y="9" width="2.8" height="5" rx=".6"/><rect x="10.6" y="10" width="2.8" height="5" rx=".6"/><rect x="15.6" y="6" width="2.8" height="6" rx=".6"/><path d="M7 9V6M7 14v2M12 10V8M12 15v1M17 6V4M17 12v2"/></svg>',
     tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8 7h8M8 11h1.5M11.3 11h1.5M14.6 11H16M8 14.5h1.5M11.3 14.5h1.5M14.6 14.5H16M8 18h8"/></svg>',
+    ibhq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 16l3.2-4 2.8 2.2L17 9"/><circle cx="17" cy="9" r="1.2" fill="currentColor"/></svg>',
     network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M12 12H5v4.5M12 12h7v4.5"/></svg>',
     desk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/></svg>',
     trades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h9M4 17.5h9"/><path d="M17.5 4v6M15.5 6l2-2 2 2"/><path d="M17.5 20v-6M15.5 18l2 2 2-2"/></svg>',
@@ -74,7 +75,7 @@
       ["journal", "app.jover", "jr"], ["trades", "app.trades", "jr"], ["playbook", "app.playbook", "jr"], ["diary", "app.diary", "jr"], ["share", "app.share", "jr"],
       ["prop", "app.prop", "tools"], ["leaderboard", "app.leaderboard", "tools"], ["wins", "app.wins", "tools"], ["tools", "app.tools", "tools"]];
     if (window.OTMIndicators && window.OTMIndicators.has()) r.splice(r.length - 1, 0, ["indicator", "app.indicator", "tools"]);
-    if (isIB()) r.push(["network", "app.network", "tools"]);
+    if (isIB()) { r.splice(1, 0, ["ibhq", "app.ibhq", ""]); r.push(["network", "app.network", "tools"]); }
     r.push(["profile", "app.profile", "acc"]);
     return r;
   };
@@ -104,7 +105,7 @@
     const key = [document.documentElement.lang, list.map((r) => r[0]).join(), [...closed].join()].join("|");
     if (nav.dataset.key !== key) {
       nav.dataset.key = key;
-      const link = ([id, k]) => `<a href="#${id}">${ICON[id]}<span>${t(k)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : ""}</a>`;
+      const link = ([id, k]) => `<a href="#${id}"${id === "ibhq" ? ' class="nav__hq"' : ""}>${ICON[id]}<span>${t(k)}</span>${id === "signals" ? '<em class="nav__live">LIVE</em>' : id === "ibhq" ? '<em class="nav__ib">IB</em>' : ""}</a>`;
       const groups = [];
       list.forEach((r) => { const last = groups[groups.length - 1]; if (last && last.g === r[2]) last.items.push(r); else groups.push({ g: r[2], items: [r] }); });
       nav.innerHTML = '<span class="nav__pill" aria-hidden="true"></span>' + groups.map(({ g, items }) => !g ? items.map(link).join("") :
@@ -141,7 +142,7 @@
     renderShell();
     const v = $("#view");
     const r = currentRoute();
-    ({ dashboard, signals, desk, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
+    ({ dashboard, ibhq, signals, desk, journal, trades, playbook, diary, share, prop, leaderboard, wins, tools, network, profile, indicator })[r](v);
     v.focus({ preventScroll: true });
     if (r !== state.shownRoute) { state.shownRoute = r; if (!document.documentElement.classList.contains("intro")) enterView(v); }
   }
@@ -2893,6 +2894,12 @@
   }
 
   // ------------------------------------------------------------ IB network
+  // IB HQ: the whole network on one screen with a timeline (js/ibhq.js); IBs and the owner only
+  function ibhq(v) {
+    if (!window.OTMIBHQ) { v.innerHTML = `<p class="empty">${t("hq.empty")}</p>`; return; }
+    window.OTMIBHQ.render(v, { t, esc, money, fmtDate: (d) => fmt.date(d), initials, brokerName, list: state.downline || [], store: state.store });
+  }
+
   function network(v) {
     const me = state.me, list = state.downline || [];
     const owner = me.role === "owner";
