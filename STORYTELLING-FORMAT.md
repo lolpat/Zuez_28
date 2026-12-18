@@ -86,3 +86,15 @@ These fit a mindset or risk topic where the point can be proven with simple numb
 - **Closing line that mirrors itself:** "Entries make money grow. Risk keeps it alive. Nothing grows once it's gone."
   Put it over a calm exponential curve with a small sparkle.
 - **Look:** thin glowing line icons on black with a faint 60 px grid, one idea per beat, little text, calm voice.
+
+## Technique bank: the false-choice reframe (from the otm-eitherway reference)
+
+- **Universal claim hook:** "every X had to Y", then "most people believe you can avoid it".
+- **"Not a sign you did it wrong; it's built into the decision":** this turns the viewer's shame into a structural fact.
+- **Imagine moment with two honest sides:** put both on a balance and tick both ("your stop wasn't wrong; the move
+  wasn't wrong"), then say that no rule satisfies both.
+- **Waiting for a version that costs nothing:** a version counter (v1 → v6 → v8) on a plan card, which then dissolves
+  into dust: "that version does not exist".
+- **Close with the false choice reframed:** "It was never A vs not-A. It was always a little on purpose vs a lot by
+  accident." Show it as two boxes: the impossible box dissolves, and the two real costs take the stage.
+- **Look:** one glowing figure in a spotlight among grey figures, a dashed floor and small corner counters.
