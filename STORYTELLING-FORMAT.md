@@ -67,3 +67,5 @@ Long series episodes (2-3 min) keep the same opening (hook, mystery, reveal in t
 - [ ] The CTA gives a reason (part two, challenge, reward or emotion), not just "follow".
 - [ ] No invented proof: results shown are illustrative charts and say so.
 - [ ] The layout follows `REELS-LAYOUT.md`, and the music follows the rule in `CLAUDE.md`.
+
+For how to *say* it (calm pace, a real pause before the key line, "need leaks", energy), see `PREMIUM-DELIVERY.md`.
