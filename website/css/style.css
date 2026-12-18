@@ -3110,7 +3110,6 @@ html.light .tm-orb b { color: #fff; }
 .hx-tab__edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hx-tab__edge path { fill: rgba(var(--accent-rgb), .05); stroke: rgba(var(--accent-rgb), .5); stroke-width: 1; }
 .hx-tab .btn { position: relative; }
-@media (max-width: 899.98px) { .hx-tab { order: -1; } }
 .hx-bar__side { margin: 0; font-size: .8rem; color: var(--muted); text-align: center; }
 .hx-bar__side a { color: var(--accent); }
 .hx-copy { position: relative; z-index: 1; max-width: 780px; margin: 40px auto 0; text-align: center; }
@@ -3142,3 +3141,29 @@ html.light .hx-card { background: rgba(255, 255, 255, .72); border-color: var(--
   .hx-bar__side--r { text-align: right; }
   .hx-stats .hx-card:nth-child(even) { transform: translateY(22px); }
 }
+
+/* phones: the same arrangement as on a computer, scaled down: name either side of the orbit,
+   the three-part bar in one row, and the facts two by two */
+@media (max-width: 899.98px) {
+  .hx-stage { grid-template-columns: minmax(0, 1fr) 50vw minmax(0, 1fr); align-items: center; gap: 14px 0; }
+  .hx-eyebrow { grid-column: 1 / -1; }
+  .hx-slot { width: 100%; }
+  .hero--stage .cosmos { width: 50vw; height: 50vw; }
+  .hx-word { width: 100%; font-size: clamp(.8rem, 3.4vw, 1.6rem); }
+  .hx-word--l { padding-right: 7%; }
+  .hx-word--r { padding-left: 7%; }
+  .hx-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 6px; }
+  .hx-tab { min-height: 60px; padding: 10px 22px 14px; }
+  .hx-tab .btn { min-height: 40px; padding: 8px 16px; font-size: .84rem; }
+  .hx-bar__side { padding-top: 10px; font-size: .68rem; line-height: 1.45; text-align: left; }
+  .hx-bar__side--r { text-align: right; }
+  .hx-copy { margin-top: 30px; }
+  .hx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
+  .hx-stats .hx-card:nth-child(even) { transform: translateY(14px); }
+  .hx-card { min-height: 140px; padding: 16px; gap: 18px; border-radius: 16px; }
+  .hx-card__num { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .hx-card__txt p { font-size: .8rem; }
+  .hx-card__txt .hx-card__sub { font-size: .72rem; }
+}
+@media (max-width: 419.98px) { .hx-note { display: none; } }
+@media (max-width: 359.98px) { .site-header .logo__word { font-size: .78rem; letter-spacing: .16em; } }
