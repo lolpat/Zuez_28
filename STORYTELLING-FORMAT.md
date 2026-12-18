@@ -69,3 +69,20 @@ Long series episodes (2-3 min) keep the same opening (hook, mystery, reveal in t
 - [ ] The layout follows `REELS-LAYOUT.md`, and the music follows the rule in `CLAUDE.md`.
 
 For how to *say* it (calm pace, a real pause before the key line, "need leaks", energy), see `PREMIUM-DELIVERY.md`.
+
+## Technique bank: "learn X before Y" maths explainers (from the otm-survive reference)
+
+These fit a mindset or risk topic where the point can be proven with simple numbers.
+
+- **Contrarian order claim:** "Most traders learn A first. Learn B first." Say the common belief out loud ("most
+  traders believe…"), then show why it is backwards.
+- **Two people, one difference:** two identical traders in two columns, changing only one variable. Use matching
+  cards, ticked "SAME …" rows, then one outcome each (QUIT / STILL TRADING).
+- **Maths you can watch:** counters that tick down to the spoken number (time the last step to the word), plus
+  shrinking bars and one pill with the consequence ("NEED +187 %"). Keep the maths to one or two numbers and label it
+  "ILLUSTRATIVE".
+- **Why people pick the comfortable skill:** one skill makes you feel right; the other makes you plan for being
+  wrong. This is the viewer's-question beat.
+- **Closing line that mirrors itself:** "Entries make money grow. Risk keeps it alive. Nothing grows once it's gone."
+  Put it over a calm exponential curve with a small sparkle.
+- **Look:** thin glowing line icons on black with a faint 60 px grid, one idea per beat, little text, calm voice.

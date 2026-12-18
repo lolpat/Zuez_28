@@ -1,0 +1,10 @@
+[hook] Two traders. Same strategy. Same entries. Same losing streak. [quits] One quits. The other keeps going. [what] What was different?
+[size] Not the entry. The size.
+[belief] Most traders believe entries are the skill that makes money, so they study setups while their risk is still a guess. [only] But an entry only multiplies what your account still has.
+[streak] Take ten losses in a row. It happens to good strategies too. [ten] Risk ten percent a trade, and a thousand dollars becomes three hundred and forty-nine. [back] To get back, you now need a hundred and eighty-seven percent.
+[one] Risk one percent, and the same streak leaves nine hundred and four. [eleven] You need about eleven percent to recover.
+[why] So why does almost everyone learn entries first? [right] Because entries let you feel right. Risk makes you plan for being wrong, and almost everyone picks the skill that never asks for that.
+[wrong] Here's where most traders go wrong: after a loss, they size up to win it back. [fix] That's how a streak becomes a blown account. Same small risk, every trade.
+[challenge] Before your next trade, write your risk in dollars. If that number would hurt, it's too big. [comment] Tell me in the comments what you risk per trade.
+[close] Entries make money grow. Risk keeps it alive. [gone] And nothing grows once it's gone.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
