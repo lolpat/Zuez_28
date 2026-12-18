@@ -1,0 +1,69 @@
+# Storytelling format for shorts (learned December 2026)
+
+Learned from an Instagram reel the trader shared (a growth coach, 92 s, about 2,100 likes; nearly every comment is the
+CTA keyword "Storytelling", so the CTA worked). Technique only: no words, pictures or audio copied.
+Use this structure for every new OTM video script from now on.
+
+## What the reel does, beat by beat
+
+| Time | Beat | What happens |
+|---|---|---|
+| 0-2 s | **Hook: a mystery in the third person** | "Who is this guy and how did he do this?" over a screenshot of a post, plus a short sticker caption at the top ("living in 2037 😳"). The viewer gets a question, not a topic. |
+| 2-18 s | **Build the mystery with proof** | The big claim, then why it's unusual, compared with a famous benchmark ("it took the biggest name 5 years"). Each line raises the stakes. |
+| 19-23 s | **Twist** | "I did some research… that person was me." The open question pays off, so the viewer stays. |
+| 23-37 s | **Credibility with receipts** | On-screen proof (analytics screenshots, numbers), said in one breath: "And yeah, it's true." |
+| 37-46 s | **Voice the viewer's question** | "But how have you done that?" The narrator asks the exact question the viewer is thinking, which opens the lesson. |
+| 46-58 s | **The framework** | Simple 3 parts: hook, storytelling, call to action. |
+| 51-79 s | **"Here's where people go wrong" + the fix** | Name the common mistake (a CTA that just asks), then the better way (the reason to act is built into the story), with a short list: emotion, connection, reward, challenge, part two. |
+| 79-88 s | **Credibility again** | Restates the results briefly before the ask. |
+| 88-92 s | **Keyword CTA** | "Comment the word STORYTELLING" + follow. A comment is a small, easy action that promises a reward (the lesson), and the comments push the post. |
+
+**Production:** one talking head over screenshots (green-screen style), quick cuts on the proof, the topic sticker in the
+top band, plain delivery, no intro or logo.
+
+**The core lesson it teaches (and shows):** don't just ask for a follow. Give a reason to act inside the story, through
+emotion, connection, a reward, a challenge or a part two.
+
+## How OTM uses it (faceless chart videos, AI voice)
+
+1. **Hook as a third-person mystery about a chart, not a topic title.**
+   - Not this: "Today: breaker blocks."
+   - This: "Everyone marked this as support. Then price came back and used it as resistance. Why?" The chart opens
+     on screen with the mystery level circled.
+   - Put a short sticker in the top band, e.g. "This zone fooled most traders 😳".
+2. **Build the mystery in 2-3 lines,** each raising the stakes ("it broke, came back, and rejected almost to the tick").
+3. **Twist or reveal:** the name of the concept is the payoff ("That's a breaker block").
+4. **Proof, not claims.** Show the pattern working on the chart (drawn, illustrative). OTM's credibility is the method
+   shown clearly; never invent follower counts, profits or results.
+5. **Voice the viewer's question:** "But how do you know it'll flip?" Then teach.
+6. **Framework in 3 steps,** then **"here's where most traders go wrong"** plus the fix. This beat fits trading content
+   naturally: the mistake is the hook for the fix.
+7. **Disguised CTA built into the story,** picking one or two of:
+   - **Part two:** the quiz at the end of each episode ("answer in ep 8"). We already do this; keep it.
+   - **Challenge:** "Find one on your gold chart today and tell me the timeframe in the comments."
+   - **Reward with a keyword:** "Comment BREAKER and I'll send you the checklist." Use this only if the trader will
+     actually send the checklist (by hand or with a DM auto-reply tool); otherwise use the challenge.
+   - **Emotion or connection:** "If you've been stopped out right before the move, this is why."
+8. **End:** one CTA line, then the usual OTM outro (Order the market / Follow for more / handles). Don't also say
+   "like and subscribe"; the CTA inside the story does that job.
+
+**Timing for a 60-90 s OTM short:**
+- 0-3 s: hook
+- 3-15 s: mystery
+- 15-20 s: reveal
+- 20-30 s: proof
+- 30-35 s: viewer's question
+- 35-65 s: framework + mistake + fix
+- 65-75 s: CTA in the story
+- last 5 s: outro
+
+Long series episodes (2-3 min) keep the same opening (hook, mystery, reveal in the first 20 s) and the same CTA ending.
+
+## Checklist before writing a script
+
+- [ ] The first line is a question or mystery about something on screen, not a title.
+- [ ] The concept's name comes as a reveal, not in the first sentence.
+- [ ] There is one "here's where most traders go wrong" beat.
+- [ ] The CTA gives a reason (part two, challenge, reward or emotion), not just "follow".
+- [ ] No invented proof: results shown are illustrative charts and say so.
+- [ ] The layout follows `REELS-LAYOUT.md`, and the music follows the rule in `CLAUDE.md`.
