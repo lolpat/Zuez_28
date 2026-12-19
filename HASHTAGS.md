@@ -36,8 +36,10 @@ education content), and #fyp (huge, but no evidence it helps; spend the slot on 
 | Thai-language videos (Own the Seed TH) | #ลงทุน #การเงิน #ความรู้การเงิน #investing #OrderTheMarket | (Instagram only) |
 | Quotes / life lessons, not about trading (Dinner with Satan) | #quotes #philosophy #criticalthinking #machiavelli #OrderTheMarket | #philosophy #criticalthinking #machiavelli #OrderTheMarket |
 | Quotes / life lessons, Thai | #คำคม #ข้อคิด #ปรัชญา #machiavelli #OrderTheMarket | #คำคม #ข้อคิด #ปรัชญา #OrderTheMarket |
+| Thai trading mindset (Thai-only tags, for Thai viewers) | #เทรดforex #เทรดเดอร์ #จิตวิทยาการเทรด #พัฒนาตัวเอง #OrderTheMarket | #เทรดforex #สอนเทรดforex #จิตวิทยาการเทรด #OrderTheMarket |
+| Thai life / money motivation | #ข้อคิด #พัฒนาตัวเอง #การเงิน #แรงบันดาลใจ #OrderTheMarket | #ข้อคิด #พัฒนาตัวเอง #การเงิน #OrderTheMarket |
 
-Investing and Thai sets were added in November 2026. The quotes / life-lessons sets (December 2026) are for videos
+Investing and Thai sets were added in November 2026; the Thai-only mindset and life sets (December 2026, see `TH-MOTIVATION-CAPTIONS.md`) are for Thai motivation videos aimed at Thai viewers. The quotes / life-lessons sets (December 2026) are for videos
 with no trading in them: #quotes and #philosophy are the big tags, #criticalthinking the mid one, #machiavelli or the
 quote's author the niche one; check the Thai tags (#คำคม, #ข้อคิด, #ปรัชญา) in the apps' own search. #investing is a big tag; #financialliteracy and #financialeducation
 are the educational mid / niche tags; #tradingmindset ties the post back to the trading channel. A search found no
