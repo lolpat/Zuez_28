@@ -109,3 +109,29 @@ These fit a mindset or risk topic where the point can be proven with simple numb
 - **Numbered tracker:** a row of 1-N chips that fill one by one, so the viewer always knows how far through they are.
 - **Close image:** a chessboard with a pawn stepping towards a star, plus a beginner-vs-pro question pair ("what can I
   win?" vs "what happens next?").
+
+## Technique bank: motivation clips turned into trading shorts (from the nine December references)
+
+Nine motivation and psychology shorts, each rebuilt as a trader's story (`otm-nobody`, `otm-spotlight`,
+`otm-critics`, `otm-notnormal`, `otm-rightonce`, `otm-afraid`, `otm-goquiet`, `otm-feed`, `otm-tree`). Techniques
+only: two were talking-head clips of a real person and one named real people, so none of their words, faces or names
+were used.
+
+- **Blame labels, then "nobody is coming":** stack red labels (BROKER, NEWS, SIGNAL GROUP) around one figure, then
+  remove them all and put "YOU vs YOU" in their place. Split what you can and can't control into two columns.
+- **Spotlight effect:** one figure under a light cone, a crowd that seems to be watching, then zoom out to a tiny
+  marker lost in a big grid ("the market doesn't know you exist"). Ties to stops sitting where everyone's stop is.
+- **Critics:** a lone figure among grey figures with speech bubbles; the crowd fades along a timeline ("in ten years
+  their opinion won't matter"). The "wrong" beat is the one oversized trade made to prove them wrong.
+- **Not normal:** a line of identical figures with one stepping out; a two-column NORMAL vs HIM comparison (trade
+  every day / wait for the setup; risk 10% / risk 1%). "Exceptional means being the exception."
+- **Right once:** a tally of W/L chips, small capped losses vs bigger wins, and a simple on-screen sum in R
+  (6 × −1R, 4 × +3R) labelled illustrative. The close is the one question that counts.
+- **Afraid to win:** the hidden fear under a wish ("he wasn't scared of losing, he was scared of winning"), thought
+  bubbles around one figure, and "it doesn't feel like fear, it feels like being careful".
+- **Go quiet:** a phone flooded with notifications that empties; a jagged attention line that goes flat; twenty dots
+  collapsing into ONE DECISION. Close: "quiet isn't lonely."
+- **Your feed is your circle:** two figures who start the same week and end apart; two phones with different feeds
+  and the "normal" each one creates; a ceiling line over the figure that lifts at the end.
+- **Plant the tree:** two savers on one timeline, a compound curve that pulls away (illustrative maths, labelled),
+  "fail early, fail cheap", and the tree-and-shade close. Never promise returns.
