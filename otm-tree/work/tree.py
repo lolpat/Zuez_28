@@ -97,7 +97,7 @@ def build():
     vb = s.pill(X(65) - 90, Y(fv(25)) - 50, "≈ $190,000", "#2a2d33", WHITE, 26, glow=False); s.pop(vb, tn - 0.1, 0.4, 0.6)
     tg = FWs("proof", "gone", "แปดแสน")
     gp = s.path(f"M {X(65) + 10} {Y(fv(45)) + 20} V {Y(fv(25)) - 10}", RED, 5); s.draw(gp, tg - 0.3, 0.4)
-    gl = s.pill(560, 860, L("20 YEARS LATE: −$800K+", "ช้าไป 20 ปี: −$800K+"), RED, WHITE, 28); s.pop(gl, tg - 0.1, 0.4, 0.6)
+    gl = s.pill(440, 750, L("20 YEARS LATE: −$800K+", "ช้าไป 20 ปี: −$800K+"), RED, WHITE, 28); s.pop(gl, tg - 0.1, 0.4, 0.6)
 
     # 5  trading: fail early, fail cheap. small account blown at 20 = lesson; at 45 it could cost your house
     o, c = K("question") - 0.1, K("wrong") - 0.1
@@ -158,7 +158,7 @@ def build():
     tl(f'tl.fromTo("#{tr}", {{opacity: 1, scale: 0.12, transformOrigin: "50% 100%"}}, {{scale: 1, duration: 2.2, ease: "power1.inOut"}}, {tnw + 0.2:.3f});')
     tsh = FWs("shade", "shade", "ร่มไม้")
     sh = s.raw(f'<ellipse id="@ID@" cx="600" cy="{FY}" rx="200" ry="22" fill="#000" fill-opacity="0.5" style="opacity:0"/>', "sh"); s.fade(sh, tsh - 0.3)
-    f = fig(s, 520, 0.7); s.fade(f, tsh - 0.2, 0.3)
+    f = fig(s, 470, 0.7); s.fade(f, tsh - 0.2, 0.3)
     tl(f'tl.to("#{f}", {{fill: "{GOLDC}", duration: 0.4}}, {tsh + 0.2:.3f});')
     tp = FWs("shade", "planted", "ไม่ได้ปลูก")
     q = s.pill(540, 1220, L("SHADE, OR REGRET?", "ร่มไม้ หรือความเสียดาย?"), WHITE, "#111", 30); s.pop(q, tp - 0.3, 0.4, 0.6)
