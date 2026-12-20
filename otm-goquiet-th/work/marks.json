@@ -1,0 +1,16 @@
+{
+"hook": 0,
+"what": 5,
+"reveal": 8,
+"belief": 11,
+"proof": 18,
+"question": 24,
+"wrong": 32,
+"challenge": 36,
+"comment": 39,
+"close": 41,
+"hear": 42,
+"order": 45,
+"dont": 48,
+"follow": 49
+}

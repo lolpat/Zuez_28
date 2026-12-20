@@ -112,7 +112,7 @@ def build():
     for k, x in enumerate((170, 330, 750, 910)):
         c_ = spot_cone(s, x, 860, wt=30, wb=130, op=0.35); s.fade(c_, te + 0.12 * k, 0.4)
         g = fig(s, x, 0.55, LBL, glow=False); s.fade(g, te + 0.12 * k, 0.3)
-    ot = txt(s, 540, 660, "EVERYONE ELSE IS TOO", "คนอื่นก็เป็นตัวเอกเหมือนกัน", 28, LBL); s.fade(ot, te + 0.4)
+    ot = txt(s, 540, 1230, "EVERYONE ELSE IS TOO", "คนอื่นก็เป็นตัวเอกเหมือนกัน", 28, LBL); s.fade(ot, te + 0.4)
 
     # 6  where most go wrong: "the market is against me" -> revenge trade -> the trade that really hurts
     o, c = K("wrong") - 0.1, K("challenge") - 0.1
