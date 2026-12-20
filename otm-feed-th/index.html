@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/kanit-thai-600-normal.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/kanit-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(40,44,52,0.35) 0%, transparent 55%, rgba(0,0,0,0.6) 100%); }
+.bgs { position: absolute; left: 0; top: -5px; width: 1080px; height: 1930px; }
+.bgs img { position: absolute; left: 0; top: 0; width: 1080px; height: 1930px; display: block; transform-origin: 50% 50%; }
+.bgs .dim { position: absolute; inset: 0; background: #05070a; }
+video.bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#mark { position: absolute; left: 447.5px; top: 1284px; width: 81px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="otm-feed-th" data-start="0" data-duration="80.67" data-width="1080" data-height="1920">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;background-position:30px 30px"></div>
+      <div id="vig"></div>
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overlap>
+        <g id="dust"><circle id="d0" cx="350" cy="290" r="2.5" fill="#fff" opacity="0.06"/><circle id="d1" cx="63" cy="974" r="1.3" fill="#fff" opacity="0.12"/><circle id="d2" cx="458" cy="1588" r="1.4" fill="#fff" opacity="0.09"/><circle id="d3" cx="623" cy="762" r="3.2" fill="#fff" opacity="0.06"/><circle id="d4" cx="156" cy="226" r="1.8" fill="#fff" opacity="0.19"/><circle id="d5" cx="690" cy="715" r="2.3" fill="#fff" opacity="0.06"/><circle id="d6" cx="735" cy="821" r="1.8" fill="#fff" opacity="0.15"/><circle id="d7" cx="858" cy="1342" r="1.7" fill="#fff" opacity="0.15"/><circle id="d8" cx="788" cy="553" r="3.2" fill="#fff" opacity="0.07"/><circle id="d9" cx="164" cy="939" r="1.3" fill="#fff" opacity="0.16"/><circle id="d10" cx="946" cy="602" r="2.6" fill="#fff" opacity="0.15"/><circle id="d11" cx="907" cy="1814" r="2.1" fill="#fff" opacity="0.16"/><circle id="d12" cx="699" cy="1907" r="2.8" fill="#fff" opacity="0.10"/><circle id="d13" cx="24" cy="886" r="1.5" fill="#fff" opacity="0.07"/><circle id="d14" cx="140" cy="475" r="2.0" fill="#fff" opacity="0.20"/><circle id="d15" cx="593" cy="1696" r="2.8" fill="#fff" opacity="0.20"/><circle id="d16" cx="387" cy="1698" r="3.1" fill="#fff" opacity="0.08"/><circle id="d17" cx="252" cy="931" r="2.4" fill="#fff" opacity="0.09"/><circle id="d18" cx="399" cy="1087" r="3.1" fill="#fff" opacity="0.17"/><circle id="d19" cx="730" cy="104" r="3.0" fill="#fff" opacity="0.18"/><circle id="d20" cx="424" cy="766" r="1.4" fill="#fff" opacity="0.16"/><circle id="d21" cx="225" cy="312" r="1.9" fill="#fff" opacity="0.06"/><circle id="d22" cx="110" cy="698" r="1.3" fill="#fff" opacity="0.20"/><circle id="d23" cx="272" cy="667" r="1.9" fill="#fff" opacity="0.07"/><circle id="d24" cx="503" cy="929" r="1.4" fill="#fff" opacity="0.07"/><circle id="d25" cx="895" cy="310" r="1.2" fill="#fff" opacity="0.21"/><circle id="d26" cx="587" cy="52" r="2.3" fill="#fff" opacity="0.22"/><circle id="d27" cx="282" cy="704" r="1.5" fill="#fff" opacity="0.18"/><circle id="d28" cx="356" cy="428" r="2.8" fill="#fff" opacity="0.22"/><circle id="d29" cx="884" cy="1421" r="1.7" fill="#fff" opacity="0.14"/><circle id="d30" cx="30" cy="536" r="1.7" fill="#fff" opacity="0.17"/><circle id="d31" cx="1012" cy="1897" r="3.1" fill="#fff" opacity="0.11"/><circle id="d32" cx="212" cy="392" r="2.4" fill="#fff" opacity="0.20"/><circle id="d33" cx="705" cy="1535" r="1.4" fill="#fff" opacity="0.16"/><circle id="d34" cx="810" cy="918" r="1.6" fill="#fff" opacity="0.18"/><circle id="d35" cx="1049" cy="760" r="2.0" fill="#fff" opacity="0.21"/><circle id="d36" cx="137" cy="290" r="3.0" fill="#fff" opacity="0.19"/><circle id="d37" cx="1059" cy="1262" r="1.9" fill="#fff" opacity="0.14"/><circle id="d38" cx="1049" cy="1247" r="2.3" fill="#fff" opacity="0.21"/><circle id="d39" cx="892" cy="405" r="1.7" fill="#fff" opacity="0.10"/></g>
+<g transform="translate(2,-120) scale(0.9)"><g id="sc1" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="cp2" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">เทรดเดอร์สองคน</text><text id="cp3" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">เริ่มต้นสัปดาห์เดียวกัน หนึ่งปีผ่านไป</text><text id="cp4" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">คนหนึ่งสม่ำเสมอ</text><text id="cp5" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">อีกคนล้างพอร์ตไปแล้วสองรอบ</text><text id="cp6" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">กราฟเดียวกัน โบรกเดียวกัน</text><text id="cp7" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">แล้วอะไรที่ต่างกัน?</text><text id="cp8" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">คนที่พวกเขาติดตาม</text><text id="cp9" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ฟีดของคุณ ก็คือวงของคุณ</text><text id="cp10" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">และวงของคุณ กำหนดเพดานของคุณ</text><text id="cp11" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">เทรดเดอร์ส่วนใหญ่ประเมินต่ำไป</text><text id="cp12" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ว่าฟีดหล่อหลอมสิ่งที่เราคิดว่าปกติได้มากแค่ไหน</text><text id="cp13" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ตามแต่รูปกำไรร้อยเปอร์เซ็นต์ในสัปดาห์เดียว</text><text id="cp14" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">การทุ่มหมดหน้าตักจะเริ่มดูปกติ</text><text id="cp15" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ตามเทรดเดอร์ที่โชว์ไม้แพ้ โชว์บันทึก</text><text id="cp16" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">เสี่ยงแค่หนึ่งเปอร์เซ็นต์</text><text id="cp17" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ความอดทนจะเริ่มดูปกติ</text><text id="cp18" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ทำไมถึงเป็นแบบนั้น?</text><text id="cp19" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">เพราะความปกติของเรา</text><text id="cp20" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">มาจากคนที่อยู่ใกล้ที่สุด</text><text id="cp21" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">และในโลกออนไลน์ คนที่ใกล้ที่สุด</text><text id="cp22" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ก็คือคนที่คุณเลื่อนผ่านทุกวัน</text><text id="cp23" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">นี่คือจุดที่เทรดเดอร์ส่วนใหญ่พลาด</text><text id="cp24" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ตามคนที่ผลงานดังที่สุด</text><text id="cp25" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ไม่ใช่คนที่วิธีการดีที่สุด</text><text id="cp26" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">วันนี้ เลิกติดตามสามบัญชีที่โพสต์แต่ไม้ชนะ</text><text id="cp27" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">แล้วติดตามสักบัญชีที่กล้าโพสต์ไม้แพ้ด้วย</text><text id="cp28" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">คอมเมนต์นิสัยหนึ่งอย่าง ที่คุณได้มาจากฟีด</text><text id="cp29" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">คนรอบตัว ไม่ได้หล่อหลอมแค่ตัวคุณวันนี้</text><text id="cp30" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">แต่หล่อหลอมว่า</text><text id="cp31" x="540" y="1380" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="54" letter-spacing="0em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">คุณคิดว่าตัวเองจะเป็นได้แค่ไหน</text></g>
+<g id="sc32" style="opacity:0;visibility:hidden" data-layout-allow-overlap><path id="fl33" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g id="pl34" style="opacity:0"><rect x="442" y="532" width="196" height="56" rx="28.0" fill="#2a2d33" /><text x="540" y="570" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#ffffff">สัปดาห์ที่ 1</text></g><g transform="translate(330,1150) scale(0.8)"><g id="f35" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(750,1150) scale(0.8)"><g id="f36" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g id="pl37" style="opacity:0"><rect x="451" y="532" width="177" height="56" rx="28.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="570" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#1a1208">1 ปีต่อมา</text></g><path id="p38" d="M 200 820 L 260 800 L 320 790 L 380 760 L 440 745" fill="none" stroke="#f2c75c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><text id="t39" x="330" y="880" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#f2c75c" style="opacity:0">สม่ำเสมอ</text><path id="p40" d="M 640 740 L 690 760 L 720 720 L 760 820 L 800 800 L 850 860" fill="none" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><text id="t41" x="750" y="880" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#ff4d5e" style="opacity:0">ล้างพอร์ต ×2</text><g id="nc42" style="opacity:0"><rect x="180" y="634" width="300" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#c9ced6" stroke-width="2.5"/><text x="330" y="668" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#c9ced6">กราฟเดียวกัน</text></g><g id="nc43" style="opacity:0"><rect x="600" y="634" width="300" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#c9ced6" stroke-width="2.5"/><text x="750" y="668" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#c9ced6">โบรกเดียวกัน</text></g><g id="pl44" style="opacity:0"><rect x="376" y="1191" width="328" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1231" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#111">แล้วอะไรที่ต่างกัน?</text></g></g>
+<g id="sc45" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="bg46" x="540" y="600" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="64" fill="#ffffff" stroke="#140f04" stroke-width="4.5" paint-order="stroke" style="opacity:0;filter:drop-shadow(0 0 14px #ffffff66)">คนที่พวกเขาติดตาม</text><g id="pl47" style="opacity:0"><rect x="356" y="671" width="368" height="58" rx="29.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="711" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#1a1208">ฟีดของคุณ = วงของคุณ</text></g><path id="fl48" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g transform="translate(540,1150) scale(0.8)"><g id="f49" style="opacity:0;fill:#f2c75c;filter:drop-shadow(0 0 16px #f2c75c88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(825.316954888546,1150) scale(0.55)"><g id="f50" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(745.3641317786066,1150) scale(0.55)"><g id="f51" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(614.6069661494564,1150) scale(0.55)"><g id="f52" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(465.39303385054353,1150) scale(0.55)"><g id="f53" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(334.63586822139337,1150) scale(0.55)"><g id="f54" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(254.68304511145396,1150) scale(0.55)"><g id="f55" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g id="ce56" style="opacity:0"><path d="M 280.0 880 H 800.0" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ff4d5e)"/></g><text id="t57" x="540" y="850" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#ff4d5e" style="opacity:0">เพดานของคุณ</text></g>
+<g id="sc58" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph59" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.2))"><rect x="390.0" y="550.0" width="300" height="500" rx="26" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.85)" stroke-width="4"/><rect x="514" y="562.0" width="52" height="8" rx="4" fill="rgba(255,255,255,0.85)"/></g><rect id="fr60" x="420" y="600" width="240" height="60" rx="12" fill="rgba(255,255,255,0.10)" style="opacity:0"/><rect id="fr61" x="420" y="680" width="240" height="60" rx="12" fill="rgba(255,255,255,0.10)" style="opacity:0"/><rect id="fr62" x="420" y="760" width="240" height="60" rx="12" fill="rgba(255,255,255,0.10)" style="opacity:0"/><rect id="fr63" x="420" y="840" width="240" height="60" rx="12" fill="rgba(255,255,255,0.10)" style="opacity:0"/><rect id="fr64" x="420" y="920" width="240" height="60" rx="12" fill="rgba(255,255,255,0.10)" style="opacity:0"/><g id="pl65" style="opacity:0"><rect x="391" y="1091" width="299" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1131" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#111">= สิ่งที่รู้สึกว่าปกติ</text></g></g>
+<g id="sc66" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph67" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.2))"><rect x="150.0" y="560.0" width="300" height="440" rx="26" fill="rgba(255,255,255,0.04)" stroke="#ff4d5e" stroke-width="4"/><rect x="274" y="572.0" width="52" height="8" rx="4" fill="#ff4d5e"/></g><g id="nc68" style="opacity:0"><rect x="175" y="614" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#ff4d5e" stroke-width="2.5"/><text x="300" y="647" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="20" fill="#ff4d5e">+100% ในสัปดาห์เดียว</text></g><g id="nc69" style="opacity:0"><rect x="175" y="704" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#ff4d5e" stroke-width="2.5"/><text x="300" y="737" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="20" fill="#ff4d5e">+100% ในสัปดาห์เดียว</text></g><g id="nc70" style="opacity:0"><rect x="175" y="794" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#ff4d5e" stroke-width="2.5"/><text x="300" y="827" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="20" fill="#ff4d5e">+100% ในสัปดาห์เดียว</text></g><g id="pl71" style="opacity:0"><rect x="181" y="1044" width="239" height="52" rx="26.0" fill="#ff4d5e" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="300" y="1079" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="26" letter-spacing="0em" fill="#ffffff">ทุ่มหมดตัก = ปกติ</text></g><g id="ph72" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.2))"><rect x="630.0" y="560.0" width="300" height="440" rx="26" fill="rgba(255,255,255,0.04)" stroke="#f2c75c" stroke-width="4"/><rect x="754" y="572.0" width="52" height="8" rx="4" fill="#f2c75c"/></g><g id="nc73" style="opacity:0"><rect x="655" y="614" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="648" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">ไม้แพ้: −1R</text></g><g id="nc74" style="opacity:0"><rect x="655" y="704" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="738" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">บันทึกเทรด</text></g><g id="nc75" style="opacity:0"><rect x="655" y="794" width="250" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="828" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">เสี่ยง 1%</text></g><g id="pl76" style="opacity:0"><rect x="653" y="1044" width="255" height="52" rx="26.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="780" y="1079" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="26" letter-spacing="0em" fill="#1a1208">ความอดทน = ปกติ</text></g></g>
+<g id="sc77" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t78" x="540" y="560" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#c9ced6" style="opacity:0">ความปกติของคุณมาจาก</text><circle id="r179" cx="540" cy="860" r="150" fill="none" stroke="#f2c75c" stroke-width="3" stroke-dasharray="10 8" style="opacity:0"/><circle id="me80" cx="540" cy="860" r="26" fill="#f2c75c" style="opacity:0;filter:drop-shadow(0 0 10px #f2c75c)"/><circle id="d81" cx="690" cy="860" r="16" fill="#ffffff" style="opacity:0"/><circle id="d82" cx="615" cy="990" r="16" fill="#ffffff" style="opacity:0"/><circle id="d83" cx="465" cy="990" r="16" fill="#ffffff" style="opacity:0"/><circle id="d84" cx="390" cy="860" r="16" fill="#ffffff" style="opacity:0"/><circle id="d85" cx="465" cy="730" r="16" fill="#ffffff" style="opacity:0"/><circle id="d86" cx="615" cy="730" r="16" fill="#ffffff" style="opacity:0"/><text id="t87" x="540" y="640" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#f2c75c" style="opacity:0">คนที่อยู่ใกล้ที่สุด</text><g id="pp88" style="opacity:0"><rect x="646" y="892" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pp89" style="opacity:0"><rect x="518" y="970" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pp90" style="opacity:0"><rect x="386" y="898" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pp91" style="opacity:0"><rect x="382" y="748" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pp92" style="opacity:0"><rect x="510" y="670" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pp93" style="opacity:0"><rect x="642" y="742" width="52" height="80" rx="10" fill="rgba(20,22,27,0.95)" stroke="#ffffff" stroke-width="3"/></g><g id="pl94" style="opacity:0"><rect x="365" y="1072" width="350" height="56" rx="28.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1110" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#111">คนที่คุณเลื่อนผ่านทุกวัน</text></g></g>
+<g id="sc95" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t96" x="540" y="482" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#ff4d5e" style="opacity:0">จุดที่เทรดเดอร์ส่วนใหญ่พลาด</text><rect id="cd97" x="110" y="630" width="380" height="380" rx="22" fill="rgba(255,255,255,0.035)" stroke="#ff4d5e" stroke-width="2.5"  style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.18))"/><text id="bg98" x="300" y="820" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="70" fill="#ff4d5e" stroke="#140f04" stroke-width="4.9" paint-order="stroke" style="opacity:0;filter:drop-shadow(0 0 14px #ff4d5e66)">+500%!!</text><text id="t99" x="300" y="1050" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="26" letter-spacing="0em" fill="#ff4d5e" style="opacity:0">ผลงานดังที่สุด</text><rect id="cd100" x="590" y="630" width="380" height="380" rx="22" fill="rgba(255,255,255,0.035)" stroke="#f2c75c" stroke-width="2.5"  style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.18))"/><g id="nc101" style="opacity:0"><rect x="660" y="704" width="240" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="738" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">แผน</text></g><g id="nc102" style="opacity:0"><rect x="660" y="794" width="240" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="828" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">STOP</text></g><g id="nc103" style="opacity:0"><rect x="660" y="884" width="240" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="780" y="918" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">บันทึก</text></g><text id="t104" x="780" y="1050" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="26" letter-spacing="0em" fill="#f2c75c" style="opacity:0">วิธีการดีที่สุด</text><path id="p105" d="M 274 574 L 326 626 M 326 574 L 274 626" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><path id="p106" d="M 754 600 L 772.2 618.2 L 806 581.8" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/></g>
+<g id="sc107" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="pl108" style="opacity:0"><rect x="484" y="441" width="111" height="58" rx="29.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="481" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#1a1208">วันนี้</text></g><g id="nc109" style="opacity:0"><rect x="240" y="614" width="380" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#c9ced6" stroke-width="2.5"/><text x="430" y="648" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#c9ced6">โพสต์แต่ไม้ชนะ</text></g><g id="pl110" style="opacity:0"><rect x="676" y="615" width="167" height="50" rx="25.0" fill="#2a2d33" /><text x="760" y="648" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="24" letter-spacing="0em" fill="#ffffff">เลิกติดตาม</text></g><g id="nc111" style="opacity:0"><rect x="240" y="709" width="380" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#c9ced6" stroke-width="2.5"/><text x="430" y="743" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#c9ced6">โพสต์แต่ไม้ชนะ</text></g><g id="pl112" style="opacity:0"><rect x="676" y="710" width="167" height="50" rx="25.0" fill="#2a2d33" /><text x="760" y="743" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="24" letter-spacing="0em" fill="#ffffff">เลิกติดตาม</text></g><g id="nc113" style="opacity:0"><rect x="240" y="804" width="380" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#c9ced6" stroke-width="2.5"/><text x="430" y="838" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#c9ced6">โพสต์แต่ไม้ชนะ</text></g><g id="pl114" style="opacity:0"><rect x="676" y="805" width="167" height="50" rx="25.0" fill="#2a2d33" /><text x="760" y="838" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="24" letter-spacing="0em" fill="#ffffff">เลิกติดตาม</text></g><g id="nc115" style="opacity:0"><rect x="240" y="904" width="380" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#f2c75c" stroke-width="2.5"/><text x="430" y="938" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="22" fill="#f2c75c">กล้าโพสต์ไม้แพ้</text></g><g id="pl116" style="opacity:0"><rect x="698" y="905" width="124" height="50" rx="25.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="760" y="938" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="24" letter-spacing="0em" fill="#1a1208">ติดตาม</text></g><g id="bb117" style="opacity:0"><path d="M 230 1060 h 620 a 26 26 0 0 1 26 26 v 70 a 26 26 0 0 1 -26 26 h -420 l -40 34 v -34 h -160 a 26 26 0 0 1 -26 -26 v -70 a 26 26 0 0 1 26 -26 z" fill="#ffffff"/></g><text id="t118" x="540" y="1134" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="35" letter-spacing="0em" fill="#111" style="opacity:0">นิสัยไหนได้มาจากฟีด?</text></g>
+<g id="sc119" style="opacity:0;visibility:hidden" data-layout-allow-overlap><path id="fl120" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g transform="translate(540,1150) scale(0.85)"><g id="f121" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(230,1150) scale(0.6)"><g id="f122" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(340,1150) scale(0.6)"><g id="f123" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(740,1150) scale(0.6)"><g id="f124" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(850,1150) scale(0.6)"><g id="f125" style="opacity:0;fill:#8a9099;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><text id="t126" x="540" y="560" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#c9ced6" style="opacity:0">ตัวคุณวันนี้</text><g id="ce127" style="opacity:0"><path d="M 330.0 880 H 750.0" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ff4d5e)"/></g><text id="t128" x="540" y="560" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#f2c75c" style="opacity:0">คุณคิดว่าตัวเองจะเป็นได้แค่ไหน</text></g>
+<g id="sc129" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp131" style="opacity:0"><defs><linearGradient id="gr130" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 500 380 L 580 380 L 770 1240 L 310 1240 Z" fill="url(#gr130)"/><ellipse cx="540" cy="1240" rx="240" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i132" href="assets/otm_emblem.png" x="390" y="900" width="300" height="291" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t133" x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t134" x="540" y="1362" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#ffffff" style="opacity:0">อย่าให้ตลาดเป็นฝ่ายสั่งคุณ</text><g id="pl135" style="opacity:0"><rect x="350" y="1441" width="379" height="58" rx="29.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so136" style="opacity:0"><rect x="290" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="308" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="318" cy="1556" r="2.4" fill="#fff"/><text x="338" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@fxzuez_28</text><path d="M 612 1546 V 1574 A 9 9 0 1 1 603 1565 M 612 1546 Q 616 1557 628 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="638" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@zuez_28</text></g><text id="t137" x="540" y="1650" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="28" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g></g>
+      </svg>
+      <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <audio id="otm-feed-th-audio" class="clip" src="assets/audio/mix_feedth.wav" data-start="0" data-duration="80.67" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc1", {opacity: 1, visibility: "visible"}, 0);
+        tl.fromTo("#sc1", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 74.310, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc1", {opacity: 0, duration: 0.25, ease: "power2.in"}, 74.060);
+        tl.set("#sc1", {opacity: 0, visibility: "hidden"}, 74.310);
+        tl.fromTo("#cp2", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 0.720);
+        tl.to("#cp2", {opacity: 0, duration: 0.15}, 1.620);
+        tl.fromTo("#cp3", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 1.730);
+        tl.to("#cp3", {opacity: 0, duration: 0.15}, 4.960);
+        tl.fromTo("#cp4", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 5.070);
+        tl.to("#cp4", {opacity: 0, duration: 0.15}, 6.640);
+        tl.fromTo("#cp5", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 6.750);
+        tl.to("#cp5", {opacity: 0, duration: 0.15}, 8.680);
+        tl.fromTo("#cp6", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 8.790);
+        tl.to("#cp6", {opacity: 0, duration: 0.15}, 11.440);
+        tl.fromTo("#cp7", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 11.550);
+        tl.to("#cp7", {opacity: 0, duration: 0.15}, 13.330);
+        tl.fromTo("#cp8", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 13.440);
+        tl.to("#cp8", {opacity: 0, duration: 0.15}, 14.930);
+        tl.fromTo("#cp9", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 15.040);
+        tl.to("#cp9", {opacity: 0, duration: 0.15}, 17.840);
+        tl.fromTo("#cp10", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 17.950);
+        tl.to("#cp10", {opacity: 0, duration: 0.15}, 20.640);
+        tl.fromTo("#cp11", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 20.750);
+        tl.to("#cp11", {opacity: 0, duration: 0.15}, 23.280);
+        tl.fromTo("#cp12", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 23.390);
+        tl.to("#cp12", {opacity: 0, duration: 0.15}, 27.320);
+        tl.fromTo("#cp13", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 27.430);
+        tl.to("#cp13", {opacity: 0, duration: 0.15}, 30.060);
+        tl.fromTo("#cp14", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 30.170);
+        tl.to("#cp14", {opacity: 0, duration: 0.15}, 32.280);
+        tl.fromTo("#cp15", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 32.390);
+        tl.to("#cp15", {opacity: 0, duration: 0.15}, 35.540);
+        tl.fromTo("#cp16", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 35.650);
+        tl.to("#cp16", {opacity: 0, duration: 0.15}, 37.160);
+        tl.fromTo("#cp17", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 37.270);
+        tl.to("#cp17", {opacity: 0, duration: 0.15}, 39.640);
+        tl.fromTo("#cp18", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 39.750);
+        tl.to("#cp18", {opacity: 0, duration: 0.15}, 41.080);
+        tl.fromTo("#cp19", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 41.190);
+        tl.to("#cp19", {opacity: 0, duration: 0.15}, 42.780);
+        tl.fromTo("#cp20", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 42.890);
+        tl.to("#cp20", {opacity: 0, duration: 0.15}, 44.920);
+        tl.fromTo("#cp21", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 45.030);
+        tl.to("#cp21", {opacity: 0, duration: 0.15}, 47.750);
+        tl.fromTo("#cp22", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 47.860);
+        tl.to("#cp22", {opacity: 0, duration: 0.15}, 50.190);
+        tl.fromTo("#cp23", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 50.300);
+        tl.to("#cp23", {opacity: 0, duration: 0.15}, 52.540);
+        tl.fromTo("#cp24", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 52.650);
+        tl.to("#cp24", {opacity: 0, duration: 0.15}, 54.580);
+        tl.fromTo("#cp25", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 54.690);
+        tl.to("#cp25", {opacity: 0, duration: 0.15}, 57.060);
+        tl.fromTo("#cp26", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 57.170);
+        tl.to("#cp26", {opacity: 0, duration: 0.15}, 60.820);
+        tl.fromTo("#cp27", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 60.930);
+        tl.to("#cp27", {opacity: 0, duration: 0.15}, 64.140);
+        tl.fromTo("#cp28", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 64.250);
+        tl.to("#cp28", {opacity: 0, duration: 0.15}, 67.090);
+        tl.fromTo("#cp29", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 67.200);
+        tl.to("#cp29", {opacity: 0, duration: 0.15}, 70.400);
+        tl.fromTo("#cp30", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 70.510);
+        tl.to("#cp30", {opacity: 0, duration: 0.15}, 71.580);
+        tl.fromTo("#cp31", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 71.690);
+        tl.to("#cp31", {opacity: 0, duration: 0.15}, 74.100);
+        tl.set("#sc32", {visibility: "visible"}, 0.000);
+        tl.fromTo("#sc32", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 0.000);
+        tl.fromTo("#sc32", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 13.390, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc32", {opacity: 0, duration: 0.25, ease: "power2.in"}, 13.140);
+        tl.set("#sc32", {opacity: 0, visibility: "hidden"}, 13.390);
+        tl.fromTo("#fl33", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 0.100);
+        tl.set("#pl34", {opacity: 0}, 0.000);
+        tl.fromTo("#pl34", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.200);
+        tl.fromTo("#f35", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 0.300);
+        tl.fromTo("#f36", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 0.400);
+        tl.to("#pl34", {opacity: 0, duration: 0.2}, 2.990);
+        tl.set("#pl37", {opacity: 0}, 0.000);
+        tl.fromTo("#pl37", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 3.140);
+        tl.fromTo("#p38", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.600, ease: "power2.inOut", immediateRender: false}, 4.820);
+        tl.to("#f35", {fill: "#f2c75c", duration: 0.4}, 5.120);
+        tl.fromTo("#t39", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 5.120);
+        tl.fromTo("#p40", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.600, ease: "power2.inOut", immediateRender: false}, 6.500);
+        tl.to("#f36", {fill: "#ff4d5e", duration: 0.4}, 6.800);
+        tl.fromTo("#t41", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 6.800);
+        tl.fromTo("#nc42", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 8.940);
+        tl.fromTo("#nc43", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 9.440);
+        tl.set("#pl44", {opacity: 0}, 0.000);
+        tl.fromTo("#pl44", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 11.300);
+        tl.set("#sc45", {visibility: "visible"}, 13.390);
+        tl.fromTo("#sc45", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 13.390);
+        tl.fromTo("#sc45", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 7.310, ease: "none", immediateRender: false}, 13.390);
+        tl.to("#sc45", {opacity: 0, duration: 0.25, ease: "power2.in"}, 20.450);
+        tl.set("#sc45", {opacity: 0, visibility: "hidden"}, 20.700);
+        tl.set("#bg46", {opacity: 0}, 13.390);
+        tl.fromTo("#bg46", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 13.490);
+        tl.set("#pl47", {opacity: 0}, 13.390);
+        tl.fromTo("#pl47", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 14.990);
+        tl.fromTo("#fl48", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 13.390);
+        tl.fromTo("#f49", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 15.090);
+        tl.fromTo("#f50", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.390);
+        tl.fromTo("#f51", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.440);
+        tl.fromTo("#f52", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.490);
+        tl.fromTo("#f53", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.540);
+        tl.fromTo("#f54", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.590);
+        tl.fromTo("#f55", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.640);
+        tl.fromTo("#ce56", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 19.100);
+        tl.fromTo("#t57", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 19.200);
+        tl.set("#sc58", {visibility: "visible"}, 20.700);
+        tl.fromTo("#sc58", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 20.700);
+        tl.fromTo("#sc58", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.680, ease: "none", immediateRender: false}, 20.700);
+        tl.to("#sc58", {opacity: 0, duration: 0.25, ease: "power2.in"}, 27.130);
+        tl.set("#sc58", {opacity: 0, visibility: "hidden"}, 27.380);
+        tl.fromTo("#ph59", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 20.800);
+        tl.fromTo("#fr60", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 21.000);
+        tl.to("#fr60", {y: -80, duration: 2.2, ease: "none", repeat: 1}, 21.600);
+        tl.fromTo("#fr61", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 21.100);
+        tl.to("#fr61", {y: -80, duration: 2.2, ease: "none", repeat: 1}, 21.600);
+        tl.fromTo("#fr62", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 21.200);
+        tl.to("#fr62", {y: -80, duration: 2.2, ease: "none", repeat: 1}, 21.600);
+        tl.fromTo("#fr63", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 21.300);
+        tl.to("#fr63", {y: -80, duration: 2.2, ease: "none", repeat: 1}, 21.600);
+        tl.fromTo("#fr64", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 21.400);
+        tl.to("#fr64", {y: -80, duration: 2.2, ease: "none", repeat: 1}, 21.600);
+        tl.set("#pl65", {opacity: 0}, 20.700);
+        tl.fromTo("#pl65", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 23.240);
+        tl.set("#sc66", {visibility: "visible"}, 27.380);
+        tl.fromTo("#sc66", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 27.380);
+        tl.fromTo("#sc66", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 12.320, ease: "none", immediateRender: false}, 27.380);
+        tl.to("#sc66", {opacity: 0, duration: 0.25, ease: "power2.in"}, 39.450);
+        tl.set("#sc66", {opacity: 0, visibility: "hidden"}, 39.700);
+        tl.fromTo("#ph67", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 27.480);
+        tl.set("#nc68", {opacity: 0}, 27.380);
+        tl.fromTo("#nc68", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 27.480);
+        tl.set("#nc69", {opacity: 0}, 27.380);
+        tl.fromTo("#nc69", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 27.630);
+        tl.set("#nc70", {opacity: 0}, 27.380);
+        tl.fromTo("#nc70", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 27.780);
+        tl.set("#pl71", {opacity: 0}, 27.380);
+        tl.fromTo("#pl71", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 30.120);
+        tl.fromTo("#ph72", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 32.040);
+        tl.set("#nc73", {opacity: 0}, 27.380);
+        tl.fromTo("#nc73", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 32.340);
+        tl.set("#nc74", {opacity: 0}, 27.380);
+        tl.fromTo("#nc74", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 34.560);
+        tl.set("#nc75", {opacity: 0}, 27.380);
+        tl.fromTo("#nc75", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 35.600);
+        tl.set("#pl76", {opacity: 0}, 27.380);
+        tl.fromTo("#pl76", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 37.220);
+        tl.set("#sc77", {visibility: "visible"}, 39.700);
+        tl.fromTo("#sc77", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 39.700);
+        tl.fromTo("#sc77", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 10.550, ease: "none", immediateRender: false}, 39.700);
+        tl.to("#sc77", {opacity: 0, duration: 0.25, ease: "power2.in"}, 50.000);
+        tl.set("#sc77", {opacity: 0, visibility: "hidden"}, 50.250);
+        tl.fromTo("#t78", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 39.900);
+        tl.fromTo("#r179", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 42.740);
+        tl.set("#me80", {opacity: 0}, 39.700);
+        tl.fromTo("#me80", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 40.000);
+        tl.set("#d81", {opacity: 0}, 39.700);
+        tl.fromTo("#d81", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 42.940);
+        tl.set("#d82", {opacity: 0}, 39.700);
+        tl.fromTo("#d82", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 43.000);
+        tl.set("#d83", {opacity: 0}, 39.700);
+        tl.fromTo("#d83", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 43.060);
+        tl.set("#d84", {opacity: 0}, 39.700);
+        tl.fromTo("#d84", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 43.120);
+        tl.set("#d85", {opacity: 0}, 39.700);
+        tl.fromTo("#d85", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 43.180);
+        tl.set("#d86", {opacity: 0}, 39.700);
+        tl.fromTo("#d86", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 43.240);
+        tl.fromTo("#t87", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 42.940);
+        tl.to("#t87", {opacity: 0, duration: 0.2}, 44.880);
+        tl.set("#pp88", {opacity: 0}, 39.700);
+        tl.fromTo("#pp88", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.080);
+        tl.set("#pp89", {opacity: 0}, 39.700);
+        tl.fromTo("#pp89", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.160);
+        tl.set("#pp90", {opacity: 0}, 39.700);
+        tl.fromTo("#pp90", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.240);
+        tl.set("#pp91", {opacity: 0}, 39.700);
+        tl.fromTo("#pp91", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.320);
+        tl.set("#pp92", {opacity: 0}, 39.700);
+        tl.fromTo("#pp92", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.400);
+        tl.set("#pp93", {opacity: 0}, 39.700);
+        tl.fromTo("#pp93", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 45.480);
+        tl.set("#pl94", {opacity: 0}, 39.700);
+        tl.fromTo("#pl94", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 47.710);
+        tl.set("#sc95", {visibility: "visible"}, 50.250);
+        tl.fromTo("#sc95", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 50.250);
+        tl.fromTo("#sc95", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.870, ease: "none", immediateRender: false}, 50.250);
+        tl.to("#sc95", {opacity: 0, duration: 0.25, ease: "power2.in"}, 56.870);
+        tl.set("#sc95", {opacity: 0, visibility: "hidden"}, 57.120);
+        tl.fromTo("#t96", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 50.450);
+        tl.fromTo("#cd97", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 52.400);
+        tl.set("#bg98", {opacity: 0}, 50.250);
+        tl.fromTo("#bg98", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 52.600);
+        tl.to("#bg98", {scale: 1.08, transformOrigin: "50% 50%", duration: 0.25, yoyo: true, repeat: 5}, 53.100);
+        tl.fromTo("#t99", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 52.700);
+        tl.fromTo("#cd100", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 54.340);
+        tl.fromTo("#nc101", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 54.440);
+        tl.fromTo("#nc102", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 54.540);
+        tl.fromTo("#nc103", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 54.640);
+        tl.fromTo("#t104", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 54.740);
+        tl.fromTo("#p105", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.300, ease: "power2.inOut", immediateRender: false}, 55.140);
+        tl.fromTo("#p106", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.300, ease: "power2.inOut", immediateRender: false}, 55.240);
+        tl.set("#sc107", {visibility: "visible"}, 57.120);
+        tl.fromTo("#sc107", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 57.120);
+        tl.fromTo("#sc107", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 10.030, ease: "none", immediateRender: false}, 57.120);
+        tl.to("#sc107", {opacity: 0, duration: 0.25, ease: "power2.in"}, 66.900);
+        tl.set("#sc107", {opacity: 0, visibility: "hidden"}, 67.150);
+        tl.set("#pl108", {opacity: 0}, 57.120);
+        tl.fromTo("#pl108", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 57.320);
+        tl.fromTo("#nc109", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 57.420);
+        tl.set("#pl110", {opacity: 0}, 57.120);
+        tl.fromTo("#pl110", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 58.030);
+        tl.to("#nc109", {opacity: 0.25, duration: 0.4}, 58.330);
+        tl.fromTo("#nc111", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 57.520);
+        tl.set("#pl112", {opacity: 0}, 57.120);
+        tl.fromTo("#pl112", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 58.280);
+        tl.to("#nc111", {opacity: 0.25, duration: 0.4}, 58.580);
+        tl.fromTo("#nc113", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 57.620);
+        tl.set("#pl114", {opacity: 0}, 57.120);
+        tl.fromTo("#pl114", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 58.530);
+        tl.to("#nc113", {opacity: 0.25, duration: 0.4}, 58.830);
+        tl.set("#nc115", {opacity: 0}, 57.120);
+        tl.fromTo("#nc115", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 60.880);
+        tl.set("#pl116", {opacity: 0}, 57.120);
+        tl.fromTo("#pl116", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 61.280);
+        tl.set("#bb117", {opacity: 0}, 57.120);
+        tl.fromTo("#bb117", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 64.300);
+        tl.fromTo("#t118", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 64.500);
+        tl.set("#sc119", {visibility: "visible"}, 67.150);
+        tl.fromTo("#sc119", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 67.150);
+        tl.fromTo("#sc119", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 7.160, ease: "none", immediateRender: false}, 67.150);
+        tl.to("#sc119", {opacity: 0, duration: 0.25, ease: "power2.in"}, 74.060);
+        tl.set("#sc119", {opacity: 0, visibility: "hidden"}, 74.310);
+        tl.fromTo("#fl120", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 67.150);
+        tl.fromTo("#f121", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 67.150);
+        tl.fromTo("#f122", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 67.250);
+        tl.fromTo("#f123", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 67.300);
+        tl.fromTo("#f124", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 67.350);
+        tl.fromTo("#f125", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 67.400);
+        tl.fromTo("#t126", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 67.350);
+        tl.fromTo("#ce127", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 67.550);
+        tl.to("#t126", {opacity: 0, duration: 0.2}, 70.360);
+        tl.fromTo("#t128", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 70.560);
+        tl.to("#ce127", {y: -200, duration: 1.2, ease: "power2.inOut"}, 71.740);
+        tl.to("#ce127 path", {stroke: "#f2c75c", duration: 0.6}, 71.740);
+        tl.to("#f121", {fill: "#f2c75c", duration: 0.4}, 72.040);
+        tl.set("#sc129", {visibility: "visible"}, 74.310);
+        tl.fromTo("#sc129", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 74.310);
+        tl.fromTo("#sc129", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.360, ease: "none", immediateRender: false}, 74.310);
+        tl.to("#sc129", {opacity: 0, duration: 0.25, ease: "power2.in"}, 80.420);
+        tl.set("#sc129", {opacity: 0, visibility: "hidden"}, 80.670);
+        tl.fromTo("#sp131", {opacity: 0}, {opacity: 1, duration: 0.600, ease: "power2.out", immediateRender: false}, 74.360);
+        tl.fromTo("#i132", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.700, ease: "back.out(1.8)", immediateRender: false}, 74.360);
+        tl.fromTo("#t133", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 74.660);
+        tl.fromTo("#t134", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 75.880);
+        tl.set("#pl135", {opacity: 0}, 74.310);
+        tl.fromTo("#pl135", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 78.130);
+        tl.fromTo("#so136", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 76.480);
+        tl.fromTo("#t137", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 76.780);
+        tl.to("#mark", {opacity: 0, duration: 0.3}, 74.160);
+        tl.fromTo("#d0", {x: 0, y: 0}, {x: 5, y: -271, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d1", {x: 0, y: 0}, {x: -60, y: -180, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d2", {x: 0, y: 0}, {x: 18, y: -463, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d3", {x: 0, y: 0}, {x: 50, y: -246, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d4", {x: 0, y: 0}, {x: -45, y: -342, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d5", {x: 0, y: 0}, {x: -62, y: -218, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d6", {x: 0, y: 0}, {x: -7, y: -249, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d7", {x: 0, y: 0}, {x: 4, y: -439, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d8", {x: 0, y: 0}, {x: -11, y: -400, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d9", {x: 0, y: 0}, {x: 37, y: -339, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d10", {x: 0, y: 0}, {x: 11, y: -301, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d11", {x: 0, y: 0}, {x: -62, y: -381, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d12", {x: 0, y: 0}, {x: -16, y: -371, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d13", {x: 0, y: 0}, {x: -62, y: -404, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d14", {x: 0, y: 0}, {x: -59, y: -298, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d15", {x: 0, y: 0}, {x: -31, y: -287, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d16", {x: 0, y: 0}, {x: -45, y: -227, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d17", {x: 0, y: 0}, {x: -69, y: -288, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d18", {x: 0, y: 0}, {x: 2, y: -354, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d19", {x: 0, y: 0}, {x: 52, y: -413, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d20", {x: 0, y: 0}, {x: -61, y: -172, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d21", {x: 0, y: 0}, {x: -70, y: -200, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d22", {x: 0, y: 0}, {x: 16, y: -199, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d23", {x: 0, y: 0}, {x: 49, y: -478, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d24", {x: 0, y: 0}, {x: -22, y: -237, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d25", {x: 0, y: 0}, {x: 4, y: -198, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d26", {x: 0, y: 0}, {x: 51, y: -380, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d27", {x: 0, y: 0}, {x: 5, y: -407, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d28", {x: 0, y: 0}, {x: 49, y: -416, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d29", {x: 0, y: 0}, {x: -20, y: -160, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d30", {x: 0, y: 0}, {x: 64, y: -298, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d31", {x: 0, y: 0}, {x: -39, y: -225, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d32", {x: 0, y: 0}, {x: 48, y: -308, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d33", {x: 0, y: 0}, {x: 57, y: -408, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d34", {x: 0, y: 0}, {x: -23, y: -414, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d35", {x: 0, y: 0}, {x: 31, y: -206, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d36", {x: 0, y: 0}, {x: -50, y: -423, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 80.67, ease: "none"}, 0);
+        tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 80.67, ease: "none"}, 0);
+        window.__timelines["otm-feed-th"] = tl;
+      })();
+    </script>
+  </body>
+</html>
