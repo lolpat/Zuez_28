@@ -98,3 +98,14 @@ These fit a mindset or risk topic where the point can be proven with simple numb
 - **Close with the false choice reframed:** "It was never A vs not-A. It was always a little on purpose vs a lot by
   accident." Show it as two boxes: the impossible box dissolves, and the two real costs take the stage.
 - **Look:** one glowing figure in a spotlight among grey figures, a dashed floor and small corner counters.
+
+## Technique bank: "you think 1 move, they think N" (from the otm-fivemoves reference)
+
+- **Contrast reveal:** "most people think one move ahead; he has already thought N". Show it as a big grey "1" next to
+  a big gold "N".
+- **Scale it down to something doable:** "not 12, just 5", so the viewer can actually try it.
+- **One step per beat:** each step gets a big "MOVE k" title, one or two question lines and its own icon. Everything
+  fades out before the next step lands.
+- **Numbered tracker:** a row of 1-N chips that fill one by one, so the viewer always knows how far through they are.
+- **Close image:** a chessboard with a pawn stepping towards a star, plus a beginner-vs-pro question pair ("what can I
+  win?" vs "what happens next?").
