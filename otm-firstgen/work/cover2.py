@@ -11,7 +11,7 @@ KANIT = "".join(f"@font-face {{ font-family: 'KanitC'; font-weight: 800; font-di
 
 def _size(line, th, base=112, width=960):
     n = sum(1 for c in line if ord(c) not in _COMB)
-    return min(base, int(width / (n * (0.6 if th else 0.74))))
+    return min(base, int(width / (n * (0.7 if th else 0.74))))
 
 
 def add(root, lines, lang="en", fade_at=0.45):
