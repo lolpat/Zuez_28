@@ -8,6 +8,9 @@
 - In the outro scene (emblem + "ORDER THE MARKET" + "FOLLOW FOR MORE"), show the social handles under the follow
   button: Instagram @fxzuez_28 and TikTok @zuez_28, with small icons, and a small grey
   "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line under them.
+- Thai videos go only to the Thai channel (TikTok MINDSET • TH @mindset_th, Instagram @otm_rangsong28): their outro shows
+  IG @otm_rangsong28 and TikTok @mindset_th instead (see `otm-tree-th/work/otm.py` for the spacing). Finished Thai
+  Reels and their captions go in `reels-th/` (posted through Buffer from another session).
 - Screen layout: follow `REELS-LAYOUT.md` (title band, subtitle band, safe box) for every video.
 - When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
 - Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.

@@ -9,6 +9,7 @@ assets.
 - **Music:** the same original track as the English version (`../otm-feed/assets/music/feed_bed.mp3`, made for OTM, no
   credit line needed), 26 dB under the voice; final mix -16 LUFS.
 - **Format:** one file for TikTok and Instagram (`OTM_TIKTOK=1`).
+- **Outro handles:** IG @otm_rangsong28 and TikTok @mindset_th (the Thai channel), not the English channel's handles.
 
 ## Build
 

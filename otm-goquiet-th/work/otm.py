@@ -323,13 +323,13 @@ def outro(o):
     o1 = s.label(540, 1300, "ORDER THE MARKET", 32, GOLD, 0, 800, 0.3); s.fade(o1, ko + 0.3, 0.5)
     o2 = s.label(540, 1362, L("DON'T LET THE MARKET ORDER YOU", "อย่าให้ตลาดเป็นฝ่ายสั่งคุณ"), 28, WHITE, 0, 700, 0.12); s.fade(o2, kd, 0.4)
     o3 = s.pill(540, 1470, "FOLLOW FOR MORE", GOLD, "#111", 30); s.pop(o3, kf, 0.4, 0.6); cue(kf, "click-confirm_1", -16)
-    hx = 290
+    hx = 218  # Thai channel handles (IG @otm_rangsong28, TikTok @mindset_th)
     soc = s.raw(f'<g id="@ID@" style="opacity:0">'
                 f'<rect x="{hx}" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/>'
                 f'<circle cx="{hx + 18}" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="{hx + 28}" cy="1556" r="2.4" fill="#fff"/>'
-                f'<text x="{hx + 48}" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@fxzuez_28</text>'
-                f'<path d="M {hx + 322} 1546 V 1574 A 9 9 0 1 1 {hx + 313} 1565 M {hx + 322} 1546 Q {hx + 326} 1557 {hx + 338} 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'
-                f'<text x="{hx + 348}" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@zuez_28</text></g>', "so")
+                f'<text x="{hx + 48}" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@otm_rangsong28</text>'
+                f'<path d="M {hx + 410} 1546 V 1574 A 9 9 0 1 1 {hx + 401} 1565 M {hx + 410} 1546 Q {hx + 414} 1557 {hx + 426} 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'
+                f'<text x="{hx + 436}" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@mindset_th</text></g>', "so")
     disc = s.label(540, 1650, "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE", 28, GREY, 0, 600, 0.12)
     s.fade(soc, kd + 0.6, 0.5, y=12)
     s.fade(disc, kd + 0.9, 0.5)
