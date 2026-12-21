@@ -84,7 +84,7 @@ def build():
     s = challenge_scene(o, c, "NEXT TIME", "ครั้งหน้า", "SAVING FOR WHAT?", "เก็บเพื่ออะไร?")
     t24 = FWs("challenge", "twenty", "ยี่สิบสี่")
     ck = clock(s, 540, 800, 150, 0, 0); s.fade(ck, o + 0.3)
-    hh = big(s, 540, 1020, "24H", 80, GOLDC); s.pop(hh, t24 - 0.1, 0.4, 0.5)
+    hh = big(s, 540, 1020, L("24H", "24 ชม."), 80, GOLDC); s.pop(hh, t24 - 0.1, 0.4, 0.5)
 
     # 7  what you want now is loud; what you want most is worth the wait
     close_scene(K("close") - 0.1, K("order") - 0.05, "WHAT YOU WANT NOW IS LOUD.", "สิ่งที่อยากได้ตอนนี้เสียงดัง",

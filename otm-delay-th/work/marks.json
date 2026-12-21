@@ -1,0 +1,17 @@
+{
+"hook": 0,
+"story": 2,
+"reveal": 5,
+"belief": 8,
+"proof": 10,
+"question": 14,
+"answer": 16,
+"wrong": 18,
+"challenge": 22,
+"comment": 24,
+"close": 25,
+"choice": 26,
+"order": 28,
+"dont": 31,
+"follow": 32
+}

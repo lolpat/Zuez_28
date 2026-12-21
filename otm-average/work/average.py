@@ -34,7 +34,7 @@ def build():
     ty = FWs("reveal", "yes", "ตอบรับ")
     c10 = card(s, 170 + 82.5 * 9, 700, 64, 84, GOLDC, "", "rgba(242,199,92,0.25)"); s.pop(c10, ty - 0.2, 0.4, 0.5)
     mark_ok(s, 170 + 82.5 * 9, 700, ty, 18)
-    ys = big(s, 540, 900, "YES", 130, GOLDC); s.pop(ys, ty, 0.45, 0.5)
+    ys = big(s, 540, 900, L("YES", "ผ่านแล้ว"), 130, GOLDC); s.pop(ys, ty, 0.45, 0.5)
     tn = FWs("reveal", "number", "จำนวน")
     nm = fpill(s, 540, 1020, "ONLY THE NUMBER CHANGED", "สิ่งเดียวที่เปลี่ยน: จำนวนครั้ง", WHITE, "#111", 30); s.pop(nm, tn - 0.3, 0.4, 0.6)
 
