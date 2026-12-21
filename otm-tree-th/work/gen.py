@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-tree-th", "mix_treeth")
 tree.build()
 write()
+import cover
+cover.add(ROOT, ("เวลา คือ", "EDGE ที่แท้จริง"))  # bright first frame for the TikTok / IG cover

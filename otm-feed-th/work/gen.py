@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-feed-th", "mix_feedth")
 feed.build()
 write()
+import cover
+cover.add(ROOT, ("ฟีดของคุณ", "คือวงของคุณ"))  # bright first frame for the TikTok / IG cover

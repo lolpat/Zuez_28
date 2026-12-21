@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-critics-th", "mix_criticsth")
 critics.build()
 write()
+import cover
+cover.add(ROOT, ("ตอนที่เพื่อน", "หัวเราะใส่คุณ"))  # bright first frame for the TikTok / IG cover

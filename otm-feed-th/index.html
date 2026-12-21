@@ -19,6 +19,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .bgs .dim { position: absolute; inset: 0; background: #05070a; }
 video.bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
 #mark { position: absolute; left: 447.5px; top: 1284px; width: 81px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-thai-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-latin-800-normal.woff2') format('woff2'); }
+
+#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 46%, #4a3812 0%, #241a08 38%, #0b0905 75%, #050403 100%); font-family: KanitC, Kanit, sans-serif; }
+#cover img { width: 300px; filter: drop-shadow(0 0 34px rgba(242,199,92,0.75)); margin-bottom: 40px; }
+#cover .l1 { font-size: 112px; font-weight: 800; color: #fff; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 30px rgba(0,0,0,0.6); }
+#cover .l2 { font-size: 112px; font-weight: 800; color: #f2c75c; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 36px rgba(242,199,92,0.45); }
+#cover .tag { margin-top: 56px; padding: 14px 38px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 40px;
+  font-weight: 800; letter-spacing: 0.12em; }
 </style>
   </head>
   <body>
@@ -39,6 +51,7 @@ video.bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 <g id="sc129" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp131" style="opacity:0"><defs><linearGradient id="gr130" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 500 380 L 580 380 L 770 1240 L 310 1240 Z" fill="url(#gr130)"/><ellipse cx="540" cy="1240" rx="240" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i132" href="assets/otm_emblem.png" x="390" y="900" width="300" height="291" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t133" x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t134" x="540" y="1362" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="31" letter-spacing="0em" fill="#ffffff" style="opacity:0">อย่าให้ตลาดเป็นฝ่ายสั่งคุณ</text><g id="pl135" style="opacity:0"><rect x="350" y="1441" width="379" height="58" rx="29.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so136" style="opacity:0"><rect x="218" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="236" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="246" cy="1556" r="2.4" fill="#fff"/><text x="266" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@otm_rangsong28</text><path d="M 628 1546 V 1574 A 9 9 0 1 1 619 1565 M 628 1546 Q 632 1557 644 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="654" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@mindset_th</text></g><text id="t137" x="540" y="1650" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="28" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g></g>
       </svg>
       <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <div id="cover"><img src="assets/otm_emblem.png" alt=""/><div class="l1">ฟีดของคุณ</div><div class="l2">คือวงของคุณ</div><div class="tag">MINDSET • TH</div></div>
       <audio id="otm-feed-th-audio" class="clip" src="assets/audio/mix_feedth.wav" data-start="0" data-duration="80.67" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
@@ -345,6 +358,7 @@ video.bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
         tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 80.67, ease: "none"}, 0);
         tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 80.67, ease: "none"}, 0);
         tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 80.67, ease: "none"}, 0);
+        tl.to("#cover", {opacity: 0, duration: 0.3, ease: "power1.in"}, 0.45);
         window.__timelines["otm-feed-th"] = tl;
       })();
     </script>

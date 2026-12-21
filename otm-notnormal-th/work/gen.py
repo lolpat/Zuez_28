@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-notnormal-th", "mix_notnormalth")
 notnormal.build()
 write()
+import cover
+cover.add(ROOT, ("เทรดเดอร์", "ที่ไม่ปกติ"))  # bright first frame for the TikTok / IG cover

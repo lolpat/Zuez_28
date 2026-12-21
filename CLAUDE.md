@@ -10,7 +10,8 @@
   "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line under them.
 - Thai videos go only to the Thai channel (TikTok MINDSET • TH @mindset_th, Instagram @otm_rangsong28): their outro shows
   IG @otm_rangsong28 and TikTok @mindset_th instead (see `otm-tree-th/work/otm.py` for the spacing). Finished Thai
-  Reels and their captions go in `reels-th/` (posted through Buffer from another session).
+  Reels and their captions go in `reels-th/` (posted through Buffer from another session). Every new video starts with
+  a bright title cover at frame 0 that fades out at 0.45 s (`otm-tree-th/work/cover.py`), so the auto-picked cover is never dark.
 - Screen layout: follow `REELS-LAYOUT.md` (title band, subtitle band, safe box) for every video.
 - When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
 - Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.

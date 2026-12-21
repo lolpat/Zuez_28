@@ -1,7 +1,8 @@
 # Thai Reels for MINDSET • TH (TikTok @mindset_th) and Instagram @otm_rangsong28
 
 Thai videos only. Each video's outro shows IG @otm_rangsong28 and TikTok @mindset_th. 1080x1920, 30 fps, -16 LUFS,
-music made for OTM (no credit line needed). Post the TikTok caption on TikTok and the Instagram caption on Instagram.
+music made for OTM (no credit line needed). Frame 0 is a bright title cover (emblem, Thai title, MINDSET • TH)
+that fades out at 0.45 s, so the auto-picked cover is readable; a thumbnail offset of 0 ms picks it. Post the TikTok caption on TikTok and the Instagram caption on Instagram.
 
 ## 1. Nobody is coming: `otm-nobody-th.mp4`
 

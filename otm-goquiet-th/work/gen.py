@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-goquiet-th", "mix_goquietth")
 goquiet.build()
 write()
+import cover
+cover.add(ROOT, ("ออกจากกลุ่มเทรด", "แล้วเทรดดีขึ้น"))  # bright first frame for the TikTok / IG cover

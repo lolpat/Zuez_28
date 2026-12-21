@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "th", "otm-spotlight-th", "mix_spotlightth")
 spotlight.build()
 write()
+import cover
+cover.add(ROOT, ("ตลาดไม่ได้", "จ้องคุณอยู่"))  # bright first frame for the TikTok / IG cover
