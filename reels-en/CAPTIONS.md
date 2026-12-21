@@ -1,25 +1,11 @@
 # English Reels for Instagram @fxzuez_28 (Trial Reels)
 
-English videos for Instagram @fxzuez_28 only. 1080x1920, 30 fps, -16 LUFS. Frame 0 is the cover (a key scene from the
+English videos for Instagram @fxzuez_28 only (8 videos; "Nobody is coming" was already posted on 21 Dec, so it is left out). 1080x1920, 30 fps, -16 LUFS. Frame 0 is the cover (a key scene from the
 video, the title and MINDSET • EN) and fades out at 0.45 s; a thumbnail offset of 0-200 ms picks it. The outro shows
 only the Instagram handle. Music made for OTM (no credit line needed). Two Instagram captions per video: post one.
 No trade signals and no profit promises; the numbers in the videos are labelled illustrative.
 
-## 1. Nobody is coming: `otm-nobody-en.mp4`
-
-**Caption A**
-
-Nobody is coming to save your account, and that's good news. After your next loss, write down what you controlled. Save this. 📌
-
-#forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
-
-**Caption B**
-
-He blamed the broker, the news and the signal group. Nobody is coming to trade your account. What did you control on your last loss? 👇
-
-#forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
-
-## 2. The market isn't watching you: `otm-spotlight-en.mp4`
+## 1. The market isn't watching you: `otm-spotlight-en.mp4`
 
 **Caption A**
 
@@ -33,7 +19,7 @@ Stopped out by 2 pips, then price ran to the target. Was the market really hunti
 
 #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
 
-## 3. Critics: `otm-critics-en.mp4`
+## 2. Critics: `otm-critics-en.mp4`
 
 **Caption A**
 
@@ -47,7 +33,7 @@ He started trading properly and his friends laughed. Why do some people want you
 
 #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
 
-## 4. Not normal: `otm-notnormal-en.mp4`
+## 3. Not normal: `otm-notnormal-en.mp4`
 
 **Caption A**
 
@@ -61,7 +47,7 @@ A week without a trade and his friends think something's wrong with him. In trad
 
 #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
 
-## 5. Right once: `otm-rightonce-en.mp4`
+## 4. Right once: `otm-rightonce-en.mp4`
 
 **Caption A**
 
@@ -75,7 +61,7 @@ Wrong on 6 of 10 trades and still up for the month. How? 👇
 
 #forex #forextrader #riskmanagement #tradingpsychology #OrderTheMarket
 
-## 6. Afraid to win: `otm-afraid-en.mp4`
+## 5. Afraid to win: `otm-afraid-en.mp4`
 
 **Caption A**
 
@@ -89,7 +75,7 @@ In profit, on plan, and he closed halfway. He wasn't scared of losing. 👇
 
 #forex #forextrader #riskmanagement #tradingpsychology #OrderTheMarket
 
-## 7. Go quiet: `otm-goquiet-en.mp4`
+## 6. Go quiet: `otm-goquiet-en.mp4`
 
 **Caption A**
 
@@ -103,7 +89,7 @@ He left 20 trading chats and his friends thought he quit. His trading got better
 
 #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
 
-## 8. Your feed is your circle: `otm-feed-en.mp4`
+## 7. Your feed is your circle: `otm-feed-en.mp4`
 
 **Caption A**
 
@@ -117,7 +103,7 @@ Same charts. Same broker. One is consistent, one blew two accounts. What was dif
 
 #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
 
-## 9. Plant the tree: `otm-tree-en.mp4`
+## 8. Plant the tree: `otm-tree-en.mp4`
 
 **Caption A**
 
