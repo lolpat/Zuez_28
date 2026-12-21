@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(40,44,52,0.35) 0%, transparent 55%, rgba(0,0,0,0.6) 100%); }
+.bgs { position: absolute; left: 0; top: -5px; width: 1080px; height: 1930px; }
+.bgs img { position: absolute; left: 0; top: 0; width: 1080px; height: 1930px; display: block; transform-origin: 50% 50%; }
+.bgs .dim { position: absolute; inset: 0; background: #05070a; }
+video.bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#mark { position: absolute; left: 447.5px; top: 1284px; width: 81px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+
+#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #3d2e0e 0%, #1c1507 36%, #080604 70%, #000 100%); font-family: Montserrat, sans-serif; }
+#cover .em { width: 150px; filter: drop-shadow(0 0 24px rgba(242,199,92,0.7)); margin-bottom: 18px; }
+#cover .art { width: 900px; height: 720px; object-fit: cover; filter: brightness(1.35) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+#cover .l1, #cover .l2 { font-weight: 900; line-height: 1.08; text-align: center; letter-spacing: 0.01em; white-space: nowrap; }
+#cover .l1 { color: #fff; text-shadow: 0 4px 0 #000, 0 0 28px rgba(0,0,0,0.7); margin-top: 6px; }
+#cover .l2 { color: #f2c75c; text-shadow: 0 4px 0 #000, 0 0 34px rgba(242,199,92,0.45); }
+#cover .tag { margin-top: 44px; padding: 12px 36px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 38px;
+  font-weight: 800; letter-spacing: 0.14em; font-family: Montserrat, KanitC, sans-serif; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="otm-firstgen" data-start="0" data-duration="56.82" data-width="1080" data-height="1920">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;background-position:30px 30px"></div>
+      <div id="vig"></div>
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overlap>
+        <g id="dust"><circle id="d0" cx="350" cy="290" r="2.5" fill="#fff" opacity="0.06"/><circle id="d1" cx="63" cy="974" r="1.3" fill="#fff" opacity="0.12"/><circle id="d2" cx="458" cy="1588" r="1.4" fill="#fff" opacity="0.09"/><circle id="d3" cx="623" cy="762" r="3.2" fill="#fff" opacity="0.06"/><circle id="d4" cx="156" cy="226" r="1.8" fill="#fff" opacity="0.19"/><circle id="d5" cx="690" cy="715" r="2.3" fill="#fff" opacity="0.06"/><circle id="d6" cx="735" cy="821" r="1.8" fill="#fff" opacity="0.15"/><circle id="d7" cx="858" cy="1342" r="1.7" fill="#fff" opacity="0.15"/><circle id="d8" cx="788" cy="553" r="3.2" fill="#fff" opacity="0.07"/><circle id="d9" cx="164" cy="939" r="1.3" fill="#fff" opacity="0.16"/><circle id="d10" cx="946" cy="602" r="2.6" fill="#fff" opacity="0.15"/><circle id="d11" cx="907" cy="1814" r="2.1" fill="#fff" opacity="0.16"/><circle id="d12" cx="699" cy="1907" r="2.8" fill="#fff" opacity="0.10"/><circle id="d13" cx="24" cy="886" r="1.5" fill="#fff" opacity="0.07"/><circle id="d14" cx="140" cy="475" r="2.0" fill="#fff" opacity="0.20"/><circle id="d15" cx="593" cy="1696" r="2.8" fill="#fff" opacity="0.20"/><circle id="d16" cx="387" cy="1698" r="3.1" fill="#fff" opacity="0.08"/><circle id="d17" cx="252" cy="931" r="2.4" fill="#fff" opacity="0.09"/><circle id="d18" cx="399" cy="1087" r="3.1" fill="#fff" opacity="0.17"/><circle id="d19" cx="730" cy="104" r="3.0" fill="#fff" opacity="0.18"/><circle id="d20" cx="424" cy="766" r="1.4" fill="#fff" opacity="0.16"/><circle id="d21" cx="225" cy="312" r="1.9" fill="#fff" opacity="0.06"/><circle id="d22" cx="110" cy="698" r="1.3" fill="#fff" opacity="0.20"/><circle id="d23" cx="272" cy="667" r="1.9" fill="#fff" opacity="0.07"/><circle id="d24" cx="503" cy="929" r="1.4" fill="#fff" opacity="0.07"/><circle id="d25" cx="895" cy="310" r="1.2" fill="#fff" opacity="0.21"/><circle id="d26" cx="587" cy="52" r="2.3" fill="#fff" opacity="0.22"/><circle id="d27" cx="282" cy="704" r="1.5" fill="#fff" opacity="0.18"/><circle id="d28" cx="356" cy="428" r="2.8" fill="#fff" opacity="0.22"/><circle id="d29" cx="884" cy="1421" r="1.7" fill="#fff" opacity="0.14"/><circle id="d30" cx="30" cy="536" r="1.7" fill="#fff" opacity="0.17"/><circle id="d31" cx="1012" cy="1897" r="3.1" fill="#fff" opacity="0.11"/><circle id="d32" cx="212" cy="392" r="2.4" fill="#fff" opacity="0.20"/><circle id="d33" cx="705" cy="1535" r="1.4" fill="#fff" opacity="0.16"/><circle id="d34" cx="810" cy="918" r="1.6" fill="#fff" opacity="0.18"/><circle id="d35" cx="1049" cy="760" r="2.0" fill="#fff" opacity="0.21"/><circle id="d36" cx="137" cy="290" r="3.0" fill="#fff" opacity="0.19"/><circle id="d37" cx="1059" cy="1262" r="1.9" fill="#fff" opacity="0.14"/><circle id="d38" cx="1049" cy="1247" r="2.3" fill="#fff" opacity="0.21"/><circle id="d39" cx="892" cy="405" r="1.7" fill="#fff" opacity="0.10"/></g>
+<g transform="translate(2,-120) scale(0.9)"><g id="sc1" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="cp2" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">You were born</text><text id="cp3" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">without a head start.</text><text id="cp4" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Nobody in her family</text><text id="cp5" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">went to university.</text><text id="cp6" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">No savings.</text><text id="cp7" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">No connections.</text><text id="cp8" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">No one to ask.</text><text id="cp9" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">She became the first.</text><text id="cp10" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Not by being extraordinary.</text><text id="cp11" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">By being extraordinarily</text><text id="cp12" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">consistent.</text><text id="cp13" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Most people think breaking</text><text id="cp14" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">a family cycle takes talent,</text><text id="cp15" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">luck, or money.</text><text id="cp16" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Usually it's smaller:</text><text id="cp17" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">showing up when nobody checks,</text><text id="cp18" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">saving when nobody else does.</text><text id="cp19" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">So where do you start,</text><text id="cp20" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">with nothing?</text><text id="cp21" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">One habit your family never had.</text><text id="cp22" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Reading. Saving.</text><text id="cp23" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Planning.</text><text id="cp24" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Every day.</text><text id="cp25" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Here's where most</text><text id="cp26" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">people go wrong:</text><text id="cp27" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">they wait to become</text><text id="cp28" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">extraordinary.</text><text id="cp29" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Consistent beats extraordinary.</text><text id="cp30" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Write down one habit you'll be</text><text id="cp31" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">the first in your family to keep.</text><text id="cp32" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#ffffff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Comment that habit.</text><text id="cp33" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Someone in your family</text><text id="cp34" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">has to go first.</text><text id="cp35" x="540" y="1380" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="48" letter-spacing="0.02em" fill="#f2c75c" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0">Why not you?</text></g>
+<g id="sc36" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t37" x="540" y="470" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.06em" fill="#ffffff" style="opacity:0">NO HEAD START</text><path id="fl38" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g transform="translate(200,1150) scale(0.6)"><g id="f39" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(370,1150) scale(0.6)"><g id="f40" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(540,1150) scale(0.6)"><g id="f41" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(710,1150) scale(0.6)"><g id="f42" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(880,1150) scale(0.6)"><g id="f43" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g id="nc44" style="opacity:0"><rect x="370" y="624" width="340" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#7d838c" stroke-width="2.5"/><text x="540" y="659" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="24" fill="#7d838c">NO SAVINGS</text></g><g id="nc45" style="opacity:0"><rect x="370" y="699" width="340" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#7d838c" stroke-width="2.5"/><text x="540" y="734" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="24" fill="#7d838c">NO CONNECTIONS</text></g><g id="nc46" style="opacity:0"><rect x="370" y="774" width="340" height="52" rx="14" fill="rgba(255,255,255,0.08)" stroke="#7d838c" stroke-width="2.5"/><text x="540" y="809" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="24" fill="#7d838c">NO ONE TO ASK</text></g></g>
+<g id="sc47" style="opacity:0;visibility:hidden" data-layout-allow-overlap><path id="fl48" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g transform="translate(200,1150) scale(0.6)"><g id="f49" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(370,1150) scale(0.6)"><g id="f50" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(710,1150) scale(0.6)"><g id="f51" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(880,1150) scale(0.6)"><g id="f52" style="opacity:0;fill:#7d838c;"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g transform="translate(540,1150) scale(0.75)"><g id="f53" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><g id="sc55" style="opacity:0"><defs><linearGradient id="sg54" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0.04"/></linearGradient></defs><path d="M 520.0 720 L 560.0 720 L 625.0 1150 L 455.0 1150 Z" fill="url(#sg54)"/><ellipse cx="540" cy="1150" rx="95.0" ry="16" fill="#fff" fill-opacity="0.12"/></g><g id="pl56" style="opacity:0"><rect x="395" y="618" width="290" height="64" rx="32.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="663" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#1a1208">THE FIRST</text></g><text id="t57" x="540" y="540" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#7d838c" style="opacity:0">EXTRAORDINARY? NO.</text><g id="pl58" style="opacity:0"><rect x="216" y="1221" width="648" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1261" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">EXTRAORDINARILY CONSISTENT</text></g></g>
+<g id="sc59" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t60" x="540" y="480" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#c9ced6" style="opacity:0">BREAKING A FAMILY CYCLE TAKES...</text><g id="pl61" style="opacity:0"><rect x="444" y="591" width="192" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="631" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">TALENT</text></g><path id="p62" d="M 410 620 L 670 620" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><g id="pl63" style="opacity:0"><rect x="467" y="671" width="146" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="711" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">LUCK</text></g><path id="p64" d="M 410 700 L 670 700" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><g id="pl65" style="opacity:0"><rect x="456" y="751" width="169" height="58" rx="29.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="791" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">MONEY</text></g><path id="p66" d="M 410 780 L 670 780" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><g id="pl67" style="opacity:0"><rect x="252" y="922" width="575" height="56" rx="28.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="960" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#1a1208">SHOW UP WHEN NOBODY CHECKS</text></g><g id="pl68" style="opacity:0"><rect x="252" y="1012" width="575" height="56" rx="28.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1050" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#1a1208">SAVE WHEN NOBODY ELSE DOES</text></g></g>
+<g id="sc69" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t70" x="540" y="480" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#f2c75c" style="opacity:0">WHERE DO YOU START, WITH NOTHING?</text><g id="pl71" style="opacity:0"><rect x="225" y="612" width="629" height="56" rx="28.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="650" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#111">1 HABIT YOUR FAMILY NEVER HAD</text></g><g id="bk72" style="opacity:0;filter:drop-shadow(0 0 10px #ffffff66)" fill="rgba(255,255,255,0.05)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"><path d="M 230 827.7 Q 197.5 813.7 165.0 819.7 L 165.0 900.3 Q 197.5 888.3 230 900.3 Z"/><path d="M 230 827.7 Q 262.5 813.7 295.0 819.7 L 295.0 900.3 Q 262.5 888.3 230 900.3 Z"/></g><text id="t73" x="230" y="960" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#f2c75c" style="opacity:0">READ</text><g id="jr74" style="opacity:0" fill="none" stroke="#ffffff" stroke-width="4"><path d="M 500.0 780.0 L 490.0 804.0 L 490.0 906.0 Q 490.0 920.0 504.0 920.0 L 576.0 920.0 Q 590.0 920.0 590.0 906.0 L 590.0 804.0 L 580.0 780.0"/><line x1="494.0" y1="780.0" x2="586.0" y2="780.0" stroke-width="6"/></g><rect id="br75" x="497" y="859" width="86" height="55" rx="6" fill="#f2c75c" fill-opacity="0.75" style="opacity:0"/><text id="t76" x="540" y="960" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#f2c75c" style="opacity:0">SAVE</text><rect id="cd77" x="790" y="775" width="120" height="150" rx="22" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"  style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.18))"/><path id="p78" d="M 815 815 L 885 815" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><path id="p79" d="M 815 845 L 885 845" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><path id="p80" d="M 815 875 L 885 875" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><text id="t81" x="850" y="960" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#f2c75c" style="opacity:0">PLAN</text><g id="pl82" style="opacity:0"><rect x="415" y="1031" width="251" height="58" rx="29.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1071" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#1a1208">EVERY DAY</text></g></g>
+<g id="sc83" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t84" x="540" y="482" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" letter-spacing="0.06em" fill="#ff4d5e" style="opacity:0">WHERE MOST PEOPLE GO WRONG</text><path id="p85" d="M 160 1060 L 920 1060" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><path id="p86" d="M 160 1060 L 380 1060 L 420 680 L 460 1060 L 920 1060" fill="none" stroke="#ff4d5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><text id="t87" x="420" y="650" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" letter-spacing="0.06em" fill="#ff4d5e" style="opacity:0">WAITING FOR A BIG MOMENT</text><path id="p88" d="M 160 1060 L 223 1060 L 223 1030 L 286 1030 L 286 1000 L 349 1000 L 349 970 L 412 970 L 412 940 L 475 940 L 475 910 L 538 910 L 538 880 L 601 880 L 601 850 L 664 850 L 664 820 L 727 820 L 727 790 L 790 790 L 790 760 L 853 760 L 853 730 L 916 730 L 916 700" fill="none" stroke="#f2c75c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;filter:drop-shadow(0 0 10px #f2c75c)"/><g id="pl89" style="opacity:0"><rect x="380" y="1123" width="640" height="54" rx="27.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="700" y="1159" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#1a1208">CONSISTENT BEATS EXTRAORDINARY</text></g></g>
+<g id="sc90" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="pl91" style="opacity:0"><rect x="374" y="441" width="332" height="58" rx="29.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#1a1208">WRITE IT DOWN</text></g><g id="bb92" style="opacity:0"><path d="M 230 1140 h 620 a 26 26 0 0 1 26 26 v 70 a 26 26 0 0 1 -26 26 h -420 l -40 34 v -34 h -160 a 26 26 0 0 1 -26 -26 v -70 a 26 26 0 0 1 26 -26 z" fill="#ffffff"/></g><text id="t93" x="540" y="1214" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.06em" fill="#111" style="opacity:0">YOUR HABIT?</text><rect id="cd94" x="240" y="710" width="600" height="220" rx="22" fill="rgba(255,255,255,0.035)" stroke="#f2c75c" stroke-width="2.5"  style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,0.18))"/><text id="t95" x="540" y="780" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#f2c75c" style="opacity:0">THE FIRST IN MY FAMILY TO...</text><path id="p96" d="M 320 860 L 760 860" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/></g>
+<g id="sc97" style="opacity:0;visibility:hidden" data-layout-allow-overlap><path id="fl98" d="M 120 1150 L 960 1150" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="10 10" style="opacity:0"/><g transform="translate(540,1150) scale(0.85)"><g id="f99" style="opacity:0;fill:#ffffff;filter:drop-shadow(0 0 16px #ffffff88);"><circle cx="0" cy="-158" r="31"/><path d="M -48 0 L -48 -66 Q -48 -116 0 -116 Q 48 -116 48 -66 L 48 0 Z"/></g></g><text id="t100" x="540" y="560" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.06em" fill="#ffffff" style="opacity:0">SOMEONE HAS TO GO FIRST.</text><g id="sc102" style="opacity:0"><defs><linearGradient id="sg101" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0.04"/></linearGradient></defs><path d="M 515.0 760 L 565.0 760 L 650.0 1150 L 430.0 1150 Z" fill="url(#sg101)"/><ellipse cx="540" cy="1150" rx="120.0" ry="16" fill="#fff" fill-opacity="0.12"/></g><g id="pl103" style="opacity:0"><rect x="380" y="640" width="320" height="60" rx="30.0" fill="#f2c75c" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="682" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.06em" fill="#1a1208">WHY NOT YOU?</text></g></g>
+<g id="sc104" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp106" style="opacity:0"><defs><linearGradient id="gr105" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 500 380 L 580 380 L 770 1240 L 310 1240 Z" fill="url(#gr105)"/><ellipse cx="540" cy="1240" rx="240" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i107" href="assets/otm_emblem.png" x="390" y="900" width="300" height="291" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t108" x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t109" x="540" y="1362" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" letter-spacing="0.12em" fill="#ffffff" style="opacity:0">Don't let the market give the orders.</text><g id="pl110" style="opacity:0"><rect x="350" y="1441" width="379" height="58" rx="29.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so111" style="opacity:0"><rect x="421" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="439" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="449" cy="1556" r="2.4" fill="#fff"/><text x="469" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@fxzuez_28</text></g><text id="t112" x="540" y="1650" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="28" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g></g>
+      </svg>
+      <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <div id="cover"><img class="em" src="assets/otm_emblem.png" alt=""/><img class="art" src="assets/cover_art.png" alt=""/><div class="l1" style="font-size:92px">NO HEAD START?</div><div class="l2" style="font-size:112px">GO FIRST.</div><div class="tag">MINDSET • EN</div></div>
+      <audio id="otm-firstgen-audio" class="clip" src="assets/audio/mix_firstgen.wav" data-start="0" data-duration="56.82" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc1", {opacity: 1, visibility: "visible"}, 0);
+        tl.fromTo("#sc1", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 51.030, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc1", {opacity: 0, duration: 0.25, ease: "power2.in"}, 50.780);
+        tl.set("#sc1", {opacity: 0, visibility: "hidden"}, 51.030);
+        tl.fromTo("#cp2", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 0.250);
+        tl.to("#cp2", {opacity: 0, duration: 0.15}, 0.750);
+        tl.fromTo("#cp3", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 0.860);
+        tl.to("#cp3", {opacity: 0, duration: 0.15}, 2.620);
+        tl.fromTo("#cp4", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 2.730);
+        tl.to("#cp4", {opacity: 0, duration: 0.15}, 3.570);
+        tl.fromTo("#cp5", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 3.680);
+        tl.to("#cp5", {opacity: 0, duration: 0.15}, 5.000);
+        tl.fromTo("#cp6", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 5.110);
+        tl.to("#cp6", {opacity: 0, duration: 0.15}, 6.040);
+        tl.fromTo("#cp7", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 6.150);
+        tl.to("#cp7", {opacity: 0, duration: 0.15}, 7.150);
+        tl.fromTo("#cp8", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 7.260);
+        tl.to("#cp8", {opacity: 0, duration: 0.15}, 8.590);
+        tl.fromTo("#cp9", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.to("#cp9", {opacity: 0, duration: 0.15}, 10.620);
+        tl.fromTo("#cp10", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 10.730);
+        tl.to("#cp10", {opacity: 0, duration: 0.15}, 12.540);
+        tl.fromTo("#cp11", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 12.650);
+        tl.to("#cp11", {opacity: 0, duration: 0.15}, 13.940);
+        tl.fromTo("#cp12", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 14.050);
+        tl.to("#cp12", {opacity: 0, duration: 0.15}, 15.560);
+        tl.fromTo("#cp13", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 15.670);
+        tl.to("#cp13", {opacity: 0, duration: 0.15}, 16.600);
+        tl.fromTo("#cp14", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 16.710);
+        tl.to("#cp14", {opacity: 0, duration: 0.15}, 18.710);
+        tl.fromTo("#cp15", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 18.820);
+        tl.to("#cp15", {opacity: 0, duration: 0.15}, 20.100);
+        tl.fromTo("#cp16", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 20.210);
+        tl.to("#cp16", {opacity: 0, duration: 0.15}, 21.700);
+        tl.fromTo("#cp17", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 21.810);
+        tl.to("#cp17", {opacity: 0, duration: 0.15}, 23.880);
+        tl.fromTo("#cp18", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 23.990);
+        tl.to("#cp18", {opacity: 0, duration: 0.15}, 26.000);
+        tl.fromTo("#cp19", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 26.110);
+        tl.to("#cp19", {opacity: 0, duration: 0.15}, 27.580);
+        tl.fromTo("#cp20", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 27.690);
+        tl.to("#cp20", {opacity: 0, duration: 0.15}, 28.670);
+        tl.fromTo("#cp21", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 28.780);
+        tl.to("#cp21", {opacity: 0, duration: 0.15}, 31.580);
+        tl.fromTo("#cp22", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 31.690);
+        tl.to("#cp22", {opacity: 0, duration: 0.15}, 32.980);
+        tl.fromTo("#cp23", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 33.090);
+        tl.to("#cp23", {opacity: 0, duration: 0.15}, 34.020);
+        tl.fromTo("#cp24", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 34.130);
+        tl.to("#cp24", {opacity: 0, duration: 0.15}, 35.340);
+        tl.fromTo("#cp25", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 35.450);
+        tl.to("#cp25", {opacity: 0, duration: 0.15}, 35.920);
+        tl.fromTo("#cp26", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 36.030);
+        tl.to("#cp26", {opacity: 0, duration: 0.15}, 37.240);
+        tl.fromTo("#cp27", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 37.350);
+        tl.to("#cp27", {opacity: 0, duration: 0.15}, 38.430);
+        tl.fromTo("#cp28", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 38.540);
+        tl.to("#cp28", {opacity: 0, duration: 0.15}, 39.870);
+        tl.fromTo("#cp29", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 39.980);
+        tl.to("#cp29", {opacity: 0, duration: 0.15}, 42.550);
+        tl.fromTo("#cp30", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 42.660);
+        tl.to("#cp30", {opacity: 0, duration: 0.15}, 44.000);
+        tl.fromTo("#cp31", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 44.110);
+        tl.to("#cp31", {opacity: 0, duration: 0.15}, 46.070);
+        tl.fromTo("#cp32", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 46.180);
+        tl.to("#cp32", {opacity: 0, duration: 0.15}, 47.370);
+        tl.fromTo("#cp33", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 47.480);
+        tl.to("#cp33", {opacity: 0, duration: 0.15}, 48.230);
+        tl.fromTo("#cp34", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 48.340);
+        tl.to("#cp34", {opacity: 0, duration: 0.15}, 49.760);
+        tl.fromTo("#cp35", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.220, ease: "power2.out", immediateRender: false}, 49.870);
+        tl.to("#cp35", {opacity: 0, duration: 0.15}, 50.820);
+        tl.set("#sc36", {visibility: "visible"}, 0.000);
+        tl.fromTo("#sc36", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 0.000);
+        tl.fromTo("#sc36", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 8.650, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc36", {opacity: 0, duration: 0.25, ease: "power2.in"}, 8.400);
+        tl.set("#sc36", {opacity: 0, visibility: "hidden"}, 8.650);
+        tl.fromTo("#t37", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 0.100);
+        tl.fromTo("#fl38", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 2.780);
+        tl.fromTo("#f39", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 2.780);
+        tl.fromTo("#f40", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 2.860);
+        tl.fromTo("#f41", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 2.940);
+        tl.fromTo("#f42", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 3.020);
+        tl.fromTo("#f43", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 3.100);
+        tl.set("#nc44", {opacity: 0}, 0.000);
+        tl.fromTo("#nc44", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 5.230);
+        tl.set("#nc45", {opacity: 0}, 0.000);
+        tl.fromTo("#nc45", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 6.220);
+        tl.set("#nc46", {opacity: 0}, 0.000);
+        tl.fromTo("#nc46", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 7.740);
+        tl.set("#sc47", {visibility: "visible"}, 8.650);
+        tl.fromTo("#sc47", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 8.650);
+        tl.fromTo("#sc47", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.970, ease: "none", immediateRender: false}, 8.650);
+        tl.to("#sc47", {opacity: 0, duration: 0.25, ease: "power2.in"}, 15.370);
+        tl.set("#sc47", {opacity: 0, visibility: "hidden"}, 15.620);
+        tl.fromTo("#fl48", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 8.650);
+        tl.fromTo("#f49", {opacity: 0}, {opacity: 1, duration: 0.200, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.fromTo("#f50", {opacity: 0}, {opacity: 1, duration: 0.200, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.fromTo("#f51", {opacity: 0}, {opacity: 1, duration: 0.200, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.fromTo("#f52", {opacity: 0}, {opacity: 1, duration: 0.200, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.fromTo("#f53", {opacity: 0}, {opacity: 1, duration: 0.200, ease: "power2.out", immediateRender: false}, 8.700);
+        tl.to("#f53", {fill: "#f2c75c", duration: 0.4}, 9.540);
+        tl.fromTo("#sc55", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 9.540);
+        tl.set("#pl56", {opacity: 0}, 8.650);
+        tl.fromTo("#pl56", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 9.640);
+        tl.fromTo("#t57", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 11.230);
+        tl.set("#pl58", {opacity: 0}, 8.650);
+        tl.fromTo("#pl58", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 13.800);
+        tl.set("#sc59", {visibility: "visible"}, 15.620);
+        tl.fromTo("#sc59", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 15.620);
+        tl.fromTo("#sc59", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 10.440, ease: "none", immediateRender: false}, 15.620);
+        tl.to("#sc59", {opacity: 0, duration: 0.25, ease: "power2.in"}, 25.810);
+        tl.set("#sc59", {opacity: 0, visibility: "hidden"}, 26.060);
+        tl.fromTo("#t60", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 15.770);
+        tl.set("#pl61", {opacity: 0}, 15.620);
+        tl.fromTo("#pl61", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 17.790);
+        tl.fromTo("#p62", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.300, ease: "power2.inOut", immediateRender: false}, 20.260);
+        tl.set("#pl63", {opacity: 0}, 15.620);
+        tl.fromTo("#pl63", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 18.770);
+        tl.fromTo("#p64", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.300, ease: "power2.inOut", immediateRender: false}, 20.460);
+        tl.set("#pl65", {opacity: 0}, 15.620);
+        tl.fromTo("#pl65", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.300, ease: "back.out(1.8)", immediateRender: false}, 19.270);
+        tl.fromTo("#p66", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.300, ease: "power2.inOut", immediateRender: false}, 20.660);
+        tl.set("#pl67", {opacity: 0}, 15.620);
+        tl.fromTo("#pl67", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 21.660);
+        tl.set("#pl68", {opacity: 0}, 15.620);
+        tl.fromTo("#pl68", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 23.840);
+        tl.set("#sc69", {visibility: "visible"}, 26.060);
+        tl.fromTo("#sc69", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 26.060);
+        tl.fromTo("#sc69", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 9.340, ease: "none", immediateRender: false}, 26.060);
+        tl.to("#sc69", {opacity: 0, duration: 0.25, ease: "power2.in"}, 35.150);
+        tl.set("#sc69", {opacity: 0, visibility: "hidden"}, 35.400);
+        tl.fromTo("#t70", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 26.160);
+        tl.set("#pl71", {opacity: 0}, 26.060);
+        tl.fromTo("#pl71", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 28.830);
+        tl.fromTo("#bk72", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 31.640);
+        tl.fromTo("#t73", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 31.740);
+        tl.fromTo("#jr74", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 32.190);
+        tl.fromTo("#br75", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 32.290);
+        tl.fromTo("#t76", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 32.290);
+        tl.fromTo("#cd77", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 33.040);
+        tl.fromTo("#p78", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.200, ease: "power2.inOut", immediateRender: false}, 33.140);
+        tl.fromTo("#p79", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.200, ease: "power2.inOut", immediateRender: false}, 33.240);
+        tl.fromTo("#p80", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.200, ease: "power2.inOut", immediateRender: false}, 33.340);
+        tl.fromTo("#t81", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 33.140);
+        tl.set("#pl82", {opacity: 0}, 26.060);
+        tl.fromTo("#pl82", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 34.360);
+        tl.set("#sc83", {visibility: "visible"}, 35.400);
+        tl.fromTo("#sc83", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 35.400);
+        tl.fromTo("#sc83", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 7.210, ease: "none", immediateRender: false}, 35.400);
+        tl.to("#sc83", {opacity: 0, duration: 0.25, ease: "power2.in"}, 42.360);
+        tl.set("#sc83", {opacity: 0, visibility: "hidden"}, 42.610);
+        tl.fromTo("#t84", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 35.550);
+        tl.fromTo("#p85", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.400, ease: "power2.inOut", immediateRender: false}, 35.600);
+        tl.fromTo("#p86", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 1.000, ease: "none", immediateRender: false}, 35.900);
+        tl.fromTo("#t87", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 36.600);
+        tl.fromTo("#p88", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 1.600, ease: "none", immediateRender: false}, 39.450);
+        tl.set("#pl89", {opacity: 0}, 35.400);
+        tl.fromTo("#pl89", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 40.650);
+        tl.set("#sc90", {visibility: "visible"}, 42.610);
+        tl.fromTo("#sc90", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 42.610);
+        tl.fromTo("#sc90", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 4.820, ease: "none", immediateRender: false}, 42.610);
+        tl.to("#sc90", {opacity: 0, duration: 0.25, ease: "power2.in"}, 47.180);
+        tl.set("#sc90", {opacity: 0, visibility: "hidden"}, 47.430);
+        tl.set("#pl91", {opacity: 0}, 42.610);
+        tl.fromTo("#pl91", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 42.760);
+        tl.set("#bb92", {opacity: 0}, 42.610);
+        tl.fromTo("#bb92", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 46.230);
+        tl.fromTo("#t93", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 46.430);
+        tl.fromTo("#cd94", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 42.910);
+        tl.fromTo("#t95", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 43.010);
+        tl.fromTo("#p96", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.600, ease: "power2.inOut", immediateRender: false}, 43.410);
+        tl.set("#sc97", {visibility: "visible"}, 47.430);
+        tl.fromTo("#sc97", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 47.430);
+        tl.fromTo("#sc97", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 3.600, ease: "none", immediateRender: false}, 47.430);
+        tl.to("#sc97", {opacity: 0, duration: 0.25, ease: "power2.in"}, 50.780);
+        tl.set("#sc97", {opacity: 0, visibility: "hidden"}, 51.030);
+        tl.fromTo("#fl98", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 47.430);
+        tl.fromTo("#f99", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 47.430);
+        tl.fromTo("#t100", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 47.580);
+        tl.fromTo("#sc102", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 49.720);
+        tl.to("#f99", {fill: "#f2c75c", duration: 0.4}, 49.920);
+        tl.set("#pl103", {opacity: 0}, 47.430);
+        tl.fromTo("#pl103", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 49.870);
+        tl.set("#sc104", {visibility: "visible"}, 51.030);
+        tl.fromTo("#sc104", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 51.030);
+        tl.fromTo("#sc104", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 5.790, ease: "none", immediateRender: false}, 51.030);
+        tl.to("#sc104", {opacity: 0, duration: 0.25, ease: "power2.in"}, 56.570);
+        tl.set("#sc104", {opacity: 0, visibility: "hidden"}, 56.820);
+        tl.fromTo("#sp106", {opacity: 0}, {opacity: 1, duration: 0.600, ease: "power2.out", immediateRender: false}, 51.080);
+        tl.fromTo("#i107", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.700, ease: "back.out(1.8)", immediateRender: false}, 51.080);
+        tl.fromTo("#t108", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 51.380);
+        tl.fromTo("#t109", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 52.370);
+        tl.set("#pl110", {opacity: 0}, 51.030);
+        tl.fromTo("#pl110", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 54.510);
+        tl.fromTo("#so111", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 52.970);
+        tl.fromTo("#t112", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 53.270);
+        tl.to("#mark", {opacity: 0, duration: 0.3}, 50.880);
+        tl.fromTo("#d0", {x: 0, y: 0}, {x: 5, y: -271, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d1", {x: 0, y: 0}, {x: -60, y: -180, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d2", {x: 0, y: 0}, {x: 18, y: -463, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d3", {x: 0, y: 0}, {x: 50, y: -246, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d4", {x: 0, y: 0}, {x: -45, y: -342, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d5", {x: 0, y: 0}, {x: -62, y: -218, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d6", {x: 0, y: 0}, {x: -7, y: -249, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d7", {x: 0, y: 0}, {x: 4, y: -439, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d8", {x: 0, y: 0}, {x: -11, y: -400, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d9", {x: 0, y: 0}, {x: 37, y: -339, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d10", {x: 0, y: 0}, {x: 11, y: -301, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d11", {x: 0, y: 0}, {x: -62, y: -381, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d12", {x: 0, y: 0}, {x: -16, y: -371, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d13", {x: 0, y: 0}, {x: -62, y: -404, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d14", {x: 0, y: 0}, {x: -59, y: -298, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d15", {x: 0, y: 0}, {x: -31, y: -287, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d16", {x: 0, y: 0}, {x: -45, y: -227, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d17", {x: 0, y: 0}, {x: -69, y: -288, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d18", {x: 0, y: 0}, {x: 2, y: -354, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d19", {x: 0, y: 0}, {x: 52, y: -413, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d20", {x: 0, y: 0}, {x: -61, y: -172, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d21", {x: 0, y: 0}, {x: -70, y: -200, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d22", {x: 0, y: 0}, {x: 16, y: -199, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d23", {x: 0, y: 0}, {x: 49, y: -478, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d24", {x: 0, y: 0}, {x: -22, y: -237, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d25", {x: 0, y: 0}, {x: 4, y: -198, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d26", {x: 0, y: 0}, {x: 51, y: -380, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d27", {x: 0, y: 0}, {x: 5, y: -407, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d28", {x: 0, y: 0}, {x: 49, y: -416, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d29", {x: 0, y: 0}, {x: -20, y: -160, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d30", {x: 0, y: 0}, {x: 64, y: -298, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d31", {x: 0, y: 0}, {x: -39, y: -225, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d32", {x: 0, y: 0}, {x: 48, y: -308, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d33", {x: 0, y: 0}, {x: 57, y: -408, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d34", {x: 0, y: 0}, {x: -23, y: -414, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d35", {x: 0, y: 0}, {x: 31, y: -206, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d36", {x: 0, y: 0}, {x: -50, y: -423, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 56.82, ease: "none"}, 0);
+        tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 56.82, ease: "none"}, 0);
+        tl.to("#cover", {opacity: 0, duration: 0.3, ease: "power1.in"}, 0.45);
+        window.__timelines["otm-firstgen"] = tl;
+      })();
+    </script>
+  </body>
+</html>

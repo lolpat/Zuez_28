@@ -38,6 +38,8 @@ education content), and #fyp (huge, but no evidence it helps; spend the slot on 
 | Quotes / life lessons, Thai | #คำคม #ข้อคิด #ปรัชญา #machiavelli #OrderTheMarket | #คำคม #ข้อคิด #ปรัชญา #OrderTheMarket |
 | Thai trading mindset (Thai-only tags, for Thai viewers) | #เทรดforex #เทรดเดอร์ #จิตวิทยาการเทรด #พัฒนาตัวเอง #OrderTheMarket | #เทรดforex #สอนเทรดforex #จิตวิทยาการเทรด #OrderTheMarket |
 | Thai life / money motivation | #ข้อคิด #พัฒนาตัวเอง #การเงิน #แรงบันดาลใจ #OrderTheMarket | #ข้อคิด #พัฒนาตัวเอง #การเงิน #OrderTheMarket |
+| General mindset, no trading (Discipline, 2-Minute Start, Money Is the Vehicle) | #mindset #selfimprovement + 2 topic tags (#discipline, #habits, #motivation, #personalgrowth, #confidence, #productivity) + #OrderTheMarket | #mindset #selfimprovement #discipline #OrderTheMarket |
+| General mindset, Thai | #ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #วินัย #OrderTheMarket | #ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #OrderTheMarket |
 
 Investing and Thai sets were added in November 2026; the Thai-only mindset and life sets (December 2026, see `TH-MOTIVATION-CAPTIONS.md`) are for Thai motivation videos aimed at Thai viewers. The quotes / life-lessons sets (December 2026) are for videos
 with no trading in them: #quotes and #philosophy are the big tags, #criticalthinking the mid one, #machiavelli or the

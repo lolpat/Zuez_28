@@ -23,3 +23,7 @@
   Note in CREDITS.md that the track was made for OTM (no credit line needed in the captions).
 - Script structure: write every new video with `STORYTELLING-FORMAT.md` (third-person mystery hook, reveal, proof,
   the viewer's question, "where most traders go wrong", a CTA built into the story, then the outro).
+- Topic mix: make each batch about half general mindset (discipline, habits, comparison, nerves, money as a tool) and
+  half trading mindset. General clips must make sense to someone who has never traded (a one-line trading tie-in is
+  optional), open with a blunt "you" line in the first 2 s, run 34-60 s, end on a clear choice, and use the mindset /
+  self-improvement hashtag sets in `HASHTAGS.md`.
