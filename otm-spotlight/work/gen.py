@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-spotlight", "mix_spotlight")
 spotlight.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("THE MARKET", "ISN'T WATCHING YOU"))  # bright first frame for the Instagram cover

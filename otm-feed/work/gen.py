@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-feed", "mix_feed")
 feed.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("YOUR FEED IS", "YOUR CIRCLE"))  # bright first frame for the Instagram cover

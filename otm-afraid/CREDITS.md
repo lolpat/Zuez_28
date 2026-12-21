@@ -33,6 +33,13 @@ labelled illustrative.
   - Mixed with `add_music.sh` 26 dB under the voice; final mix -16 LUFS.
   - Made for OTM, so no credit line is needed in the captions.
 
+## Instagram Trial Reel version (`reels-en/otm-afraid-en.mp4`)
+
+- **Cover:** frame 0 is a cover card (black with a gold glow, small OTM emblem, a key scene from this video in
+  `assets/cover_art.png`, the title, and a gold-outlined MINDSET • EN tag) that fades out at 0.45 s (`work/cover_en.py`).
+- **Outro:** "Don't let the market give the orders." and the Instagram handle @fxzuez_28 only.
+- **Captions:** `reels-en/CAPTIONS.md`.
+
 ## Build
 
 ```

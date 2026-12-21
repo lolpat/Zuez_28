@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-afraid", "mix_afraid")
 afraid.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("AFRAID", "TO WIN"))  # bright first frame for the Instagram cover

@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-notnormal", "mix_notnormal")
 notnormal.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("NOT NORMAL", ""))  # bright first frame for the Instagram cover

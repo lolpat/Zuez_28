@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-tree", "mix_tree")
 tree.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("PLANT", "THE TREE"))  # bright first frame for the Instagram cover

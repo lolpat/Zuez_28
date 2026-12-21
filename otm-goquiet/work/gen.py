@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-goquiet", "mix_goquiet")
 goquiet.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("GO QUIET", ""))  # bright first frame for the Instagram cover

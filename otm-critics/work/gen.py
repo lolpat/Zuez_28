@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-critics", "mix_critics")
 critics.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("CRITICS", ""))  # bright first frame for the Instagram cover

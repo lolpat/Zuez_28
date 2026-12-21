@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-nobody", "mix_nobody")
 nobody.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("NOBODY", "IS COMING"))  # bright first frame for the Instagram cover

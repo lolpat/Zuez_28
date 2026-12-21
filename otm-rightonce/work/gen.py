@@ -8,3 +8,5 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 init(ROOT, "en", "otm-rightonce", "mix_rightonce")
 rightonce.build()
 write()
+import cover_en
+cover_en.add(ROOT, ("RIGHT ONCE", ""))  # bright first frame for the Instagram cover
