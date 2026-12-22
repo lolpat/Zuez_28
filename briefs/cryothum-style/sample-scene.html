@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070605;--g1:#F4DC88;--g2:#CEAC5C;--g3:#B78E4A;--line:rgba(206,172,92,.55);--dim:rgba(206,172,92,.18)}
+html,body{margin:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.stage{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 55% at 50% 42%,rgba(244,220,136,.07),transparent 70%),
+ radial-gradient(circle at 50% 50%,transparent 60%,rgba(0,0,0,.85));}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(206,172,92,.10) 1px,transparent 1.2px);background-size:36px 36px;opacity:.6}
+svg{position:absolute;inset:0}
+.lbl{font:600 15px Inter;letter-spacing:.28em;fill:var(--g2)}
+.big{font:700 92px 'Space Grotesk';fill:url(#gold);letter-spacing:.01em}
+.mid{font:700 46px 'Space Grotesk';fill:url(#gold)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes fade{to{opacity:1}}
+.rise{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.spot{opacity:0;animation:fade 1.4s ease forwards}
+.cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:500 34px Inter;color:#f3ead2;opacity:0;animation:fade .6s ease forwards}
+.cap b{color:var(--g1);font-weight:600}
+.brand{position:absolute;right:56px;top:44px;font:700 16px 'Space Grotesk';letter-spacing:.3em;color:rgba(206,172,92,.55)}
+</style></head><body><div class="stage"><div class="grid"></div>
+<div class="brand">ORDER THE MARKET</div>
+<svg viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4DC88"/><stop offset=".55" stop-color="#CEAC5C"/><stop offset="1" stop-color="#B78E4A"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(244,220,136,.0)"/><stop offset=".25" stop-color="rgba(244,220,136,.10)"/><stop offset="1" stop-color="rgba(244,220,136,.22)"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="person"><circle cx="0" cy="-74" r="17" fill="url(#gold)"/><path d="M-24 -10 Q-24 -50 0 -50 Q24 -50 24 -10 L24 0 L-24 0Z" fill="url(#gold)"/></g>
+</defs>
+<!-- floor -->
+<line x1="160" y1="790" x2="1760" y2="790" stroke="var(--dim)" stroke-width="2" stroke-dasharray="8 10" class="fade" style="animation-delay:.1s"/>
+<!-- LEFT: effort -->
+<g style="animation-delay:.3s" class="spot"><polygon points="430,300 520,300 600,790 350,790" fill="url(#beam)"/></g>
+<g class="rise" style="animation-delay:.6s"><use href="#person" x="475" y="790"/></g>
+<g fill="none" stroke="url(#gold)" stroke-width="3" filter="url(#glow)">
+ <rect x="355" y="470" width="240" height="140" rx="14" class="draw" style="--len:760;animation-delay:.9s"/>
+</g>
+<text x="475" y="545" text-anchor="middle" class="mid fade" style="animation-delay:1.4s">60 HRS</text>
+<text x="475" y="585" text-anchor="middle" class="lbl fade" style="animation-delay:1.5s">EFFORT</text>
+<text x="475" y="850" text-anchor="middle" class="lbl fade" style="animation-delay:1.7s">PAID: $0</text>
+<line x1="960" y1="420" x2="960" y2="760" stroke="var(--dim)" stroke-width="2" class="fade" style="animation-delay:2s"/>
+<!-- RIGHT: usefulness -->
+<g class="spot" style="animation-delay:2.2s"><polygon points="1255,300 1345,300 1425,790 1175,790" fill="url(#beam)"/></g>
+<g class="rise" style="animation-delay:2.4s"><use href="#person" x="1300" y="790"/></g>
+<g class="rise" style="animation-delay:3.4s" opacity=".8">
+ <g transform="translate(1540 790) scale(.72)"><use href="#person"/></g>
+ <g transform="translate(1620 790) scale(.72)"><use href="#person"/></g>
+ <g transform="translate(1700 790) scale(.72)"><use href="#person"/></g></g>
+<g fill="none" stroke="url(#gold)" stroke-width="3" filter="url(#glow)">
+ <rect x="1252" y="520" width="96" height="76" rx="8" class="draw" style="--len:350;animation-delay:2.7s"/>
+ <path d="M1272 558 l14 14 l26 -28" class="draw" style="--len:80;animation-delay:3.1s"/>
+ <path d="M1360 560 C1450 500 1570 540 1620 650" class="draw" style="--len:330;animation-delay:3.3s"/>
+</g>
+<text x="1300" y="632" text-anchor="middle" class="lbl fade" style="animation-delay:3s">PROBLEM SOLVED</text>
+<text x="1620" y="850" text-anchor="middle" class="lbl fade" style="animation-delay:3.6s">3 CUSTOMERS</text>
+<text x="1300" y="850" text-anchor="middle" class="lbl fade" style="animation-delay:3.6s">PAID</text>
+<text x="1470" y="400" text-anchor="middle" class="big fade" id="num" style="animation-delay:3.8s">$0</text>
+<text x="1470" y="444" text-anchor="middle" class="lbl fade" style="animation-delay:3.9s">EVERY MONTH</text>
+<text x="960" y="200" text-anchor="middle" class="lbl fade" style="animation-delay:.2s;font-size:18px">WHAT MONEY PAYS FOR</text>
+</svg>
+<div class="cap" style="animation-delay:.4s">Money doesn't pay for how hard you work. It pays for <b>what you solve.</b></div>
+</div>
+<script>
+window.setT=(ms)=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=ms});
+ const v=Math.max(0,Math.min(1,(ms-3800)/1800));const e=1-Math.pow(1-v,3);
+ document.getElementById('num').textContent='$'+Math.round(e*1200).toLocaleString('en-US');};
+</script></body></html>
