@@ -1,6 +1,10 @@
 # Notes for Claude
 
-- OTM videos are for Instagram only: deliver just the Reels version (no TikTok version) and only Instagram captions.
+- Every topic is made in BOTH languages and posted to 4 channels, each clip only in its own language:
+  EN version -> Instagram @fxzuez_28 (Trial Reel, see below) and TikTok @zuez_28;
+  TH version -> TikTok @mindset_th and Instagram @otm_rangsong28.
+  An EN clip never goes to a TH channel and a TH clip never goes to an EN channel. One vertical file works for both
+  Reels and TikTok; give two captions per language.
 - Posting to Instagram @fxzuez_28 (Buffer channel fxzuez_28): always post as a Trial Reel (Buffer `metadata.instagram.trialReelGraduationStrategy: "automatic"`, so Instagram shares it with followers if it does well). No collaborators on those posts (Trial Reels do not allow them). Other channels post normally.
 - Social captions: keep them short, give two different Instagram captions, and pick hashtags with `HASHTAGS.md`
   (at most 5, always #OrderTheMarket).
