@@ -48,3 +48,20 @@ high-pass instead of 150 Hz.
 | C | new drone | 8 dB | 14.3 dB, closest to @cryothum |
 
 The voice ducking keeps all three under the @cryothum level (about 4-5 dB in the gaps).
+
+## Version D: original slowed + reverb dark-phonk style (owner request, relayed)
+
+The owner pointed at TikTok @affmixx. That channel posts slowed + reverb edits of commercial songs, which we can't use
+(our clips would get muted or taken down), so only the **genre** was used and nothing was downloaded.
+
+`otm-solve/work/phonk.py` synthesises an original track in that genre for free:
+- 72 BPM, E minor, 808 bass with pitch drop and saturation, kick, clap on 2 and 4, soft hi-hats with triplet rolls,
+- our own 2-bar cowbell motif (E minor pentatonic, E4-D5), a dark pad, low-pass + long echo for the "slowed + reverb" wash,
+- 2-bar intro (pad + bell), groove, pad-only outro.
+
+Mixed with `otm-solve/work/add_music_808.sh` (the normal mixer with a 30 Hz high-pass so the 808 stays) at 18 dB under
+the voice. That is 18.6 dB under in the word gaps, the same as the old pad, and -16.0 LUFS overall.
+
+- Files: `money-wide/music-ab/otm-solve-en_D-phonk-style.mp4` and the music alone in `solve_phonk_bed.mp3`.
+- **Breaks the CLAUDE.md music rule:** drums, a beat, heavy bass and a bell melody.
+- scan_beeps reports **55 beep-like notes**: the cowbell, which is the "pip" sound the owner disliked before.
