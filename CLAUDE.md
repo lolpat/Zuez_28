@@ -1,6 +1,7 @@
 # Notes for Claude
 
 - OTM videos are for Instagram only: deliver just the Reels version (no TikTok version) and only Instagram captions.
+- Posting to Instagram @fxzuez_28 (Buffer channel fxzuez_28): always post as a Trial Reel (Buffer `metadata.instagram.trialReelGraduationStrategy: "automatic"`, so Instagram shares it with followers if it does well). No collaborators on those posts (Trial Reels do not allow them). Other channels post normally.
 - Social captions: keep them short, give two different Instagram captions, and pick hashtags with `HASHTAGS.md`
   (at most 5, always #OrderTheMarket).
 - When a video uses CC BY music, put the credit line in every caption.
