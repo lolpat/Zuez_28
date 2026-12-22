@@ -259,6 +259,8 @@ def bubble(s, x, y, en, th, t, size=30):
 
 # ---------- subtitles (one short line at a time) ----------
 def subtitles(gold_key="close", maxw=1300, size=46):
+    if TH():
+        maxw = 900
     s = S(0, K("order") - 0.05, first=True)
     ws, mk = G["words"], G["marks"]
     end_i = mk["order"]; starts = set(mk.values())

@@ -38,7 +38,7 @@ def build():
     box(s, CX + 220, 470, 380, 200, 0.9)
     count(s, CX + 220, 490, 0, 60, 1.2, 2.2, size=96)
     hl = lab(s, CX + 220, 540, "HOURS / WEEK", "ชั่วโมง / สัปดาห์", 28); s.fade(hl, 1.5)
-    pd = lab(s, CX + 220, 820, "PAY: NO CHANGE", "รายได้: เท่าเดิม", 30, WARN); s.fade(pd, FW("hook", "paid", "", off=2.6))
+    pd = lab(s, CX + 220, 820, "PAY: NO CHANGE", "รายได้: เท่าเดิม", 30, WARN); s.fade(pd, FW("hook", "paid", "เงิน", off=2.6))
 
     # 2  two neighbours fix bikes: hourly vs. the ten-minute fix for the same flat tyre
     o, c = K("story") - 0.1, K("reveal") - 0.1
@@ -47,18 +47,18 @@ def build():
     floor(s, o + 0.2)
     xl, xr = 520, 1270
     beam(s, xl, o + 0.4); a = person(s, xl, o + 0.6)
-    t1 = FW("story", "hour", "")
-    clock_icon(s, xl, 420, 62, FW("story", "evenings", "") - 0.3, 9, 30)
+    t1 = FW("story", "hour", "รายชั่วโมง")
+    clock_icon(s, xl, 420, 62, FW("story", "evenings", "ดึก") - 0.3, 9, 30)
     ch1 = chip(s, xl, 540, "$ PER HOUR", "คิดเงินรายชั่วโมง", t1 - 0.2)
-    l1 = lab(s, xl, 820, "LONG EVENINGS", "ทำงานถึงดึก", 28); s.fade(l1, FW("story", "evenings", "") - 0.1)
-    tb = FW("story", "notices", "")
+    l1 = lab(s, xl, 820, "LONG EVENINGS", "ทำงานถึงดึก", 28); s.fade(l1, FW("story", "evenings", "ดึก") - 0.1)
+    tb = FW("story", "notices", "สังเกต")
     beam(s, xr, tb - 0.4); b = person(s, xr, tb - 0.2)
-    tbk = FW("story", "every", "")
+    tbk = FW("story", "every", "ทั้งซอย")
     for k, bx in enumerate((xr - 200, xr, xr + 200)):
         w = bike(s, bx, 440, tbk + 0.25 * k)
-    tf = FW("story", "flat", "")
+    tf = FW("story", "flat", "ยางแบน")
     fl = lab(s, xr, 520, "SAME FLAT TYRE × 3", "ยางแบนแบบเดียวกัน × 3", 28, WARN); s.fade(fl, tf - 0.1)
-    tt = FW("story", "ten", "")
+    tt = FW("story", "ten", "สิบนาที")
     sd = solid(s, xr, 600, "10-MINUTE FIX", "ซ่อม 10 นาทีจบ", tt - 0.1)
     l2 = lab(s, xr, 820, "ONE FIX, MANY BIKES", "วิธีเดียว ใช้ได้หลายคัน", 28); s.fade(l2, tt + 0.6)
 
@@ -67,8 +67,8 @@ def build():
     s = S(o, c)
     header(s, o + 0.3, "AFTER A MONTH (ILLUSTRATIVE)", "ผ่านไปหนึ่งเดือน (ตัวเลขสมมติ)")
     floor(s, o + 0.2)
-    th_ = FW("reveal", "fewer", "")
-    te = FW("reveal", "earns", "")
+    th_ = FW("reveal", "fewer", "น้อยกว่า")
+    te = FW("reveal", "earns", "ได้เงิน")
     for gx, hrs, ern, lt, ltt, tg in ((560, 300, 110, "HOURLY", "รายชั่วโมง", o + 0.5), (1240, 130, 300, "THE FIX", "ซ่อมจบใน 10 นาที", th_ - 0.3)):
         for k, (hh, nm, nmt, col, op) in enumerate(((hrs, "HOURS", "ชั่วโมง", G3, 0.35), (ern, "EARNED", "รายได้", G1, 0.85))):
             bx = gx - 75 + 150 * k
@@ -78,7 +78,7 @@ def build():
             tl(f'tl.fromTo("#{r}", {{opacity: 0, scaleY: 0}}, {{opacity: 1, scaleY: 1, duration: 0.9, ease: "power3.out", immediateRender: false}}, {t0:.3f});')
             nl = lab(s, bx, 805, nm, nmt, 26, G2 if k == 0 else G1); s.fade(nl, t0)
         gl = lab(s, gx, 870, lt, ltt, 30, CREAM); s.fade(gl, tg)
-    tp = FW("reveal", "people", "")
+    tp = FW("reveal", "people", "มีคนเจอ")
     for k in range(6):
         person(s, 1500 + 34 * (k % 3), tp + 0.1 * k, 0.42, FLOOR - (0 if k < 3 else 70), 0.8)
     pp = lab(s, 1534, 560, "MORE PEOPLE", "คนที่มีปัญหานี้", 28, G1); s.fade(pp, tp + 0.4)
@@ -87,12 +87,12 @@ def build():
     o, c = K("belief") - 0.1, K("question") - 0.1
     s = S(o, c)
     q = num(s, CX, 250, L("“MONEY = A REWARD FOR EFFORT”", "“เงิน = รางวัลของความเหนื่อย”"), 56); s.fade(q, o + 0.4)
-    strike(s, CX, 232, 980, FW("proof", "nobody", "") + 0.2)
-    tr = FW("proof", "tiredness", "")
+    strike(s, CX, 232, 980, FW("proof", "nobody", "ไม่มีใคร") + 0.2)
+    tr = FW("proof", "tiredness", "ความเหนื่อยของคุณ")
     nt = lab(s, CX, 340, "YOUR TIREDNESS: $0", "ความเหนื่อยของคุณ: 0 บาท", 30, WARN); s.fade(nt, tr)
-    items = [("TIME SAVED", "ประหยัดเวลา", "time"), ("A WORRY GONE", "หายกังวล", "worry"), ("IT FINALLY WORKS", "ใช้งานได้จริง", "finally")]
-    for k, (en, th, key) in enumerate(items):
-        x = 460 + 440 * k; t = FW("proof", key, "") - 0.3
+    items = [("TIME SAVED", "ประหยัดเวลา", "time", "ประหยัดเวลา"), ("A WORRY GONE", "หายกังวล", "worry", "หายกังวล"), ("IT FINALLY WORKS", "ใช้งานได้จริง", "finally", "ใช้งานได้จริง")]
+    for k, (en, th, key, tkey) in enumerate(items):
+        x = 460 + 440 * k; t = FW("proof", key, tkey) - 0.3
         box(s, x, 560, 400, 250, t)
         if k == 0:
             clock_icon(s, x, 520, 54, t + 0.2, 2, 0)
@@ -102,22 +102,22 @@ def build():
         else:
             check(s, x, 520, t + 0.3, 38)
         lb = lab(s, x, 650, en, th, 28, G1); s.fade(lb, t + 0.4)
-    pdl = solid(s, CX, 790, "THIS IS WHAT GETS PAID", "สิ่งนี้แหละที่ได้เงิน", FW("proof", "works", "") + 0.4)
+    pdl = solid(s, CX, 790, "THIS IS WHAT GETS PAID", "สิ่งนี้แหละที่ได้เงิน", FW("proof", "works", "สักที") + 0.4)
 
     # 5  how do you get paid more? a problem people have -> solve it a little better -> for more people
     o, c = K("question") - 0.1, K("wrong") - 0.1
     s = S(o, c)
     header(s, o + 0.2, "HOW DO YOU GET PAID MORE?", "ทำยังไงให้ได้เงินมากขึ้น?", col=G1)
-    tpb = FW("answer", "problem", "")
+    tpb = FW("answer", "problem", "หาปัญหา")
     circ(s, 400, 470, 160, tpb - 0.3)
     p1 = lab(s, 400, 462, "A PROBLEM", "ปัญหา", 30, G1); s.fade(p1, tpb)
     p1b = lab(s, 400, 506, "PEOPLE HAVE", "ที่คนมีอยู่แล้ว", 28); s.fade(p1b, tpb + 0.2)
-    tsv = FW("answer", "better", "")
+    tsv = FW("answer", "better", "ดีขึ้น")
     arrow(s, 575, 470, 690, 470, tsv - 0.9)
     box(s, 900, 470, 400, 200, tsv - 0.6)
     p2 = lab(s, 900, 455, "SOLVE IT", "แก้มัน", 30, G1); s.fade(p2, tsv - 0.3)
     p2b = lab(s, 900, 502, "A LITTLE BETTER", "ให้ดีขึ้นอีกนิด", 28); s.fade(p2b, tsv)
-    tmo = FW("answer", "more", "")
+    tmo = FW("answer", "more", "มากขึ้นอีกหน่อย")
     arrow(s, 1110, 470, 1250, 470, tmo - 0.6)
     for k in range(9):
         person(s, 1330 + 60 * (k % 3), tmo - 0.2 + 0.12 * k, 0.5, 430 + 80 * (k // 3) + 40)
@@ -129,13 +129,13 @@ def build():
     o, c = K("wrong") - 0.1, K("challenge") - 0.1
     s = S(o, c)
     header(s, o + 0.2, "WHERE MOST PEOPLE GO WRONG", "จุดที่คนส่วนใหญ่พลาด", col=WARN)
-    tq = FW("wrong", "harder", "") - 0.5
+    tq = FW("wrong", "harder", "หนักขึ้น") - 0.5
     q1 = num(s, CX, 390, L("“HOW CAN I WORK HARDER?”", "“จะทำงานให้หนักขึ้นยังไง?”"), 60, fill=GREY); s.fade(q1, tq)
-    ti = FW("wrong", "instead", "")
+    ti = FW("wrong", "instead", "แทนที่")
     strike(s, CX, 370, 900, ti)
     box(s, CX, 590, 1080, 170, ti + 0.3, 22)
-    q2 = num(s, CX, 612, L("“WHOSE PROBLEM CAN I SOLVE?”", "“ปัญหาของใครที่ฉันแก้ได้?”"), 64); s.fade(q2, FW("wrong", "whose", "") - 0.1)
-    check(s, CX + 600, 590, FW("wrong", "solve", "") + 0.3, 30)
+    q2 = num(s, CX, 612, L("“WHOSE PROBLEM CAN I SOLVE?”", "“ปัญหาของใครที่ฉันแก้ได้?”"), 64); s.fade(q2, FW("wrong", "whose", "ปัญหาของใคร") - 0.1)
+    check(s, CX + 600, 590, FW("wrong", "solve", "ฉันแก้ได้") + 0.3, 30)
 
     # 7  this week: write three things people complain to you about; comment the one you could fix
     o, c = K("challenge") - 0.1, K("close") - 0.1
@@ -143,12 +143,12 @@ def build():
     chip(s, CX, 150, "THIS WEEK", "สัปดาห์นี้", o + 0.2, 30, G1)
     box(s, CX, 470, 700, 380, o + 0.4, 18)
     nh = lab(s, CX, 340, "PEOPLE COMPLAIN TO ME ABOUT…", "คนรอบตัวชอบบ่นเรื่อง…", 28, G1); s.fade(nh, o + 0.8)
-    t3 = FW("challenge", "three", "")
+    t3 = FW("challenge", "three", "สามเรื่อง")
     for k in range(3):
         y = 420 + 80 * k
         nn = lab(s, CX - 280, y + 10, f"{k + 1}.", f"{k + 1}.", 32, CREAM); s.fade(nn, t3 + 0.25 * k)
         ul = line(s, f"M {CX - 240} {y + 14} L {CX + 260} {y + 14}", 2, DIM, False); s.draw(ul, t3 + 0.25 * k, 0.6)
-    tfx = FW("comment", "fix", "")
+    tfx = FW("comment", "fix", "แก้ได้")
     check(s, CX + 220, 494, tfx - 0.4, 22)
     bubble(s, CX, 760, "WHICH ONE COULD YOU FIX?", "ข้อไหนที่คุณแก้ได้?", K("comment") - 0.1)
 
@@ -163,7 +163,7 @@ def build():
     tc = K("choice")
     box(s, 1310, 470, 580, 220, tc - 0.1)
     p1 = num(s, 1310, 470, L("PROBLEM SOLVED", "ปัญหาที่แก้ได้"), 52); s.fade(p1, tc + 0.1)
-    p2 = lab(s, 1310, 530, "= WHAT THEY PAY FOR", "= สิ่งที่เขาจ่ายเงินให้", 28, G1); s.fade(p2, FW("choice", "pay", "") - 0.2)
+    p2 = lab(s, 1310, 530, "= WHAT THEY PAY FOR", "= สิ่งที่เขาจ่ายเงินให้", 28, G1); s.fade(p2, FW("choice", "pay", "จ่ายเงิน") - 0.2)
     dim(e1, tc + 1.2, 0.35); dim(e2, tc + 1.2, 0.35)
 
     outro()
