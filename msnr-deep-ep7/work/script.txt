@@ -1,0 +1,9 @@
+[hook] The Quasimodo, or QM, has two meanings, and mixing them up costs traders.
+[def] The MSNR version is a role reversal that failed. For a buy QM, a V level forms, then a body closes below it, so it looks like an SBR. [def2] Then a body closes above the A level in between. The flip has failed, and the original V price is now the buy QM level. The sell QM is the mirror.
+[valid] It is only valid after both body closes. [invalid] Without the close above the A level, it is just an SBR.
+[fresh] The QM level is fresh until price returns to it, [unfresh] and that first return is the one traders wait for.
+[use] In use: wait for price to come back to the QM level, then look for confirmation. [stop] Example stops vary: beyond the head, beyond the last high, or beyond the shoulder. [target] An example target is the next fresh opposite level.
+[m1] Mistakes: calling it a head and shoulders, which is a different pattern, [m2] entering before the second body close, [m3] and mixing the chart pattern rules with MSNR levels.
+[disagree] The chart pattern version is different: higher highs and higher lows, then a lower low, and the right shoulder level is the QML. [d2] Both versions exist. [pick] Say which one you mean, and use only that one.
+[recap] Save this. A failed flip. Two body closes. Wait for the first return. [next] Next: trendlines.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

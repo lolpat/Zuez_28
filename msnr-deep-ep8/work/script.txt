@@ -1,0 +1,9 @@
+[hook] Trendlines are not part of core MSNR. So why do so many MSNR traders draw them?
+[def] Core MSNR levels are horizontal prices. A trendline is an extra layer. [def2] It joins swing points, and it adds weight when it meets a fresh level at the same spot.
+[valid] In our own practice, a line needs a touch, a reaction, and then a third touch to count. [invalid] Once a body closes through it, it is broken.
+[fresh] The level still does the work. Only use the spot where the trendline meets a fresh level. [unfresh] A trendline crossing an unfresh level adds nothing.
+[use] In use: storyline first, then the fresh level, then check whether a trendline crosses it. [stop] An example stop goes beyond the reaction wick, [target] and an example target is the next fresh level.
+[m1] Mistakes: trading a trendline on its own, [m2] redrawing the line until it fits, [m3] and treating it as a core MSNR rule.
+[disagree] The honest answer: core MSNR sources don't define trendline rules at all. [d2] The three touch rule is our own practice, not a standard. [pick] Use it as confluence, never as the reason.
+[recap] Save this. Level first, trendline second. Three touches. A body close breaks it. [next] Next: the fifty percent wick.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

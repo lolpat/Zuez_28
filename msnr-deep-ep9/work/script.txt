@@ -1,0 +1,9 @@
+[hook] Why do traders mark the middle of a long wick? It is called the CE, and it does not come from MSNR.
+[def] CE means consequent encroachment, an ICT term for the fifty percent point, mainly of a fair value gap. [def2] The wick CE is the middle of a long wick. For an upper wick, halfway between the top of the body and the high. For a lower wick, halfway between the low and the bottom of the body.
+[valid] It matters most on long wicks. One tool only counts wicks that are at least half of the candle's range. [invalid] The middle of a short wick means very little.
+[fresh] Treat it like a level: fresh until price comes back to it. [unfresh] After the first return, it is used.
+[use] In use: traders often watch the higher timeframe wick CE as a reaction point, together with a fresh MSNR level. [stop] An example stop goes beyond the full wick, [target] and an example target is the next fresh level.
+[m1] Mistakes: measuring the whole candle instead of just the wick, [m2] marking the CE of every tiny wick, [m3] and calling it core MSNR.
+[disagree] Teachers disagree on which wicks count: any long wick, [d2] or only wicks that are at least half of the candle. [pick] Pick one filter and keep it.
+[recap] Save this. The middle of the wick, measured from the body. Long wicks only. Borrowed from ICT. [next] Next: storyline and timeframes.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

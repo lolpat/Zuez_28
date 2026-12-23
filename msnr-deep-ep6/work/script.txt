@@ -1,0 +1,9 @@
+[hook] Support that breaks often turns into resistance. That is the SBR, the mirror of the RBS.
+[def] SBR means support becomes resistance. Start with a V level. [def2] When a candle body closes below it, the old floor becomes a ceiling.
+[valid] Only a body close counts as a break. [invalid] A wick under the level is just a touch, and the V still holds.
+[fresh] After the flip, the SBR is fresh again on its new side. [unfresh] The first retest from below is the one that matters. Once a wick tags it, it is unfresh.
+[use] In use: the storyline points down, price breaks the V with a body close, then rallies back up into it. [stop] An example stop goes above the retest wick, [target] and an example target is the next fresh level below.
+[m1] Mistakes: shorting a wick that only poked below, [m2] selling a retest that was already used, [m3] and shorting straight into a fresh support just underneath.
+[disagree] Teachers disagree on how strong the break must be. One body close, [d2] two closes, or a close a set distance below. [pick] Pick one rule and apply it every time.
+[recap] Save this. A V level, a body close below, then the first retest from below. [next] Next: the Quasimodo.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

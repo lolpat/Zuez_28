@@ -221,7 +221,7 @@ def sc_def(o, c):
                 ch = s.path(f"M 525 {yy + 22} L 540 {yy + 38} L 555 {yy + 22}", GREY, 3); s.draw(ch, t + 0.2, 0.2)
     elif kd == "trend":
         lv = grow(s, nx(0.0), nx(1.0), ny(0.62), GOLD, t1 + 0.6, 5, "16 10")
-        lt = s.label(nx(1.0), ny(0.62) - 16, L("FRESH LEVEL", "ระดับเฟรช"), 26, GOLD, 0, 800, 0.08, "end"); s.fade(lt, t1 + 0.9)
+        lt = s.label(nx(0.0), ny(0.62) - 16, L("FRESH LEVEL", "ระดับเฟรช"), 26, GOLD, 0, 800, 0.08, "start"); s.fade(lt, t1 + 0.9)
         pts = [(0, 0.1), (0.15, 0.4), (0.27, 0.25), (0.45, 0.68), (0.57, 0.42), (0.72, 0.8), (0.86, 0.6)]
         diagram(s, pts, t1 + 1.0, 1.6, None, False)
         tln = s.path(f"M {nx(0.05):.1f} {ny(0.105):.1f} L {nx(1.0):.1f} {ny(0.705):.1f}", LBLUE, 4, style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;")

@@ -1,0 +1,27 @@
+[
+{
+"t": 1.8,
+"snd": "whoosh-short_2",
+"gain": -27
+},
+{
+"t": 11.46,
+"snd": "whoosh-short_2",
+"gain": -27
+},
+{
+"t": 32.98,
+"snd": "whoosh-short_1",
+"gain": -27
+},
+{
+"t": 72.98,
+"snd": "whoosh-long_1",
+"gain": -27
+},
+{
+"t": 75.59,
+"snd": "swell_1",
+"gain": -23
+}
+]

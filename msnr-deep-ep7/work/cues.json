@@ -1,0 +1,42 @@
+[
+{
+"t": 1.8,
+"snd": "whoosh-short_2",
+"gain": -27
+},
+{
+"t": 8.63,
+"snd": "whoosh-short_2",
+"gain": -27
+},
+{
+"t": 39.56,
+"snd": "whoosh-short_1",
+"gain": -27
+},
+{
+"t": 45.532,
+"snd": "whoosh-short_2",
+"gain": -27
+},
+{
+"t": 48.54,
+"snd": "whoosh-short_1",
+"gain": -27
+},
+{
+"t": 54.07,
+"snd": "whoosh-short_3",
+"gain": -27
+},
+{
+"t": 89.58,
+"snd": "whoosh-long_1",
+"gain": -27
+},
+{
+"t": 91.43,
+"snd": "swell_1",
+"gain": -23
+}
+]
