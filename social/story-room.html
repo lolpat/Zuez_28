@@ -55,9 +55,15 @@ html, body { width: 1080px; height: 1920px; background: #0b0a0b; color: #f4efe6;
   <p class="note" id="note"></p>
 </div>
 <script src="js/signals-data.js"></script>
+<script src="js/signals-recent.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("room") || "rr";
-const r = window.OTM_SIGNALS.rooms.find((x) => x.id === id), tr = r.trades.slice().sort((a, b) => a[0].localeCompare(b[0]));
+const r = window.OTM_SIGNALS.rooms.find((x) => x.id === id);
+// the room history plus the bot's closed results after it (same rule as the site's mergeLive)
+const histEnd = r.trades.reduce((m, x) => (x[0] > m ? x[0] : m), "");
+const live = (window.OTM_SIGNALS_LIVE || []).filter((x) => x.room === id && x.pips != null && x.opened_at.slice(0, 10) > histEnd)
+  .map((x) => [x.opened_at.slice(0, 10), x.symbol, x.side, Math.round(x.pips), x.risk]);
+const tr = [...r.trades, ...live].sort((a, b) => a[0].localeCompare(b[0]));
 const n = (v) => Number(v).toLocaleString("en-US"), sg = (v) => (v >= 0 ? "+" : "−") + n(Math.abs(Math.round(v)));
 const k = (v) => Math.abs(v) >= 1000 ? (v < 0 ? "−" : "+") + (Math.abs(v) / 1000).toFixed(1) + "k" : (Math.round(v) === 0 ? "0" : sg(v));
 const fmt = (iso, y) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(y ? { year: "numeric" } : {}) });
