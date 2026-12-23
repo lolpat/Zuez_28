@@ -1,9 +1,9 @@
-[hook] A good level is not a trade. Here is the full routine, step by step.
-[def] The order never changes: storyline, fresh level, confirmation, entry, stop, target. [def2] The storyline gives the direction. The fresh level gives the place.
-[valid] Confirmation has options. A limit order at the fresh four hour level, or an engulfing candle at the level on the one hour or fifteen minute chart, entering at the next open. [invalid] Or the thirty minute turn after a four hour reaction.
-[fresh] Then the stop, shown here only as an example: beyond the wick of the reaction. [unfresh] And the target: the next fresh opposite level.
-[use] Now filter. One rule wants at least one to two, risk to reward. [stop] Another skips the trade if the target is less than one and a half times the stop. [target] One source also closes a trade if nothing happens within two hundred candles on the thirty minute chart.
-[m1] Mistakes: entering before confirmation, [m2] moving the stop further away, [m3] and taking trades with a tiny target.
-[disagree] Teachers disagree on the confirmation and the filters. [d2] None of them shows a tested win rate. [pick] Pick one routine, write it down, and follow it the same way every time.
-[recap] Save this. Storyline, level, confirmation, entry, stop, target. [next] That completes the MSNR deep dive.
+[hook] Eleven parts, one question left. [h2] In what order do you use it all? [h3] Here is the full routine.
+[def] Step one: storyline. [d2] Step two: a fresh level in its direction. [d3] Step three: confirmation. [d4] Step four: entry. [d5] Step five: stop. [d6] Step six: target.
+[valid] Confirmation has options. [v2] One routine: a limit order at the fresh four hour level, or a one hour or fifteen minute engulfing, entering at the next open. [v3] Another: the thirty minute chart turns after a four hour reaction.
+[fresh] Then a risk filter. [f2] One routine wants at least one to two. Another skips it if the target is under one and a half times the stop.
+[use] An example. Not a signal. [u1] The daily storyline points down. [u2] A fresh four hour A sits above price. [u3] Price taps it. A one hour bearish engulfing forms. [u4] Entry at the next open. [u5] Stop above the wick tip, plus spread. [u6] Target the next fresh V, over twice the risk.
+[m1] Mistake one: entering before confirmation. [m2] Mistake two: an already unfresh level. [m3] Mistake three: a trade that fails the risk filter.
+[disagree] Some routines add extras. [s1] One source closes the trade if nothing happens within two hundred candles on the thirty minute chart. [s2] That time stop is from one source only. [pick] No source shows a tested win rate. [p2] Write your routine down. Follow it.
+[recap] Save this. [r1] Storyline, level, confirmation. [r2] Entry, stop, target. [r3] Same order, every time.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
