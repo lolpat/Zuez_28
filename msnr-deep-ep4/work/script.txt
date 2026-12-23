@@ -1,9 +1,10 @@
-[hook] OCL stands for open close level, and two teachers can mean two different things by it.
-[def] Definition one: in a strong run of candles of one colour, the level is the close of the first candle in the run. [def2] Definition two: a pair of same colour candles, where the first close and the second open form the level. Two bearish candles make resistance, and two bullish candles make support.
-[valid] It counts when the run away from it is strong and clear. [invalid] It is cancelled once a candle body closes back through it.
-[fresh] Like every MSNR level, it is fresh until a wick returns to it. [unfresh] After that first touch, it is unfresh.
-[use] In use: the storyline sets the direction, price returns to a fresh OCL, and you wait for confirmation. [stop] An example stop goes beyond the reaction wick, [target] and an example target is the next fresh opposite level.
-[m1] Mistakes: confusing it with a gap level. The gap is about the open jumping away; the OCL is about the run. [m2] Marking it inside a slow, choppy move, [m3] and ignoring a body close that cancelled it.
-[disagree] Teachers disagree on which candle sets the level: the first close of a run, [d2] or the close and open of a pair. [pick] Both are in use. Choose one and stay consistent.
-[recap] Save this. A same colour run or pair. Fresh until a wick returns. A body close through cancels it. [next] Next: the RBS.
+[hook] Strong runs leave a footprint most traders never mark. [h2] It's called the OCL: the open-close level.
+[def] Teachers define it two ways. [d2] Version one: in a strong run of same-colour candles, [d3] the level is the close of the first candle of the run.
+[def2] Version two: a same-colour pair. [e2] The first candle's close is the C. [e3] The second candle's open is the O. [e4] Two bearish candles make resistance. [e5] Two bullish candles make support.
+[valid] So how is it different from a gap? [v2] A gap needs price to jump between the two candles. [v3] The OCL doesn't. It is the close-open line itself.
+[fresh] Like every level, it's fresh until a wick tags it. [f2] A body close through it breaks it.
+[use] An example. Not a signal. [u1] The storyline points down. [u2] Two bearish candles leave an OCL. [u3] Price rallies back into it. [u4] A bearish engulfing confirms. [u5] The stop goes above the wick, plus the spread. [u6] The target is the next fresh V.
+[m1] Mistake one: using a weak run of mixed colours. [m2] Mistake two: using the open of the first candle. [m3] Mistake three: buying at a bearish OCL.
+[disagree] Teachers disagree on which version to use. [s1] The first candle's close. [s2] Or the close-open pair. [pick] No source shows a tested win rate. [p2] Pick one and keep it.
+[recap] Save this. [r1] A strong same-colour run. [r2] Close to open. [r3] A bearish pair resists, a bullish pair supports. [next] Next: the RBS.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

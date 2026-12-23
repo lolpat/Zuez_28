@@ -41,3 +41,15 @@ v2 ep8_en pMxV6j82dVm0SHrcgKbu 661cr 99.12s
 v2 ep8_th enz78iNiwMqIMiwPrpzt 578cr 97.84s
 v2 ep9_en IKobITxHMcpTDq2NPxVN 684cr 106.16s (atempo 1.1)
 v2 ep9_th GH0eGpMvdmDErCuIjZ5L 577cr 102.56s
+v2 ep10_en vDyA6yFuvFuqcLyH9pAO 688cr
+v2 ep10_th vmE6lp4UqBzKZr2iZvOT 569cr
+v2 ep11_en jaZ32F7dfwv97EmVAGTU 665cr
+v2 ep11_th Rp5UzmlCCd3cOLLLQe7R 554cr
+v2 ep12_en gqu8oubMo9OzTQTfZ7aC 683cr
+v2 ep12_th sflEbIHyUCA2aOliIjfj 584cr
+v2 ep10 en vDyA6yFuvFuqcLyH9pAO 688 cr raw 102.11 s atempo 1.058 -> 96.52 s
+v2 ep10 th vmE6lp4UqBzKZr2iZvOT 569 cr raw 103.63 s atempo 1.074 -> 96.50 s
+v2 ep11 en jaZ32F7dfwv97EmVAGTU 665 cr raw 95.87 s atempo 1.0
+v2 ep11 th Rp5UzmlCCd3cOLLLQe7R 554 cr raw 95.48 s atempo 1.0
+v2 ep12 en gqu8oubMo9OzTQTfZ7aC 683 cr raw 100.68 s atempo 1.043 -> 96.52 s
+v2 ep12 th sflEbIHyUCA2aOliIjfj 584 cr raw 103.97 s atempo 1.077 -> 96.52 s

@@ -1,41 +1,56 @@
 [
 {
-"t": 1.8,
-"snd": "whoosh-short_2",
-"gain": -27
-},
-{
-"t": 7.26,
-"snd": "whoosh-short_2",
-"gain": -27
-},
-{
-"t": 42.4,
+"t": 6.95,
 "snd": "whoosh-short_1",
-"gain": -27
+"gain": -29
 },
 {
-"t": 53.191,
+"t": 34.99,
+"snd": "whoosh-short_1",
+"gain": -29
+},
+{
+"t": 44.25,
+"snd": "whoosh-short_1",
+"gain": -29
+},
+{
+"t": 47.68,
 "snd": "whoosh-short_2",
 "gain": -27
 },
 {
-"t": 56.96,
+"t": 48.91,
 "snd": "whoosh-short_1",
+"gain": -29
+},
+{
+"t": 64.59,
+"snd": "whoosh-short_1",
+"gain": -29
+},
+{
+"t": 73.83,
+"snd": "whoosh-short_1",
+"gain": -29
+},
+{
+"t": 81.81,
+"snd": "swell_1",
 "gain": -27
 },
 {
-"t": 61.02,
-"snd": "whoosh-short_3",
-"gain": -27
+"t": 83.85,
+"snd": "whoosh-short_1",
+"gain": -29
 },
 {
-"t": 88.09,
+"t": 89.94,
 "snd": "whoosh-long_1",
 "gain": -27
 },
 {
-"t": 89.6,
+"t": 91.77,
 "snd": "swell_1",
 "gain": -23
 }

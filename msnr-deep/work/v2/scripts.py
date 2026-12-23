@@ -268,3 +268,78 @@ EP[9] = dict(
 """ + OUT_TH,
     nxt=("STORYLINE", "สตอรี่ไลน์"),
 )
+
+EP[10] = dict(
+    title="STORYLINE", cover=("STORYLINE", "THE BIGGER PICTURE", "สตอรี่ไลน์", "ภาพใหญ่ของราคา"),
+    en="""
+[hook] A perfect fifteen minute level failed in seconds. [h2] The daily chart pushed the other way. [h3] That bigger picture is the storyline.
+[def] On a daily or weekly line chart, ask three questions. [d2] One: where did price last react? [d3] Two: did a body close confirm it? [d4] Three: where is price heading? The next fresh level is the target.
+[valid] Then mark the roadblocks. [v2] Opposite levels one timeframe lower, between price and the target. [v3] A roadblock can stop the move early.
+[fresh] The higher timeframe always wins. [f2] Its lines weigh more. Levels stacked across timeframes add confluence.
+[use] An example. Not a signal. [u1] Weekly: price reacted from a fresh V, with a body close. [u2] The next fresh A is the target. [u3] Daily: one fresh roadblock is in the way. [u4] Four hour: find a fresh level in that direction. [u5] One hour: wait for confirmation.
+[m1] Mistake one: starting on the fifteen minute chart. [m2] Mistake two: trading against the higher timeframe. [m3] Mistake three: ignoring a roadblock.
+[disagree] Timeframe stacks differ. [s1] One: monthly, weekly storyline, daily map, four hour levels, one hour confirmation, fifteen or five minutes. [s2] Another: daily direction, four hour levels, thirty minute entry. [pick] No source shows a tested win rate. [p2] Pick one stack. Keep it.
+[recap] Save this. [r1] Ask the three questions. [r2] Mark the roadblocks. [r3] Let the higher timeframe lead. [next] Next: fresh versus unfresh.
+""" + OUT_EN,
+    th="""
+[hook] ระดับสวยๆ บนกราฟสิบห้านาที พังในไม่กี่วินาที [h2] เพราะกราฟรายวันดันไปอีกทาง [h3] ภาพใหญ่นั้น คือสตอรี่ไลน์
+[def] เปิดกราฟเส้นรายวันหรือรายสัปดาห์ แล้วถามสามข้อ [d2] หนึ่ง ราคาตอบสนองล่าสุดที่ไหน [d3] สอง มีเนื้อเทียนปิดยืนยันไหม [d4] สาม ราคาจะไปไหนต่อ ระดับเฟรชถัดไปคือเป้า
+[valid] จากนั้นหาสิ่งกีดขวาง [v2] คือระดับฝั่งตรงข้ามบนไทม์เฟรมเล็กลงหนึ่งขั้น ระหว่างราคากับเป้า [v3] มันอาจหยุดราคาก่อนถึงเป้า
+[fresh] ไทม์เฟรมใหญ่ชนะเสมอ [f2] เส้นของมันมีน้ำหนักกว่า ระดับที่ซ้อนกันหลายไทม์เฟรม คือคอนฟลูเอนซ์
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] รายสัปดาห์ ราคาตอบสนองจากวีที่เฟรช และปิดยืนยัน [u2] เอที่เฟรชถัดไปคือเป้าหมาย [u3] รายวัน มีสิ่งกีดขวางที่เฟรชอยู่หนึ่งจุด [u4] สี่ชั่วโมง หาระดับเฟรชในทิศนั้น [u5] หนึ่งชั่วโมง รอสัญญาณยืนยัน
+[m1] ข้อผิดพลาดแรก เริ่มจากกราฟสิบห้านาที [m2] ข้อสอง เทรดสวนไทม์เฟรมใหญ่ [m3] ข้อสาม มองข้ามสิ่งกีดขวาง
+[disagree] แต่ละคนเรียงไทม์เฟรมต่างกัน [s1] แบบแรก รายเดือน รายสัปดาห์คือสตอรี่ไลน์ รายวันคือแผนที่ สี่ชั่วโมงหาระดับ หนึ่งชั่วโมงยืนยัน แล้วสิบห้าหรือห้านาที [s2] อีกแบบ รายวันดูทิศทาง สี่ชั่วโมงหาระดับ สามสิบนาทีหาจุดเข้า [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] เลือกชุดเดียว แล้วใช้ตลอด
+[recap] เซฟไว้เลย [r1] ถามสามข้อ [r2] มาร์กสิ่งกีดขวาง [r3] ให้ไทม์เฟรมใหญ่นำ [next] ตอนต่อไป เฟรชกับอันเฟรช
+""" + OUT_TH,
+    nxt=("FRESH VS UNFRESH", "เฟรช กับ อันเฟรช"),
+)
+
+EP[11] = dict(
+    title="FRESH VS UNFRESH", cover=("FRESH VS UNFRESH", "ONE WICK DECIDES", "เฟรช กับ อันเฟรช", "ไส้เดียวตัดสิน"),
+    en="""
+[hook] Two traders used the same level. [h2] One got a clean reaction. The other got run over. [h3] The difference was one wick.
+[def] A level is fresh from the moment it forms. [d2] It stays fresh until a wick reaches it. [d3] After that, it is unfresh.
+[valid] Only a touch counts. [v2] A wick that tags the price uses it up. [v3] Price that comes close but never touches leaves it fresh.
+[fresh] One teacher adds a twist. [f2] A body close through an unfresh level makes it fresh again, on its new side. [f3] Others don't mention this, so treat it as one view.
+[use] An example. Not a signal. [u1] Mark every level on the four hour chart. [u2] Price has wicked into two of them. Grey them out. [u3] One level is still untouched. That is the fresh one. [u4] Wait for price to reach it, then wait for confirmation. [u5] Stop beyond the wick, target the next fresh level.
+[m1] Mistake one: trading a level price already tagged. [m2] Mistake two: calling a near miss a touch. [m3] Mistake three: forgetting to grey out used levels.
+[disagree] Teachers disagree about unfresh levels. [s1] One says: no new trade there. [s2] Another says: weaker, not dead. [s3] A third sees a likely breakout point, not a place to fade. [pick] No source shows a tested win rate. [p2] Choose one view and keep it.
+[recap] Save this. [r1] Fresh until a wick touches it. [r2] Grey out used levels. [r3] Trade the untouched ones. [next] Next: the full routine.
+""" + OUT_EN,
+    th="""
+[hook] เทรดเดอร์สองคน ใช้ระดับเดียวกัน [h2] คนหนึ่งได้การตอบสนองสวยๆ อีกคนโดนราคาวิ่งทับ [h3] ความต่างคือไส้เทียนแค่เส้นเดียว
+[def] ระดับจะเฟรชตั้งแต่ตอนที่มันเกิด [d2] และยังเฟรช จนกว่าไส้เทียนจะมาแตะ [d3] หลังจากนั้น มันอันเฟรช
+[valid] นับเฉพาะการแตะ [v2] ไส้ที่แตะราคานั้น ใช้มันไปแล้ว [v3] ราคาที่มาใกล้ แต่ไม่แตะ ยังเฟรชอยู่
+[fresh] ครูบางคนเพิ่มอีกข้อ [f2] ถ้าเนื้อเทียนปิดทะลุระดับที่อันเฟรช มันจะเฟรชอีกครั้งในฝั่งใหม่ [f3] คนอื่นไม่ได้พูดถึง ให้มองเป็นแค่มุมมองหนึ่ง
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] มาร์กทุกระดับบนกราฟสี่ชั่วโมง [u2] ไส้เทียนแตะไปแล้วสองระดับ ทำเป็นสีเทา [u3] เหลือระดับเดียวที่ยังไม่โดนแตะ นั่นคือระดับเฟรช [u4] รอราคามาถึง แล้วรอสัญญาณยืนยัน [u5] ตัดขาดทุนเลยไส้ เป้าหมายคือระดับเฟรชถัดไป
+[m1] ข้อผิดพลาดแรก เทรดระดับที่ราคาแตะไปแล้ว [m2] ข้อสอง นับการเฉียดว่าเป็นการแตะ [m3] ข้อสาม ลืมทำสีเทาระดับที่ใช้แล้ว
+[disagree] เรื่องระดับอันเฟรช แต่ละคนสอนต่างกัน [s1] คนแรกบอก ไม่เปิดเทรดใหม่ตรงนั้น [s2] อีกคนบอก อ่อนลง แต่ยังไม่ตาย [s3] คนที่สามมองว่า น่าจะเป็นจุดเบรกเอาท์ มากกว่าจุดเทรดสวน [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] เลือกมุมมองเดียว แล้วใช้ตลอด
+[recap] เซฟไว้เลย [r1] เฟรชจนกว่าไส้จะแตะ [r2] ทำสีเทาระดับที่ใช้แล้ว [r3] เทรดระดับที่ยังไม่โดนแตะ [next] ตอนต่อไป ขั้นตอนทั้งหมด
+""" + OUT_TH,
+    nxt=("THE FULL ROUTINE", "ขั้นตอนทั้งหมด"),
+)
+
+EP[12] = dict(
+    title="THE ROUTINE", cover=("THE FULL ROUTINE", "ENTRY · STOP · TARGET", "ขั้นตอนทั้งหมด", "เข้า · SL · เป้า"),
+    en="""
+[hook] Eleven parts, one question left. [h2] In what order do you use it all? [h3] Here is the full routine.
+[def] Step one: storyline. [d2] Step two: a fresh level in its direction. [d3] Step three: confirmation. [d4] Step four: entry. [d5] Step five: stop. [d6] Step six: target.
+[valid] Confirmation has options. [v2] One routine: a limit order at the fresh four hour level, or a one hour or fifteen minute engulfing, entering at the next open. [v3] Another: the thirty minute chart turns after a four hour reaction.
+[fresh] Then a risk filter. [f2] One routine wants at least one to two. Another skips it if the target is under one and a half times the stop.
+[use] An example. Not a signal. [u1] The daily storyline points down. [u2] A fresh four hour A sits above price. [u3] Price taps it. A one hour bearish engulfing forms. [u4] Entry at the next open. [u5] Stop above the wick tip, plus spread. [u6] Target the next fresh V, over twice the risk.
+[m1] Mistake one: entering before confirmation. [m2] Mistake two: an already unfresh level. [m3] Mistake three: a trade that fails the risk filter.
+[disagree] Some routines add extras. [s1] One source closes the trade if nothing happens within two hundred candles on the thirty minute chart. [s2] That time stop is from one source only. [pick] No source shows a tested win rate. [p2] Write your routine down. Follow it.
+[recap] Save this. [r1] Storyline, level, confirmation. [r2] Entry, stop, target. [r3] Same order, every time.
+""" + OUT_EN_LAST,
+    th="""
+[hook] สิบเอ็ดตอนผ่านไป เหลือคำถามเดียว [h2] ใช้ทั้งหมดนี้ตามลำดับไหน [h3] นี่คือขั้นตอนทั้งหมด
+[def] ขั้นหนึ่ง สตอรี่ไลน์ [d2] ขั้นสอง ระดับเฟรชในทิศของมัน [d3] ขั้นสาม สัญญาณยืนยัน [d4] ขั้นสี่ จุดเข้า [d5] ขั้นห้า จุดตัดขาดทุน [d6] ขั้นหก เป้าหมาย
+[valid] สัญญาณยืนยันมีหลายแบบ [v2] แบบแรก ลิมิตออเดอร์ที่ระดับเฟรชสี่ชั่วโมง หรือแท่งกลืนกินบนหนึ่งชั่วโมงหรือสิบห้านาที เข้าที่ราคาเปิดแท่งถัดไป [v3] อีกแบบ รอสามสิบนาทีกลับตัว หลังสี่ชั่วโมงตอบสนอง
+[fresh] จากนั้นกรองความเสี่ยง [f2] แบบหนึ่งต้องอย่างน้อยหนึ่งต่อสอง อีกแบบข้าม ถ้าเป้าน้อยกว่าหนึ่งจุดห้าเท่าของระยะตัดขาดทุน
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] สตอรี่ไลน์รายวันชี้ลง [u2] มีระดับเอเฟรชบนสี่ชั่วโมง เหนือราคา [u3] ราคาขึ้นมาแตะ เกิดแท่งกลืนกินขาลงบนหนึ่งชั่วโมง [u4] เข้าที่ราคาเปิดแท่งถัดไป [u5] ตัดขาดทุนเหนือปลายไส้ บวกสเปรด [u6] เป้าคือวีเฟรชถัดไป มากกว่าสองเท่าของความเสี่ยง
+[m1] ข้อผิดพลาดแรก เข้าก่อนมีสัญญาณยืนยัน [m2] ข้อสอง เลือกระดับที่อันเฟรชแล้ว [m3] ข้อสาม เทรดที่ไม่ผ่านตัวกรองความเสี่ยง
+[disagree] บางระบบมีกฎเสริม [s1] แหล่งหนึ่ง ปิดเทรดถ้าไม่มีอะไรเกิด ภายในสองร้อยแท่งสามสิบนาที [s2] กฎนี้มาจากแหล่งเดียวเท่านั้น [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] เขียนขั้นตอนของคุณไว้ แล้วทำตาม
+[recap] เซฟไว้เลย [r1] สตอรี่ไลน์ ระดับ สัญญาณยืนยัน [r2] จุดเข้า จุดตัดขาดทุน เป้าหมาย [r3] ลำดับเดิม ทุกครั้ง
+""" + OUT_TH,
+    nxt=None,
+)

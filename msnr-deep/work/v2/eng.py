@@ -319,9 +319,10 @@ def example(s, cs, lvl, touch, entry, stop, tgt, mk_, sell=True, pmin=34, pmax=7
 
 def tiles(s, specs, y0=620, y1=980, xs=((160, 360), (440, 640), (720, 920))):
     """recap tiles: specs = [(mark, candles, pmin, pmax, draw(p, t), (top_en, top_th), (bot_en, bot_th))]"""
-    for k, ((x0, x1), (key, cs, pmin, pmax, fn, top, bot)) in enumerate(zip(xs, specs)):
+    for k, ((x0, x1), spec) in enumerate(zip(xs, specs)):
+        key, cs, pmin, pmax, fn, top, bot = spec[:7]
         t = T(key)
-        p = P(s, x0, x1, y0, y1, max(1, len(cs)), pmin, pmax, t, None, True, GOLD)
+        p = P(s, x0, x1, y0, y1, spec[7] if len(spec) > 7 else max(1, len(cs)), pmin, pmax, t, None, True, GOLD)
         if cs: p.cs(cs, t + 0.1, 0.08, glow=False)
         if fn: fn(p, t)
         a1 = s.label((x0 + x1) / 2, y1 + 70, L(*top), fit(L(*top), 26, 240), WHITE, 0, 800, 0.04); s.fade(a1, t + 0.2)
