@@ -1,9 +1,9 @@
-[hook] Two levels at the same price can be worth very different things. The difference is freshness, and most traders never check it on the lower timeframe.
-[def] A level is fresh from the moment it forms until a wick reaches it. [def2] After that touch, it is unfresh. The orders waiting there have been used, so the next reaction is often smaller.
-[valid] One teacher adds that a body close through an unfresh level makes it fresh again on the other side. [invalid] Others don't mention that rule at all.
-[fresh] So what do you do with an unfresh level? [unfresh] Teachers split into three views.
-[use] View one: no new trade on an unfresh level. [stop] View two: it is weaker, but not dead. [target] View three: it is a likely breakout point, not a place to fade.
-[m1] Mistakes: calling a level fresh when a wick already tagged it, [m2] forgetting to check the lower timeframe for touches, [m3] and treating an unfresh level like a fresh one.
-[disagree] So which view is right? [d2] No source shows tested numbers for any of them. [pick] Pick one view and apply it every time.
-[recap] Save this. Fresh until a wick touches it. Unfresh means no trade, weaker, or breakout. Choose one. [next] Next: the full entry routine.
+[hook] Two traders used the same level. [h2] One got a clean reaction. The other got run over. [h3] The difference was one wick.
+[def] A level is fresh from the moment it forms. [d2] It stays fresh until a wick reaches it. [d3] After that, it is unfresh.
+[valid] Only a touch counts. [v2] A wick that tags the price uses it up. [v3] Price that comes close but never touches leaves it fresh.
+[fresh] One teacher adds a twist. [f2] A body close through an unfresh level makes it fresh again, on its new side. [f3] Others don't mention this, so treat it as one view.
+[use] An example. Not a signal. [u1] Mark every level on the four hour chart. [u2] Price has wicked into two of them. Grey them out. [u3] One level is still untouched. That is the fresh one. [u4] Wait for price to reach it, then wait for confirmation. [u5] Stop beyond the wick, target the next fresh level.
+[m1] Mistake one: trading a level price already tagged. [m2] Mistake two: calling a near miss a touch. [m3] Mistake three: forgetting to grey out used levels.
+[disagree] Teachers disagree about unfresh levels. [s1] One says: no new trade there. [s2] Another says: weaker, not dead. [s3] A third sees a likely breakout point, not a place to fade. [pick] No source shows a tested win rate. [p2] Choose one view and keep it.
+[recap] Save this. [r1] Fresh until a wick touches it. [r2] Grey out used levels. [r3] Trade the untouched ones. [next] Next: the full routine.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

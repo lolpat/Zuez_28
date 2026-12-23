@@ -1,9 +1,9 @@
-[hook] Many losing MSNR trades are taken at a good level, in the wrong direction. The storyline fixes that.
-[def] The storyline is the higher timeframe story: which fresh level price last reacted from, and which fresh level it is heading to. [def2] Ask three questions on the daily or weekly line chart. Where did price last react? Was it confirmed by a body close? Where is it going next? That next fresh level is also the target.
-[valid] A reaction counts when a body closes away from the level. [invalid] A wick alone does not confirm the story.
-[fresh] The target in the story must be a fresh level. [unfresh] Opposite levels on the next lower timeframe are roadblocks on the way.
-[use] Then step down the timeframes. One stack: weekly for the story, daily for the map, four hour for levels, one hour to confirm. [stop] Another: daily for direction, four hour for levels, thirty minutes for the entry. [target] Either way, the target stays the storyline level.
-[m1] Mistakes: trading lower timeframe levels against the higher story, [m2] using too many timeframes, [m3] and ignoring the roadblocks.
-[disagree] Teachers disagree on the exact stack. [d2] But they agree that the higher timeframe wins, and that levels stacked across timeframes add weight. [pick] Pick one stack and keep it.
-[recap] Save this. Three questions. The higher timeframe wins. Respect the roadblocks. [next] Next: fresh versus unfresh.
+[hook] A perfect fifteen minute level failed in seconds. [h2] The daily chart pushed the other way. [h3] That bigger picture is the storyline.
+[def] On a daily or weekly line chart, ask three questions. [d2] One: where did price last react? [d3] Two: did a body close confirm it? [d4] Three: where is price heading? The next fresh level is the target.
+[valid] Then mark the roadblocks. [v2] Opposite levels one timeframe lower, between price and the target. [v3] A roadblock can stop the move early.
+[fresh] The higher timeframe always wins. [f2] Its lines weigh more. Levels stacked across timeframes add confluence.
+[use] An example. Not a signal. [u1] Weekly: price reacted from a fresh V, with a body close. [u2] The next fresh A is the target. [u3] Daily: one fresh roadblock is in the way. [u4] Four hour: find a fresh level in that direction. [u5] One hour: wait for confirmation.
+[m1] Mistake one: starting on the fifteen minute chart. [m2] Mistake two: trading against the higher timeframe. [m3] Mistake three: ignoring a roadblock.
+[disagree] Timeframe stacks differ. [s1] One: monthly, weekly storyline, daily map, four hour levels, one hour confirmation, fifteen or five minutes. [s2] Another: daily direction, four hour levels, thirty minute entry. [pick] No source shows a tested win rate. [p2] Pick one stack. Keep it.
+[recap] Save this. [r1] Ask the three questions. [r2] Mark the roadblocks. [r3] Let the higher timeframe lead. [next] Next: fresh versus unfresh.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
