@@ -23,13 +23,16 @@ html, body { width: 1080px; height: 1920px; background: #0b0a0b; color: #f4efe6;
 .hero span { font-size: 30px; color: #b7aea2; }
 .kpis { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .kpis div { text-align: center; padding: 30px 8px 26px; border-radius: 28px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); }
-.kpis b { display: block; font: 700 54px/1.1 "Kanit"; }
+.kpis b { display: block; font: 700 54px/1.1 "Kanit"; white-space: nowrap; }
+.kpis b.long { font-size: 40px; padding-top: 7px; }
+.bars.dense { gap: 10px; }
+.bars.dense em, .bars.dense span { font-size: 19px; }
 .kpis span { display: block; margin-top: 6px; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: #b7aea2; }
 .chart { margin-top: 26px; padding: 34px 40px 26px; border-radius: 36px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); flex: 1; display: flex; flex-direction: column; }
 .chart h2 { font: 600 30px "Kanit"; letter-spacing: .2em; text-transform: uppercase; color: #dcb84a; }
-.bars { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; align-items: end; margin-top: 26px; }
-.bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.bar em { font-style: normal; font-size: 24px; color: #d9d2c6; margin-bottom: 10px; }
+.bars { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; align-items: end; margin-top: 26px; }
+.bar { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar em { font-style: normal; font-size: 24px; white-space: nowrap; color: #d9d2c6; margin-bottom: 10px; }
 .bar i { width: 100%; border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, #b6ff5c, #7cfc00 45%, #4fae00); box-shadow: 0 0 30px rgba(124, 252, 0, .2); }
 .bar span { margin-top: 14px; font-size: 24px; color: #b7aea2; }
 .bar.part i { background: repeating-linear-gradient(135deg, #7cfc00 0 12px, #5bc400 12px 24px); }
@@ -92,5 +95,7 @@ document.getElementById("bars").innerHTML = [...G.entries()].map(([key, v]) => {
   return `<div class="bar"><em>${k(v)}</em><i${neg ? neg.replace('"', `"height:${(Math.abs(v) / max * 82).toFixed(1)}%;`) : ` style="height:${(Math.abs(v) / max * 82).toFixed(1)}%"`}></i><span>${lbl}</span></div>`;
 }).join("");
 const left = [r.unresolved ? `${r.unresolved} signal${r.unresolved > 1 ? "s" : ""} with no result posted` : "", r.cancelled ? `${r.cancelled} cancelled` : ""].filter(Boolean).join(" and ");
+const B = document.getElementById("bars"); if (B.children.length > 10) B.classList.add("dense");
+document.querySelectorAll(".kpis b").forEach((b) => { if (b.textContent.length > 6) b.classList.add("long"); });
 document.getElementById("note").textContent = `Counts the ${tr.length} signals with a result posted in the room${left ? "; " + left + " are not counted" : ""}. Past results don't guarantee future results. Not financial advice.`;
 </script></body></html>

@@ -23,13 +23,16 @@ html, body { width: 1080px; height: 1920px; background: #0b0a0b; color: #f4efe6;
 .hero span { font-size: 30px; color: #b7aea2; }
 .kpis { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .kpis div { text-align: center; padding: 30px 8px 26px; border-radius: 28px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); }
-.kpis b { display: block; font: 700 54px/1.1 "Kanit"; }
+.kpis b { display: block; font: 700 54px/1.1 "Kanit"; white-space: nowrap; }
+.kpis b.long { font-size: 40px; padding-top: 7px; }
+.bars.dense { gap: 10px; }
+.bars.dense em, .bars.dense span { font-size: 19px; }
 .kpis span { display: block; margin-top: 6px; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: #b7aea2; }
 .chart { margin-top: 26px; padding: 34px 40px 26px; border-radius: 36px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); flex: 1; display: flex; flex-direction: column; }
 .chart h2 { font: 600 30px "Kanit"; letter-spacing: .2em; text-transform: uppercase; color: #dcb84a; }
-.bars { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; align-items: end; margin-top: 26px; }
-.bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.bar em { font-style: normal; font-size: 24px; color: #d9d2c6; margin-bottom: 10px; }
+.bars { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; align-items: end; margin-top: 26px; }
+.bar { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar em { font-style: normal; font-size: 24px; white-space: nowrap; color: #d9d2c6; margin-bottom: 10px; }
 .bar i { width: 100%; border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, #b6ff5c, #7cfc00 45%, #4fae00); box-shadow: 0 0 30px rgba(124, 252, 0, .2); }
 .bar span { margin-top: 14px; font-size: 24px; color: #b7aea2; }
 .bar.part i { background: repeating-linear-gradient(135deg, #7cfc00 0 12px, #5bc400 12px 24px); }
@@ -55,8 +58,17 @@ html, body { width: 1080px; height: 1920px; background: #0b0a0b; color: #f4efe6;
   <p class="note" id="note"></p>
 </div>
 <script src="js/signals-data.js"></script>
+<script src="js/signals-recent.js"></script>
 <script>
-const D = window.OTM_SIGNALS, ds = D.rooms[0].days;
+const D = window.OTM_SIGNALS, hist = D.rooms.find((r) => r.id === "swing").days;
+// the room history plus the bot's closed results after it, one line per day (same rule as the site's mergeLive)
+const histEnd = hist.reduce((m, d) => (d[0] > m ? d[0] : m), ""), byDay = new Map();
+(window.OTM_SIGNALS_LIVE || []).filter((x) => x.room === "swing" && x.pips != null && x.opened_at.slice(0, 10) > histEnd).forEach((x) => {
+  const d = x.opened_at.slice(0, 10), g = byDay.get(d) || [d, 0, 0, 0, 0];
+  if (x.pips > 0) g[1] += x.pips; else if (x.pips < 0) { g[2] += -x.pips; g[3]++; }
+  g[4]++; byDay.set(d, g);
+});
+const ds = [...hist, ...byDay.values()].sort((a, b) => a[0].localeCompare(b[0]));
 const n = (v) => Number(v).toLocaleString("en-US"), sg = (v) => (v >= 0 ? "+" : "−") + n(Math.abs(v));
 const won = ds.reduce((s, d) => s + d[1], 0), lost = ds.reduce((s, d) => s + d[2], 0), sls = ds.reduce((s, d) => s + d[3], 0);
 const mon = (iso) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -76,5 +88,7 @@ document.getElementById("bars").innerHTML = [...M.entries()].map(([m, v], i, a) 
   const p = partial && i === a.length - 1;
   return `<div class="bar${p ? " part" : ""}"><em>${sg(Math.round(v / 100) / 10).replace(/(\.\d)?$/, (x) => x)}k</em><i style="height:${(v / max * 82).toFixed(1)}%"></i><span>${new Date(m + "-15T12:00:00").toLocaleDateString("en-GB", { month: "short" })}${p ? "*" : ""}</span></div>`;
 }).join("");
+const B = document.getElementById("bars"); if (B.children.length > 10) B.classList.add("dense");
+document.querySelectorAll(".kpis b").forEach((b) => { if (b.textContent.length > 6) b.classList.add("long"); });
 document.getElementById("note").textContent = `${partial ? "*" + new Date(last + "T12:00:00").toLocaleDateString("en-GB", { month: "short" }) + " to " + fmt(last) + ". " : ""}Pips as posted in the room, counted to the furthest target reached. Past results don't guarantee future results. Not financial advice.`;
 </script></body></html>
