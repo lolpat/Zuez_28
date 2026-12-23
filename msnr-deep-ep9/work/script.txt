@@ -1,9 +1,9 @@
-[hook] Why do traders mark the middle of a long wick? It is called the CE, and it does not come from MSNR.
-[def] CE means consequent encroachment, an ICT term for the fifty percent point, mainly of a fair value gap. [def2] The wick CE is the middle of a long wick. For an upper wick, halfway between the top of the body and the high. For a lower wick, halfway between the low and the bottom of the body.
-[valid] It matters most on long wicks. One tool only counts wicks that are at least half of the candle's range. [invalid] The middle of a short wick means very little.
-[fresh] Treat it like a level: fresh until price comes back to it. [unfresh] After the first return, it is used.
-[use] In use: traders often watch the higher timeframe wick CE as a reaction point, together with a fresh MSNR level. [stop] An example stop goes beyond the full wick, [target] and an example target is the next fresh level.
-[m1] Mistakes: measuring the whole candle instead of just the wick, [m2] marking the CE of every tiny wick, [m3] and calling it core MSNR.
-[disagree] Teachers disagree on which wicks count: any long wick, [d2] or only wicks that are at least half of the candle. [pick] Pick one filter and keep it.
-[recap] Save this. The middle of the wick, measured from the body. Long wicks only. Borrowed from ICT. [next] Next: storyline and timeframes.
+[hook] Price turned in the middle of an old wick, not at its tip. [h2] Traders waiting at the tip missed it. [h3] That middle is the CE: fifty percent of the wick.
+[def] CE is an ICT idea, borrowed, not core MSNR. [d2] Upper wick: from the body top to the high. [d3] Lower wick: from the low to the body bottom. [d4] Halfway is the CE.
+[valid] Not every wick counts. [v2] One tool only marks wicks at least half the candle's range. [v3] A tiny wick has no useful middle.
+[fresh] Traders often use a higher timeframe wick CE as a reaction point. [f2] Price comes back into the wick and reacts near the middle.
+[use] An example. Not a signal. [u1] The storyline points down. [u2] A daily candle left a long upper wick. [u3] Price rallies back into that wick. [u4] It stalls at the CE. A bearish engulfing forms. [u5] The stop goes above the wick high, plus spread. [u6] The target is the next fresh V.
+[m1] Mistake one: measuring the whole candle, not the wick. [m2] Mistake two: marking the CE of every small wick. [m3] Mistake three: a small lower timeframe wick against the higher timeframe story.
+[disagree] Sources use CE differently. [s1] In ICT it mostly means the midpoint of a fair value gap. [s2] Wick CE uses the same fifty percent on a long wick. [pick] No source shows a tested win rate. [p2] It is borrowed. Treat it that way.
+[recap] Save this. [r1] Measure only the wick. [r2] Halfway is the CE. [r3] Use long, higher timeframe wicks. [next] Next: the storyline.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
