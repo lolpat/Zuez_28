@@ -10,7 +10,8 @@ mkdir -p "$D/assets/audio" "$D/assets/fonts"
 cp "$REPO/otm-tree-th/assets/fonts/"* "$W/../fonts/"* "$D/assets/fonts/"
 cp "$REPO/msnr-pro-ep1/"{hyperframes.json,package.json} "$D/" 2>/dev/null || true
 python3 "$V/script.py" $N $LG
-[ "$3" = nolign ] || python3 "$W/align.py" $LG "$D" 2>&1 | grep -v Warning | tail -4
+[ "$3" = nolign ] || { python3 "$W/align.py" $LG "$D" 2>&1 | grep -v Warning | tail -4
+  python3 "$W/fixgap.py" "$D" 2>&1 | grep -v Warning; }   # repair stretches whisper dropped
 python3 "$V/build.py" $N $LG
 bash "$W/mix.sh" "$D"
 python3 "$W/mix_sfx.py" "$D" $MX
