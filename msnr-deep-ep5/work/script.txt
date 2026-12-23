@@ -1,9 +1,9 @@
-[hook] When resistance breaks, does it really become support? Here is the rule behind the RBS.
-[def] RBS means resistance becomes support. Start with an A level. [def2] When a candle body closes above it, the old ceiling becomes a floor.
-[valid] The break must be a body close. [invalid] A wick above the level is not a break. Some teachers even want two closes, or a close a set distance beyond it.
-[fresh] After the flip, the level counts as fresh again on its new side. [unfresh] So the first retest is the one traders watch. Later retests are weaker.
-[use] In use: the storyline points up, price breaks the A level with a body close, then comes back down to retest it. [stop] An example stop sits below the retest wick, [target] and an example target is the next fresh level above.
-[m1] Mistakes: calling a wick a break, [m2] buying the third or fourth retest, [m3] and chasing the breakout candle instead of waiting for the retest.
-[disagree] Teachers disagree here. One routine says that if price closes through the level you were trading, that setup is gone. [d2] Others treat the flipped level as a brand new retest setup. [pick] Pick one view and keep it.
-[recap] Save this. An A level, a body close above, then the first retest. Wicks don't break levels. [next] Next: the SBR.
+[hook] The ceiling price couldn't break for days just became the floor. [h2] That flip has a name: RBS. [h3] Resistance becomes support.
+[def] Start with an A-level, the old ceiling. [d2] A candle body closes above it. [d3] Now the old ceiling is a floor.
+[valid] Only a body close counts. [v2] A wick above it is not a break. [v3] After a wick, the A-level still holds. [v4] The close decides.
+[fresh] After the flip, it counts as fresh again on its new side. [f2] So the first retest is the one traders watch. [f3] Once a wick tags it, it's unfresh.
+[use] An example. Not a signal. [u1] The storyline points up. [u2] A body closes above the A-level. [u3] Price drops back to the new floor. [u4] A bullish engulfing confirms. [u5] The stop goes below the retest wick, plus the spread. [u6] The target is the next fresh A above.
+[m1] Mistake one: calling a wick a break. [m2] Mistake two: buying the second or third retest. [m3] Mistake three: buying right under a fresh A.
+[disagree] Teachers disagree on the flip. [s1] One routine says: once price closes through your level, that setup is gone. [s2] Others treat the flipped level as a new retest setup. [pick] No source shows a tested win rate. [p2] Pick one rule.
+[recap] Save this. [r1] An A-level. [r2] A body close above it. [r3] Watch the first retest. [next] Next: the SBR.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
