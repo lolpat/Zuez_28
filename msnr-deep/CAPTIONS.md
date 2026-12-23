@@ -1,6 +1,8 @@
 # MSNR DEEP DIVE (1-12) — captions
 
 Education only, not financial advice. Voice only, no music (no credit line needed).
+v2 (detailed remake): same topics and captions; each clip now has a full chart example, mistakes shown
+wrong vs right, the teachers-disagree part on charts, and a visual recap.
 EN -> TikTok @zuez_28 and Instagram @fxzuez_28 (Trial Reel). TH -> TikTok @mindset_th and Instagram @otm_rangsong28.
 Files: msnr-deep/out/msnr-deep-epN-en.mp4 / -th.mp4 (+ .jpg cover).
 
