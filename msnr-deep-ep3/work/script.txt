@@ -1,5 +1,5 @@
 [hook] The gap level confuses traders, because teachers define it in three different ways.
-[def] Version one: two candles of the same colour, where the first close and the second open are different prices. [def2] Version two: any candle that opens away from the last close, and that last close is the level. Version three: the first close equals the second open, and some only count it when the second candle opens away, like at the weekly open.
+[def] Version one: two candles of the same colour, where the first close and the second open are different prices. [def2] Version two: any candle that opens away from the last close, and that last close is the level. [def3] Version three: the first close equals the second open, and some only count it when the second candle opens away, like at the weekly open.
 [valid] Whichever version you use, a body close back through the level cancels it. [invalid] A wick through it is only a touch.
 [fresh] Fresh means no wick has come back to it yet. [unfresh] In one popular indicator, the second candle opening at the level does not make it unfresh. Only a later touch does.
 [use] In use: follow the storyline, let price return to a fresh gap level, then look for confirmation lower down. [stop] An example stop sits beyond the reaction wick, [target] and an example target is the next fresh level.

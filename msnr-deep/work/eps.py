@@ -94,7 +94,7 @@ EPS = {
     title="GAP LEVEL", sub=("THREE DEFINITIONS · PICK ONE", "สามนิยาม · เลือกหนึ่ง"), cover=("GAP LEVEL", "3 DEFINITIONS", "GAP LEVEL", "มี 3 นิยาม"),
     nxt=("THE OCL", "OCL"),
     en="""[hook] The gap level confuses traders, because teachers define it in three different ways.
-[def] Version one: two candles of the same colour, where the first close and the second open are different prices. [def2] Version two: any candle that opens away from the last close, and that last close is the level. Version three: the first close equals the second open, and some only count it when the second candle opens away, like at the weekly open.
+[def] Version one: two candles of the same colour, where the first close and the second open are different prices. [def2] Version two: any candle that opens away from the last close, and that last close is the level. [def3] Version three: the first close equals the second open, and some only count it when the second candle opens away, like at the weekly open.
 [valid] Whichever version you use, a body close back through the level cancels it. [invalid] A wick through it is only a touch.
 [fresh] Fresh means no wick has come back to it yet. [unfresh] In one popular indicator, the second candle opening at the level does not make it unfresh. Only a later touch does.
 [use] In use: follow the storyline, let price return to a fresh gap level, then look for confirmation lower down. [stop] An example stop sits beyond the reaction wick, [target] and an example target is the next fresh level.
@@ -103,7 +103,7 @@ EPS = {
 [recap] Save this. Three definitions. A body close through cancels it. Pick one and keep it. [next] Next: the OCL.
 """ + OUT_EN,
     th="""[hook] แก๊ป เลเวล ทำให้หลายคนสับสน เพราะแต่ละคนสอนนิยามไว้ถึงสามแบบ
-[def] แบบที่หนึ่ง แท่งเทียนสีเดียวกันสองแท่ง ที่ราคาปิดแท่งแรก กับราคาเปิดแท่งที่สอง ไม่ใช่ราคาเดียวกัน [def2] แบบที่สอง แท่งไหนก็ได้ที่เปิดห่างจากราคาปิดก่อนหน้า ราคาปิดนั้นคือระดับ แบบที่สาม ราคาปิดแท่งแรกเท่ากับราคาเปิดแท่งที่สอง และบางคนจะนับก็ต่อเมื่อแท่งที่สองเปิดห่างออกไป เช่นตอนเปิดสัปดาห์
+[def] แบบที่หนึ่ง แท่งเทียนสีเดียวกันสองแท่ง ที่ราคาปิดแท่งแรก กับราคาเปิดแท่งที่สอง ไม่ใช่ราคาเดียวกัน [def2] แบบที่สอง แท่งไหนก็ได้ที่เปิดห่างจากราคาปิดก่อนหน้า ราคาปิดนั้นคือระดับ [def3] แบบที่สาม ราคาปิดแท่งแรกเท่ากับราคาเปิดแท่งที่สอง และบางคนจะนับก็ต่อเมื่อแท่งที่สองเปิดห่างออกไป เช่นตอนเปิดสัปดาห์
 [valid] ไม่ว่าจะใช้แบบไหน ถ้าเนื้อเทียนปิดย้อนผ่านระดับ ถือว่ายกเลิก [invalid] ส่วนไส้เทียนที่ทะลุ เป็นแค่การแตะ
 [fresh] เฟรช คือยังไม่มีไส้เทียนย้อนกลับมาแตะ [unfresh] ในอินดิเคเตอร์ยอดนิยมตัวหนึ่ง แท่งที่สองที่เปิดตรงระดับ ไม่ได้ทำให้อันเฟรช ต้องเป็นการแตะทีหลังเท่านั้น
 [use] ใช้ยังไง? ตามสตอรี่ไลน์ รอราคากลับมาที่แก๊ป เลเวล ที่ยังเฟรช แล้วหาสัญญาณยืนยันในไทม์เฟรมเล็ก [stop] ตัวอย่างจุดตัดขาดทุน อยู่เลยไส้เทียนที่เด้ง [target] และตัวอย่างเป้าหมาย คือระดับเฟรชถัดไป
@@ -112,15 +112,14 @@ EPS = {
 [recap] เซฟไว้เลย มีสามนิยาม เนื้อเทียนปิดย้อนผ่านคือยกเลิก เลือกแบบเดียวแล้วยึดไว้ [next] ตอนต่อไป โอซีแอล
 """ + OUT_TH,
     hero=dict(pts=[(0, 0.1), (0.25, 0.35), (0.42, 0.42), (0.5, 0.62), (0.75, 0.75), (1, 0.9)], lvl=0.45, txt="GAP LEVEL"),
-    defn=dict(kind="candles", cs=[(30, 52, 28, 50), (56, 76, 54, 74), (74, 86, 72, 84)], lvl=50, band=(50, 56),
-              ring=(0, 50), lt=("CLOSE 1 ≠ OPEN 2", "CLOSE 1 ≠ OPEN 2"), t2=("V2: OPENS AWAY · V3: CLOSE = OPEN", "V2: เปิดห่าง · V3: CLOSE = OPEN")),
+    defn=dict(kind="gap3"),
     valid=dict(kind="wb", res=False, ta=("WICK THROUGH = TOUCH", "WICK ทะลุ = แค่แตะ"), tb=("BODY CLOSE THROUGH = CANCELLED", "BODY ปิดผ่าน = ยกเลิก")),
     fresh=dict(res=False),
     use=dict(kind="chart", dir=1, lv="FRESH GAP"),
     mist=[("TWO DEFINITIONS ON ONE CHART", "สองนิยามปนบนกราฟเดียว"), ("EVERY TINY GAP ON A LOW TF", "ทุกแก๊ปเล็กใน TF ต่ำ"), ("TRADING AGAINST THE STORYLINE", "เทรดสวนสตอรี่ไลน์")],
     dis=[("V1: CLOSE 1 ≠ OPEN 2", "V1: CLOSE 1 ≠ OPEN 2"), ("V2: OPENS AWAY FROM LAST CLOSE", "V2: เปิดห่างจาก CLOSE ก่อนหน้า"), ("V3: CLOSE 1 = OPEN 2", "V3: CLOSE 1 = OPEN 2")],
     recap=[("THREE DEFINITIONS EXIST", "มีสามนิยาม"), ("BODY CLOSE THROUGH = CANCELLED", "BODY ปิดผ่าน = ยกเลิก"), ("PICK ONE, KEEP IT", "เลือกหนึ่ง แล้วยึดไว้")],
-    caps=dict(hook=("THREE DEFINITIONS", "นิยามสามแบบ"), defn=("V1: SAME COLOUR, PRICES DIFFER", "V1: สีเดียวกัน ราคาไม่ตรงกัน"), def2=("V2 AND V3", "แบบที่ 2 และ 3"),
+    caps=dict(hook=("THREE DEFINITIONS", "นิยามสามแบบ"), defn=("V1: SAME COLOUR, PRICES DIFFER", "V1: สีเดียวกัน ราคาไม่ตรงกัน"), def2=("V2: OPENS AWAY FROM THE LAST CLOSE", "V2: เปิดห่างจากราคาปิดก่อนหน้า"), def3=("V3: CLOSE 1 = OPEN 2", "V3: CLOSE 1 = OPEN 2"),
               valid=("BODY CLOSE THROUGH CANCELS IT", "BODY ปิดผ่าน = ยกเลิก"), invalid=("A WICK IS ONLY A TOUCH", "ไส้เทียน = แค่แตะ"),
               fresh=("NO WICK BACK YET", "ยังไม่มีไส้เทียนย้อนมา"), unfresh=("CANDLE 2'S OPEN DOESN'T COUNT", "OPEN แท่งที่ 2 ไม่นับ"),
               use=("STORYLINE → FRESH GAP → CONFIRM", "สตอรี่ไลน์ → GAP เฟรช → ยืนยัน"), stop=("EXAMPLE STOP: BEYOND THE WICK", "ตัวอย่าง SL: เลยไส้เทียน"), target=("EXAMPLE TARGET: NEXT FRESH LEVEL", "ตัวอย่างเป้า: ระดับเฟรชถัดไป"))),

@@ -208,6 +208,38 @@ def sc_def(o, c):
         if "t2" in d:
             p2 = s.pill(540, 1286, L(*d["t2"]), "#1a1a1a", GOLD, 24); s.pop(p2, t2 + 0.5, 0.35, 0.5)
             cue(t2 + 0.5, "pop_2", -22)
+    elif kd == "gap3":
+        # three gap definitions, one candle chart each, swapped in as the voice names them
+        t3, tv = K("def3"), K("valid")
+        PH = [
+            (t1, t2, [(30, 52, 28, 50), (56, 76, 54, 74), (74, 86, 72, 84)], 50, (50, 56), (0, 50), False,
+             ("V1: CLOSE 1 ≠ OPEN 2 · SAME COLOUR", "V1: CLOSE 1 ≠ OPEN 2 · สีเดียวกัน"), None),
+            (t2, t3, [(72, 76, 48, 50), (58, 80, 56, 78), (78, 88, 76, 86)], 50, (50, 58), (0, 50), False,
+             ("V2: OPENS AWAY · LEVEL = LAST CLOSE", "V2: เปิดห่าง · ระดับ = CLOSE ก่อนหน้า"), None),
+            (t3, tv, [(30, 52, 28, 50), (50, 72, 48, 70), (70, 82, 68, 80)], 50, None, (0, 50), True,
+             ("V3: CLOSE 1 = OPEN 2", "V3: CLOSE 1 = OPEN 2"),
+             ("SOME: ONLY WHEN IT OPENS AWAY (WEEKLY OPEN)", "บางคน: นับเมื่อเปิดห่าง (เช่น เปิดสัปดาห์)")),
+        ]
+        bx = Box(200, 880, 640, 1170, 3)
+        for k, (ta, tb, cs, lvl, band, rg, wk, txt, note) in enumerate(PH):
+            ids = draw_cs(s, bx, cs, ta + 0.3, 0.22)
+            tl_ = ta + 0.4 + 0.22 * len(cs)
+            if band:
+                bd = rbox(s, 150, bx.y(band[1]), 930, bx.y(band[0]), GOLD, 0.18, 0.0, 0); s.fade(bd, tl_, 0.4); ids.append(bd)
+            ids.append(grow(s, 150, 930, bx.y(lvl), GOLD, tl_, 5))
+            r = ring(s, bx.x(rg[0]), bx.y(rg[1]), 20, GOLD); s.pop(r, tl_ + 0.3, 0.35, 0.3); ids.append(r)
+            if wk:   # a new-week divider between candle 1 and 2
+                xd = (bx.x(0) + bx.x(1)) / 2
+                dv = s.raw(f'<line id="@ID@" x1="{xd:.1f}" y1="600" x2="{xd:.1f}" y2="1190" stroke="{GREY}" stroke-width="3" stroke-dasharray="10 8" style="opacity:0"/>', "hl")
+                s.fade(dv, tl_ + 0.5, 0.3); ids.append(dv)
+                wl = s.label(xd + 14, 625, L("NEW WEEK", "สัปดาห์ใหม่"), 22, GREY, 0, 800, 0.08, "start"); s.fade(wl, tl_ + 0.6); ids.append(wl)
+            lt = lab(s, 540, 1222, L(*txt), 30, GOLD); s.fade(lt, tl_ + 0.4); ids.append(lt)
+            cue(tl_, "whoosh-short_2", -24)
+            if note:
+                p2 = s.pill(540, 1286, L(*note), "#1a1a1a", GOLD, 24); s.pop(p2, tl_ + 2.2, 0.35, 0.5); ids.append(p2)
+            if k < len(PH) - 1:
+                for i in ids:
+                    out(i, tb - 0.35, 0.25)
     elif kd == "rows":
         checkrows(s, d["items"], spread(t2, K("valid"), len(d["items"]), 0.6), 700, 150, 34, mark="num")
         sub = lab(s, 540, 620, L("DAILY / WEEKLY LINE CHART", "กราฟเส้น รายวัน / รายสัปดาห์"), 26, GREY); s.fade(sub, t2)
@@ -237,7 +269,7 @@ def sc_def(o, c):
         u1 = s.label(360, 1222, L("UPPER WICK", "ไส้บน"), 26, GREY, 0, 800, 0.08); s.fade(u1, t2 + 0.4)
         u2 = s.label(740, 1222, L("LOWER WICK", "ไส้ล่าง"), 26, GREY, 0, 800, 0.08); s.fade(u2, tb + 0.4)
         p2 = s.pill(540, 1286, L("BODY EDGE → TIP, HALFWAY", "ขอบเนื้อเทียน → ปลายไส้ ครึ่งทาง"), "#1a1a1a", GOLD, 24); s.pop(p2, t2 + 1.2, 0.35, 0.5)
-    caps(s, ["def", "def2"], c)
+    caps(s, ["def", "def2", "def3"], c)
 
 
 def mini_panel(s, x0, cs, lvl, t, ring_at=None, ring_col=GOLD, lcol=GOLD, txt=None, good=None, lvl_label=None):
