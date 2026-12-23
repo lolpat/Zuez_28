@@ -1,0 +1,9 @@
+[hook] Most traders draw the Classic A level in the wrong place. Here is the exact rule.
+[def] A Classic A is a peak on the close line. On candles, a bullish candle is followed by a bearish one. [def2] The level is the close of the bullish candle. Not the wick. One exact price, not a zone.
+[valid] It counts when price clearly moves into the turn and clearly away from it. [invalid] A wick through it is only a touch. Only a body close above breaks it, and then it becomes an RBS.
+[fresh] A fresh A has never been touched by a wick since it formed. [unfresh] Once a wick reaches it, it is unfresh, and most traders stop using it.
+[use] How is it used? The higher timeframe storyline points down, price comes back to a fresh A, and you wait for confirmation on a lower timeframe. [stop] An example stop sits beyond the wick tip of the turn, [target] and an example target is the next fresh level below.
+[m1] Common mistakes: drawing it at the wick, [m2] turning one price into a wide zone, [m3] and selling the first touch with no confirmation.
+[disagree] Teachers disagree on the stop. One puts it beyond the wick plus the spread. [d2] Another uses the lower timeframe extreme plus a small buffer. [pick] Pick one rule and keep it. No source shows a tested win rate.
+[recap] Save this. Close of the bullish candle. Fresh until a wick touches it. A body close above flips it. [next] Next: the Classic V.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

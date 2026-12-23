@@ -1,0 +1,9 @@
+[hook] The Classic V is the mirror of the Classic A, and the same mistakes catch traders on both sides.
+[def] A Classic V is a dip on the close line. On candles, a bearish candle is followed by a bullish one. [def2] The level is the close of the bearish candle. Not the low of the wick. One exact price.
+[valid] It counts when price clearly drops into the turn and clearly lifts away. [invalid] A wick below it is only a touch. Only a body close below breaks it, and then it becomes an SBR.
+[fresh] A fresh V has not been reached by any wick since it formed. [unfresh] The first wick that tags it makes it unfresh.
+[use] In use: the higher timeframe storyline points up, price drops back into a fresh V, and you wait for confirmation on a lower timeframe. [stop] An example stop goes below the wick of the turn, [target] and an example target is the next fresh level above.
+[m1] Mistakes: drawing it at the lowest wick, [m2] buying a V that was already tagged, [m3] and buying against a storyline that points down.
+[disagree] Teachers disagree on unfresh levels. Some say no new trade. [d2] Others say weaker, but still alive. [pick] Choose one rule and stick to it. No tested win rate backs either one.
+[recap] Save this. Close of the bearish candle. Fresh until a wick tags it. A body close below flips it to an SBR. [next] Next: the gap level.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
