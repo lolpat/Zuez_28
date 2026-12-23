@@ -1,9 +1,9 @@
-[hook] Support that breaks often turns into resistance. That is the SBR, the mirror of the RBS.
-[def] SBR means support becomes resistance. Start with a V level. [def2] When a candle body closes below it, the old floor becomes a ceiling.
-[valid] Only a body close counts as a break. [invalid] A wick under the level is just a touch, and the V still holds.
-[fresh] After the flip, the SBR is fresh again on its new side. [unfresh] The first retest from below is the one that matters. Once a wick tags it, it is unfresh.
-[use] In use: the storyline points down, price breaks the V with a body close, then rallies back up into it. [stop] An example stop goes above the retest wick, [target] and an example target is the next fresh level below.
-[m1] Mistakes: shorting a wick that only poked below, [m2] selling a retest that was already used, [m3] and shorting straight into a fresh support just underneath.
-[disagree] Teachers disagree on how strong the break must be. One body close, [d2] two closes, or a close a set distance below. [pick] Pick one rule and apply it every time.
-[recap] Save this. A V level, a body close below, then the first retest from below. [next] Next: the Quasimodo.
+[hook] The floor that held price for days just became the ceiling. [h2] That flip is the SBR. [h3] Support becomes resistance.
+[def] Start with a V-level, the old floor. [d2] A candle body closes below it. [d3] Now the old floor is a ceiling.
+[valid] Only a body close counts. [v2] A wick below it is not a break. [v3] After a wick, the V-level still holds. [v4] The close decides.
+[fresh] After the flip, it is fresh again on its new side. [f2] The first retest from below is the one that matters. [f3] Once a wick tags it, it's unfresh.
+[use] An example. Not a signal. [u1] The storyline points down. [u2] A body closes below the V-level. [u3] Price rallies back to the new ceiling. [u4] A bearish engulfing confirms. [u5] The stop goes above the retest wick, plus the spread. [u6] The target is the next fresh V below.
+[m1] Mistake one: shorting a wick that only poked below. [m2] Mistake two: selling a retest that was already used. [m3] Mistake three: selling right above a fresh V.
+[disagree] Teachers disagree on how strong the break must be. [s1] One body close. [s2] Two closes. [s3] Or a close a set distance below. [pick] No source shows a tested win rate. [p2] Pick one rule and apply it every time.
+[recap] Save this. [r1] A V-level. [r2] A body close below it. [r3] Watch the first retest from below. [next] Next: the Quasimodo.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
