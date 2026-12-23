@@ -25,3 +25,13 @@ ep12_th 1NSuNQCSPKn6DcXnfHUx
 # v2 (detailed remake)
 v2 ep1_en QsFNB24lXcDlMC2mEYEM 681cr 102.16s (atempo 1.045)
 v2 ep1_th lo1IsDYDJRyzkupEadBc 593cr 102.72s (atempo 1.045)
+v2 ep2_en xn5auuwwigVDFxXoK6xs 669cr 101.2s
+v2 ep2_th kEN9ib5Vu6PkD4PXRmlx 553cr 95.92s
+v2 ep3_en pWc3mg5o72WhW89mKcGI 687cr 98.64s
+v2 ep3_th thskRKLggLwII6dSJ2jn 577cr 100s
+v2 ep4_en MD6o8W3lq29zdCW8a6tc 667cr 97.76s
+v2 ep4_th mlJ9jf1Br2D1EDlMicSp 543cr 97.12s
+v2 ep5_en suD4isFpfYl5HXYILeUD 610cr 91.44s
+v2 ep5_th y7JvJnfwBsUAvKaiZ6lw 519cr 91.2s
+v2 ep6_en fxy2aPy27nTUyDAgbRwU 612cr 89.84s
+v2 ep6_th u5UROolUbACybavMnT24 498cr 87.6s

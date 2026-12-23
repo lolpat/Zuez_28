@@ -1,11 +1,20 @@
 """EP1 v2: Classic A. Every mark has a chart action."""
 from eng import *
+import eng
+
+# words that change when this file is reused mirrored (ep02: Classic V)
+TM = dict(title="CLASSIC A", peak=("PEAK", "ยอด"), c1=("BULLISH", "ขาขึ้น", UP, "#fff"), c2=("BEARISH", "ขาลง", WHITE, "#111"),
+          lvl=("A-LEVEL = THE CLOSE", "A = ราคาปิด"), lvs=("A-LEVEL", "ระดับ A"),
+          brk=("BODY CLOSE ABOVE → RBS", "BODY ปิดเหนือ → RBS"), d1=("DOWN", "ขาลง", RED), fa=("FRESH A", "A ที่ยังเฟรช"),
+          fv=("FRESH V", "V ที่ยังเฟรช"), eng=("BEARISH ENGULFING", "แท่งกลืนกินขาลง"), tgt=("TARGET: NEXT FRESH V", "เป้า: V เฟรชถัดไป"),
+          rc=[(("BULLISH", "CLOSE"), ("ราคาปิด", "แท่งขาขึ้น")), (("FRESH UNTIL", "A WICK TAGS"), ("เฟรชจนกว่า", "ไส้จะแตะ")),
+              (("BODY ABOVE", "= RBS"), ("BODY ปิดเหนือ", "= RBS"))])
 
 
 def hook(o, c):
     s = S(o, c, first=True)
     tag(s)
-    t1 = s.label(540, 470, "CLASSIC A", 84, WHITE, 1, 800, 0.04)
+    t1 = s.label(540, 470, TM["title"], 84, WHITE, 1, 800, 0.04)
     t2 = s.label(540, 535, L("WICK OR CLOSE?", "ไส้เทียน หรือ ราคาปิด?"), 34, GOLD, 1, 800, 0.1)
     subs(s, o, c)
     p = P(s, 170, 910, 640, 1180, 9, 30, 88, o, "XAUUSD 4H  ·  " + L("EXAMPLE", "ตัวอย่าง"))
@@ -21,12 +30,12 @@ def define(o, c):
     p = P(s, 170, 910, 560, 1180, 9, 30, 88, o, "XAUUSD 4H")
     cl = [40, 46, 52, 60, 70, 56, 48, 44, 40]
     line = p.closeline(cl, T("def", 0.1), GOLD, 1.3)
-    p.ring(4, 70, T("def", 1.3)); p.txt(4, 70, L("PEAK", "ยอด"), T("def", 1.4), GOLD, 26, dy=-40)
+    p.ring(4, 70, T("def", 1.3)); p.txt(4, 70, L(*TM["peak"]), T("def", 1.4), GOLD, 26, dy=-40)
     cs = p.cs(mk(cl, hi={4: 80, 5: 74}), T("d2"), 0.06)
     p.dim([line], T("d2", 0.2), 0.2)
-    p.chip(4, 35, L("BULLISH", "ขาขึ้น"), T("d2", 0.7), UP, "#fff", 20, dx=-52)
-    p.chip(5, 35, L("BEARISH", "ขาลง"), T("d2", 1.2), WHITE, "#111", 20, dx=52)
-    lv = p.line(70, 4, 8.8, GOLD, T("d3"), L("A-LEVEL = THE CLOSE", "A = ราคาปิด"), w=5)
+    p.chip(4, 35, L(*TM["c1"][:2]), T("d2", 0.7), *TM["c1"][2:], 20, dx=-52)
+    p.chip(5, 35, L(*TM["c2"][:2]), T("d2", 1.2), *TM["c2"][2:], 20, dx=52)
+    lv = p.line(70, 4, 8.8, GOLD, T("d3"), L(*TM["lvl"]), w=5)
     pulse_(lv[0], T("d3", 0.8))
     wk = p.line(80, 4, 8.8, RED, T("d4"), L("WICK", "ไส้เทียน"), dash="12 8")
     x1 = p.xm(2.6, 80, T("d4", 0.5))
@@ -52,14 +61,14 @@ def valid(o, c):
     p = P(s, 170, 910, 620, 1150, 10, 30, 90, T("v3", 0.1), "XAUUSD 4H")
     cs = mk([40, 50, 62, 70, 58, 50, 46, 64, 80], hi={3: 73, 7: 76})
     p.cs(cs[:7], T("v3", 0.1), 0.05)
-    lv = p.line(70, 3, 9.8, GOLD, T("v3", 0.3), L("A-LEVEL", "ระดับ A"), w=5)
+    lv = p.line(70, 3, 9.8, GOLD, T("v3", 0.3), L(*TM["lvs"]), w=5)
     p.cs([cs[7]], T("v3", 0.9), 0, 7)
     p.ring(7, 76, T("v3", 1.3)); tt = p.txt(5.2, 84, L("WICK = ONLY A TOUCH", "ไส้ = แค่แตะ"), T("v3", 1.4), GOLD, 24)
     out(tt, T("v4", 0.9))
     p.cs([cs[8]], T("v4", 0.2), 0, 8)
     p.arr(9.2, 66, 9.2, 79, T("v4", 0.7), UP)
     p.recolor(lv[0], UP, T("v4", 0.9)); out(lv[1], T("v4", 0.9))
-    p.chip(5.2, 84, L("BODY CLOSE ABOVE → RBS", "BODY ปิดเหนือ → RBS"), T("v4", 1.2), UP, "#fff", 20)
+    p.chip(5.2, 84, L(*TM["brk"]), T("v4", 1.2), UP, "#fff", 20)
     cue(T("v4", 0.2), "whoosh-short_1", -24)
 
 
@@ -83,13 +92,13 @@ def use(o, c):
     # top row: D1 storyline (left), 1H confirmation (right)
     d = P(s, 160, 480, 560, 700, 8, 45, 86, T("u1"), L("D1 · STORYLINE", "D1 · สตอรี่ไลน์"))
     d.cs(mk([80, 74, 76, 66, 68, 58, 60, 50], start=82, w=1.5), T("u1", 0.1), 0.05, glow=False)
-    d.arr(0.3, 84, 7.3, 54, T("u1", 0.7), RED, 5, 18)
-    d.chip(5.5, 80, L("DOWN", "ขาลง"), T("u1", 1.0), RED, "#fff", 18)
+    d.arr(0.3, 84, 7.3, 54, T("u1", 0.7), TM["d1"][2], 5, 18)
+    d.chip(5.5, 80, L(*TM["d1"][:2]), T("u1", 1.0), TM["d1"][2], "#fff", 18)
     m = P(s, 170, 910, 800, 1180, 16, 34, 78, T("use"), "XAUUSD 4H  ·  " + L("EXAMPLE ONLY", "ตัวอย่างเท่านั้น"))
     cs = mk([48, 56, 64, 72, 62, 54, 46, 40, 44, 52, 60, 66, 70], hi={3: 74, 12: 73})
     m.cs(cs[:12], T("use", 0.2), 0.05)
-    la = m.line(72, 3, 15.8, GOLD, T("u2"), L("FRESH A", "A ที่ยังเฟรช"), w=4)
-    lvv = m.line(40, 7, 15.8, LBLUE, T("u2", 0.4), L("FRESH V", "V ที่ยังเฟรช"), w=4, above=False)
+    la = m.line(72, 3, 15.8, GOLD, T("u2"), L(*TM["fa"]), w=4)
+    lvv = m.line(40, 7, 15.8, LBLUE, T("u2", 0.4), L(*TM["fv"]), w=4, above=False)
     m.cs([cs[12]], T("u2", 1.0), 0, 12)
     m.ring(12, 73, T("u2", 1.5), 20)
     h = P(s, 590, 910, 560, 700, 6, 55, 75, T("u3"), L("1H · CONFIRMATION", "1H · สัญญาณยืนยัน"))
@@ -97,7 +106,7 @@ def use(o, c):
     h.cs(lt[:4], T("u3", 0.1), 0.08, glow=False)
     h.cs([lt[4]], T("u3", 0.8), 0, 4)
     h.zone(62.5, 73, 3, 4.5, GOLD, T("u3", 1.1), 0.12)
-    h.chip(1.6, 57.5, L("BEARISH ENGULFING", "แท่งกลืนกินขาลง"), T("u3", 1.3), GOLD, "#111", 16)
+    h.chip(1.6, 57.5, L(*TM["eng"]), T("u3", 1.3), GOLD, "#111", 16)
     con = s.raw(f'<line id="@ID@" x1="{m.x(12):.0f}" y1="{m.y(73) - 26:.0f}" x2="{h.x(3.5):.0f}" y2="{h.y1 + 28:.0f}" stroke="{GOLD}" '
                 f'stroke-width="2" stroke-dasharray="6 6" style="opacity:0"/>', "cn"); s.fade(con, T("u3", 0.4), 0.3, 0.7)
     out(la[1], T("u4", -0.1))
@@ -105,7 +114,7 @@ def use(o, c):
     m.line(74.6, 12.4, 15.8, RED, T("u5"), L("STOP · WICK TIP + SPREAD", "SL · ปลายไส้ + สเปรด"), size=20)
     m.zone(70, 74.6, 12.4, 15.8, RED, T("u5", 0.5), 0.22)
     m.zone(40, 70, 12.4, 15.8, UP, T("u6", 0.2), 0.12)
-    m.chip(13.2, 46, L("TARGET: NEXT FRESH V", "เป้า: V เฟรชถัดไป"), T("u6", 0.6), LBLUE, "#111", 18)
+    m.chip(13.2, 46, L(*TM["tgt"]), T("u6", 0.6), LBLUE, "#111", 18)
     pulse_(lvv[0], T("u6", 0.4))
     note(s, L("RISK : REWARD  ≥  1 : 2", "ความเสี่ยง : ผลตอบแทน  ≥  1 : 2"), T("u7"), 1470, GOLD, 34)
 
@@ -164,8 +173,7 @@ def disagree(o, c):
 def recap(o, c):
     s = section(o, c, "SAVE THIS", "เซฟไว้เลย", GOLD)
     xs = [(160, 360), (440, 640), (720, 920)]
-    labs = [(("BULLISH", "CLOSE"), ("ราคาปิด", "แท่งขาขึ้น")), (("FRESH UNTIL", "A WICK TAGS"), ("เฟรชจนกว่า", "ไส้จะแตะ")),
-            (("BODY ABOVE", "= RBS"), ("BODY ปิดเหนือ", "= RBS"))]
+    labs = TM["rc"]
     keys = ["r1", "r2", "r3"]
     tiles = [[(50, 74, 48, 70), (70, 73, 52, 55)],
              [(50, 72, 48, 70), (70, 71, 55, 57), (57, 58, 45, 47), (47, 60, 46, 58), (58, 70, 56, 60)],
@@ -184,7 +192,7 @@ def recap(o, c):
         a2 = s.label((x0 + x1) / 2, 1086, bot, fit(bot, 26, 240), GOLD, 0, 800, 0.04); s.fade(a2, t + 0.3)
         num = s.label((x0 + x1) / 2, 590, str(k + 1), 30, GOLD, 0, 800); s.fade(num, t)
     tn = T("next")
-    a = s.label(540, 1180, L(f"NEXT  ·  2/{TOT}", f"ตอนต่อไป  ·  2/{TOT}"), 26, GREY, 0, 700, 0.2); s.fade(a, tn)
+    a = s.label(540, 1180, L(f"NEXT  ·  {EP['n'] + 1}/{TOT}", f"ตอนต่อไป  ·  {EP['n'] + 1}/{TOT}"), 26, GREY, 0, 700, 0.2); s.fade(a, tn)
     b = s.label(540, 1250, L(*EP["nxt"]), 56, GOLD, 0, 800, 0.04); s.pop(b, tn + 0.2, 0.4, 0.6)
     cue(tn, "whoosh-long_1", -24)
 
