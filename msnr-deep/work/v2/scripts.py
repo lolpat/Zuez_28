@@ -193,3 +193,78 @@ EP[6] = dict(
 """ + OUT_TH,
     nxt=("QUASIMODO", "ควาซิโมโด"),
 )
+
+EP[7] = dict(
+    title="QUASIMODO", cover=("QUASIMODO", "THE FAILED FLIP", "ควาซิโมโด", "การพลิกที่ล้มเหลว"),
+    en="""
+[hook] A level breaks, and everyone flips bias. [h2] Then price snaps back, and the break was a trap. [h3] That failed flip is the Quasimodo.
+[def] Here is the MSNR buy QM, step by step. [d2] One: a V-level forms. [d3] Two: a body closes below it. It looks like an SBR. [d4] Three: a body closes back above the A-level in between. [d5] Now the original V price is the buy QM level. [d6] You wait for price to return to it.
+[valid] The classic pattern looks different. [v2] Higher highs and higher lows, [v3] then a lower low. [v4] The right shoulder level becomes the QML.
+[fresh] The QM is watched on its first return. [f2] Once a wick tags it, it's unfresh.
+[use] An example. Not a signal. [u1] The V breaks, then the A breaks back up. [u2] Price returns to the QM level. [u3] A bullish engulfing confirms. [u4] The stop goes below the head, the lowest point. [u5] The target is the next fresh A.
+[m1] Mistake one: calling it a head and shoulders. [m2] In a Quasimodo, the low breaks before the right shoulder. In head and shoulders, the right shoulder comes first, then the neckline breaks. [m3] Mistake two: buying before the A-level breaks.
+[disagree] Teachers disagree on the stop. [s1] Some put it beyond the head. [s2] Others just beyond the right shoulder, a tighter stop. [pick] No source shows a tested win rate. [p2] Pick one and keep it.
+[recap] Save this. [r1] A V-level breaks. [r2] The A-level breaks back. [r3] Wait for the return to the V. [next] Next: the trendline.
+""" + OUT_EN,
+    th="""
+[hook] ระดับเบรก แล้วทุกคนเปลี่ยนมุมมอง [h2] แต่ราคากลับตัวทันที การเบรกนั้นคือกับดัก [h3] การพลิกที่ล้มเหลวนี้ คือ ควาซิโมโด
+[def] นี่คือ บาย คิวเอ็ม แบบ เอ็มเอสเอ็นอาร์ ทีละขั้น [d2] หนึ่ง เกิดระดับวี [d3] สอง เนื้อเทียนปิดใต้มัน ดูเหมือน เอส บี อาร์ [d4] สาม เนื้อเทียนปิดกลับเหนือระดับเอที่อยู่ตรงกลาง [d5] ตอนนี้ราคาวีเดิม คือระดับ บาย คิวเอ็ม [d6] แล้วรอให้ราคากลับมาที่มัน
+[valid] แบบกราฟแพทเทิร์นคลาสสิก ลากต่างกัน [v2] ไฮเออร์ไฮ และไฮเออร์โลว์ [v3] แล้วตามด้วยโลว์เออร์โลว์ [v4] ระดับไหล่ขวา คือ คิวเอ็มแอล
+[fresh] เหมือนทุกระดับ คนจะจับตาคิวเอ็มตอนราคากลับมาครั้งแรก [f2] พอไส้เทียนแตะ ก็อันเฟรช
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] วีโดนเบรก แล้วเอโดนเบรกกลับขึ้นไป [u2] ราคากลับมาที่ระดับคิวเอ็ม [u3] แท่งกลืนกินขาขึ้นยืนยัน [u4] จุดตัดขาดทุนอยู่ใต้หัว ซึ่งเป็นจุดต่ำสุด [u5] เป้าหมายคือระดับเอที่เฟรชถัดไป
+[m1] ข้อผิดพลาดแรก เรียกมันว่าหัวและไหล่ [m2] ในควาซิโมโด โลว์โดนเบรกก่อนไหล่ขวา ส่วนหัวและไหล่ ไหล่ขวามาก่อน แล้วค่อยเบรกเน็คไลน์ [m3] ข้อสอง ซื้อก่อนระดับเอจะโดนเบรก
+[disagree] เรื่องจุดตัดขาดทุน แต่ละคนสอนต่างกัน [s1] บางคนวางเลยหัว [s2] บางคนวางแค่เลยไหล่ขวา ซึ่งแคบกว่า [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] เลือกแบบเดียว แล้วใช้ตลอด
+[recap] เซฟไว้เลย [r1] ระดับวีโดนเบรก [r2] ระดับเอโดนเบรกกลับ [r3] รอราคากลับมาที่วี [next] ตอนต่อไป เทรนด์ไลน์
+""" + OUT_TH,
+    nxt=("TRENDLINE", "เทรนด์ไลน์"),
+)
+
+EP[8] = dict(
+    title="TRENDLINE", cover=("TRENDLINE", "A HELPER, NOT A LEVEL", "เทรนด์ไลน์", "ตัวช่วย ไม่ใช่ระดับหลัก"),
+    en="""
+[hook] Price bounced off the same diagonal line three times. [h2] On the fourth touch, it broke straight through. [h3] A trendline can help, but in MSNR it is only a helper.
+[def] A trendline is not a core MSNR level. [d2] It joins swing lows in an uptrend, or swing highs in a downtrend. [d3] Two touches draw it. A third touch tests it. [d4] Here it is confluence: a second reason at a level you already have.
+[valid] Our own rules, not from the sources. [v2] The third touch is the one to watch. [v3] A body close through the line means it is broken.
+[fresh] The best spot is where the line meets a fresh level. [f2] Two reasons at one price.
+[use] An example. Not a signal. [u1] The storyline points up. [u2] An uptrend line meets a fresh RBS level at one price. [u3] Price taps it. [u4] A bullish engulfing confirms. [u5] The stop goes below the wick, plus the spread. [u6] The target is the next fresh A.
+[m1] Mistake one: trading the line alone, with no level. [m2] Mistake two: redrawing it until it fits. [m3] Mistake three: trusting the fifth touch like the third.
+[disagree] Teachers disagree here. [s1] Some MSNR teachers skip them: levels only. [s2] Others add them as a confluence filter. [pick] No source shows a tested win rate. [p2] If you use one, keep the rules fixed.
+[recap] Save this. [r1] Two touches draw it. [r2] The third touch tests it. [r3] Use it only at a fresh level. [next] Next: the CE of a wick.
+""" + OUT_EN,
+    th="""
+[hook] ราคาเด้งจากเส้นทแยงเส้นเดิมสามครั้ง [h2] พอแตะครั้งที่สี่ ราคาทะลุผ่านไปเลย [h3] เทรนด์ไลน์ช่วยได้ แต่ใน เอ็มเอสเอ็นอาร์ เป็นแค่ตัวช่วย
+[def] เทรนด์ไลน์ไม่ใช่ระดับหลักของ เอ็มเอสเอ็นอาร์ [d2] มันลากเชื่อมสวิงโลว์ในขาขึ้น หรือสวิงไฮในขาลง [d3] สองจุดแตะใช้ลากเส้น จุดแตะที่สามคือการทดสอบ [d4] ตรงนี้ใช้เป็นคอนฟลูเอนซ์ เหตุผลที่สอง ที่ระดับที่มีอยู่แล้ว
+[valid] นี่คือกฎที่เราใช้เอง ไม่ใช่จากแหล่งข้อมูล [v2] จุดแตะที่สามคือจุดที่ต้องจับตา [v3] ถ้าเนื้อเทียนปิดทะลุเส้น ถือว่าเส้นเบรกแล้ว
+[fresh] จุดที่ดีที่สุด คือจุดที่เส้นมาเจอกับระดับที่ยังเฟรช [f2] สองเหตุผล ที่ราคาเดียว
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] สตอรี่ไลน์ชี้ขึ้น [u2] เส้นเทรนด์ขาขึ้น เจอระดับ อาร์ บี เอส ที่ยังเฟรช ที่ราคาเดียว [u3] ราคาลงมาแตะ [u4] แท่งกลืนกินขาขึ้นยืนยัน [u5] จุดตัดขาดทุนอยู่ใต้ไส้ บวกสเปรด [u6] เป้าหมายคือระดับเอที่เฟรชถัดไป
+[m1] ข้อผิดพลาดแรก เทรดเส้นอย่างเดียว ไม่มีระดับ [m2] ข้อสอง ลากเส้นใหม่จนกว่าจะพอดี [m3] ข้อสาม เชื่อจุดแตะที่ห้า เหมือนจุดแตะที่สาม
+[disagree] เรื่องนี้แต่ละคนสอนต่างกัน [s1] ครูบางคนไม่ใช้เลย ใช้แต่ระดับ [s2] บางคนใช้เป็นตัวกรองคอนฟลูเอนซ์ [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] ถ้าใช้ ให้ใช้กฎเดิมทุกครั้ง
+[recap] เซฟไว้เลย [r1] สองจุดแตะใช้ลากเส้น [r2] จุดแตะที่สามคือการทดสอบ [r3] ใช้เฉพาะตรงที่เจอระดับเฟรช [next] ตอนต่อไป ซีอีของไส้เทียน
+""" + OUT_TH,
+    nxt=("WICK CE · 50%", "ซีอีไส้เทียน · 50%"),
+)
+
+EP[9] = dict(
+    title="WICK CE", cover=("WICK CE · 50%", "THE MIDDLE OF THE WICK", "ซีอีไส้เทียน · 50%", "จุดกลางของไส้"),
+    en="""
+[hook] Price turned in the middle of an old wick, not at its tip. [h2] Traders waiting at the tip missed it. [h3] That middle is the CE: fifty percent of the wick.
+[def] CE is an ICT idea, borrowed, not core MSNR. [d2] Upper wick: from the body top to the high. [d3] Lower wick: from the low to the body bottom. [d4] Halfway is the CE.
+[valid] Not every wick counts. [v2] One tool only marks wicks at least half the candle's range. [v3] A tiny wick has no useful middle.
+[fresh] Traders often use a higher timeframe wick CE as a reaction point. [f2] Price comes back into the wick and reacts near the middle.
+[use] An example. Not a signal. [u1] The storyline points down. [u2] A daily candle left a long upper wick. [u3] Price rallies back into that wick. [u4] It stalls at the CE. A bearish engulfing forms. [u5] The stop goes above the wick high, plus spread. [u6] The target is the next fresh V.
+[m1] Mistake one: measuring the whole candle, not the wick. [m2] Mistake two: marking the CE of every small wick. [m3] Mistake three: a small lower timeframe wick against the higher timeframe story.
+[disagree] Sources use CE differently. [s1] In ICT it mostly means the midpoint of a fair value gap. [s2] Wick CE uses the same fifty percent on a long wick. [pick] No source shows a tested win rate. [p2] It is borrowed. Treat it that way.
+[recap] Save this. [r1] Measure only the wick. [r2] Halfway is the CE. [r3] Use long, higher timeframe wicks. [next] Next: the storyline.
+""" + OUT_EN,
+    th="""
+[hook] ราคากลับตัวตรงกลางไส้เทียนเก่า ไม่ใช่ที่ปลายไส้ [h2] ใครรอที่ปลายไส้ ก็พลาดไป [h3] จุดกลางนั้นคือ ซีอี ห้าสิบเปอร์เซ็นต์ของไส้
+[def] ซีอี เป็นแนวคิดจาก ไอซีที ที่ยืมมาใช้ ไม่ใช่แกนของ เอ็มเอสเอ็นอาร์ [d2] ไส้บน วัดจากขอบบนเนื้อเทียน ถึงจุดสูงสุด [d3] ไส้ล่าง วัดจากจุดต่ำสุด ถึงขอบล่างเนื้อเทียน [d4] ครึ่งทางคือ ซีอี
+[valid] ไม่ใช่ทุกไส้ที่นับ [v2] มีเครื่องมือหนึ่ง นับเฉพาะไส้ที่ยาวอย่างน้อยครึ่งแท่ง [v3] ไส้สั้นๆ ไม่มีจุดกลางที่มีประโยชน์
+[fresh] เทรดเดอร์มักใช้ ซีอี ของไส้ไทม์เฟรมใหญ่ เป็นจุดตอบสนอง [f2] ราคากลับเข้ามาในไส้ แล้วตอบสนองใกล้จุดกลาง
+[use] ตัวอย่าง ไม่ใช่สัญญาณเทรด [u1] สตอรี่ไลน์ชี้ลง [u2] แท่งรายวันทิ้งไส้บนยาวไว้ [u3] ราคาเด้งกลับเข้าไปในไส้นั้น [u4] ราคาหยุดที่ ซีอี แล้วเกิดแท่งกลืนกินขาลง [u5] จุดตัดขาดทุนอยู่เหนือปลายไส้ บวกสเปรด [u6] เป้าหมายคือระดับวีที่เฟรชถัดไป
+[m1] ข้อผิดพลาดแรก วัดทั้งแท่ง แทนที่จะวัดแค่ไส้ [m2] ข้อสอง มาร์ก ซีอี ทุกไส้เล็กๆ [m3] ข้อสาม เชื่อไส้เล็กในไทม์เฟรมเล็ก สวนไทม์เฟรมใหญ่
+[disagree] แต่ละแหล่งใช้ ซีอี ต่างกัน [s1] ใน ไอซีที ส่วนใหญ่หมายถึงจุดกลางของ แฟร์แวลูแก็ป [s2] ซีอีไส้เทียน ใช้ห้าสิบเปอร์เซ็นต์เดียวกันกับไส้ยาว [pick] ไม่มีแหล่งไหนแสดงวินเรทที่ทดสอบแล้ว [p2] มันเป็นเครื่องมือที่ยืมมา
+[recap] เซฟไว้เลย [r1] วัดแค่ไส้ [r2] ครึ่งทางคือ ซีอี [r3] ใช้ไส้ยาวในไทม์เฟรมใหญ่ [next] ตอนต่อไป สตอรี่ไลน์
+""" + OUT_TH,
+    nxt=("STORYLINE", "สตอรี่ไลน์"),
+)

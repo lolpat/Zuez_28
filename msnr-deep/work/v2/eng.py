@@ -73,6 +73,15 @@ class P:
         self.s.draw(p, t, d)
         return self.keep(p)
 
+    def poly(self, pts, t, col=WHITE, d=1.0, w=5, dash=""):
+        """a swing path through (index, price) points, drawn over d seconds"""
+        dd = " L ".join(f"{self.x(i):.1f} {self.y(p):.1f}" for i, p in pts)
+        st = f"stroke-dasharray:{dash};" if dash else ""
+        pid = self.s.path("M " + dd, col, w, style=st)
+        if dash: self.s.fade(pid, t, d)
+        else: self.s.draw(pid, t, d)
+        return self.keep(pid)
+
     def line(self, p, i0, i1, col, t, label=None, side="right", dash="", w=4, d=0.5, size=22, lcol=None, above=True):
         """a level: grows from index i0 to i1 (floats allowed; i1 may be past the last candle)"""
         xa, xb = self.x(i0) - self.cw * 0.6, self.x(i1)

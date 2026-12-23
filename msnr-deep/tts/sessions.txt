@@ -35,3 +35,9 @@ v2 ep5_en suD4isFpfYl5HXYILeUD 610cr 91.44s
 v2 ep5_th y7JvJnfwBsUAvKaiZ6lw 519cr 91.2s
 v2 ep6_en fxy2aPy27nTUyDAgbRwU 612cr 89.84s
 v2 ep6_th u5UROolUbACybavMnT24 498cr 87.6s
+v2 ep7_en oYmccYNOPVuJjYT9V0uy 684cr 99.36s
+v2 ep7_th Pq2oufeMvrey2dtEtjUl 574cr 97.76s
+v2 ep8_en pMxV6j82dVm0SHrcgKbu 661cr 99.12s
+v2 ep8_th enz78iNiwMqIMiwPrpzt 578cr 97.84s
+v2 ep9_en IKobITxHMcpTDq2NPxVN 684cr 106.16s (atempo 1.1)
+v2 ep9_th GH0eGpMvdmDErCuIjZ5L 577cr 102.56s
