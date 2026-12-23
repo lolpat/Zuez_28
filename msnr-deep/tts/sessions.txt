@@ -22,3 +22,6 @@ ep9_th XYPhL5rKEFtPFlfLhZAN
 ep10_th Cn5Gn30Pjzh14Ua3JHMS
 ep11_th 7qmsecT0Qp0y3ZqPzjj3
 ep12_th 1NSuNQCSPKn6DcXnfHUx
+# v2 (detailed remake)
+v2 ep1_en QsFNB24lXcDlMC2mEYEM 681cr 102.16s (atempo 1.045)
+v2 ep1_th lo1IsDYDJRyzkupEadBc 593cr 102.72s (atempo 1.045)

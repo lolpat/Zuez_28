@@ -1,9 +1,9 @@
-[hook] Most traders draw the Classic A level in the wrong place. Here is the exact rule.
-[def] A Classic A is a peak on the close line. On candles, a bullish candle is followed by a bearish one. [def2] The level is the close of the bullish candle. Not the wick. One exact price, not a zone.
-[valid] It counts when price clearly moves into the turn and clearly away from it. [invalid] A wick through it is only a touch. Only a body close above breaks it, and then it becomes an RBS.
-[fresh] A fresh A has never been touched by a wick since it formed. [unfresh] Once a wick reaches it, it is unfresh, and most traders stop using it.
-[use] How is it used? The higher timeframe storyline points down, price comes back to a fresh A, and you wait for confirmation on a lower timeframe. [stop] An example stop sits beyond the wick tip of the turn, [target] and an example target is the next fresh level below.
-[m1] Common mistakes: drawing it at the wick, [m2] turning one price into a wide zone, [m3] and selling the first touch with no confirmation.
-[disagree] Teachers disagree on the stop. One puts it beyond the wick plus the spread. [d2] Another uses the lower timeframe extreme plus a small buffer. [pick] Pick one rule and keep it. No source shows a tested win rate.
-[recap] Save this. Close of the bullish candle. Fresh until a wick touches it. A body close above flips it. [next] Next: the Classic V.
+[hook] Two traders mark the same Classic A. [h2] One uses the wick. [h3] One uses the close. [h4] Only one is right.
+[def] A Classic A is a peak on the close line. [d2] On candles: a bullish candle, then a bearish one. [d3] The level is the bullish candle's close. [d4] Not the wick. [d5] Not a zone. One exact price.
+[valid] It counts when price moves clearly in, and clearly out. [v2] A flat, choppy top doesn't count. [v3] A wick above it is only a touch. [v4] A body close above breaks it, and it becomes an RBS.
+[fresh] A new level is fresh. [f2] The first wick that tags it makes it unfresh.
+[use] Now a full example. Not a signal. [u1] The higher timeframe points down. [u2] Price rallies back into a fresh A. [u3] On a lower timeframe, a bearish engulfing candle confirms. [u4] Entry at the next open. [u5] The stop goes beyond the wick tip, plus the spread. [u6] The target is the next fresh V. [u7] At least one to two.
+[m1] Mistake one: the line at the wick. [m2] Mistake two: a zone instead of one price. [m3] Mistake three: selling the touch with no confirmation.
+[disagree] Teachers disagree on the stop. [s1] One uses the wick tip plus spread. [s2] Another uses the lower timeframe high plus a buffer, and skips any target under one and a half times the stop. [pick] No source shows a tested win rate. [p2] Pick one rule.
+[recap] Save this. [r1] The bullish candle's close. [r2] Fresh until a wick tags it. [r3] A body close above makes it an RBS. [next] Next: the Classic V.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
