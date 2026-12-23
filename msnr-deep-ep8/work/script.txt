@@ -1,9 +1,9 @@
-[hook] Trendlines are not part of core MSNR. So why do so many MSNR traders draw them?
-[def] Core MSNR levels are horizontal prices. A trendline is an extra layer. [def2] It joins swing points, and it adds weight when it meets a fresh level at the same spot.
-[valid] In our own practice, a line needs a touch, a reaction, and then a third touch to count. [invalid] Once a body closes through it, it is broken.
-[fresh] The level still does the work. Only use the spot where the trendline meets a fresh level. [unfresh] A trendline crossing an unfresh level adds nothing.
-[use] In use: storyline first, then the fresh level, then check whether a trendline crosses it. [stop] An example stop goes beyond the reaction wick, [target] and an example target is the next fresh level.
-[m1] Mistakes: trading a trendline on its own, [m2] redrawing the line until it fits, [m3] and treating it as a core MSNR rule.
-[disagree] The honest answer: core MSNR sources don't define trendline rules at all. [d2] The three touch rule is our own practice, not a standard. [pick] Use it as confluence, never as the reason.
-[recap] Save this. Level first, trendline second. Three touches. A body close breaks it. [next] Next: the fifty percent wick.
+[hook] Price bounced off the same diagonal line three times. [h2] On the fourth touch, it broke straight through. [h3] A trendline can help, but in MSNR it is only a helper.
+[def] A trendline is not a core MSNR level. [d2] It joins swing lows in an uptrend, or swing highs in a downtrend. [d3] Two touches draw it. A third touch tests it. [d4] Here it is confluence: a second reason at a level you already have.
+[valid] Our own rules, not from the sources. [v2] The third touch is the one to watch. [v3] A body close through the line means it is broken.
+[fresh] The best spot is where the line meets a fresh level. [f2] Two reasons at one price.
+[use] An example. Not a signal. [u1] The storyline points up. [u2] An uptrend line meets a fresh RBS level at one price. [u3] Price taps it. [u4] A bullish engulfing confirms. [u5] The stop goes below the wick, plus the spread. [u6] The target is the next fresh A.
+[m1] Mistake one: trading the line alone, with no level. [m2] Mistake two: redrawing it until it fits. [m3] Mistake three: trusting the fifth touch like the third.
+[disagree] Teachers disagree here. [s1] Some MSNR teachers skip them: levels only. [s2] Others add them as a confluence filter. [pick] No source shows a tested win rate. [p2] If you use one, keep the rules fixed.
+[recap] Save this. [r1] Two touches draw it. [r2] The third touch tests it. [r3] Use it only at a fresh level. [next] Next: the CE of a wick.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.

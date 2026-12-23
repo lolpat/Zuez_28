@@ -1,9 +1,9 @@
-[hook] The Quasimodo, or QM, has two meanings, and mixing them up costs traders.
-[def] The MSNR version is a role reversal that failed. For a buy QM, a V level forms, then a body closes below it, so it looks like an SBR. [def2] Then a body closes above the A level in between. The flip has failed, and the original V price is now the buy QM level. The sell QM is the mirror.
-[valid] It is only valid after both body closes. [invalid] Without the close above the A level, it is just an SBR.
-[fresh] The QM level is fresh until price returns to it, [unfresh] and that first return is the one traders wait for.
-[use] In use: wait for price to come back to the QM level, then look for confirmation. [stop] Example stops vary: beyond the head, beyond the last high, or beyond the shoulder. [target] An example target is the next fresh opposite level.
-[m1] Mistakes: calling it a head and shoulders, which is a different pattern, [m2] entering before the second body close, [m3] and mixing the chart pattern rules with MSNR levels.
-[disagree] The chart pattern version is different: higher highs and higher lows, then a lower low, and the right shoulder level is the QML. [d2] Both versions exist. [pick] Say which one you mean, and use only that one.
-[recap] Save this. A failed flip. Two body closes. Wait for the first return. [next] Next: trendlines.
+[hook] A level breaks, and everyone flips bias. [h2] Then price snaps back, and the break was a trap. [h3] That failed flip is the Quasimodo.
+[def] Here is the MSNR buy QM, step by step. [d2] One: a V-level forms. [d3] Two: a body closes below it. It looks like an SBR. [d4] Three: a body closes back above the A-level in between. [d5] Now the original V price is the buy QM level. [d6] You wait for price to return to it.
+[valid] The classic pattern looks different. [v2] Higher highs and higher lows, [v3] then a lower low. [v4] The right shoulder level becomes the QML.
+[fresh] The QM is watched on its first return. [f2] Once a wick tags it, it's unfresh.
+[use] An example. Not a signal. [u1] The V breaks, then the A breaks back up. [u2] Price returns to the QM level. [u3] A bullish engulfing confirms. [u4] The stop goes below the head, the lowest point. [u5] The target is the next fresh A.
+[m1] Mistake one: calling it a head and shoulders. [m2] In a Quasimodo, the low breaks before the right shoulder. In head and shoulders, the right shoulder comes first, then the neckline breaks. [m3] Mistake two: buying before the A-level breaks.
+[disagree] Teachers disagree on the stop. [s1] Some put it beyond the head. [s2] Others just beyond the right shoulder, a tighter stop. [pick] No source shows a tested win rate. [p2] Pick one and keep it.
+[recap] Save this. [r1] A V-level breaks. [r2] The A-level breaks back. [r3] Wait for the return to the V. [next] Next: the trendline.
 [order] Order the market. [dont] Don't let the market order you. [follow] Follow for the next part.
