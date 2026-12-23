@@ -26,6 +26,8 @@
   `.claude/skills/news-video/scripts/scan_beeps.py <track>`; it must report 0 beep-like notes. Mix with `.claude/skills/news-video/scripts/add_music.sh` (26 dB under the voice, bass cut,
   dips further while the voice speaks), final mix -16 LUFS, and also send the music alone as a separate file.
   Note in CREDITS.md that the track was made for OTM (no credit line needed in the captions).
+  Exception: the MSNR DEEP DIVE series (December 2026) has NO music bed, EN or TH (owner's choice): voice only at
+  -16 LUFS, soft SFX allowed (no beeps).
 - Script structure: write every new video with `STORYTELLING-FORMAT.md` (third-person mystery hook, reveal, proof,
   the viewer's question, "where most traders go wrong", a CTA built into the story, then the outro).
 - Topic mix: make each batch about half general mindset (discipline, habits, comparison, nerves, money as a tool) and
