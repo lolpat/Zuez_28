@@ -71,7 +71,7 @@
       "nav.menu": "เมนู",
 
       "hero.eyebrow": "พื้นที่สมาชิก IB เท่านั้น",
-      "hero.title": "บันทึกทุกเทรด<br>เห็นทุกนิสัยที่ต้องแก้",
+      "hero.title": "<span style=\"white-space:nowrap\">สัญญาณทองคำ</span> + Journal<br><span style=\"white-space:nowrap\">ฟรีผ่าน IB ของเรา</span>",
       "hero.lead": "พอร์ทัลสำหรับเทรดเดอร์ที่เปิดบัญชีผ่าน IB ของ Order The Market ที่ Vantage, PU Prime และ VT Markets มี Journal ที่เปลี่ยนประวัติการเทรดของคุณเป็นตัวเลขที่เอาไปปรับได้จริง",
       "hero.cta": "สมัครสมาชิก",
       "hero.cta2": "เข้าสู่ระบบ",
@@ -1391,7 +1391,7 @@
       "nav.menu": "Menu",
 
       "hero.eyebrow": "IB members only",
-      "hero.title": "Log every trade.<br>See every habit.",
+      "hero.title": "Gold signals and a trade journal.<br>Free when you trade through our IB.",
       "hero.lead": "The portal for traders who opened their account through the Order The Market IB at Vantage, PU Prime and VT Markets. A journal that turns your trading history into numbers you can act on.",
       "hero.cta": "Join Order The Market",
       "hero.cta2": "Log in",
