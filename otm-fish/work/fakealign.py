@@ -1,9 +1,10 @@
 """No voice: time each script token at a comfortable reading pace, with pauses at sentence ends and marks.
-Writes <root>/work/{script.txt, words.json, marks.json}. Usage: python3 fakealign.py en|th <root>"""
+Writes <root>/work/{script.txt, words.json, marks.json}. Usage: python3 fakealign.py en|th <root> [script name: script|worm]"""
 import json, re, sys, os
 lang, root = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
-text = open(f"{HERE}/script_{lang}.txt").read()
+name = sys.argv[3] if len(sys.argv) > 3 else "script"
+text = open(f"{HERE}/{name}_{lang}.txt").read()
 os.makedirs(f"{root}/work", exist_ok=True); open(f"{root}/work/script.txt", "w").write(text)
 toks, marks = [], {}
 for p in text.split():

@@ -31,3 +31,39 @@ Instagram 1:
 Instagram 2:
 ขอบคุณปลา แล้วไปเรียนจากคนที่บินได้ 🕊️
 #ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #วินัย #OrderTheMarket
+
+---
+
+# OTM · Advice from a worm  (`out/otm-worm-en.mp4`, `out/otm-worm-th.mp4`)  ← the owner's pick
+
+The worm / lion / chicken saying from the owner's reference, told in our own words and drawings. No AI voice: AI label OFF.
+
+## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
+
+TikTok:
+The worm isn't lying. It's just talking from its world 🪱
+Whose advice are you taking? 👇
+#mindset #selfimprovement #personalgrowth #motivation #OrderTheMarket
+
+Instagram 1:
+"If you see a chicken, run," says the worm. Check whose advice you're taking 🪱
+#mindset #selfimprovement #personalgrowth #motivation #OrderTheMarket
+
+Instagram 2:
+Before you take advice, look at the life behind it ✅
+#mindset #selfimprovement #personalgrowth #motivation #OrderTheMarket
+
+## TH (TikTok @mindset_th, IG @otm_rangsong28)
+
+TikTok:
+ไส้เดือนไม่ได้โกหก มันแค่พูดจากโลกของมัน 🪱
+คุณกำลังฟังคำแนะนำจากใคร? 👇
+#ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #วินัย #OrderTheMarket
+
+Instagram 1:
+"เจอไก่ วิ่งเลย" ไส้เดือนบอก ลองดูว่าคุณฟังคำแนะนำจากใครอยู่ 🪱
+#ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #วินัย #OrderTheMarket
+
+Instagram 2:
+ก่อนรับคำแนะนำ ดูชีวิตที่อยู่ข้างหลังมันก่อน ✅
+#ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #วินัย #OrderTheMarket

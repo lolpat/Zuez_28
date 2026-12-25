@@ -1,0 +1,10 @@
+[hook] You're taking advice from a worm.
+[lion] "If you see a lion, it's perfectly safe to walk up to it." [chick] "But if you see a chicken, run. It'll eat you for lunch," [worm] says the worm.
+[true] The worm isn't lying. [world] For a worm, it's true. It only knows its world.
+[people] People do the same to you. [q1] "Don't start that business." [q2] "Trading is just gambling." [q3] "Stay where it's safe."
+[from] Every warning comes from their life, their fears, their results.
+[look] Before you take advice, look at the life behind it. [want] Is that the life you want?
+[cta] If it isn't, thank the worm, and learn from someone living the life you want.
+[tip] Got a trade tip? Look at their account first.
+[choose] Choose who you listen to.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
