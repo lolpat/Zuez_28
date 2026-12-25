@@ -135,3 +135,20 @@ were used.
   and the "normal" each one creates; a ceiling line over the figure that lifts at the end.
 - **Plant the tree:** two savers on one timeline, a compound curve that pulls away (illustrative maths, labelled),
   "fail early, fail cheap", and the tree-and-shade close. Never promise returns.
+
+## Technique bank: the one-take talking head (from the "worm advice" reference, 25 Dec 2026)
+
+An Instagram reel the owner shared (a creator talking to a phone camera in a warehouse, 41 s, one take, no graphics).
+Techniques only: it is a real person's face, voice and fable, so none of his words, story or look are reused.
+
+- **Signature opener:** the same three-word line every video, said before the hook, so regulars know who it is.
+- **A wrong-sounding fable as the hook:** a warning that sounds backwards ("the safe thing is dangerous"), then the
+  twist of who is saying it. The listener has to wait for the reveal.
+- **Defend the speaker, then turn it on the viewer:** "he wasn't lying, he was talking from his world" makes the point
+  fair, then "people do the same to you".
+- **The question, then the choice:** "do you like their reality?" and a one-line rule to end on.
+- **Delivery:** one continuous take, eye level, hands busy with an object (movement without cuts), big facial
+  expression, pauses before the reveal and before the last line. About 3.3 words a second.
+- For OTM: this format needs a real person on camera or a real voice. It cannot be made with an AI presenter (no
+  likeness of real people, and an AI voice brings the AI label). Owner films it; we write the script and add captions,
+  the OTM title band and the outro.
