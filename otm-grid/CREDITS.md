@@ -31,3 +31,10 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
 - Music: `music/grid2_bed.mp3`, original slow ambient pads made for OTM (Higgsfield elevenlabs_music_v2_5, 82 s,
   force_instrumental), 0 beep-like notes, mixed 26 dB under the voice, final -16 LUFS. No credit line needed.
 - SFX: soft whoosh/swell from the kit only.
+
+## Variant: EP2 with the OTM session's bed (`out/otm-grid-ep2-{en,th}-darkbed.mp4`)
+- `music/otm-bed-slow-dark.mp3`: original track made in code by the OTM session (branch claude/adoring-clarke-npzs6n,
+  commit 22b2d4e), 59 bpm, A minor, slow pads, soft half-time kick/snare, sub bass. Looped with a 4 s crossfade
+  (`otm-bed-slow-dark_loop.mp3`, 93.7 s), 0 beep-like notes, mixed 12 dB under the voice (bass cut at 150 Hz by
+  add_music.sh), final -16 LUFS. It has soft drums, which CLAUDE.md's music rule does not allow, so it is a variant
+  until the owner confirms in this session. The main files keep the soft-pad bed `grid2_bed.mp3`.
