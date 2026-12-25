@@ -18,3 +18,10 @@ When a number isn't from a real, citable study, label it "(ตัวเลขต
 - `sample-scene.html`: canvas scene; `?lang=th|en`; `render(t)` draws second t.
 - `render.js`: Playwright frames, then ffmpeg mp4 (11 s, 30 fps).
 - `otm-grid-sample-th.mp4`, `otm-grid-sample-en.mp4`: silent samples.
+
+## Background music: `otm-bed-slow-dark.mp3` (original, made in code)
+- About 49 s at 59 bpm in A minor (Am, F, C, Em), deep sub bass, slow pad filter sweeps, soft half-time kick and snare, long reverb.
+- Written as our own track in the mood the owner asked for (like reference #3, "Particles (slowed)"). Nothing from that recording is used.
+- Mastered to about -20 LUFS on its own. Under a voice it sits about 12 dB below the speech (voice -16 LUFS, music about -28), with ducking while someone talks.
+- Loop it or trim it to the clip length, fading in over 1 s and out over 1.5 s.
+- `otm-grid-sample-*-music.mp4`: the silent samples with this track added (no voice yet).
