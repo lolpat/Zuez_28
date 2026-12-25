@@ -38,3 +38,5 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   (`otm-bed-slow-dark_loop.mp3`, 93.7 s), 0 beep-like notes, mixed 12 dB under the voice (bass cut at 150 Hz by
   add_music.sh), final -16 LUFS. It has soft drums, which CLAUDE.md's music rule does not allow, so it is a variant
   until the owner confirms in this session. The main files keep the soft-pad bed `grid2_bed.mp3`.
+- Remixed after the owner said the sound was too quiet ("เสียงเบาไป"): bed now 8 dB under the voice with light
+  ducking (`DUCK_RATIO=2 add_music.sh ... 8`; the default ratio 6 pulled the bed down another 6-10 dB under speech).
