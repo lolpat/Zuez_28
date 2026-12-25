@@ -1,0 +1,10 @@
+[hook] You're taking advice from a fish.
+[fish] "Never leave the water. Up there, you can't even breathe," [bird] the fish tells the bird.
+[true] The fish isn't lying. It's true... for a fish. [world] It only knows one world.
+[people] People do the same to you. [q1] "Don't start that business." [q2] "Trading is just gambling." [q3] "Stay where it's safe."
+[from] Every warning comes from their life, their fears, their results.
+[look] Before you take advice, look at the life behind it. [want] Is that the life you want?
+[cta] If it isn't, thank the fish, and learn from someone who flies.
+[tip] Got a trade tip? Look at their account first.
+[choose] Choose who you listen to.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

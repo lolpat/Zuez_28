@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: block; src: url('assets/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: block; src: url('assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: block; src: url('assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(40,44,52,0.35) 0%, transparent 55%, rgba(0,0,0,0.6) 100%); }
+#mark { position: absolute; left: 447.5px; top: 1284px; width: 81px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-thai-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-latin-800-normal.woff2') format('woff2'); }
+
+#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 46%, #4a3812 0%, #241a08 38%, #0b0905 75%, #050403 100%); font-family: KanitC, Kanit, sans-serif; }
+#cover img { width: 300px; filter: drop-shadow(0 0 34px rgba(242,199,92,0.75)); margin-bottom: 40px; }
+#cover .l1 { font-size: 112px; font-weight: 800; color: #fff; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 30px rgba(0,0,0,0.6); }
+#cover .l2 { font-size: 112px; font-weight: 800; color: #f2c75c; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 36px rgba(242,199,92,0.45); }
+#cover .tag { margin-top: 56px; padding: 14px 38px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 40px;
+  font-weight: 800; letter-spacing: 0.12em; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="otm-fish" data-start="0" data-duration="54.07" data-width="1080" data-height="1920">
+      <div id="vig"></div>
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overlap>
+        <g id="dust"><circle id="d0" cx="350" cy="290" r="2.5" fill="#fff" opacity="0.06"/><circle id="d1" cx="63" cy="974" r="1.3" fill="#fff" opacity="0.12"/><circle id="d2" cx="458" cy="1588" r="1.4" fill="#fff" opacity="0.09"/><circle id="d3" cx="623" cy="762" r="3.2" fill="#fff" opacity="0.06"/><circle id="d4" cx="156" cy="226" r="1.8" fill="#fff" opacity="0.19"/><circle id="d5" cx="690" cy="715" r="2.3" fill="#fff" opacity="0.06"/><circle id="d6" cx="735" cy="821" r="1.8" fill="#fff" opacity="0.15"/><circle id="d7" cx="858" cy="1342" r="1.7" fill="#fff" opacity="0.15"/><circle id="d8" cx="788" cy="553" r="3.2" fill="#fff" opacity="0.07"/><circle id="d9" cx="164" cy="939" r="1.3" fill="#fff" opacity="0.16"/><circle id="d10" cx="946" cy="602" r="2.6" fill="#fff" opacity="0.15"/><circle id="d11" cx="907" cy="1814" r="2.1" fill="#fff" opacity="0.16"/><circle id="d12" cx="699" cy="1907" r="2.8" fill="#fff" opacity="0.10"/><circle id="d13" cx="24" cy="886" r="1.5" fill="#fff" opacity="0.07"/><circle id="d14" cx="140" cy="475" r="2.0" fill="#fff" opacity="0.20"/><circle id="d15" cx="593" cy="1696" r="2.8" fill="#fff" opacity="0.20"/><circle id="d16" cx="387" cy="1698" r="3.1" fill="#fff" opacity="0.08"/><circle id="d17" cx="252" cy="931" r="2.4" fill="#fff" opacity="0.09"/><circle id="d18" cx="399" cy="1087" r="3.1" fill="#fff" opacity="0.17"/><circle id="d19" cx="730" cy="104" r="3.0" fill="#fff" opacity="0.18"/><circle id="d20" cx="424" cy="766" r="1.4" fill="#fff" opacity="0.16"/><circle id="d21" cx="225" cy="312" r="1.9" fill="#fff" opacity="0.06"/><circle id="d22" cx="110" cy="698" r="1.3" fill="#fff" opacity="0.20"/><circle id="d23" cx="272" cy="667" r="1.9" fill="#fff" opacity="0.07"/><circle id="d24" cx="503" cy="929" r="1.4" fill="#fff" opacity="0.07"/><circle id="d25" cx="895" cy="310" r="1.2" fill="#fff" opacity="0.21"/><circle id="d26" cx="587" cy="52" r="2.3" fill="#fff" opacity="0.22"/><circle id="d27" cx="282" cy="704" r="1.5" fill="#fff" opacity="0.18"/><circle id="d28" cx="356" cy="428" r="2.8" fill="#fff" opacity="0.22"/><circle id="d29" cx="884" cy="1421" r="1.7" fill="#fff" opacity="0.14"/><circle id="d30" cx="30" cy="536" r="1.7" fill="#fff" opacity="0.17"/><circle id="d31" cx="1012" cy="1897" r="3.1" fill="#fff" opacity="0.11"/><circle id="d32" cx="212" cy="392" r="2.4" fill="#fff" opacity="0.20"/><circle id="d33" cx="705" cy="1535" r="1.4" fill="#fff" opacity="0.16"/><circle id="d34" cx="810" cy="918" r="1.6" fill="#fff" opacity="0.18"/><circle id="d35" cx="1049" cy="760" r="2.0" fill="#fff" opacity="0.21"/><circle id="d36" cx="137" cy="290" r="3.0" fill="#fff" opacity="0.19"/><circle id="d37" cx="1059" cy="1262" r="1.9" fill="#fff" opacity="0.14"/><circle id="d38" cx="1049" cy="1247" r="2.3" fill="#fff" opacity="0.21"/><circle id="d39" cx="892" cy="405" r="1.7" fill="#fff" opacity="0.10"/></g>
+<g transform="translate(2,-120) scale(0.9)">
+<g id="sc1" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t2" x="540" y="322" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="26" letter-spacing="0.2em" fill="#e8c26a" style="opacity:1">OTM  ·  MINDSET</text><text id="sb7" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw3" fill="#ffffff">YOU'RE </tspan><tspan id="sw4" fill="#ffffff">TAKING </tspan><tspan id="sw5" fill="#ffffff">ADVICE </tspan><tspan id="sw6" fill="#ffffff">FROM</tspan></text><text id="sb10" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw8" fill="#ffffff">A </tspan><tspan id="sw9" fill="#ffffff">FISH.</tspan></text><text id="sb15" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw11" fill="#ffffff">"NEVER </tspan><tspan id="sw12" fill="#ffffff">LEAVE </tspan><tspan id="sw13" fill="#ffffff">THE </tspan><tspan id="sw14" fill="#ffffff">WATER.</tspan></text><text id="sb18" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw16" fill="#ffffff">UP </tspan><tspan id="sw17" fill="#ffffff">THERE,</tspan></text><text id="sb23" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw19" fill="#ffffff">YOU </tspan><tspan id="sw20" fill="#ffffff">CAN'T </tspan><tspan id="sw21" fill="#ffffff">EVEN </tspan><tspan id="sw22" fill="#ffffff">BREATHE,"</tspan></text><text id="sb28" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw24" fill="#ffffff">THE </tspan><tspan id="sw25" fill="#ffffff">FISH </tspan><tspan id="sw26" fill="#ffffff">TELLS </tspan><tspan id="sw27" fill="#ffffff">THE</tspan></text><text id="sb30" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw29" fill="#ffffff">BIRD.</tspan></text><text id="sb35" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw31" fill="#ffffff">THE </tspan><tspan id="sw32" fill="#ffffff">FISH </tspan><tspan id="sw33" fill="#ffffff">ISN'T </tspan><tspan id="sw34" fill="#ffffff">LYING.</tspan></text><text id="sb38" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw36" fill="#ffffff">IT'S </tspan><tspan id="sw37" fill="#ffffff">TRUE...</tspan></text><text id="sb42" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw39" fill="#ffffff">FOR </tspan><tspan id="sw40" fill="#ffffff">A </tspan><tspan id="sw41" fill="#ffffff">FISH.</tspan></text><text id="sb47" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw43" fill="#ffffff">IT </tspan><tspan id="sw44" fill="#ffffff">ONLY </tspan><tspan id="sw45" fill="#ffffff">KNOWS </tspan><tspan id="sw46" fill="#ffffff">ONE</tspan></text><text id="sb49" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw48" fill="#ffffff">WORLD.</tspan></text><text id="t50" x="540" y="470" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" letter-spacing="0.03em" fill="#ffffff" style="opacity:0">WHO ARE YOU LISTENING TO?</text><g id="w51" style="opacity:0"><rect x="60" y="900" width="960" height="360" rx="24" fill="#0b1a22"/><path d="M 60 886 L 120 914 L 180 886 L 240 914 L 300 886 L 360 914 L 420 886 L 480 914 L 540 886 L 600 914 L 660 886 L 720 914 L 780 886 L 840 914 L 900 886 L 960 914 L 1020 886" fill="none" stroke="#3f7890" stroke-width="5" stroke-linejoin="round"/></g><g id="f52" style="opacity:0"><ellipse cx="540" cy="1080" rx="105.8" ry="55.2" fill="#e8c26a"/><path d="M 632.0 1080.0 L 710.2 1029.4 L 710.2 1130.6 Z" fill="#e8c26a"/><path d="M 526.2 1029.4 Q 558.4 988.0 590.6 1034.0 Z" fill="#e8c26a"/><circle cx="480.2" cy="1066.2" r="11.5" fill="#0b0b0b"/></g><circle id="bb53" cx="430" cy="1010" r="7" fill="none" stroke="#3f7890" stroke-width="3" style="opacity:0"/><circle id="bb54" cx="460" cy="1060" r="9" fill="none" stroke="#3f7890" stroke-width="3" style="opacity:0"/><circle id="bb55" cx="410" cy="1110" r="11" fill="none" stroke="#3f7890" stroke-width="3" style="opacity:0"/><g id="pl56" style="opacity:0"><rect x="256" y="669" width="568" height="62" rx="31.0" fill="#ffffff" /><text x="540" y="712" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" letter-spacing="0.06em" fill="#111">NEVER LEAVE THE WATER</text></g><g id="bt57" style="opacity:0"><path d="M 518 800 L 500 1020 L 562 800 Z" fill="#ffffff"/></g><g id="pl58" style="opacity:0"><rect x="255" y="752" width="570" height="56" rx="28.0" fill="#ffffff" /><text x="540" y="790" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#111">UP THERE YOU CAN'T BREATHE</text></g><g id="bd59" style="opacity:0"><path d="M 710.0 560.0 Q 755.0 498.8 800.0 560.0 Q 845.0 498.8 890.0 560.0" fill="none" stroke="#9fb4c4" stroke-width="12.6" stroke-linecap="round" stroke-linejoin="round"/></g><g id="pl60" style="opacity:0"><rect x="307" y="728" width="466" height="64" rx="32.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="773" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#111">TRUE · FOR A FISH</text></g><path id="p61" d="M 540 650 A 330 330 0 1 1 539.9 650" fill="none" stroke="#3f7890" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0"/><text id="t62" x="540" y="600" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.1em" fill="#ffffff" style="opacity:0">ITS WHOLE WORLD</text></g>
+<g id="sc63" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t64" x="540" y="322" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="26" letter-spacing="0.2em" fill="#e8c26a" style="opacity:1">OTM  ·  MINDSET</text><text id="sb69" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw65" fill="#ffffff">PEOPLE </tspan><tspan id="sw66" fill="#ffffff">DO </tspan><tspan id="sw67" fill="#ffffff">THE </tspan><tspan id="sw68" fill="#ffffff">SAME</tspan></text><text id="sb72" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw70" fill="#ffffff">TO </tspan><tspan id="sw71" fill="#ffffff">YOU.</tspan></text><text id="sb77" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="45" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw73" fill="#ffffff">"DON'T </tspan><tspan id="sw74" fill="#ffffff">START </tspan><tspan id="sw75" fill="#ffffff">THAT </tspan><tspan id="sw76" fill="#ffffff">BUSINESS."</tspan></text><text id="sb82" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw78" fill="#ffffff">"TRADING </tspan><tspan id="sw79" fill="#ffffff">IS </tspan><tspan id="sw80" fill="#ffffff">JUST </tspan><tspan id="sw81" fill="#ffffff">GAMBLING."</tspan></text><text id="sb87" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw83" fill="#ffffff">"STAY </tspan><tspan id="sw84" fill="#ffffff">WHERE </tspan><tspan id="sw85" fill="#ffffff">IT'S </tspan><tspan id="sw86" fill="#ffffff">SAFE."</tspan></text><text id="sb92" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw88" fill="#ffffff">EVERY </tspan><tspan id="sw89" fill="#ffffff">WARNING </tspan><tspan id="sw90" fill="#ffffff">COMES </tspan><tspan id="sw91" fill="#ffffff">FROM</tspan></text><text id="sb95" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw93" fill="#ffffff">THEIR </tspan><tspan id="sw94" fill="#ffffff">LIFE,</tspan></text><text id="sb98" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw96" fill="#ffffff">THEIR </tspan><tspan id="sw97" fill="#ffffff">FEARS,</tspan></text><text id="sb101" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw99" fill="#ffffff">THEIR </tspan><tspan id="sw100" fill="#ffffff">RESULTS.</tspan></text><path id="fl102" d="M 60 1000 L 1020 1000 M 60 1004 L 1020 1004 M 60 1016 L 1020 1016 M 60 1037 L 1020 1037 M 60 1065 L 1020 1065 M 60 1102 L 1020 1102 M 60 1146 L 1020 1146 M 60 1199 L 1020 1199 M 60 1260 L 1020 1260 M 220 1000 L -580 1260 M 260 1000 L -440 1260 M 300 1000 L -300 1260 M 340 1000 L -160 1260 M 380 1000 L -20 1260 M 420 1000 L 120 1260 M 460 1000 L 260 1260 M 500 1000 L 400 1260 M 540 1000 L 540 1260 M 580 1000 L 680 1260 M 620 1000 L 820 1260 M 660 1000 L 960 1260 M 700 1000 L 1100 1260 M 740 1000 L 1240 1260 M 780 1000 L 1380 1260 M 820 1000 L 1520 1260 M 860 1000 L 1660 1260 " stroke="#2a3038" stroke-width="2" fill="none" style="opacity:0"/><g id="pp103" fill="#e8c26a" style="opacity:0"><circle cx="540" cy="1015.0" r="37.5"/><path d="M 490.0 1170.0 L 490.0 1115.0 Q 490.0 1065.0 540.0 1065.0 Q 590.0 1065.0 590.0 1115.0 L 590.0 1170.0 Z"/></g><text id="t104" x="540" y="460" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" letter-spacing="0.03em" fill="#ffffff" style="opacity:0">PEOPLE DO IT TOO</text><g id="bt105" style="opacity:0"><path d="M 308 620 L 470 670 L 352 620 Z" fill="#2a332e"/></g><g id="pl106" style="opacity:0"><rect x="14" y="571" width="632" height="58" rx="29.0" fill="#2a332e" /><text x="330" y="611" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#e6e9ee">"DON'T START THAT BUSINESS"</text></g><g id="bt107" style="opacity:0"><path d="M 728 740 L 590 790 L 772 740 Z" fill="#2a332e"/></g><g id="pl108" style="opacity:0"><rect x="443" y="691" width="614" height="58" rx="29.0" fill="#2a332e" /><text x="750" y="731" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#e6e9ee">"TRADING IS JUST GAMBLING"</text></g><g id="bt109" style="opacity:0"><path d="M 308 860 L 480 910 L 352 860 Z" fill="#2a332e"/></g><g id="pl110" style="opacity:0"><rect x="72" y="811" width="516" height="58" rx="29.0" fill="#2a332e" /><text x="330" y="851" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#e6e9ee">"STAY WHERE IT'S SAFE"</text></g><g id="pl111" style="opacity:0"><rect x="90" y="422" width="259" height="56" rx="28.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="220" y="460" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#111">THEIR LIFE</text></g><g id="pl112" style="opacity:0"><rect x="399" y="422" width="281" height="56" rx="28.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="460" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#111">THEIR FEARS</text></g><g id="pl113" style="opacity:0"><rect x="698" y="422" width="325" height="56" rx="28.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="860" y="460" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.06em" fill="#111">THEIR RESULTS</text></g></g>
+<g id="sc114" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t115" x="540" y="322" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="26" letter-spacing="0.2em" fill="#e8c26a" style="opacity:1">OTM  ·  MINDSET</text><text id="sb120" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw116" fill="#ffffff">BEFORE </tspan><tspan id="sw117" fill="#ffffff">YOU </tspan><tspan id="sw118" fill="#ffffff">TAKE </tspan><tspan id="sw119" fill="#ffffff">ADVICE,</tspan></text><text id="sb125" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw121" fill="#ffffff">LOOK </tspan><tspan id="sw122" fill="#ffffff">AT </tspan><tspan id="sw123" fill="#ffffff">THE </tspan><tspan id="sw124" fill="#ffffff">LIFE</tspan></text><text id="sb128" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw126" fill="#ffffff">BEHIND </tspan><tspan id="sw127" fill="#ffffff">IT.</tspan></text><text id="sb133" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw129" fill="#ffffff">IS </tspan><tspan id="sw130" fill="#ffffff">THAT </tspan><tspan id="sw131" fill="#ffffff">THE </tspan><tspan id="sw132" fill="#ffffff">LIFE</tspan></text><text id="sb136" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw134" fill="#ffffff">YOU </tspan><tspan id="sw135" fill="#ffffff">WANT?</tspan></text><g id="pl137" style="opacity:0"><rect x="392" y="520" width="295" height="80" rx="40.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="579" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="52" letter-spacing="0.06em" fill="#111">ADVICE</text></g><g id="bw138" style="opacity:0"><circle cx="540" cy="860" r="210" fill="#0b1a22" stroke="#3f7890" stroke-width="6"/><path d="M 350 790 Q 445 770 540 790 T 730 790" fill="none" stroke="#3f7890" stroke-width="4"/><ellipse cx="530" cy="900" rx="55.2" ry="28.8" fill="#8b929c"/><path d="M 578.0 900.0 L 618.8 873.6 L 618.8 926.4 Z" fill="#8b929c"/><path d="M 522.8 873.6 Q 539.6 852.0 556.4 876.0 Z" fill="#8b929c"/><circle cx="498.8" cy="892.8" r="6.0" fill="#0b0b0b"/></g><text id="t139" x="540" y="1130" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.1em" fill="#c9ced6" style="opacity:0">THE LIFE BEHIND IT</text><text id="t140" x="880" y="880" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="220" letter-spacing="0em" fill="#e8c26a" style="opacity:0">?</text></g>
+<g id="sc141" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t142" x="540" y="322" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="26" letter-spacing="0.2em" fill="#e8c26a" style="opacity:1">OTM  ·  MINDSET</text><text id="sb146" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw143" fill="#ffffff">IF </tspan><tspan id="sw144" fill="#ffffff">IT </tspan><tspan id="sw145" fill="#ffffff">ISN'T,</tspan></text><text id="sb150" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw147" fill="#ffffff">THANK </tspan><tspan id="sw148" fill="#ffffff">THE </tspan><tspan id="sw149" fill="#ffffff">FISH,</tspan></text><text id="sb155" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw151" fill="#ffffff">AND </tspan><tspan id="sw152" fill="#ffffff">LEARN </tspan><tspan id="sw153" fill="#ffffff">FROM </tspan><tspan id="sw154" fill="#ffffff">SOMEONE</tspan></text><text id="sb158" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw156" fill="#ffffff">WHO </tspan><tspan id="sw157" fill="#ffffff">FLIES.</tspan></text><text id="sb163" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw159" fill="#ffffff">GOT </tspan><tspan id="sw160" fill="#ffffff">A </tspan><tspan id="sw161" fill="#ffffff">TRADE </tspan><tspan id="sw162" fill="#ffffff">TIP?</tspan></text><text id="sb168" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw164" fill="#ffffff">LOOK </tspan><tspan id="sw165" fill="#ffffff">AT </tspan><tspan id="sw166" fill="#ffffff">THEIR </tspan><tspan id="sw167" fill="#ffffff">ACCOUNT</tspan></text><text id="sb170" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw169" fill="#ffffff">FIRST.</tspan></text><g id="bw171" style="opacity:0"><circle cx="250" cy="1020" r="120" fill="#0b1a22" stroke="#3f7890" stroke-width="5"/><ellipse cx="245" cy="1040" rx="36.8" ry="19.2" fill="#8b929c"/><path d="M 277.0 1040.0 L 304.2 1022.4 L 304.2 1057.6 Z" fill="#8b929c"/><path d="M 240.2 1022.4 Q 251.4 1008.0 262.6 1024.0 Z" fill="#8b929c"/><circle cx="224.2" cy="1035.2" r="4.0" fill="#0b0b0b"/></g><g id="pl172" style="opacity:0"><rect x="125" y="821" width="251" height="58" rx="29.0" fill="#2a332e" /><text x="250" y="861" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#e6e9ee">THANK YOU</text></g><path id="p173" d="M 640 1160 C 700 980 820 820 860 520" fill="none" stroke="#e8c26a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;stroke-dasharray:14 12"/><g id="bd174" style="opacity:0"><path d="M 750.0 520.0 Q 805.0 445.2 860.0 520.0 Q 915.0 445.2 970.0 520.0" fill="none" stroke="#e8c26a" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/></g><text id="t175" x="860" y="430" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#e8c26a" style="opacity:0">LEARN FROM THE ONE WHO FLIES</text><g id="pl176" style="opacity:0"><rect x="248" y="436" width="583" height="68" rx="34.0" fill="#ffffff" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="484" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.06em" fill="#111">TRADE TIP: BUY NOW!</text></g><g id="cd177" style="opacity:0"><rect x="240" y="580" width="600" height="420" rx="26" fill="#121915" stroke="#44524a" stroke-width="3"/><path d="M 280 940 L 820 940" stroke="#34433a" stroke-width="2"/></g><text id="t178" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.1em" fill="#c9ced6" style="opacity:0">THEIR ACCOUNT</text><path id="p179" d="M 290 700 L 360 760 L 420 730 L 490 820 L 560 800 L 630 880 L 700 860 L 790 930" fill="none" stroke="#ff4d5e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0"/><g id="pl180" style="opacity:0"><rect x="367" y="1038" width="346" height="64" rx="32.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1083" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#111">CHECK FIRST</text></g></g>
+<g id="sc181" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t182" x="540" y="322" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="26" letter-spacing="0.2em" fill="#e8c26a" style="opacity:1">OTM  ·  MINDSET</text><text id="sb187" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw183" fill="#ffffff">CHOOSE </tspan><tspan id="sw184" fill="#ffffff">WHO </tspan><tspan id="sw185" fill="#ffffff">YOU </tspan><tspan id="sw186" fill="#ffffff">LISTEN</tspan></text><text id="sb189" x="540" y="1352" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" stroke="#000" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw188" fill="#ffffff">TO.</tspan></text><path id="fl190" d="M 60 1000 L 1020 1000 M 60 1004 L 1020 1004 M 60 1016 L 1020 1016 M 60 1037 L 1020 1037 M 60 1065 L 1020 1065 M 60 1102 L 1020 1102 M 60 1146 L 1020 1146 M 60 1199 L 1020 1199 M 60 1260 L 1020 1260 M 220 1000 L -580 1260 M 260 1000 L -440 1260 M 300 1000 L -300 1260 M 340 1000 L -160 1260 M 380 1000 L -20 1260 M 420 1000 L 120 1260 M 460 1000 L 260 1260 M 500 1000 L 400 1260 M 540 1000 L 540 1260 M 580 1000 L 680 1260 M 620 1000 L 820 1260 M 660 1000 L 960 1260 M 700 1000 L 1100 1260 M 740 1000 L 1240 1260 M 780 1000 L 1380 1260 M 820 1000 L 1520 1260 M 860 1000 L 1660 1260 " stroke="#2a3038" stroke-width="2" fill="none" style="opacity:0"/><g id="pp191" fill="#e8c26a" style="opacity:0"><circle cx="540" cy="1077.0" r="22.5"/><path d="M 510.0 1170.0 L 510.0 1137.0 Q 510.0 1107.0 540.0 1107.0 Q 570.0 1107.0 570.0 1137.0 L 570.0 1170.0 Z"/></g><path id="p192" d="M 540 1080 C 440 930 260 800 230 640" fill="none" stroke="#7d838c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;stroke-dasharray:16 14;opacity:0;"/><path id="p193" d="M 540 1080 C 640 930 820 800 850 640" fill="none" stroke="#e8c26a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/><g id="fa194" style="opacity:0"><ellipse cx="230" cy="520" rx="50.6" ry="26.4" fill="#8b929c"/><path d="M 274.0 520.0 L 311.4 495.8 L 311.4 544.2 Z" fill="#8b929c"/><path d="M 223.4 495.8 Q 238.8 476.0 254.2 498.0 Z" fill="#8b929c"/><circle cx="201.4" cy="513.4" r="5.5" fill="#0b0b0b"/></g><g id="pl195" style="opacity:0"><rect x="99" y="568" width="262" height="64" rx="32.0" fill="#26302b" /><text x="230" y="613" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#c9ced6">THE FISH</text></g><g id="bb196" style="opacity:0"><path d="M 775.0 520.0 Q 812.5 469.0 850.0 520.0 Q 887.5 469.0 925.0 520.0" fill="none" stroke="#e8c26a" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="pl197" style="opacity:0"><rect x="719" y="568" width="262" height="64" rx="32.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="850" y="613" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" letter-spacing="0.06em" fill="#111">THE BIRD</text></g></g>
+<g id="sc198" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp200" style="opacity:0"><defs><linearGradient id="gr199" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 500 380 L 580 380 L 770 1240 L 310 1240 Z" fill="url(#gr199)"/><ellipse cx="540" cy="1240" rx="240" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i201" href="assets/otm_emblem.png" x="390" y="900" width="300" height="291" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t202" x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t203" x="540" y="1362" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" letter-spacing="0.12em" fill="#ffffff" style="opacity:0">DON'T LET THE MARKET ORDER YOU</text><g id="pl204" style="opacity:0"><rect x="350" y="1441" width="379" height="58" rx="29.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so205" style="opacity:0"><rect x="290" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="308" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="318" cy="1556" r="2.4" fill="#fff"/><text x="338" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@fxzuez_28</text><path d="M 612 1546 V 1574 A 9 9 0 1 1 603 1565 M 612 1546 Q 616 1557 628 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="638" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@zuez_28</text></g><text id="t206" x="540" y="1650" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="28" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g>
+      </g>
+      </svg>
+      <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <div id="cover"><img src="assets/otm_emblem.png" alt=""/><div class="l1" style="font-size:112px">WHO ARE YOU</div><div class="l2" style="font-size:75px">TAKING ADVICE FROM?</div><div class="tag">MINDSET</div></div>
+      <audio id="otm-fish-audio" class="clip" src="assets/audio/mix_fish.wav" data-start="0" data-duration="54.07" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc1", {opacity: 1, visibility: "visible"}, 0);
+        tl.fromTo("#sc1", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 16.250, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc1", {opacity: 0, duration: 0.25, ease: "power2.in"}, 16.000);
+        tl.set("#sc1", {opacity: 0, visibility: "hidden"}, 16.250);
+        tl.set("#sb7", {opacity: 1}, 0.650);
+        tl.set("#sb7", {opacity: 0}, 1.940);
+        tl.set("#sw3", {attr: {fill: "#e8c26a"}}, 0.700);
+        tl.set("#sw3", {attr: {fill: "#ffffff"}}, 1.150);
+        tl.set("#sw4", {attr: {fill: "#e8c26a"}}, 1.020);
+        tl.set("#sw4", {attr: {fill: "#ffffff"}}, 1.470);
+        tl.set("#sw5", {attr: {fill: "#e8c26a"}}, 1.380);
+        tl.set("#sw5", {attr: {fill: "#ffffff"}}, 1.830);
+        tl.set("#sw6", {attr: {fill: "#e8c26a"}}, 1.740);
+        tl.set("#sw6", {attr: {fill: "#ffffff"}}, 2.190);
+        tl.set("#sb10", {opacity: 1}, 1.970);
+        tl.set("#sb10", {opacity: 0}, 3.350);
+        tl.set("#sw8", {attr: {fill: "#e8c26a"}}, 2.020);
+        tl.set("#sw8", {attr: {fill: "#ffffff"}}, 2.470);
+        tl.set("#sw9", {attr: {fill: "#e8c26a"}}, 2.280);
+        tl.set("#sw9", {attr: {fill: "#ffffff"}}, 2.730);
+        tl.set("#sb15", {opacity: 1}, 3.380);
+        tl.set("#sb15", {opacity: 0}, 4.890);
+        tl.set("#sw11", {attr: {fill: "#e8c26a"}}, 3.430);
+        tl.set("#sw11", {attr: {fill: "#ffffff"}}, 3.880);
+        tl.set("#sw12", {attr: {fill: "#e8c26a"}}, 3.750);
+        tl.set("#sw12", {attr: {fill: "#ffffff"}}, 4.200);
+        tl.set("#sw13", {attr: {fill: "#e8c26a"}}, 4.070);
+        tl.set("#sw13", {attr: {fill: "#ffffff"}}, 4.520);
+        tl.set("#sw14", {attr: {fill: "#e8c26a"}}, 4.330);
+        tl.set("#sw14", {attr: {fill: "#ffffff"}}, 4.780);
+        tl.set("#sb18", {opacity: 1}, 4.920);
+        tl.set("#sb18", {opacity: 0}, 5.620);
+        tl.set("#sw16", {attr: {fill: "#e8c26a"}}, 4.970);
+        tl.set("#sw16", {attr: {fill: "#ffffff"}}, 5.420);
+        tl.set("#sw17", {attr: {fill: "#e8c26a"}}, 5.230);
+        tl.set("#sw17", {attr: {fill: "#ffffff"}}, 5.680);
+        tl.set("#sb23", {opacity: 1}, 5.650);
+        tl.set("#sb23", {opacity: 0}, 7.710);
+        tl.set("#sw19", {attr: {fill: "#e8c26a"}}, 5.700);
+        tl.set("#sw19", {attr: {fill: "#ffffff"}}, 6.150);
+        tl.set("#sw20", {attr: {fill: "#e8c26a"}}, 5.960);
+        tl.set("#sw20", {attr: {fill: "#ffffff"}}, 6.410);
+        tl.set("#sw21", {attr: {fill: "#e8c26a"}}, 6.240);
+        tl.set("#sw21", {attr: {fill: "#ffffff"}}, 6.690);
+        tl.set("#sw22", {attr: {fill: "#e8c26a"}}, 6.520);
+        tl.set("#sw22", {attr: {fill: "#ffffff"}}, 6.970);
+        tl.set("#sb28", {opacity: 1}, 7.740);
+        tl.set("#sb28", {opacity: 0}, 8.830);
+        tl.set("#sw24", {attr: {fill: "#e8c26a"}}, 7.790);
+        tl.set("#sw24", {attr: {fill: "#ffffff"}}, 8.240);
+        tl.set("#sw25", {attr: {fill: "#e8c26a"}}, 8.050);
+        tl.set("#sw25", {attr: {fill: "#ffffff"}}, 8.500);
+        tl.set("#sw26", {attr: {fill: "#e8c26a"}}, 8.330);
+        tl.set("#sw26", {attr: {fill: "#ffffff"}}, 8.780);
+        tl.set("#sw27", {attr: {fill: "#e8c26a"}}, 8.650);
+        tl.set("#sw27", {attr: {fill: "#ffffff"}}, 9.100);
+        tl.set("#sb30", {opacity: 1}, 8.860);
+        tl.set("#sb30", {opacity: 0}, 9.980);
+        tl.set("#sw29", {attr: {fill: "#e8c26a"}}, 8.910);
+        tl.set("#sw29", {attr: {fill: "#ffffff"}}, 9.360);
+        tl.set("#sb35", {opacity: 1}, 10.010);
+        tl.set("#sb35", {opacity: 0}, 11.430);
+        tl.set("#sw31", {attr: {fill: "#e8c26a"}}, 10.060);
+        tl.set("#sw31", {attr: {fill: "#ffffff"}}, 10.510);
+        tl.set("#sw32", {attr: {fill: "#e8c26a"}}, 10.320);
+        tl.set("#sw32", {attr: {fill: "#ffffff"}}, 10.770);
+        tl.set("#sw33", {attr: {fill: "#e8c26a"}}, 10.590);
+        tl.set("#sw33", {attr: {fill: "#ffffff"}}, 11.040);
+        tl.set("#sw34", {attr: {fill: "#e8c26a"}}, 10.870);
+        tl.set("#sw34", {attr: {fill: "#ffffff"}}, 11.320);
+        tl.set("#sb38", {opacity: 1}, 11.460);
+        tl.set("#sb38", {opacity: 0}, 12.290);
+        tl.set("#sw36", {attr: {fill: "#e8c26a"}}, 11.510);
+        tl.set("#sw36", {attr: {fill: "#ffffff"}}, 11.960);
+        tl.set("#sw37", {attr: {fill: "#e8c26a"}}, 11.770);
+        tl.set("#sw37", {attr: {fill: "#ffffff"}}, 12.220);
+        tl.set("#sb42", {opacity: 1}, 12.320);
+        tl.set("#sb42", {opacity: 0}, 13.960);
+        tl.set("#sw39", {attr: {fill: "#e8c26a"}}, 12.370);
+        tl.set("#sw39", {attr: {fill: "#ffffff"}}, 12.820);
+        tl.set("#sw40", {attr: {fill: "#e8c26a"}}, 12.630);
+        tl.set("#sw40", {attr: {fill: "#ffffff"}}, 13.080);
+        tl.set("#sw41", {attr: {fill: "#e8c26a"}}, 12.890);
+        tl.set("#sw41", {attr: {fill: "#ffffff"}}, 13.340);
+        tl.set("#sb47", {opacity: 1}, 13.990);
+        tl.set("#sb47", {opacity: 0}, 15.080);
+        tl.set("#sw43", {attr: {fill: "#e8c26a"}}, 14.040);
+        tl.set("#sw43", {attr: {fill: "#ffffff"}}, 14.490);
+        tl.set("#sw44", {attr: {fill: "#e8c26a"}}, 14.300);
+        tl.set("#sw44", {attr: {fill: "#ffffff"}}, 14.750);
+        tl.set("#sw45", {attr: {fill: "#e8c26a"}}, 14.580);
+        tl.set("#sw45", {attr: {fill: "#ffffff"}}, 15.030);
+        tl.set("#sw46", {attr: {fill: "#e8c26a"}}, 14.900);
+        tl.set("#sw46", {attr: {fill: "#ffffff"}}, 15.350);
+        tl.set("#sb49", {opacity: 1}, 15.110);
+        tl.set("#sb49", {opacity: 0}, 16.200);
+        tl.set("#sw48", {attr: {fill: "#e8c26a"}}, 15.160);
+        tl.set("#sw48", {attr: {fill: "#ffffff"}}, 15.610);
+        tl.fromTo("#t50", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 0.100);
+        tl.fromTo("#w51", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 0.050);
+        tl.fromTo("#f52", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 0.300);
+        tl.fromTo("#f52", {y: 0}, {y: -16, duration: 1.2, ease: "sine.inOut", repeat: 13, yoyo: true, immediateRender: false}, 0.800);
+        tl.fromTo("#bb53", {opacity: 0.9, y: 0}, {opacity: 0, y: -150, duration: 2.2, ease: "none", repeat: 6, repeatDelay: 0.4, immediateRender: false}, 0.600);
+        tl.fromTo("#bb54", {opacity: 0.9, y: 0}, {opacity: 0, y: -150, duration: 2.2, ease: "none", repeat: 6, repeatDelay: 0.4, immediateRender: false}, 1.300);
+        tl.fromTo("#bb55", {opacity: 0.9, y: 0}, {opacity: 0, y: -150, duration: 2.2, ease: "none", repeat: 6, repeatDelay: 0.4, immediateRender: false}, 2.000);
+        tl.to("#t50", {opacity: 0, duration: 0.3}, 3.330);
+        tl.set("#pl56", {opacity: 0}, 0.000);
+        tl.fromTo("#pl56", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 3.430);
+        tl.fromTo("#bt57", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 4.030);
+        tl.set("#pl58", {opacity: 0}, 0.000);
+        tl.fromTo("#pl58", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 4.030);
+        tl.fromTo("#bd59", {opacity: 0, x: 320, y: -40}, {opacity: 1, x: 0, y: 0, duration: 0.9, ease: "power2.out", immediateRender: false}, 7.790);
+        tl.to("#bd59", {y: -14, duration: 0.6, ease: "sine.inOut", repeat: 7, yoyo: true}, 8.690);
+        tl.to("#pl56", {opacity: 0, duration: 0.3}, 9.960);
+        tl.to("#bt57", {opacity: 0, duration: 0.3}, 9.960);
+        tl.to("#pl58", {opacity: 0, duration: 0.3}, 9.960);
+        tl.set("#pl60", {opacity: 0}, 0.000);
+        tl.fromTo("#pl60", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 10.160);
+        tl.to("#pl60", {opacity: 0, duration: 0.3}, 13.940);
+        tl.set("#p61", {opacity: 1}, 14.040);
+        tl.fromTo("#p61", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.900, ease: "power2.inOut", immediateRender: false}, 14.040);
+        tl.fromTo("#t62", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 14.540);
+        tl.to("#bd59", {x: 420, y: -260, opacity: 0, duration: 1.2, ease: "power2.in"}, 14.440);
+        tl.set("#sc63", {visibility: "visible"}, 16.250);
+        tl.fromTo("#sc63", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 16.250);
+        tl.fromTo("#sc63", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 13.460, ease: "none", immediateRender: false}, 16.250);
+        tl.to("#sc63", {opacity: 0, duration: 0.25, ease: "power2.in"}, 29.460);
+        tl.set("#sc63", {opacity: 0, visibility: "hidden"}, 29.710);
+        tl.set("#sb69", {opacity: 1}, 16.300);
+        tl.set("#sb69", {opacity: 0}, 17.430);
+        tl.set("#sw65", {attr: {fill: "#e8c26a"}}, 16.350);
+        tl.set("#sw65", {attr: {fill: "#ffffff"}}, 16.800);
+        tl.set("#sw66", {attr: {fill: "#e8c26a"}}, 16.710);
+        tl.set("#sw66", {attr: {fill: "#ffffff"}}, 17.160);
+        tl.set("#sw67", {attr: {fill: "#e8c26a"}}, 16.970);
+        tl.set("#sw67", {attr: {fill: "#ffffff"}}, 17.420);
+        tl.set("#sw68", {attr: {fill: "#e8c26a"}}, 17.230);
+        tl.set("#sw68", {attr: {fill: "#ffffff"}}, 17.680);
+        tl.set("#sb72", {opacity: 1}, 17.460);
+        tl.set("#sb72", {opacity: 0}, 18.820);
+        tl.set("#sw70", {attr: {fill: "#e8c26a"}}, 17.510);
+        tl.set("#sw70", {attr: {fill: "#ffffff"}}, 17.960);
+        tl.set("#sw71", {attr: {fill: "#e8c26a"}}, 17.770);
+        tl.set("#sw71", {attr: {fill: "#ffffff"}}, 18.220);
+        tl.set("#sb77", {opacity: 1}, 18.850);
+        tl.set("#sb77", {opacity: 0}, 21.010);
+        tl.set("#sw73", {attr: {fill: "#e8c26a"}}, 18.900);
+        tl.set("#sw73", {attr: {fill: "#ffffff"}}, 19.350);
+        tl.set("#sw74", {attr: {fill: "#e8c26a"}}, 19.170);
+        tl.set("#sw74", {attr: {fill: "#ffffff"}}, 19.620);
+        tl.set("#sw75", {attr: {fill: "#e8c26a"}}, 19.490);
+        tl.set("#sw75", {attr: {fill: "#ffffff"}}, 19.940);
+        tl.set("#sw76", {attr: {fill: "#e8c26a"}}, 19.770);
+        tl.set("#sw76", {attr: {fill: "#ffffff"}}, 20.220);
+        tl.set("#sb82", {opacity: 1}, 21.040);
+        tl.set("#sb82", {opacity: 0}, 23.270);
+        tl.set("#sw78", {attr: {fill: "#e8c26a"}}, 21.090);
+        tl.set("#sw78", {attr: {fill: "#ffffff"}}, 21.540);
+        tl.set("#sw79", {attr: {fill: "#e8c26a"}}, 21.490);
+        tl.set("#sw79", {attr: {fill: "#ffffff"}}, 21.940);
+        tl.set("#sw80", {attr: {fill: "#e8c26a"}}, 21.750);
+        tl.set("#sw80", {attr: {fill: "#ffffff"}}, 22.200);
+        tl.set("#sw81", {attr: {fill: "#e8c26a"}}, 22.030);
+        tl.set("#sw81", {attr: {fill: "#ffffff"}}, 22.480);
+        tl.set("#sb87", {opacity: 1}, 23.300);
+        tl.set("#sb87", {opacity: 0}, 25.270);
+        tl.set("#sw83", {attr: {fill: "#e8c26a"}}, 23.350);
+        tl.set("#sw83", {attr: {fill: "#ffffff"}}, 23.800);
+        tl.set("#sw84", {attr: {fill: "#e8c26a"}}, 23.620);
+        tl.set("#sw84", {attr: {fill: "#ffffff"}}, 24.070);
+        tl.set("#sw85", {attr: {fill: "#e8c26a"}}, 23.940);
+        tl.set("#sw85", {attr: {fill: "#ffffff"}}, 24.390);
+        tl.set("#sw86", {attr: {fill: "#e8c26a"}}, 24.200);
+        tl.set("#sw86", {attr: {fill: "#ffffff"}}, 24.650);
+        tl.set("#sb92", {opacity: 1}, 25.300);
+        tl.set("#sb92", {opacity: 0}, 26.590);
+        tl.set("#sw88", {attr: {fill: "#e8c26a"}}, 25.350);
+        tl.set("#sw88", {attr: {fill: "#ffffff"}}, 25.800);
+        tl.set("#sw89", {attr: {fill: "#e8c26a"}}, 25.670);
+        tl.set("#sw89", {attr: {fill: "#ffffff"}}, 26.120);
+        tl.set("#sw90", {attr: {fill: "#e8c26a"}}, 26.080);
+        tl.set("#sw90", {attr: {fill: "#ffffff"}}, 26.530);
+        tl.set("#sw91", {attr: {fill: "#e8c26a"}}, 26.400);
+        tl.set("#sw91", {attr: {fill: "#ffffff"}}, 26.850);
+        tl.set("#sb95", {opacity: 1}, 26.620);
+        tl.set("#sb95", {opacity: 0}, 27.340);
+        tl.set("#sw93", {attr: {fill: "#e8c26a"}}, 26.670);
+        tl.set("#sw93", {attr: {fill: "#ffffff"}}, 27.120);
+        tl.set("#sw94", {attr: {fill: "#e8c26a"}}, 26.990);
+        tl.set("#sw94", {attr: {fill: "#ffffff"}}, 27.440);
+        tl.set("#sb98", {opacity: 1}, 27.370);
+        tl.set("#sb98", {opacity: 0}, 28.130);
+        tl.set("#sw96", {attr: {fill: "#e8c26a"}}, 27.420);
+        tl.set("#sw96", {attr: {fill: "#ffffff"}}, 27.870);
+        tl.set("#sw97", {attr: {fill: "#e8c26a"}}, 27.740);
+        tl.set("#sw97", {attr: {fill: "#ffffff"}}, 28.190);
+        tl.set("#sb101", {opacity: 1}, 28.160);
+        tl.set("#sb101", {opacity: 0}, 29.660);
+        tl.set("#sw99", {attr: {fill: "#e8c26a"}}, 28.210);
+        tl.set("#sw99", {attr: {fill: "#ffffff"}}, 28.660);
+        tl.set("#sw100", {attr: {fill: "#e8c26a"}}, 28.530);
+        tl.set("#sw100", {attr: {fill: "#ffffff"}}, 28.980);
+        tl.fromTo("#fl102", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 16.300);
+        tl.fromTo("#pp103", {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 16.400);
+        tl.fromTo("#t104", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 16.450);
+        tl.to("#t104", {opacity: 0, duration: 0.3}, 18.800);
+        tl.fromTo("#bt105", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 18.900);
+        tl.set("#pl106", {opacity: 0}, 16.250);
+        tl.fromTo("#pl106", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 18.900);
+        tl.fromTo("#bt107", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 21.090);
+        tl.set("#pl108", {opacity: 0}, 16.250);
+        tl.fromTo("#pl108", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 21.090);
+        tl.fromTo("#bt109", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 23.350);
+        tl.set("#pl110", {opacity: 0}, 16.250);
+        tl.fromTo("#pl110", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 23.350);
+        tl.to("#pl106", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.to("#bt105", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.to("#pl108", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.to("#bt107", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.to("#pl110", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.to("#bt109", {opacity: 0.3, duration: 0.4}, 25.350);
+        tl.set("#pl111", {opacity: 0}, 16.250);
+        tl.fromTo("#pl111", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 25.550);
+        tl.set("#pl112", {opacity: 0}, 16.250);
+        tl.fromTo("#pl112", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 26.703);
+        tl.set("#pl113", {opacity: 0}, 16.250);
+        tl.fromTo("#pl113", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 27.857);
+        tl.set("#sc114", {visibility: "visible"}, 29.710);
+        tl.fromTo("#sc114", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 29.710);
+        tl.fromTo("#sc114", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.460, ease: "none", immediateRender: false}, 29.710);
+        tl.to("#sc114", {opacity: 0, duration: 0.25, ease: "power2.in"}, 35.920);
+        tl.set("#sc114", {opacity: 0, visibility: "hidden"}, 36.170);
+        tl.set("#sb120", {opacity: 1}, 29.760);
+        tl.set("#sb120", {opacity: 0}, 31.140);
+        tl.set("#sw116", {attr: {fill: "#e8c26a"}}, 29.810);
+        tl.set("#sw116", {attr: {fill: "#ffffff"}}, 30.260);
+        tl.set("#sw117", {attr: {fill: "#e8c26a"}}, 30.170);
+        tl.set("#sw117", {attr: {fill: "#ffffff"}}, 30.620);
+        tl.set("#sw118", {attr: {fill: "#e8c26a"}}, 30.430);
+        tl.set("#sw118", {attr: {fill: "#ffffff"}}, 30.880);
+        tl.set("#sw119", {attr: {fill: "#e8c26a"}}, 30.710);
+        tl.set("#sw119", {attr: {fill: "#ffffff"}}, 31.160);
+        tl.set("#sb125", {opacity: 1}, 31.170);
+        tl.set("#sb125", {opacity: 0}, 32.210);
+        tl.set("#sw121", {attr: {fill: "#e8c26a"}}, 31.220);
+        tl.set("#sw121", {attr: {fill: "#ffffff"}}, 31.670);
+        tl.set("#sw122", {attr: {fill: "#e8c26a"}}, 31.500);
+        tl.set("#sw122", {attr: {fill: "#ffffff"}}, 31.950);
+        tl.set("#sw123", {attr: {fill: "#e8c26a"}}, 31.760);
+        tl.set("#sw123", {attr: {fill: "#ffffff"}}, 32.210);
+        tl.set("#sw124", {attr: {fill: "#e8c26a"}}, 32.020);
+        tl.set("#sw124", {attr: {fill: "#ffffff"}}, 32.470);
+        tl.set("#sb128", {opacity: 1}, 32.240);
+        tl.set("#sb128", {opacity: 0}, 33.710);
+        tl.set("#sw126", {attr: {fill: "#e8c26a"}}, 32.290);
+        tl.set("#sw126", {attr: {fill: "#ffffff"}}, 32.740);
+        tl.set("#sw127", {attr: {fill: "#e8c26a"}}, 32.660);
+        tl.set("#sw127", {attr: {fill: "#ffffff"}}, 33.110);
+        tl.set("#sb133", {opacity: 1}, 33.740);
+        tl.set("#sb133", {opacity: 0}, 34.780);
+        tl.set("#sw129", {attr: {fill: "#e8c26a"}}, 33.790);
+        tl.set("#sw129", {attr: {fill: "#ffffff"}}, 34.240);
+        tl.set("#sw130", {attr: {fill: "#e8c26a"}}, 34.050);
+        tl.set("#sw130", {attr: {fill: "#ffffff"}}, 34.500);
+        tl.set("#sw131", {attr: {fill: "#e8c26a"}}, 34.320);
+        tl.set("#sw131", {attr: {fill: "#ffffff"}}, 34.770);
+        tl.set("#sw132", {attr: {fill: "#e8c26a"}}, 34.580);
+        tl.set("#sw132", {attr: {fill: "#ffffff"}}, 35.030);
+        tl.set("#sb136", {opacity: 1}, 34.810);
+        tl.set("#sb136", {opacity: 0}, 36.120);
+        tl.set("#sw134", {attr: {fill: "#e8c26a"}}, 34.860);
+        tl.set("#sw134", {attr: {fill: "#ffffff"}}, 35.310);
+        tl.set("#sw135", {attr: {fill: "#e8c26a"}}, 35.120);
+        tl.set("#sw135", {attr: {fill: "#ffffff"}}, 35.570);
+        tl.set("#pl137", {opacity: 0}, 29.710);
+        tl.fromTo("#pl137", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 29.860);
+        tl.to("#pl137", {y: -150, duration: 0.6, ease: "power2.inOut"}, 30.810);
+        tl.fromTo("#bw138", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.600, ease: "power2.out", immediateRender: false}, 31.010);
+        tl.fromTo("#t139", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 31.410);
+        tl.set("#t140", {opacity: 0}, 29.710);
+        tl.fromTo("#t140", {opacity: 0, scale: 0.4, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.500, ease: "back.out(1.8)", immediateRender: false}, 33.890);
+        tl.set("#sc141", {visibility: "visible"}, 36.170);
+        tl.fromTo("#sc141", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 36.170);
+        tl.fromTo("#sc141", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 8.540, ease: "none", immediateRender: false}, 36.170);
+        tl.to("#sc141", {opacity: 0, duration: 0.25, ease: "power2.in"}, 44.460);
+        tl.set("#sc141", {opacity: 0, visibility: "hidden"}, 44.710);
+        tl.set("#sb146", {opacity: 1}, 36.220);
+        tl.set("#sb146", {opacity: 0}, 37.140);
+        tl.set("#sw143", {attr: {fill: "#e8c26a"}}, 36.270);
+        tl.set("#sw143", {attr: {fill: "#ffffff"}}, 36.720);
+        tl.set("#sw144", {attr: {fill: "#e8c26a"}}, 36.530);
+        tl.set("#sw144", {attr: {fill: "#ffffff"}}, 36.980);
+        tl.set("#sw145", {attr: {fill: "#e8c26a"}}, 36.790);
+        tl.set("#sw145", {attr: {fill: "#ffffff"}}, 37.240);
+        tl.set("#sb150", {opacity: 1}, 37.170);
+        tl.set("#sb150", {opacity: 0}, 38.150);
+        tl.set("#sw147", {attr: {fill: "#e8c26a"}}, 37.220);
+        tl.set("#sw147", {attr: {fill: "#ffffff"}}, 37.670);
+        tl.set("#sw148", {attr: {fill: "#e8c26a"}}, 37.540);
+        tl.set("#sw148", {attr: {fill: "#ffffff"}}, 37.990);
+        tl.set("#sw149", {attr: {fill: "#e8c26a"}}, 37.800);
+        tl.set("#sw149", {attr: {fill: "#ffffff"}}, 38.250);
+        tl.set("#sb155", {opacity: 1}, 38.180);
+        tl.set("#sb155", {opacity: 0}, 39.410);
+        tl.set("#sw151", {attr: {fill: "#e8c26a"}}, 38.230);
+        tl.set("#sw151", {attr: {fill: "#ffffff"}}, 38.680);
+        tl.set("#sw152", {attr: {fill: "#e8c26a"}}, 38.490);
+        tl.set("#sw152", {attr: {fill: "#ffffff"}}, 38.940);
+        tl.set("#sw153", {attr: {fill: "#e8c26a"}}, 38.810);
+        tl.set("#sw153", {attr: {fill: "#ffffff"}}, 39.260);
+        tl.set("#sw154", {attr: {fill: "#e8c26a"}}, 39.080);
+        tl.set("#sw154", {attr: {fill: "#ffffff"}}, 39.530);
+        tl.set("#sb158", {opacity: 1}, 39.440);
+        tl.set("#sb158", {opacity: 0}, 40.860);
+        tl.set("#sw156", {attr: {fill: "#e8c26a"}}, 39.490);
+        tl.set("#sw156", {attr: {fill: "#ffffff"}}, 39.940);
+        tl.set("#sw157", {attr: {fill: "#e8c26a"}}, 39.750);
+        tl.set("#sw157", {attr: {fill: "#ffffff"}}, 40.200);
+        tl.set("#sb163", {opacity: 1}, 40.890);
+        tl.set("#sb163", {opacity: 0}, 42.280);
+        tl.set("#sw159", {attr: {fill: "#e8c26a"}}, 40.940);
+        tl.set("#sw159", {attr: {fill: "#ffffff"}}, 41.390);
+        tl.set("#sw160", {attr: {fill: "#e8c26a"}}, 41.200);
+        tl.set("#sw160", {attr: {fill: "#ffffff"}}, 41.650);
+        tl.set("#sw161", {attr: {fill: "#e8c26a"}}, 41.460);
+        tl.set("#sw161", {attr: {fill: "#ffffff"}}, 41.910);
+        tl.set("#sw162", {attr: {fill: "#e8c26a"}}, 41.780);
+        tl.set("#sw162", {attr: {fill: "#ffffff"}}, 42.230);
+        tl.set("#sb168", {opacity: 1}, 42.310);
+        tl.set("#sb168", {opacity: 0}, 43.540);
+        tl.set("#sw164", {attr: {fill: "#e8c26a"}}, 42.360);
+        tl.set("#sw164", {attr: {fill: "#ffffff"}}, 42.810);
+        tl.set("#sw165", {attr: {fill: "#e8c26a"}}, 42.640);
+        tl.set("#sw165", {attr: {fill: "#ffffff"}}, 43.090);
+        tl.set("#sw166", {attr: {fill: "#e8c26a"}}, 42.900);
+        tl.set("#sw166", {attr: {fill: "#ffffff"}}, 43.350);
+        tl.set("#sw167", {attr: {fill: "#e8c26a"}}, 43.220);
+        tl.set("#sw167", {attr: {fill: "#ffffff"}}, 43.670);
+        tl.set("#sb170", {opacity: 1}, 43.570);
+        tl.set("#sb170", {opacity: 0}, 44.660);
+        tl.set("#sw169", {attr: {fill: "#e8c26a"}}, 43.620);
+        tl.set("#sw169", {attr: {fill: "#ffffff"}}, 44.070);
+        tl.fromTo("#bw171", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 36.270);
+        tl.set("#pl172", {opacity: 0}, 36.170);
+        tl.fromTo("#pl172", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 36.770);
+        tl.set("#p173", {opacity: 1}, 37.270);
+        tl.fromTo("#p173", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 1.200, ease: "power2.inOut", immediateRender: false}, 37.270);
+        tl.fromTo("#bd174", {opacity: 0, x: -220, y: 640, scale: 0.6}, {opacity: 1, x: 0, y: 0, scale: 1, duration: 1.3, ease: "power2.out", immediateRender: false, transformOrigin: "50% 50%"}, 37.270);
+        tl.to("#bd174", {y: -16, duration: 0.6, ease: "sine.inOut", repeat: 5, yoyo: true}, 38.570);
+        tl.fromTo("#t175", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 38.070);
+        tl.to("#bw171", {opacity: 0, duration: 0.3}, 40.840);
+        tl.to("#pl172", {opacity: 0, duration: 0.3}, 40.840);
+        tl.to("#p173", {opacity: 0, duration: 0.3}, 40.840);
+        tl.to("#bd174", {opacity: 0, duration: 0.3}, 40.840);
+        tl.to("#t175", {opacity: 0, duration: 0.3}, 40.840);
+        tl.set("#pl176", {opacity: 0}, 36.170);
+        tl.fromTo("#pl176", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 41.040);
+        tl.fromTo("#cd177", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 41.440);
+        tl.fromTo("#t178", {opacity: 0}, {opacity: 1, duration: 0.350, ease: "power2.out", immediateRender: false}, 41.540);
+        tl.set("#p179", {opacity: 1}, 41.840);
+        tl.fromTo("#p179", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 1.000, ease: "power2.inOut", immediateRender: false}, 41.840);
+        tl.set("#pl180", {opacity: 0}, 36.170);
+        tl.fromTo("#pl180", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 42.740);
+        tl.set("#sc181", {visibility: "visible"}, 44.710);
+        tl.fromTo("#sc181", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 44.710);
+        tl.fromTo("#sc181", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 2.370, ease: "none", immediateRender: false}, 44.710);
+        tl.to("#sc181", {opacity: 0, duration: 0.25, ease: "power2.in"}, 46.830);
+        tl.set("#sc181", {opacity: 0, visibility: "hidden"}, 47.080);
+        tl.set("#sb187", {opacity: 1}, 44.760);
+        tl.set("#sb187", {opacity: 0}, 45.970);
+        tl.set("#sw183", {attr: {fill: "#e8c26a"}}, 44.810);
+        tl.set("#sw183", {attr: {fill: "#ffffff"}}, 45.260);
+        tl.set("#sw184", {attr: {fill: "#e8c26a"}}, 45.170);
+        tl.set("#sw184", {attr: {fill: "#ffffff"}}, 45.620);
+        tl.set("#sw185", {attr: {fill: "#e8c26a"}}, 45.430);
+        tl.set("#sw185", {attr: {fill: "#ffffff"}}, 45.880);
+        tl.set("#sw186", {attr: {fill: "#e8c26a"}}, 45.690);
+        tl.set("#sw186", {attr: {fill: "#ffffff"}}, 46.140);
+        tl.set("#sb189", {opacity: 1}, 46.000);
+        tl.set("#sb189", {opacity: 0}, 47.030);
+        tl.set("#sw188", {attr: {fill: "#e8c26a"}}, 46.050);
+        tl.set("#sw188", {attr: {fill: "#ffffff"}}, 46.500);
+        tl.fromTo("#fl190", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 44.710);
+        tl.fromTo("#pp191", {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 44.760);
+        tl.fromTo("#p192", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 45.010);
+        tl.fromTo("#p193", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 45.010);
+        tl.fromTo("#fa194", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 45.310);
+        tl.set("#pl195", {opacity: 0}, 44.710);
+        tl.fromTo("#pl195", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 45.310);
+        tl.fromTo("#bb196", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 45.710);
+        tl.set("#pl197", {opacity: 0}, 44.710);
+        tl.fromTo("#pl197", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 45.710);
+        tl.set("#sc198", {visibility: "visible"}, 47.080);
+        tl.fromTo("#sc198", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 47.080);
+        tl.fromTo("#sc198", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.990, ease: "none", immediateRender: false}, 47.080);
+        tl.to("#sc198", {opacity: 0, duration: 0.25, ease: "power2.in"}, 53.820);
+        tl.set("#sc198", {opacity: 0, visibility: "hidden"}, 54.070);
+        tl.fromTo("#sp200", {opacity: 0}, {opacity: 1, duration: 0.600, ease: "power2.out", immediateRender: false}, 47.180);
+        tl.set("#i201", {opacity: 0}, 47.080);
+        tl.fromTo("#i201", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.700, ease: "back.out(1.8)", immediateRender: false}, 47.180);
+        tl.fromTo("#t202", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 47.480);
+        tl.fromTo("#t203", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 49.000);
+        tl.set("#pl204", {opacity: 0}, 47.080);
+        tl.fromTo("#pl204", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 51.610);
+        tl.fromTo("#so205", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 49.600);
+        tl.fromTo("#t206", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 49.900);
+        tl.to("#mark", {opacity: 0, duration: 0.3}, 46.980);
+        tl.fromTo("#d0", {x: 0, y: 0}, {x: 5, y: -271, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d1", {x: 0, y: 0}, {x: -60, y: -180, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d2", {x: 0, y: 0}, {x: 18, y: -463, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d3", {x: 0, y: 0}, {x: 50, y: -246, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d4", {x: 0, y: 0}, {x: -45, y: -342, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d5", {x: 0, y: 0}, {x: -62, y: -218, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d6", {x: 0, y: 0}, {x: -7, y: -249, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d7", {x: 0, y: 0}, {x: 4, y: -439, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d8", {x: 0, y: 0}, {x: -11, y: -400, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d9", {x: 0, y: 0}, {x: 37, y: -339, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d10", {x: 0, y: 0}, {x: 11, y: -301, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d11", {x: 0, y: 0}, {x: -62, y: -381, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d12", {x: 0, y: 0}, {x: -16, y: -371, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d13", {x: 0, y: 0}, {x: -62, y: -404, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d14", {x: 0, y: 0}, {x: -59, y: -298, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d15", {x: 0, y: 0}, {x: -31, y: -287, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d16", {x: 0, y: 0}, {x: -45, y: -227, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d17", {x: 0, y: 0}, {x: -69, y: -288, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d18", {x: 0, y: 0}, {x: 2, y: -354, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d19", {x: 0, y: 0}, {x: 52, y: -413, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d20", {x: 0, y: 0}, {x: -61, y: -172, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d21", {x: 0, y: 0}, {x: -70, y: -200, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d22", {x: 0, y: 0}, {x: 16, y: -199, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d23", {x: 0, y: 0}, {x: 49, y: -478, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d24", {x: 0, y: 0}, {x: -22, y: -237, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d25", {x: 0, y: 0}, {x: 4, y: -198, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d26", {x: 0, y: 0}, {x: 51, y: -380, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d27", {x: 0, y: 0}, {x: 5, y: -407, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d28", {x: 0, y: 0}, {x: 49, y: -416, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d29", {x: 0, y: 0}, {x: -20, y: -160, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d30", {x: 0, y: 0}, {x: 64, y: -298, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d31", {x: 0, y: 0}, {x: -39, y: -225, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d32", {x: 0, y: 0}, {x: 48, y: -308, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d33", {x: 0, y: 0}, {x: 57, y: -408, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d34", {x: 0, y: 0}, {x: -23, y: -414, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d35", {x: 0, y: 0}, {x: 31, y: -206, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d36", {x: 0, y: 0}, {x: -50, y: -423, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 54.07, ease: "none"}, 0);
+        tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 54.07, ease: "none"}, 0);
+        tl.to("#cover", {opacity: 0, duration: 0.3, ease: "power1.in"}, 0.45);
+        window.__timelines["otm-fish"] = tl;
+      })();
+    </script>
+  </body>
+</html>
