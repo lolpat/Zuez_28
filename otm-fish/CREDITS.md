@@ -17,3 +17,4 @@
   takes responsibility for its rights), 4 dB under the voice, DUCK_RATIO=1.5, final -16 LUFS. That mp3 and every mix
   containing it stay out of git (`out-usermusic/`, `otm-worm*/assets/audio/mix_worm*.wav` are ignored).
   EN 49.0 s, TH 53.3 s. AI voice, so the AI label goes on when posting.
+- Landscape 16:9 cut (owner's choice, 25 Dec 2026): `work/scenes_wormw.py` + `work/build_wormw.py` re-lay every scene for 1920x1080 (same voice, timing and music1 mix). EN 49.0 s, TH 53.3 s, -16.1 LUFS.

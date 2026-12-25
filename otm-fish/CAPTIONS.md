@@ -39,6 +39,7 @@ Instagram 2:
 The worm / lion / chicken saying from the owner's reference, told in our own words and drawings.
 Final version (owner's choice): AI voice (EN Quentin, TH Patinya) + the owner's music1, so post with the AI label ON.
 Files: `out-usermusic/otm-worm-{en,th}-voice-music1.mp4` (git-ignored). Voice-free versions: `out/otm-worm-{en,th}.mp4`.
+Landscape 16:9 (TikTok "Full screen"): `out-usermusic/landscape/otm-worm-{en,th}-wide.mp4` (git-ignored), built by `work/build_wormw.py en|th` into `otm-wormw[-th]/`.
 
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
 
