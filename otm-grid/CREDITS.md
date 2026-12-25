@@ -62,3 +62,7 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   content (y 20-1480), centred on a blurred, darkened copy of itself, 1920x1080:
   `out-usermusic/landscape/otm-grid-ep{1,2}-{en,th}-16x9.mp4` (git-ignored, they carry the owner's music).
 - The owner asked for a 99% copy of the reference video; declined (another creator's script, scenes and drawings).
+- Owner asked for a real 16:9 re-layout ("แนวนอนจัดใหม่เต็มจอ"). EP2 wide cut: `otm-grid-ep2w{,-th}/`, built with
+  `python3 otm-grid/work/buildw.py 2 en|th` (scenes `g02w.py`, helpers `gwide.py`: 1920x1080 page, wide subtitles,
+  wide outro with the same handles and disclaimer). Same voice, marks and facts as the vertical cut. Rendered with the
+  owner's music1 (4 dB under, git-ignored): `out-usermusic/landscape/otm-grid-ep2-{en,th}-wide.mp4`.

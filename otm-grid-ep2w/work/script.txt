@@ -1,0 +1,8 @@
+[hook] Someone posts a day-trading win. It looks easy. [h2] Here's what the post doesn't show.
+[study] A study followed everyone in Brazil who day traded futures for over three hundred days. [s2] Ninety-seven percent lost money. [s3] About one in a hundred earned more than the minimum wage.
+[who] So who's on the other side of your trade? [big] Big funds don't send one giant order. [b2] Algorithms slice it into thousands of tiny ones, so their footprint on a five-minute chart is mostly hidden.
+[hft] When a price is briefly wrong, high-frequency firms next to the exchange fix it in microseconds, [h3] long before your candle closes.
+[math] Then there's the math. [m2] A price move is trend plus random noise. [m3] The trend grows with time. The noise grows with the square root of time. [m4] Zoom in to five minutes, and the trend almost vanishes. [m5] You're trading noise, and paying the spread every time.
+[decay] And when a pattern works, everyone uses it. [d2] Orders pile in before the level, and the edge fades. [d3] That's alpha decay.
+[cta] So if you still trade: zoom out, keep costs low, size small, and count every trade. [c2] And be careful with anyone selling certainty.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
