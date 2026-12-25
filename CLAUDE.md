@@ -32,6 +32,12 @@
   `otm-grid/music/otm-bed-slow-dark.mp3` (original, made in code by the OTM session; slow, dark, soft half-time drums
   allowed here), looped as `otm-bed-slow-dark_loop.mp3`, 8 dB under the voice with light ducking
   (`DUCK_RATIO=2 add_music.sh ... 8`; `otm-grid/work/make.sh` does this by default), final -16 LUFS.
+  Update (25 Dec 2026, owner's choice): GRID clips are now made LANDSCAPE 16:9 (1920x1080, a real re-layout so TikTok
+  shows "Full screen"): build the vertical episode first (voice, align, words), then `otm-grid/work/buildw.py <n> en|th`
+  with a `g<nn>w.py` scene file (helpers in `gwide.py`). Music for GRID is the owner's own track "music1" (an mp3 they
+  supplied, taken from a TikTok video; the owner takes responsibility for its rights), 4 dB under the voice
+  (`DUCK_RATIO=1.5 add_music.sh ... 4`), final -16 LUFS. Keep that mp3 and every mix that contains it out of git
+  (`otm-grid/out-usermusic/` and the wide dirs' mix wavs are git-ignored).
 - Script structure: write every new video with `STORYTELLING-FORMAT.md` (third-person mystery hook, reveal, proof,
   the viewer's question, "where most traders go wrong", a CTA built into the story, then the outro).
 - Topic mix: make each batch about half general mindset (discipline, habits, comparison, nerves, money as a tool) and

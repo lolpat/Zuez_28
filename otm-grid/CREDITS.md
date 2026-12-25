@@ -66,3 +66,6 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   `python3 otm-grid/work/buildw.py 2 en|th` (scenes `g02w.py`, helpers `gwide.py`: 1920x1080 page, wide subtitles,
   wide outro with the same handles and disclaimer). Same voice, marks and facts as the vertical cut. Rendered with the
   owner's music1 (4 dB under, git-ignored): `out-usermusic/landscape/otm-grid-ep2-{en,th}-wide.mp4`.
+- EP1 wide cut: `otm-grid-ep1w{,-th}/` (scenes `g01w.py`), `out-usermusic/landscape/otm-grid-ep1-{en,th}-wide.mp4`.
+- Posted 25 Dec 2026 on the owner's instruction ("คลิปนี่ลงทันทีเลย"): EP2 wide EN to TikTok @zuez_28 and IG
+  @fxzuez_28 (Trial Reel); EP2 wide TH to TikTok @mindset_th and IG @otm_rangsong28. All 4 sent (Buffer), AI label on.
