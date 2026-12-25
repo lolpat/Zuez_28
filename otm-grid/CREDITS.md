@@ -72,3 +72,5 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
 - EP1 wide posted 25 Dec 2026 on the owner's instruction ("โพสต์เลยตอนนี้"): EN to TikTok @zuez_28 and IG @fxzuez_28
   (Trial Reel), AI label on. TH (TikTok @mindset_th, IG @otm_rangsong28) NOT posted yet: the owner stopped it and
   asked to post without the AI label; held because the narration is a realistic AI voice (both platforms ask for the label).
+- Voice-free versions (owner wants no AI label): `out-usermusic/landscape/otm-grid-ep{1,2}-{en,th}-wide-novoice.mp4`
+  = the same picture (code-made graphics, on-screen text) with music1 only, -16 LUFS. No AI voice, so no AI label needed.
