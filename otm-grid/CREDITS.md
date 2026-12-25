@@ -1,0 +1,22 @@
+# Credits — OTM GRID · BY THE NUMBERS (pilot, EP1 "97 out of 100"), EN + TH
+
+Statistics made visual: a crowd of figures on isometric tiles, one big counter, one gold figure. Vertical 9:16, about
+45 s. Finished files: `otm-grid/out/`. Captions: `otm-grid/CAPTIONS.md`. Topic list: `otm-grid/work/gscripts.py`.
+
+- Statistic: Chague, F., De Losso, R. & Giovannetti, B. (2019), "Day Trading for a Living?" (Brazilian mini-index
+  futures, 2013-2015): of the individuals who day traded for more than 300 days, 97% lost money and about 1.1% earned
+  more than the minimum wage. The source is shown on screen and goes in every caption.
+- Style: genre technique learned from a reference the owner sent (a grid-floor stick-figure stats explainer) and the
+  OTM session's grid brief. Script, drawings, layout and audio are original; nothing of the reference was copied.
+- Charts/figures: drawn in code (otm-grid/work/g01.py, geng.py on the MSNR v2 engine).
+- Voice: ElevenLabs eleven_v4. EN "Quentin - Narrator and Educator" (306 credits); TH "Patinya – Calm Thai Narrator &
+  Explainer" (242 credits).
+- Music: original instrumental made for OTM with Higgsfield `elevenlabs_music_v2_5` (force_instrumental, 52 s):
+  `music/grid_bed_slow.mp3` (slow dark ambient pads, no drums; used in the pilot) and an alternative
+  `music/grid_bed_phonk.mp3` (soft dark phonk, for the owner to compare). Both scanned: 0 beep-like notes.
+  Mixed 26 dB under the voice with ducking, final -16 LUFS. No credit line needed in captions.
+- Fonts: Montserrat and Kanit (SIL Open Font License).
+- Outro: EN shows Instagram @fxzuez_28 and TikTok @zuez_28; TH shows Instagram @otm_rangsong28 and TikTok @mindset_th;
+  both with the grey "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line. No end card. Bright title cover at frame 0.
+
+Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, then `bash otm-grid/work/render.sh 1 en|th`.
