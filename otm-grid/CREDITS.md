@@ -69,3 +69,6 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
 - EP1 wide cut: `otm-grid-ep1w{,-th}/` (scenes `g01w.py`), `out-usermusic/landscape/otm-grid-ep1-{en,th}-wide.mp4`.
 - Posted 25 Dec 2026 on the owner's instruction ("คลิปนี่ลงทันทีเลย"): EP2 wide EN to TikTok @zuez_28 and IG
   @fxzuez_28 (Trial Reel); EP2 wide TH to TikTok @mindset_th and IG @otm_rangsong28. All 4 sent (Buffer), AI label on.
+- EP1 wide posted 25 Dec 2026 on the owner's instruction ("โพสต์เลยตอนนี้"): EN to TikTok @zuez_28 and IG @fxzuez_28
+  (Trial Reel), AI label on. TH (TikTok @mindset_th, IG @otm_rangsong28) NOT posted yet: the owner stopped it and
+  asked to post without the AI label; held because the narration is a realistic AI voice (both platforms ask for the label).
