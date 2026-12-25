@@ -34,3 +34,27 @@ EP[1] = dict(
 [cta] คืนนี้ จดเทรดยี่สิบไม้ล่าสุดของคุณ [c2] แล้วเลือก จะเทรดด้วยความหวัง หรือด้วยตัวเลข
 """ + OUT_TH,
 )
+
+EP[2] = dict(
+    cover=("WHY 97%", "OF DAY TRADERS LOSE", "ทำไม 97%", "ของเดย์เทรดเดอร์ขาดทุน"),
+    source=("Source: Chague, De Losso & Giovannetti (2019), Day Trading for a Living? Trend vs noise numbers are illustrative.",
+            "ที่มา: Chague, De Losso & Giovannetti (2019), Day Trading for a Living? ตัวเลขเทรนด์กับนอยส์เป็นตัวเลขตัวอย่าง"),
+    en="""
+[hook] Someone posts a day-trading win. It looks easy. [h2] Here's what the post doesn't show.
+[study] A study followed everyone in Brazil who day traded futures for over three hundred days. [s2] Ninety-seven percent lost money. [s3] About one in a hundred earned more than the minimum wage.
+[who] So who's on the other side of your trade? [big] Big funds don't send one giant order. [b2] Algorithms slice it into thousands of tiny ones, so their footprint on a five-minute chart is mostly hidden.
+[hft] When a price is briefly wrong, high-frequency firms next to the exchange fix it in microseconds, [h3] long before your candle closes.
+[math] Then there's the math. [m2] A price move is trend plus random noise. [m3] The trend grows with time. The noise grows with the square root of time. [m4] Zoom in to five minutes, and the trend almost vanishes. [m5] You're trading noise, and paying the spread every time.
+[decay] And when a pattern works, everyone uses it. [d2] Orders pile in before the level, and the edge fades. [d3] That's alpha decay.
+[cta] So if you still trade: zoom out, keep costs low, size small, and count every trade. [c2] And be careful with anyone selling certainty.
+""" + OUT_EN,
+    th="""
+[hook] มีคนโพสต์กำไรจากเดย์เทรด ดูง่ายมาก [h2] แต่นี่คือสิ่งที่โพสต์ไม่ได้บอก
+[study] งานวิจัยหนึ่ง ตามดูทุกคนในบราซิล ที่เดย์เทรดฟิวเจอร์สเกินสามร้อยวัน [s2] เก้าสิบเจ็ดเปอร์เซ็นต์ขาดทุน [s3] มีแค่ราวหนึ่งในร้อย ที่ได้มากกว่าค่าแรงขั้นต่ำ
+[who] แล้วใครอยู่อีกฝั่งของเทรดคุณ [big] กองทุนใหญ่ไม่ส่งออเดอร์ก้อนเดียว [b2] อัลกอริทึมหั่นเป็นออเดอร์เล็กๆ นับพัน รอยเท้ารายใหญ่บนกราฟห้านาที จึงแทบมองไม่เห็น
+[hft] เวลาราคาเพี้ยนแวบเดียว บริษัทเทรดความถี่สูงที่อยู่ติดตลาด แก้มันในไมโครวินาที [h3] นานก่อนแท่งเทียนของคุณจะปิด
+[math] แล้วยังมีเรื่องคณิตศาสตร์ [m2] การเคลื่อนไหวของราคา คือเทรนด์ บวกนอยส์แบบสุ่ม [m3] เทรนด์โตตามเวลา แต่นอยส์โตตามรากที่สองของเวลา [m4] ซูมลงไปที่ห้านาที เทรนด์แทบหายไปเลย [m5] คุณกำลังเทรดนอยส์ และจ่ายสเปรดทุกครั้ง
+[decay] และถ้ารูปแบบไหนได้ผล ทุกคนจะใช้มัน [d2] ออเดอร์จะกองรอก่อนถึงระดับ แล้วความได้เปรียบก็จางไป [d3] นี่คือ อัลฟ่าดีเคย์
+[cta] ถ้ายังจะเทรด ให้ซูมออก คุมค่าใช้จ่าย ใช้ไซส์เล็ก และนับทุกเทรด [c2] และระวังใครก็ตาม ที่ขายความแน่นอน
+""" + OUT_TH,
+)

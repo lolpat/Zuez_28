@@ -20,3 +20,14 @@ Statistics made visual: a crowd of figures on isometric tiles, one big counter, 
   both with the grey "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line. No end card. Bright title cover at frame 0.
 
 Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, then `bash otm-grid/work/render.sh 1 en|th`.
+
+## EP2 "Why 97% of day traders lose" (EN 77.9 s, TH 80.3 s)
+- Topic taken from the owner's reference clip (a TikTok on why day traders lose: hidden order flow, HFT, trend vs
+  noise, alpha decay). Script, drawings, layout, numbers on screen and audio are our own; nothing was copied.
+- Facts: the 97% / ~1% figures from Chague, De Losso & Giovannetti (2019). Trend-vs-noise bars are an illustrative
+  example (8% trend and 16% volatility a year; 5 min = 1/98,280 of a 252-day, 6.5-hour year: trend ~0.0004%,
+  noise ~0.11%, about 280x), labelled "EXAMPLE" on screen. "0.000004 s" is an illustrative HFT reaction time.
+- Voice: ElevenLabs eleven_v4, Quentin (571 credits) / Patinya (460 credits).
+- Music: `music/grid2_bed.mp3`, original slow ambient pads made for OTM (Higgsfield elevenlabs_music_v2_5, 82 s,
+  force_instrumental), 0 beep-like notes, mixed 26 dB under the voice, final -16 LUFS. No credit line needed.
+- SFX: soft whoosh/swell from the kit only.
