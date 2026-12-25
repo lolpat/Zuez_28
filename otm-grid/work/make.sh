@@ -14,4 +14,5 @@ python3 -c "import sys; sys.path.insert(0,'$V'); import gscripts; open('$D/work/
 python3 "$V/build.py" $N $LG
 bash "$MW/mix.sh" "$D"
 python3 "$MW/mix_sfx.py" "$D" ${MX}_voice
-bash "$REPO/.claude/skills/news-video/scripts/add_music.sh" "$D/assets/audio/${MX}_voice.wav" "$MUS" "$D/assets/audio/$MX.wav" 26
+# GRID default bed: otm-bed-slow-dark (owner's pick), 8 dB under the voice, light ducking
+DUCK_RATIO=2 bash "$REPO/.claude/skills/news-video/scripts/add_music.sh" "$D/assets/audio/${MX}_voice.wav" "${MUS:-$REPO/otm-grid/music/otm-bed-slow-dark_loop.mp3}" "$D/assets/audio/$MX.wav" 8

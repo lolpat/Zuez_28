@@ -28,6 +28,10 @@
   Note in CREDITS.md that the track was made for OTM (no credit line needed in the captions).
   Exception: the MSNR DEEP DIVE series (December 2026) has NO music bed, EN or TH (owner's choice): voice only at
   -16 LUFS, soft SFX allowed (no beeps).
+  Exception: the GRID "BY THE NUMBERS" series (`otm-grid/`) always uses the owner's chosen bed
+  `otm-grid/music/otm-bed-slow-dark.mp3` (original, made in code by the OTM session; slow, dark, soft half-time drums
+  allowed here), looped as `otm-bed-slow-dark_loop.mp3`, 8 dB under the voice with light ducking
+  (`DUCK_RATIO=2 add_music.sh ... 8`; `otm-grid/work/make.sh` does this by default), final -16 LUFS.
 - Script structure: write every new video with `STORYTELLING-FORMAT.md` (third-person mystery hook, reveal, proof,
   the viewer's question, "where most traders go wrong", a CTA built into the story, then the outro).
 - Topic mix: make each batch about half general mindset (discipline, habits, comparison, nerves, money as a tool) and

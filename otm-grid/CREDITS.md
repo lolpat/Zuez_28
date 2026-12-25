@@ -40,3 +40,10 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   until the owner confirms in this session. The main files keep the soft-pad bed `grid2_bed.mp3`.
 - Remixed after the owner said the sound was too quiet ("เสียงเบาไป"): bed now 8 dB under the voice with light
   ducking (`DUCK_RATIO=2 add_music.sh ... 8`; the default ratio 6 pulled the bed down another 6-10 dB under speech).
+
+## Music now (owner's choice, 25 Dec 2026): every GRID clip uses `music/otm-bed-slow-dark.mp3`
+- The owner asked for "the mp3 I gave you" (เอาเพลงที่ผมให้ไป mp3): the bed they approved in the OTM session.
+  EP1 and EP2 (EN + TH) were remixed with it: loop `otm-bed-slow-dark_loop.mp3`, 8 dB under the voice, light ducking,
+  final -16 LUFS. The Higgsfield beds (`grid_bed_slow`, `grid_bed_phonk`, `grid2_bed`) are no longer used in the files.
+- Origin: made in code by the OTM session (commit 22b2d4e); its generator code is not in the repo, so originality
+  rests on that session's statement. No credit line needed in captions.

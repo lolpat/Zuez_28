@@ -2,7 +2,7 @@
 
 Education only, not financial advice. The 97% figure is real and sourced; the source line goes in every caption.
 EN -> Instagram @fxzuez_28 (Trial Reel, no collaborators) and TikTok @zuez_28. TH -> TikTok @mindset_th and Instagram @otm_rangsong28.
-Never post to stories. Music: original bed made for OTM (no credit line needed).
+Never post to stories. Music: otm-bed-slow-dark, original bed made for OTM (no credit line needed).
 Files: otm-grid/out/otm-grid-ep1-en.mp4 / otm-grid-ep1-th.mp4
 
 ## GRID-01-EN · 97 OUT OF 100  (`otm-grid-ep1-en.mp4`)
