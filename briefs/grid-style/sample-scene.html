@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#050505;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// OTM "grid of people" style sample: 100 people start, the counter falls as they stop, one keeps going.
+const c = document.getElementById("c"), x = c.getContext("2d");
+const N = 10, TW = 104, TH = 52, OX = 960, OY = 330;
+const LANG = new URLSearchParams(location.search).get("lang") || "th";
+const TXT = { th: ["100 คนเริ่มพร้อมกัน", "ปีแรก ส่วนใหญ่เลิกไปแล้ว", "คนที่ยังอยู่ ไม่ได้เก่งกว่า", "แค่ไม่หยุด"],
+              en: ["100 people start together", "By year one, most have stopped", "The one left isn't more talented", "They just didn't stop"] }[LANG];
+// fixed pseudo-random order so every render is identical
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cells = []; for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) cells.push({ r, q, house: false });
+const keeper = cells.find((k) => k.r === 8 && k.q === 8);
+const order = cells.filter((k) => k !== keeper).map((k) => [rnd(), k]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
+order.forEach((k, i) => (k.drop = 2.2 + 5.2 * Math.pow(i / order.length, 0.62))); // most stop early, a few hang on
+keeper.drop = Infinity;
+const iso = (q, r) => [OX + (q - r) * TW / 2, OY + (q + r) * TH / 2];
+const ease = (v) => v <= 0 ? 0 : v >= 1 ? 1 : 1 - Math.pow(1 - v, 3);
+
+function tile(px, py, a, lit) {
+  x.save(); x.globalAlpha = a;
+  const w = TW / 2 - 6, h = TH / 2 - 3, d = 9;
+  x.beginPath(); x.moveTo(px, py - h); x.lineTo(px + w, py); x.lineTo(px, py + h); x.lineTo(px - w, py); x.closePath();
+  x.fillStyle = lit ? "#2a2414" : "#1b1b1d"; x.fill();
+  x.strokeStyle = lit ? "#e9cf7a" : "rgba(255,255,255,.16)"; x.lineWidth = lit ? 2.5 : 1; x.stroke();
+  x.beginPath(); x.moveTo(px - w, py); x.lineTo(px, py + h); x.lineTo(px, py + h + d); x.lineTo(px - w, py + d); x.closePath(); x.fillStyle = "#0e0e0f"; x.fill();
+  x.beginPath(); x.moveTo(px + w, py); x.lineTo(px, py + h); x.lineTo(px, py + h + d); x.lineTo(px + w, py + d); x.closePath(); x.fillStyle = "#151516"; x.fill();
+  x.restore();
+}
+function person(px, py, a, sink, lit, glow) {
+  x.save(); x.globalAlpha = a; const y = py + sink;
+  const g = x.createLinearGradient(0, y - 62, 0, y);
+  if (lit) { g.addColorStop(0, "#fff6d2"); g.addColorStop(.5, "#f1d68a"); g.addColorStop(1, "#b48a3a"); }
+  else { g.addColorStop(0, "#d6d6d8"); g.addColorStop(1, "#7d7d82"); }
+  if (glow) { x.shadowColor = "rgba(241,214,138,.9)"; x.shadowBlur = 30 * glow; }
+  x.fillStyle = g;
+  x.beginPath(); x.ellipse(px, y - 8, 15, 8, 0, 0, Math.PI * 2); x.fill();               // base
+  x.beginPath(); x.moveTo(px - 15, y - 8); x.quadraticCurveTo(px - 15, y - 40, px, y - 40); x.quadraticCurveTo(px + 15, y - 40, px + 15, y - 8); x.fill(); // body
+  x.beginPath(); x.arc(px, y - 52, 10.5, 0, Math.PI * 2); x.fill();                      // head
+  x.restore();
+}
+function house(px, py, a) {
+  x.save(); x.globalAlpha = a; x.fillStyle = "#8d8d92";
+  x.fillRect(px - 15, py - 30, 30, 22); x.beginPath(); x.moveTo(px - 19, py - 29); x.lineTo(px, py - 46); x.lineTo(px + 19, py - 29); x.closePath(); x.fillStyle = "#a9a9ae"; x.fill();
+  x.fillStyle = "#3a3a3d"; x.fillRect(px - 4, py - 20, 8, 12); x.restore();
+}
+function render(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#050505"; x.fillRect(0, 0, 1920, 1080);
+  const sp = x.createRadialGradient(960, 620, 50, 960, 620, 900); sp.addColorStop(0, "rgba(255,255,255,.07)"); sp.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = sp; x.fillRect(0, 0, 1920, 1080);
+  // slow camera push-in
+  const zoom = 1 + 0.07 * ease(t / 11), focus = ease((t - 8) / 2.2);
+  const [kx, ky] = iso(keeper.q, keeper.r);
+  x.translate(960, 560); x.scale(zoom + 0.12 * focus, zoom + 0.12 * focus); x.translate(-960 - (kx - 960) * focus * .55, -560 - (ky - 560) * focus * .45);
+  const intro = ease(t / 1.4);
+  let alive = 0;
+  for (const k of cells) {
+    const [px, py] = iso(k.q, k.r), lit = k === keeper;
+    const gone = ease((t - k.drop) / .7); if (gone < 1) alive++;
+    const dim = lit ? 1 : 1 - 0.82 * gone;
+    tile(px, py + (1 - intro) * 40, intro * (lit ? 1 : .55 + .45 * (1 - gone)), lit && t > 7.6);
+    if (k.house) { house(px, py, intro * dim); continue; }
+    person(px, py + (1 - intro) * 40, intro * dim, gone * 14, lit && t > 7.6, lit ? ease((t - 7.6) / 1) * (0.75 + 0.25 * Math.sin(t * 3)) : 0);
+  }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  // counter
+  x.globalAlpha = intro; x.textAlign = "center";
+  x.font = "700 112px Kanit"; x.fillStyle = t > 7.6 ? "#f1d68a" : "#bdbdc1"; x.fillText(String(Math.min(100, Math.round(peopleLeft(t)))), 960, 175);
+  // caption
+  const cap = t < 2.4 ? 0 : t < 5.2 ? 1 : t < 8.2 ? 2 : 3, ca = Math.min(1, ease((t - [0, 2.4, 5.2, 8.2][cap]) / .5));
+  x.globalAlpha = intro * ca; x.font = "600 54px Kanit"; x.fillStyle = cap === 3 ? "#f1d68a" : "#ececee"; x.fillText(TXT[cap], 960, 1012);
+  x.globalAlpha = 1;
+}
+function peopleLeft(t) { return cells.filter((k) => ease((t - k.drop) / .7) < .5).length; }
+window.render = render; document.fonts.ready.then(() => { window.ready = true; render(0); });
+</script></body></html>
