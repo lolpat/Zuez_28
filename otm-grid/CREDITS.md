@@ -57,3 +57,8 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   `otm-grid-ep{1,2}-{en,th}-music{1,2,3}.mp4` (8 dB under the voice, light ducking, -16 LUFS) are in
   `out-usermusic/`, which is git-ignored: these are third-party recordings with no licence on file, so they are not
   committed and the owner is responsible for the rights; platforms may mute or remove clips that use them.
+- Owner chose music1 louder (4 dB under the voice, DUCK_RATIO=1.5): `out-usermusic/otm-grid-ep{1,2}-{en,th}-music1-loud.mp4`.
+- 16:9 versions for TikTok's "Full screen" button (owner picked the quick version): the vertical clip, cropped to the
+  content (y 20-1480), centred on a blurred, darkened copy of itself, 1920x1080:
+  `out-usermusic/landscape/otm-grid-ep{1,2}-{en,th}-16x9.mp4` (git-ignored, they carry the owner's music).
+- The owner asked for a 99% copy of the reference video; declined (another creator's script, scenes and drawings).
