@@ -36,7 +36,9 @@ Instagram 2:
 
 # OTM · Advice from a worm  (`out/otm-worm-en.mp4`, `out/otm-worm-th.mp4`)  ← the owner's pick
 
-The worm / lion / chicken saying from the owner's reference, told in our own words and drawings. No AI voice: AI label OFF.
+The worm / lion / chicken saying from the owner's reference, told in our own words and drawings.
+Final version (owner's choice): AI voice (EN Quentin, TH Patinya) + the owner's music1, so post with the AI label ON.
+Files: `out-usermusic/otm-worm-{en,th}-voice-music1.mp4` (git-ignored). Voice-free versions: `out/otm-worm-{en,th}.mp4`.
 
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
 

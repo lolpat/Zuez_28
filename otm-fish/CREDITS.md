@@ -12,3 +12,8 @@
   the saying and the idea but is told in our own words (not his monologue), with our own drawings (`scenes_worm.py`).
 - Music: `music/otm-worm-bed.mp3`, original, Higgsfield elevenlabs_music_v2_5 (soft pads, 62 s), 0 beep-like notes.
 - EN 59.2 s, TH 58.7 s, 1080x1920, -16 LUFS. No AI voice.
+- Voiced version (owner's choice, 25 Dec 2026): ElevenLabs eleven_v4, EN Quentin (352 credits, 47.4 s), TH Patinya
+  (304 credits, 51.7 s); aligned with align.py. Music: the owner's own "music1" mp3 (from a TikTok video; the owner
+  takes responsibility for its rights), 4 dB under the voice, DUCK_RATIO=1.5, final -16 LUFS. That mp3 and every mix
+  containing it stay out of git (`out-usermusic/`, `otm-worm*/assets/audio/mix_worm*.wav` are ignored).
+  EN 49.0 s, TH 53.3 s. AI voice, so the AI label goes on when posting.
