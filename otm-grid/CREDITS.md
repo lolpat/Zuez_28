@@ -45,5 +45,7 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
 - The owner asked for "the mp3 I gave you" (เอาเพลงที่ผมให้ไป mp3): the bed they approved in the OTM session.
   EP1 and EP2 (EN + TH) were remixed with it: loop `otm-bed-slow-dark_loop.mp3`, 8 dB under the voice, light ducking,
   final -16 LUFS. The Higgsfield beds (`grid_bed_slow`, `grid_bed_phonk`, `grid2_bed`) are no longer used in the files.
-- Origin: made in code by the OTM session (commit 22b2d4e); its generator code is not in the repo, so originality
-  rests on that session's statement. No credit line needed in captions.
+- Origin: made in code by the OTM session (commit 22b2d4e). Generator: `music/make_bed.py` (from commit 1d253bf),
+  pure numpy synthesis (sines, filtered noise, FFT reverb), no samples or recordings. Verified here: re-running it and
+  encoding as its header says gives the same audio (correlation 0.99992 with the mp3 in use; only encoder bytes differ).
+  No credit line needed in captions.
