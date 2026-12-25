@@ -49,3 +49,11 @@ Rebuild: `bash otm-grid/work/make.sh 1 en|th otm-grid/music/grid_bed_slow.mp3`, 
   pure numpy synthesis (sines, filtered noise, FFT reverb), no samples or recordings. Verified here: re-running it and
   encoding as its header says gives the same audio (correlation 0.99992 with the mp3 in use; only encoder bytes differ).
   No credit line needed in captions.
+
+## Voice-only and owner-music versions (25 Dec 2026)
+- `out/otm-grid-ep{1,2}-{en,th}-nomusic.mp4`: voice + soft SFX only (-16 LUFS), so the owner can add a song from the
+  TikTok / Instagram in-app music library when posting.
+- The owner sent 3 mp3s (audio taken from TikTok videos) and asked to use them. Mixed versions
+  `otm-grid-ep{1,2}-{en,th}-music{1,2,3}.mp4` (8 dB under the voice, light ducking, -16 LUFS) are in
+  `out-usermusic/`, which is git-ignored: these are third-party recordings with no licence on file, so they are not
+  committed and the owner is responsible for the rights; platforms may mute or remove clips that use them.
