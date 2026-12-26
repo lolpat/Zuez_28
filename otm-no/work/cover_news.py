@@ -8,7 +8,8 @@ FONT = "".join(f"@font-face {{ font-family: 'KanitC'; font-weight: 800; font-dis
 NAVY, YEL, RED = "#1f2d5a", "#ffd23f", "#e0322b"
 
 
-def add(root, l1, l2, tag, handle, pics, fade_at=0.45):
+def add(root, l1, l2, tag, handle, pics, fade_at=0.45, dark=True):
+    """dark=True (owner's choice, 26 Dec 2026: "black"): the usual OTM dark-gold page; dark=False: the paper page"""
     p = f"{root}/index.html"; h = open(p).read()
     assert 'id="cover"' not in h
     css = FONT + f"""
@@ -32,6 +33,19 @@ def add(root, l1, l2, tag, handle, pics, fade_at=0.45):
 #cover .ft {{ position: absolute; left: 0; right: 0; top: 905px; display: flex; justify-content: center; align-items: center; gap: 22px; }}
 #cover .ft img {{ width: 96px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3)); }}
 #cover .ft span {{ color: #1f2d5a; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 0.22em; }}
+"""
+
+    if dark:
+        css += """
+#cover { background: radial-gradient(ellipse at 50% 46%, #4a3812 0%, #241a08 38%, #0b0905 75%, #050403 100%); }
+#cover .tg { background: transparent; color: #f2c75c; border: 3px solid #f2c75c; box-shadow: none; }
+#cover .hd { background: rgba(0,0,0,0.45); color: #fff; border: 2px solid rgba(242,199,92,0.7); box-shadow: none; }
+#cover .bar { background: rgba(5,4,3,0.82); border: 3px solid #f2c75c; box-shadow: 0 0 40px rgba(242,199,92,0.35); }
+#cover .bar .b { color: #f2c75c; }
+#cover .ul { background: #f2c75c; }
+#cover .ph { background: #f2c75c; padding: 6px; box-shadow: 0 0 26px rgba(242,199,92,0.35), 0 10px 18px rgba(0,0,0,0.6); }
+#cover .ft span { color: #f2c75c; }
+#cover .ft img { filter: drop-shadow(0 0 16px rgba(242,199,92,0.6)); }
 """
     phs = "".join(f'<div class="ph"><img src="assets/img/{n}.jpg" alt=""/></div>' for n in pics)
     div = (f'<div id="cover"><div class="tg">{tag}</div><div class="hd">{handle}</div>'

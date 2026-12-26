@@ -13,6 +13,7 @@
   credits each): workshop of vacuum prototypes, manuscript and letters on a desk, a 2000-era office with DVD mailers,
   a plain rocket on an island pad at dawn, a door with light under it. No real faces, logos or readable text. Each one
   shows bright at the start of its story, then dims behind the drawings (`photo()` in `work/scenes_no.py`).
-- Post cover (owner's choice, 26 Dec 2026): news-style paper cover with three framed pictures (`work/cover_news.py`),
+- Post cover (owner's choice, 26 Dec 2026): news-style layout with three framed pictures on the BLACK dark-gold page
+  (owner said "black"; `work/cover_news.py`, `dark=True`; the paper page is `dark=False`),
   shown at frame 0 and faded out at 0.45 s; also saved as `cover-en.jpg` / `cover-th.jpg` for a manual cover upload.
   The video itself stays in the usual dark-gold OTM look. Paper texture: `otm-fed-gold/assets/pics/paper.png`, cropped.
