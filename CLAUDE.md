@@ -8,3 +8,5 @@
 - In the outro scene (emblem + "ORDER THE MARKET" + "FOLLOW FOR MORE"), show the social handles under the follow
   button: Instagram @fxzuez_28 and TikTok @zuez_28, with small icons, and a small grey
   "EDUCATIONAL ONLY · NOT FINANCIAL ADVICE" line under them.
+- Posting to Instagram @fxzuez_28 (via Buffer): always post as a Trial Reel
+  (`trialReelGraduationStrategy: "automatic"`, no collaborators), with the AI label on.
