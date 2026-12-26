@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="th" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: block; src: url('assets/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: block; src: url('assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: block; src: url('assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/kanit-thai-600-normal.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 600; font-display: block; src: url('assets/fonts/kanit-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/kanit-thai-700-normal.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Kanit'; font-style: normal; font-weight: 700; font-display: block; src: url('assets/fonts/kanit-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(24,52,40,0.42) 0%, rgba(6,14,10,0.2) 55%, rgba(0,0,0,0.7) 100%); }
+#mark { position: absolute; left: 1790px; top: 960px; width: 72px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-thai-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-latin-800-normal.woff2') format('woff2'); }
+
+#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 46%, #4a3812 0%, #241a08 38%, #0b0905 75%, #050403 100%); font-family: KanitC, Kanit, sans-serif; }
+#cover img { width: 300px; filter: drop-shadow(0 0 34px rgba(242,199,92,0.75)); margin-bottom: 40px; }
+#cover .l1 { font-size: 112px; font-weight: 800; color: #fff; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 30px rgba(0,0,0,0.6); }
+#cover .l2 { font-size: 112px; font-weight: 800; color: #f2c75c; line-height: 1.12; text-align: center; padding: 0 40px;
+  text-shadow: 0 4px 0 #000, 0 0 36px rgba(242,199,92,0.45); }
+#cover .tag { margin-top: 56px; padding: 14px 38px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 40px;
+  font-weight: 800; letter-spacing: 0.12em; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="otm-teraw-th" data-start="0" data-duration="78.44" data-width="1920" data-height="1080">
+      <div id="vig"></div>
+      <svg id="stage" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-allow-overlap>
+        <g id="dust"><circle id="d0" cx="622" cy="363" r="2.5" fill="#fff" opacity="0.06"/><circle id="d1" cx="112" cy="747" r="1.3" fill="#fff" opacity="0.12"/><circle id="d2" cx="814" cy="1093" r="1.4" fill="#fff" opacity="0.09"/><circle id="d3" cx="1107" cy="628" r="3.2" fill="#fff" opacity="0.06"/><circle id="d4" cx="277" cy="327" r="1.8" fill="#fff" opacity="0.19"/><circle id="d5" cx="1226" cy="602" r="2.3" fill="#fff" opacity="0.06"/><circle id="d6" cx="1306" cy="661" r="1.8" fill="#fff" opacity="0.15"/><circle id="d7" cx="1525" cy="954" r="1.7" fill="#fff" opacity="0.15"/><circle id="d8" cx="1400" cy="511" r="3.2" fill="#fff" opacity="0.07"/><circle id="d9" cx="291" cy="728" r="1.3" fill="#fff" opacity="0.16"/><circle id="d10" cx="1681" cy="538" r="2.6" fill="#fff" opacity="0.15"/><circle id="d11" cx="1612" cy="1220" r="2.1" fill="#fff" opacity="0.16"/><circle id="d12" cx="1242" cy="1272" r="2.8" fill="#fff" opacity="0.10"/><circle id="d13" cx="42" cy="698" r="1.5" fill="#fff" opacity="0.07"/><circle id="d14" cx="248" cy="467" r="2.0" fill="#fff" opacity="0.20"/><circle id="d15" cx="1054" cy="1154" r="2.8" fill="#fff" opacity="0.20"/><circle id="d16" cx="688" cy="1155" r="3.1" fill="#fff" opacity="0.08"/><circle id="d17" cx="448" cy="723" r="2.4" fill="#fff" opacity="0.09"/><circle id="d18" cx="709" cy="811" r="3.1" fill="#fff" opacity="0.17"/><circle id="d19" cx="1297" cy="258" r="3.0" fill="#fff" opacity="0.18"/><circle id="d20" cx="753" cy="630" r="1.4" fill="#fff" opacity="0.16"/><circle id="d21" cx="400" cy="375" r="1.9" fill="#fff" opacity="0.06"/><circle id="d22" cx="195" cy="592" r="1.3" fill="#fff" opacity="0.20"/><circle id="d23" cx="483" cy="575" r="1.9" fill="#fff" opacity="0.07"/><circle id="d24" cx="894" cy="722" r="1.4" fill="#fff" opacity="0.07"/><circle id="d25" cx="1591" cy="374" r="1.2" fill="#fff" opacity="0.21"/><circle id="d26" cx="1043" cy="229" r="2.3" fill="#fff" opacity="0.22"/><circle id="d27" cx="501" cy="596" r="1.5" fill="#fff" opacity="0.18"/><circle id="d28" cx="632" cy="440" r="2.8" fill="#fff" opacity="0.22"/><circle id="d29" cx="1571" cy="999" r="1.7" fill="#fff" opacity="0.14"/><circle id="d30" cx="53" cy="501" r="1.7" fill="#fff" opacity="0.17"/><circle id="d31" cx="1799" cy="1267" r="3.1" fill="#fff" opacity="0.11"/><circle id="d32" cx="376" cy="420" r="2.4" fill="#fff" opacity="0.20"/><circle id="d33" cx="1253" cy="1063" r="1.4" fill="#fff" opacity="0.16"/><circle id="d34" cx="1440" cy="716" r="1.6" fill="#fff" opacity="0.18"/><circle id="d35" cx="1864" cy="627" r="2.0" fill="#fff" opacity="0.21"/><circle id="d36" cx="243" cy="363" r="3.0" fill="#fff" opacity="0.19"/><circle id="d37" cx="1882" cy="909" r="1.9" fill="#fff" opacity="0.14"/><circle id="d38" cx="1864" cy="901" r="2.3" fill="#fff" opacity="0.21"/><circle id="d39" cx="1585" cy="427" r="1.7" fill="#fff" opacity="0.10"/></g>
+<g id="sc1" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph15" style="opacity:0"><defs><clipPath id="cp14"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp14)"><image id="cp14i" href="assets/photos/wafer.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: silicon wafers · Saperaud · CC BY-SA 3.0</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><g id="gl2" style="opacity:0"><circle cx="540" cy="700" r="200" fill="#0f1c24" stroke="#2f5266" stroke-width="5"/><path d="M 350 640 Q 540 600 730 640 M 340 740 Q 540 780 740 740 M 540 500 Q 440 700 540 900 M 540 500 Q 640 700 540 900" stroke="#2f5266" stroke-width="3" fill="none"/></g><g id="fb3" style="opacity:0"><path d="M 270.0 560 V 504.0 L 300.0 480 V 504.0 L 330 480 V 504.0 L 360.0 480 V 504.0 L 390.0 492.0 V 560 Z" fill="#2b3440"/><rect x="290" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="303" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="317" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="330" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="343" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="357" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="fb4" style="opacity:0"><path d="M 690.0 560 V 504.0 L 720.0 480 V 504.0 L 750 480 V 504.0 L 780.0 480 V 504.0 L 810.0 492.0 V 560 Z" fill="#2b3440"/><rect x="710" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="723" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="737" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="750" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="763" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="777" y="524" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="fb5" style="opacity:0"><path d="M 240.0 800 V 744.0 L 270.0 720 V 744.0 L 300 720 V 744.0 L 330.0 720 V 744.0 L 360.0 732.0 V 800 Z" fill="#2b3440"/><rect x="260" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="273" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="287" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="300" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="313" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="327" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="fb6" style="opacity:0"><path d="M 720.0 800 V 744.0 L 750.0 720 V 744.0 L 780 720 V 744.0 L 810.0 720 V 744.0 L 840.0 732.0 V 800 Z" fill="#2b3440"/><rect x="740" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="753" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="767" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="780" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="793" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="807" y="764" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="fb7" style="opacity:0"><path d="M 480.0 470 V 414.0 L 510.0 390 V 414.0 L 540 390 V 414.0 L 570.0 390 V 414.0 L 600.0 402.0 V 470 Z" fill="#2b3440"/><rect x="500" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="513" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="527" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="540" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="553" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="567" y="434" width="1" height="18" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="cb8" style="opacity:0"><path d="M 498.0 962 v 18 M 498.0 1120 v 18 M 452 1008.0 h 18 M 610 1008.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 526.0 962 v 18 M 526.0 1120 v 18 M 452 1036.0 h 18 M 610 1036.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 554.0 962 v 18 M 554.0 1120 v 18 M 452 1064.0 h 18 M 610 1064.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 582.0 962 v 18 M 582.0 1120 v 18 M 452 1092.0 h 18 M 610 1092.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><rect x="470" y="980" width="140" height="140" rx="13" fill="#16140e" stroke="#e8c26a" stroke-width="7"/><rect x="508" y="1018" width="63" height="63" rx="6" fill="#e8c26a" opacity="0.85"/></g><g id="pl9" style="opacity:0"><rect x="435" y="1156" width="210" height="68" rx="34.0" fill="#ff4d5e" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1204" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="44" letter-spacing="0em" fill="#fff">ยังไม่พอ</text></g><g id="fa10" style="opacity:0"><path d="M 230.0 1020 V 810.0 L 385.0 720 V 810.0 L 540 720 V 810.0 L 695.0 720 V 810.0 L 850.0 765.0 V 1020 Z" fill="#2b3440"/><rect x="250" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="347" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="443" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="540" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="637" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="733" y="885" width="85" height="66" rx="4" fill="#e8c26a" opacity="0.7"/></g><text id="t11" x="540" y="560" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="120" letter-spacing="0.06em" fill="#e8c26a" style="opacity:0">TERAFAB</text><text id="t12" x="540" y="650" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.1em" fill="#ffffff" style="opacity:0">TESLA  ·  SPACEX  ·  xAI</text><g id="pl13" style="opacity:0"><rect x="340" y="1079" width="401" height="62" rx="31.0" fill="#26302b" /><text x="540" y="1122" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#e6e9ee">ประกาศ มี.ค. 2026</text></g></g><text id="t16" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb19" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw17" fill="#ffffff">มีผู้ชายคนหนึ่ง </tspan><tspan id="sw18" fill="#ffffff">อยากได้ชิปเยอะมาก</tspan></text><text id="sb22" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw20" fill="#ffffff">จนโรงงานชิป </tspan><tspan id="sw21" fill="#ffffff">ทั้งโลกรวมกัน</tspan></text><text id="sb24" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw23" fill="#ffffff">ยังไม่พอ</tspan></text><text id="sb27" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw25" fill="#ffffff">แผนนี้ชื่อ </tspan><tspan id="sw26" fill="#ffffff">Terafab</tspan></text><text id="sb30" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw28" fill="#ffffff">อีลอน </tspan><tspan id="sw29" fill="#ffffff">มัสก์</tspan></text><text id="sb32" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw31" fill="#ffffff">ประกาศเมื่อเดือนมีนาคม</tspan></text><text id="sb35" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw33" fill="#ffffff">สำหรับ </tspan><tspan id="sw34" fill="#ffffff">Tesla,</tspan></text><text id="sb38" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw36" fill="#ffffff">SpaceX </tspan><tspan id="sw37" fill="#ffffff">และ</tspan></text><text id="sb40" x="960" y="1012" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" letter-spacing="0.02em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw39" fill="#ffffff">XAI</tspan></text></g>
+<g id="sc41" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph53" style="opacity:0"><defs><clipPath id="cp52"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp52)"><image id="cp52i" href="assets/photos/racks.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: NASA Ames supercomputer · NASA · public domain</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><text id="t42" x="540" y="740" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="220" letter-spacing="0.0em" fill="#ffffff" style="opacity:0">1 TW</text><text id="t43" x="540" y="830" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="46" letter-spacing="0em" fill="#e8c26a" style="opacity:0">พลังประมวลผล · ทุกปี</text><text id="t44" x="540" y="540" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" fill="#ffffff" style="opacity:0">ทำไมต้องสร้างเอง?</text><g id="fb45" style="opacity:0"><path d="M 150.0 920 V 780.0 L 225.0 720 V 780.0 L 300 720 V 780.0 L 375.0 720 V 780.0 L 450.0 750.0 V 920 Z" fill="#26303a"/><rect x="170" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="213" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="257" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="300" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="343" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="387" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/></g><text id="t46" x="300" y="980" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="38" letter-spacing="0.1em" fill="#c9ced6" style="opacity:0">TSMC</text><g id="br47" style="opacity:0"><rect x="170" y="1030" width="260" height="22" rx="11" fill="#1d242b"/><rect id="br47b" x="170" y="1030" width="40" height="22" rx="11" fill="#ff4d5e"/></g><g id="fb48" style="opacity:0"><path d="M 630.0 920 V 780.0 L 705.0 720 V 780.0 L 780 720 V 780.0 L 855.0 720 V 780.0 L 930.0 750.0 V 920 Z" fill="#26303a"/><rect x="650" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="693" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="737" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="780" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="823" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/><rect x="867" y="830" width="31" height="44" rx="4" fill="#8a96a3" opacity="0.7"/></g><text id="t49" x="780" y="980" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="38" letter-spacing="0.1em" fill="#c9ced6" style="opacity:0">SAMSUNG</text><g id="br50" style="opacity:0"><rect x="650" y="1030" width="260" height="22" rx="11" fill="#1d242b"/><rect id="br50b" x="650" y="1030" width="40" height="22" rx="11" fill="#ff4d5e"/></g><g id="pl51" style="opacity:0"><rect x="422" y="1116" width="237" height="68" rx="34.0" fill="#ff4d5e" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1164" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="44" letter-spacing="0em" fill="#fff">ผลิตไม่ทัน</text></g></g><text id="t54" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb57" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw55" fill="#ffffff">เป้าหมายคือ </tspan><tspan id="sw56" fill="#ffffff">ชิปที่ให้พลังประมวลผล</tspan></text><text id="sb60" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw58" fill="#ffffff">หนึ่งเทราวัตต์ </tspan><tspan id="sw59" fill="#ffffff">ทุกปี</tspan></text><text id="sb62" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw61" fill="#ffffff">ทำไมต้องสร้างเอง?</tspan></text><text id="sb66" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw63" fill="#ffffff">เขาบอกว่า </tspan><tspan id="sw64" fill="#ffffff">TSMC </tspan><tspan id="sw65" fill="#ffffff">กับ</tspan></text><text id="sb69" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw67" fill="#ffffff">Samsung </tspan><tspan id="sw68" fill="#ffffff">ผลิตไม่ทัน</tspan></text><text id="sb72" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw70" fill="#ffffff">สำหรับรถ </tspan><tspan id="sw71" fill="#ffffff">หุ่นยนต์</tspan></text><text id="sb76" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw73" fill="#ffffff">และ </tspan><tspan id="sw74" fill="#ffffff">AI </tspan><tspan id="sw75" fill="#ffffff">ของเขา</tspan></text></g>
+<g id="sc77" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph88" style="opacity:0"><defs><clipPath id="cp87"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp87)"><image id="cp87i" href="assets/photos/solar.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: space station solar arrays · NASA · public domain</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><g id="ch78" style="opacity:0"><path d="M 492.0 462 v 18 M 492.0 640 v 18 M 442 512.0 h 18 M 620 512.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 524.0 462 v 18 M 524.0 640 v 18 M 442 544.0 h 18 M 620 544.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 556.0 462 v 18 M 556.0 640 v 18 M 442 576.0 h 18 M 620 576.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><path d="M 588.0 462 v 18 M 588.0 640 v 18 M 442 608.0 h 18 M 620 608.0 h 18" stroke="#e8c26a" stroke-width="6" stroke-linecap="round"/><rect x="460" y="480" width="160" height="160" rx="14" fill="#16140e" stroke="#e8c26a" stroke-width="7"/><rect x="504" y="524" width="72" height="72" rx="6" fill="#e8c26a" opacity="0.85"/></g><text id="t79" x="540" y="730" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="53" letter-spacing="0em" fill="#ffffff" style="opacity:0">ชิปสองแบบ</text><path id="p80" d="M 500 760 C 420 820 300 840 280 900" fill="none" stroke="#7d838c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/><g id="cr81" style="opacity:0"><rect x="170" y="980" width="220" height="70" rx="24" fill="#3a4654"/><path d="M 210 980 L 240 930 H 330 L 360 980 Z" fill="#4b5968"/><circle cx="220" cy="1055" r="22" fill="#111" stroke="#8a96a3" stroke-width="5"/><circle cx="340" cy="1055" r="22" fill="#111" stroke="#8a96a3" stroke-width="5"/></g><g id="pp82" fill="#c9ced6" style="opacity:0"><circle cx="330" cy="1106.6" r="10.5"/><path d="M 316.0 1150.0 L 316.0 1134.6 Q 316.0 1120.6 330.0 1120.6 Q 344.0 1120.6 344.0 1134.6 L 344.0 1150.0 Z"/></g><text id="t83" x="280" y="1230" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#c9ced6" style="opacity:0">รถ + หุ่นยนต์</text><path id="p84" d="M 580 760 C 660 820 780 840 800 900" fill="none" stroke="#e8c26a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/><g id="sh85" style="opacity:0"><path d="M 800 930 L 900 965 V 1050 Q 900 1130 800 1170 Q 700 1130 700 1050 V 965 Z" fill="#1a2430" stroke="#e8c26a" stroke-width="6"/><rect x="787" y="1037" width="26" height="26" fill="#d9dde3"/><rect x="740" y="1041" width="39" height="18" fill="#5aa9e6"/><rect x="821" y="1041" width="39" height="18" fill="#5aa9e6"/></g><text id="t86" x="800" y="1230" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#e8c26a" style="opacity:0">ทนอวกาศ</text></g><text id="t89" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb91" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw90" fill="#ffffff">ชิปมีสองแบบ</tspan></text><text id="sb94" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw92" fill="#ffffff">แบบแรก </tspan><tspan id="sw93" fill="#ffffff">สำหรับรถ</tspan></text><text id="sb97" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw95" fill="#ffffff">และหุ่นยนต์ </tspan><tspan id="sw96" fill="#ffffff">Optimus</tspan></text><text id="sb100" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw98" fill="#ffffff">แบบที่สอง </tspan><tspan id="sw99" fill="#ffffff">ทนพอจะไปอยู่ในอวกาศ</tspan></text></g>
+<g id="sc101" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph113" style="opacity:0"><defs><clipPath id="cp112"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp112)"><image id="cp112i" href="assets/photos/cubesats.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: CubeSats released into orbit · NASA · public domain</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><g id="pl102" style="opacity:0"><rect x="442" y="434" width="196" height="72" rx="36.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="486" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="48" letter-spacing="0em" fill="#111">จุดพลิก</text></g><g id="ea103" style="opacity:0"><path d="M 90 1250 Q 120 1010 540 980 Q 960 1010 990 1250 Z" fill="#0f2a3a"/><path d="M 90 1250 Q 120 1010 540 980 Q 960 1010 990 1250" fill="none" stroke="#3f7890" stroke-width="6"/></g><path id="p104" d="M 40 1040 Q 540 760 1040 1040" fill="none" stroke="#5aa9e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;stroke-dasharray:14 12;opacity:0;"/><g id="sa105" style="opacity:0"><rect x="170" y="958" width="20" height="20" fill="#d9dde3"/><rect x="134" y="961" width="30" height="14" fill="#5aa9e6"/><rect x="196" y="961" width="30" height="14" fill="#5aa9e6"/></g><g id="sa106" style="opacity:0"><rect x="390" y="868" width="20" height="20" fill="#d9dde3"/><rect x="354" y="871" width="30" height="14" fill="#5aa9e6"/><rect x="416" y="871" width="30" height="14" fill="#5aa9e6"/></g><g id="sa107" style="opacity:0"><rect x="670" y="868" width="20" height="20" fill="#d9dde3"/><rect x="634" y="871" width="30" height="14" fill="#5aa9e6"/><rect x="696" y="871" width="30" height="14" fill="#5aa9e6"/></g><g id="sa108" style="opacity:0"><rect x="890" y="958" width="20" height="20" fill="#d9dde3"/><rect x="854" y="961" width="30" height="14" fill="#5aa9e6"/><rect x="916" y="961" width="30" height="14" fill="#5aa9e6"/></g><text id="t109" x="540" y="650" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="170" letter-spacing="0.0em" fill="#ffffff" style="opacity:0">≈80%</text><text id="t110" x="540" y="730" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="44" letter-spacing="0em" fill="#5aa9e6" style="opacity:0">ของพลังประมวลผล → วงโคจร</text><g id="pl111" style="opacity:0"><rect x="371" y="1088" width="338" height="64" rx="32.0" fill="#1a2430" /><text x="540" y="1133" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="40" letter-spacing="0em" fill="#e6e9ee">AI บนดาวเทียม</text></g></g><text id="t114" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb116" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw115" fill="#ffffff">และนี่คือจุดพลิก</tspan></text><text id="sb119" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw117" fill="#ffffff">เขาบอกว่า </tspan><tspan id="sw118" fill="#ffffff">ประมาณแปดสิบเปอร์เซ็นต์</tspan></text><text id="sb121" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw120" fill="#ffffff">ของพลังประมวลผลนี้</tspan></text><text id="sb124" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw122" fill="#ffffff">จะขึ้นไปอยู่บนวงโคจร </tspan><tspan id="sw123" fill="#ffffff">ในดาวเทียมที่รัน</tspan></text><text id="sb126" x="960" y="1012" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" letter-spacing="0.02em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw125" fill="#ffffff">AI</tspan></text></g>
+<g id="sc127" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph137" style="opacity:0"><defs><clipPath id="cp136"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp136)"><image id="cp136i" href="assets/photos/dollar.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: US one-dollar bill · public domain</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><text id="t128" x="540" y="470" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="66" letter-spacing="0em" fill="#ffffff" style="opacity:0">ราคา</text><path id="p129" d="M 160 1200 L 920 1200" fill="none" stroke="#3a434c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;opacity:0"/><g id="b1130" style="opacity:0"><rect x="250" y="1080" width="180" height="120" rx="10" fill="#e8c26a"/></g><text id="t131" x="340" y="1050" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" letter-spacing="0.02em" fill="#e8c26a" style="opacity:0">$20-25B</text><text id="t132" x="340" y="1250" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#c9ced6" style="opacity:0">ตอนประกาศ</text><g id="b2133" style="opacity:0"><rect x="650" y="630" width="180" height="570" rx="10" fill="#ff4d5e"/></g><text id="t134" x="740" y="600" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="56" letter-spacing="0.02em" fill="#ff4d5e" style="opacity:0">$119B</text><text id="t135" x="740" y="1250" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="33" letter-spacing="0em" fill="#c9ced6" style="opacity:0">เอกสาร พ.ค.: สูงสุด</text></g><text id="t138" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb140" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw139" fill="#ffffff">ราคาเท่าไหร่?</tspan></text><text id="sb143" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw141" fill="#ffffff">ตอนประกาศ </tspan><tspan id="sw142" fill="#ffffff">ประมาณสองหมื่น</tspan></text><text id="sb145" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw144" fill="#ffffff">ถึงสองหมื่นห้าพันล้านดอลลาร์</tspan></text><text id="sb147" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw146" fill="#ffffff">แต่เอกสารเดือนพฤษภาคม</tspan></text><text id="sb150" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw148" fill="#ffffff">บอกว่าอาจสูงถึง </tspan><tspan id="sw149" fill="#ffffff">หนึ่งแสนหนึ่งหมื่นเก้าพันล้าน</tspan></text></g>
+<g id="sc151" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="ph158" style="opacity:0"><defs><clipPath id="cp157"><rect x="70" y="110" width="840" height="800" rx="22"/></clipPath></defs><g clip-path="url(#cp157)"><image id="cp157i" href="assets/photos/sunrise.jpg" x="70" y="110" width="840" height="800" preserveAspectRatio="xMidYMid slice"/><rect x="70" y="840" width="840" height="70" fill="#000" opacity="0.55"/></g><rect x="70" y="110" width="840" height="800" rx="22" fill="none" stroke="#2a3038" stroke-width="3"/><text x="94" y="884" font-family="Montserrat" font-weight="600" font-size="22" fill="#ffffffc0">Photo: sunrise seen from orbit · NASA · public domain</text></g><g transform="translate(965.0 -220.0) scale(0.85)"><g id="sa152" style="opacity:0"><rect x="514" y="494" width="52" height="52" fill="#d9dde3"/><rect x="420" y="502" width="78" height="36" fill="#5aa9e6"/><rect x="582" y="502" width="78" height="36" fill="#5aa9e6"/></g><g id="stp153" style="opacity:0"><g transform="rotate(-12 540 720)"><rect x="250" y="660" width="580" height="120" rx="14" fill="none" stroke="#ff4d5e" stroke-width="10"/><text x="540" y="745" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="64" fill="#ff4d5e" letter-spacing="0.08em">ยังไม่พิสูจน์</text></g></g><text id="t154" x="540" y="1000" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="37" letter-spacing="0em" fill="#c9ced6" style="opacity:0">ความคืบหน้า</text><g id="pb155" style="opacity:0"><rect x="190" y="1040" width="700" height="34" rx="17" fill="#1d242b"/><rect x="190" y="1040" width="60" height="34" rx="17" fill="#e8c26a"/></g><g id="pl156" style="opacity:0"><rect x="375" y="1127" width="329" height="66" rx="33.0" fill="#26302b" /><text x="540" y="1174" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="42" letter-spacing="0em" fill="#e6e9ee">ช่วงเริ่มต้นมาก</text></g></g><text id="t159" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb161" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw160" fill="#ffffff">ฝั่งที่ไม่เชื่อบอกว่า</tspan></text><text id="sb163" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw162" fill="#ffffff">ดาต้าเซ็นเตอร์ในอวกาศ</tspan></text><text id="sb165" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw164" fill="#ffffff">ยังไม่เคยพิสูจน์ได้จริง</tspan></text><text id="sb168" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw166" fill="#ffffff">และโปรเจกต์นี้ </tspan><tspan id="sw167" fill="#ffffff">ยังอยู่ในช่วงเริ่มต้นมาก</tspan></text></g>
+<g id="sc169" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g transform="translate(474.0 -250.0) scale(0.9)"><text id="t170" x="540" y="470" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="57" letter-spacing="0em" fill="#ffffff" style="opacity:0">จุดที่เทรดเดอร์พลาด</text><g id="np171" style="opacity:0"><rect x="200" y="560" width="680" height="380" rx="16" fill="#e9e4d8"/><rect x="240" y="740" width="600" height="14" rx="7" fill="#b9b3a6"/><rect x="240" y="780" width="520" height="14" rx="7" fill="#b9b3a6"/><rect x="240" y="820" width="560" height="14" rx="7" fill="#b9b3a6"/><rect x="240" y="860" width="420" height="14" rx="7" fill="#b9b3a6"/></g><text id="t172" x="540" y="680" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="70" letter-spacing="0em" fill="#111" style="opacity:0">แผนชิปยักษ์!</text><g id="pl173" style="opacity:0"><rect x="379" y="1005" width="323" height="70" rx="35.0" fill="#3ddc97" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1055" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="46" letter-spacing="0em" fill="#111">ซื้อ! ซื้อ! ซื้อ!</text></g><text id="t174" x="250" y="820" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="88" letter-spacing="0em" fill="#c9ced6" style="opacity:0">แผน</text><text id="t175" x="460" y="820" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="110" letter-spacing="0em" fill="#ff4d5e" style="opacity:0">≠</text><text id="t176" x="750" y="820" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="84" letter-spacing="0em" fill="#e8c26a" style="opacity:0">สินค้า</text><g id="pl177" style="opacity:0"><rect x="194" y="662" width="211" height="76" rx="38.0" fill="#26302b" /><text x="300" y="717" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="53" letter-spacing="0em" fill="#9aa3ad">สิ่งที่พูด</text></g><g id="pl178" style="opacity:0"><rect x="579" y="662" width="402" height="76" rx="38.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="780" y="717" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="53" letter-spacing="0em" fill="#111">สร้างเสร็จจริง</text></g><g id="fa179" style="opacity:0"><path d="M 630.0 1080 V 926.0 L 705.0 860 V 926.0 L 780 860 V 926.0 L 855.0 860 V 926.0 L 930.0 893.0 V 1080 Z" fill="#2b3440"/><rect x="650" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="693" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="737" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="780" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="823" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/><rect x="867" y="981" width="31" height="48" rx="4" fill="#e8c26a" opacity="0.7"/></g><g id="ok180" style="opacity:0"><circle cx="900" cy="870" r="34" fill="#3ddc97"/><path d="M 884.7 870.0 L 896.6 881.9 L 917.0 858.1" fill="none" stroke="#111" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></g><g id="x181" style="opacity:0"><path d="M 240 900 L 360 1020 M 360 900 L 240 1020" stroke="#4a525b" stroke-width="18" stroke-linecap="round"/></g></g><text id="t182" x="90" y="70" text-anchor="start" font-family="Kanit" font-weight="700" font-size="29" letter-spacing="0em" fill="#e8c26a" style="opacity:0">OTM  ·  ข่าว</text><text id="sb184" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw183" fill="#ffffff">จุดที่เทรดเดอร์ส่วนใหญ่พลาด</tspan></text><text id="sb186" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw185" fill="#ffffff">คือซื้อตามพาดหัวข่าว</tspan></text><text id="sb189" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw187" fill="#ffffff">แผน </tspan><tspan id="sw188" fill="#ffffff">ยังไม่ใช่สินค้า</tspan></text><text id="sb191" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw190" fill="#ffffff">ดูสิ่งที่สร้างเสร็จจริง</tspan></text><text id="sb193" x="960" y="1012" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="62" letter-spacing="0em" stroke="#000" stroke-width="10" stroke-linejoin="round" paint-order="stroke" style="opacity:0"><tspan id="sw192" fill="#ffffff">ไม่ใช่สิ่งที่พูด</tspan></text></g>
+<g id="sc194" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp196" style="opacity:0"><defs><linearGradient id="gr195" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 910 380 L 1010 380 L 1220 520 L 700 520 Z" fill="url(#gr195)"/><ellipse cx="960" cy="520" rx="270" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i197" href="assets/otm_emblem.png" x="830" y="200" width="260" height="252" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t198" x="960" y="560" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t199" x="960" y="620" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="35" letter-spacing="0em" fill="#ffffff" style="opacity:0">อย่าให้ตลาดเป็นฝ่ายสั่งคุณ</text><g id="pl200" style="opacity:0"><rect x="760" y="682" width="401" height="60" rx="30.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="960" y="724" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so201" style="opacity:0"><rect x="638" y="790" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="656" cy="808" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="666" cy="798" r="2.4" fill="#fff"/><text x="686" y="819" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@otm_rangsong28</text><path d="M 1048 788 V 816 A 9 9 0 1 1 1039 807 M 1048 788 Q 1052 799 1064 800" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="1074" y="819" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@mindset_th</text></g><text id="t202" x="960" y="880" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="26" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g>
+      </svg>
+      <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <div id="cover"><img src="assets/otm_emblem.png" alt=""/><div class="l1" style="font-size:112px">เขาอยากได้ชิป</div><div class="l2" style="font-size:112px">มากกว่าทั้งโลก</div><div class="tag">ข่าว</div></div>
+      <audio id="otm-teraw-th-audio" class="clip" src="assets/audio/mix_tera_th.wav" data-start="0" data-duration="78.44" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc1", {opacity: 1, visibility: "visible"}, 0);
+        tl.fromTo("#sc1", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 14.630, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc1", {opacity: 0, duration: 0.25, ease: "power2.in"}, 14.380);
+        tl.set("#sc1", {opacity: 0, visibility: "hidden"}, 14.630);
+        tl.fromTo("#gl2", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 0.050);
+        tl.set("#fb3", {opacity: 0}, 0.000);
+        tl.fromTo("#fb3", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.300);
+        tl.set("#fb4", {opacity: 0}, 0.000);
+        tl.fromTo("#fb4", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.420);
+        tl.set("#fb5", {opacity: 0}, 0.000);
+        tl.fromTo("#fb5", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.540);
+        tl.set("#fb6", {opacity: 0}, 0.000);
+        tl.fromTo("#fb6", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.660);
+        tl.set("#fb7", {opacity: 0}, 0.000);
+        tl.fromTo("#fb7", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.780);
+        tl.set("#cb8", {opacity: 0}, 0.000);
+        tl.fromTo("#cb8", {opacity: 0, scale: 0.4, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 1.200);
+        tl.set("#pl9", {opacity: 0}, 0.000);
+        tl.fromTo("#pl9", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 1.800);
+        tl.to("#fb3", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#fb4", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#fb5", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#fb6", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#fb7", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#gl2", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#cb8", {opacity: 0, duration: 0.3}, 6.600);
+        tl.to("#pl9", {opacity: 0, duration: 0.3}, 6.600);
+        tl.fromTo("#fa10", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 6.700);
+        tl.set("#t11", {opacity: 0}, 0.000);
+        tl.fromTo("#t11", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.500, ease: "back.out(1.8)", immediateRender: false}, 6.800);
+        tl.fromTo("#t12", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 8.810);
+        tl.set("#pl13", {opacity: 0}, 0.000);
+        tl.fromTo("#pl13", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 9.510);
+        tl.fromTo("#ph15", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 0.050);
+        tl.fromTo("#cp14i", {scale: 1}, {scale: 1.08, transformOrigin: "50% 50%", duration: 14.630, ease: "none", immediateRender: false}, 0.000);
+        tl.fromTo("#t16", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 0.100);
+        tl.set("#sb19", {opacity: 1}, 0.250);
+        tl.set("#sb19", {opacity: 0}, 3.470);
+        tl.set("#sw17", {attr: {fill: "#e8c26a"}}, 0.300);
+        tl.set("#sw17", {attr: {fill: "#ffffff"}}, 0.750);
+        tl.set("#sw18", {attr: {fill: "#e8c26a"}}, 1.530);
+        tl.set("#sw18", {attr: {fill: "#ffffff"}}, 1.980);
+        tl.set("#sb22", {opacity: 1}, 3.500);
+        tl.set("#sb22", {opacity: 0}, 5.530);
+        tl.set("#sw20", {attr: {fill: "#e8c26a"}}, 3.550);
+        tl.set("#sw20", {attr: {fill: "#ffffff"}}, 4.000);
+        tl.set("#sw21", {attr: {fill: "#e8c26a"}}, 4.290);
+        tl.set("#sw21", {attr: {fill: "#ffffff"}}, 4.740);
+        tl.set("#sb24", {opacity: 1}, 5.560);
+        tl.set("#sb24", {opacity: 0}, 6.620);
+        tl.set("#sw23", {attr: {fill: "#e8c26a"}}, 5.610);
+        tl.set("#sw23", {attr: {fill: "#ffffff"}}, 6.060);
+        tl.set("#sb27", {opacity: 1}, 6.650);
+        tl.set("#sb27", {opacity: 0}, 8.530);
+        tl.set("#sw25", {attr: {fill: "#e8c26a"}}, 6.700);
+        tl.set("#sw25", {attr: {fill: "#ffffff"}}, 7.150);
+        tl.set("#sw26", {attr: {fill: "#e8c26a"}}, 7.640);
+        tl.set("#sw26", {attr: {fill: "#ffffff"}}, 8.090);
+        tl.set("#sb30", {opacity: 1}, 8.560);
+        tl.set("#sb30", {opacity: 0}, 9.650);
+        tl.set("#sw28", {attr: {fill: "#e8c26a"}}, 8.610);
+        tl.set("#sw28", {attr: {fill: "#ffffff"}}, 9.060);
+        tl.set("#sw29", {attr: {fill: "#e8c26a"}}, 9.250);
+        tl.set("#sw29", {attr: {fill: "#ffffff"}}, 9.700);
+        tl.set("#sb32", {opacity: 1}, 9.680);
+        tl.set("#sb32", {opacity: 0}, 11.540);
+        tl.set("#sw31", {attr: {fill: "#e8c26a"}}, 9.730);
+        tl.set("#sw31", {attr: {fill: "#ffffff"}}, 10.180);
+        tl.set("#sb35", {opacity: 1}, 11.570);
+        tl.set("#sb35", {opacity: 0}, 12.750);
+        tl.set("#sw33", {attr: {fill: "#e8c26a"}}, 11.620);
+        tl.set("#sw33", {attr: {fill: "#ffffff"}}, 12.070);
+        tl.set("#sw34", {attr: {fill: "#e8c26a"}}, 11.940);
+        tl.set("#sw34", {attr: {fill: "#ffffff"}}, 12.390);
+        tl.set("#sb38", {opacity: 1}, 12.780);
+        tl.set("#sb38", {opacity: 0}, 13.840);
+        tl.set("#sw36", {attr: {fill: "#e8c26a"}}, 12.830);
+        tl.set("#sw36", {attr: {fill: "#ffffff"}}, 13.280);
+        tl.set("#sw37", {attr: {fill: "#e8c26a"}}, 13.680);
+        tl.set("#sw37", {attr: {fill: "#ffffff"}}, 14.130);
+        tl.set("#sb40", {opacity: 1}, 13.870);
+        tl.set("#sb40", {opacity: 0}, 14.580);
+        tl.set("#sw39", {attr: {fill: "#e8c26a"}}, 13.920);
+        tl.set("#sw39", {attr: {fill: "#ffffff"}}, 14.370);
+        tl.set("#sc41", {visibility: "visible"}, 14.630);
+        tl.fromTo("#sc41", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 14.630);
+        tl.fromTo("#sc41", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 13.280, ease: "none", immediateRender: false}, 14.630);
+        tl.to("#sc41", {opacity: 0, duration: 0.25, ease: "power2.in"}, 27.660);
+        tl.set("#sc41", {opacity: 0, visibility: "hidden"}, 27.910);
+        tl.set("#t42", {opacity: 0}, 14.630);
+        tl.fromTo("#t42", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.500, ease: "back.out(1.8)", immediateRender: false}, 14.830);
+        tl.fromTo("#t43", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 15.230);
+        tl.to("#t42", {opacity: 0, duration: 0.3}, 19.530);
+        tl.to("#t43", {opacity: 0, duration: 0.3}, 19.530);
+        tl.fromTo("#t44", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 19.630);
+        tl.fromTo("#fb45", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 21.030);
+        tl.fromTo("#t46", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 21.230);
+        tl.fromTo("#br47", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 21.430);
+        tl.fromTo("#fb48", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 21.130);
+        tl.fromTo("#t49", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 21.330);
+        tl.fromTo("#br50", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 21.430);
+        tl.set("#pl51", {opacity: 0}, 14.630);
+        tl.fromTo("#pl51", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 22.230);
+        tl.fromTo("#ph53", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 14.680);
+        tl.fromTo("#cp52i", {scale: 1}, {scale: 1.08, transformOrigin: "40% 50%", duration: 13.280, ease: "none", immediateRender: false}, 14.630);
+        tl.fromTo("#t54", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 14.730);
+        tl.set("#sb57", {opacity: 1}, 14.680);
+        tl.set("#sb57", {opacity: 0}, 17.640);
+        tl.set("#sw55", {attr: {fill: "#e8c26a"}}, 14.730);
+        tl.set("#sw55", {attr: {fill: "#ffffff"}}, 15.180);
+        tl.set("#sw56", {attr: {fill: "#e8c26a"}}, 16.390);
+        tl.set("#sw56", {attr: {fill: "#ffffff"}}, 16.840);
+        tl.set("#sb60", {opacity: 1}, 17.670);
+        tl.set("#sb60", {opacity: 0}, 19.550);
+        tl.set("#sw58", {attr: {fill: "#e8c26a"}}, 17.720);
+        tl.set("#sw58", {attr: {fill: "#ffffff"}}, 18.170);
+        tl.set("#sw59", {attr: {fill: "#e8c26a"}}, 18.610);
+        tl.set("#sw59", {attr: {fill: "#ffffff"}}, 19.060);
+        tl.set("#sb62", {opacity: 1}, 19.580);
+        tl.set("#sb62", {opacity: 0}, 20.950);
+        tl.set("#sw61", {attr: {fill: "#e8c26a"}}, 19.630);
+        tl.set("#sw61", {attr: {fill: "#ffffff"}}, 20.080);
+        tl.set("#sb66", {opacity: 1}, 20.980);
+        tl.set("#sb66", {opacity: 0}, 23.090);
+        tl.set("#sw63", {attr: {fill: "#e8c26a"}}, 21.030);
+        tl.set("#sw63", {attr: {fill: "#ffffff"}}, 21.480);
+        tl.set("#sw64", {attr: {fill: "#e8c26a"}}, 22.030);
+        tl.set("#sw64", {attr: {fill: "#ffffff"}}, 22.480);
+        tl.set("#sw65", {attr: {fill: "#e8c26a"}}, 23.010);
+        tl.set("#sw65", {attr: {fill: "#ffffff"}}, 23.460);
+        tl.set("#sb69", {opacity: 1}, 23.120);
+        tl.set("#sb69", {opacity: 0}, 24.990);
+        tl.set("#sw67", {attr: {fill: "#e8c26a"}}, 23.170);
+        tl.set("#sw67", {attr: {fill: "#ffffff"}}, 23.620);
+        tl.set("#sw68", {attr: {fill: "#e8c26a"}}, 23.900);
+        tl.set("#sw68", {attr: {fill: "#ffffff"}}, 24.350);
+        tl.set("#sb72", {opacity: 1}, 25.020);
+        tl.set("#sb72", {opacity: 0}, 26.440);
+        tl.set("#sw70", {attr: {fill: "#e8c26a"}}, 25.070);
+        tl.set("#sw70", {attr: {fill: "#ffffff"}}, 25.520);
+        tl.set("#sw71", {attr: {fill: "#e8c26a"}}, 25.930);
+        tl.set("#sw71", {attr: {fill: "#ffffff"}}, 26.380);
+        tl.set("#sb76", {opacity: 1}, 26.470);
+        tl.set("#sb76", {opacity: 0}, 27.860);
+        tl.set("#sw73", {attr: {fill: "#e8c26a"}}, 26.520);
+        tl.set("#sw73", {attr: {fill: "#ffffff"}}, 26.970);
+        tl.set("#sw74", {attr: {fill: "#e8c26a"}}, 26.700);
+        tl.set("#sw74", {attr: {fill: "#ffffff"}}, 27.150);
+        tl.set("#sw75", {attr: {fill: "#e8c26a"}}, 27.060);
+        tl.set("#sw75", {attr: {fill: "#ffffff"}}, 27.510);
+        tl.set("#sc77", {visibility: "visible"}, 27.910);
+        tl.fromTo("#sc77", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 27.910);
+        tl.fromTo("#sc77", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 7.590, ease: "none", immediateRender: false}, 27.910);
+        tl.to("#sc77", {opacity: 0, duration: 0.25, ease: "power2.in"}, 35.250);
+        tl.set("#sc77", {opacity: 0, visibility: "hidden"}, 35.500);
+        tl.set("#ch78", {opacity: 0}, 27.910);
+        tl.fromTo("#ch78", {opacity: 0, scale: 0.4, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 28.010);
+        tl.fromTo("#t79", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 28.210);
+        tl.fromTo("#p80", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 29.340);
+        tl.fromTo("#p80", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.500, ease: "power2.inOut", immediateRender: false}, 29.390);
+        tl.set("#cr81", {opacity: 0}, 27.910);
+        tl.fromTo("#cr81", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 29.690);
+        tl.fromTo("#pp82", {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false}, 29.890);
+        tl.fromTo("#t83", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 29.990);
+        tl.fromTo("#p84", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 32.790);
+        tl.fromTo("#p84", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.500, ease: "power2.inOut", immediateRender: false}, 32.840);
+        tl.set("#sh85", {opacity: 0}, 27.910);
+        tl.fromTo("#sh85", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.450, ease: "back.out(1.8)", immediateRender: false}, 33.140);
+        tl.fromTo("#t86", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 33.440);
+        tl.fromTo("#ph88", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 27.960);
+        tl.fromTo("#cp87i", {scale: 1}, {scale: 1.08, transformOrigin: "45% 50%", duration: 7.590, ease: "none", immediateRender: false}, 27.910);
+        tl.fromTo("#t89", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 28.010);
+        tl.set("#sb91", {opacity: 1}, 27.960);
+        tl.set("#sb91", {opacity: 0}, 29.310);
+        tl.set("#sw90", {attr: {fill: "#e8c26a"}}, 28.010);
+        tl.set("#sw90", {attr: {fill: "#ffffff"}}, 28.460);
+        tl.set("#sb94", {opacity: 1}, 29.340);
+        tl.set("#sb94", {opacity: 0}, 30.570);
+        tl.set("#sw92", {attr: {fill: "#e8c26a"}}, 29.390);
+        tl.set("#sw92", {attr: {fill: "#ffffff"}}, 29.840);
+        tl.set("#sw93", {attr: {fill: "#e8c26a"}}, 30.110);
+        tl.set("#sw93", {attr: {fill: "#ffffff"}}, 30.560);
+        tl.set("#sb97", {opacity: 1}, 30.600);
+        tl.set("#sb97", {opacity: 0}, 32.760);
+        tl.set("#sw95", {attr: {fill: "#e8c26a"}}, 30.650);
+        tl.set("#sw95", {attr: {fill: "#ffffff"}}, 31.100);
+        tl.set("#sw96", {attr: {fill: "#e8c26a"}}, 32.000);
+        tl.set("#sw96", {attr: {fill: "#ffffff"}}, 32.450);
+        tl.set("#sb100", {opacity: 1}, 32.790);
+        tl.set("#sb100", {opacity: 0}, 35.450);
+        tl.set("#sw98", {attr: {fill: "#e8c26a"}}, 32.840);
+        tl.set("#sw98", {attr: {fill: "#ffffff"}}, 33.290);
+        tl.set("#sw99", {attr: {fill: "#e8c26a"}}, 33.780);
+        tl.set("#sw99", {attr: {fill: "#ffffff"}}, 34.230);
+        tl.set("#sc101", {visibility: "visible"}, 35.500);
+        tl.fromTo("#sc101", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 35.500);
+        tl.fromTo("#sc101", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 9.080, ease: "none", immediateRender: false}, 35.500);
+        tl.to("#sc101", {opacity: 0, duration: 0.25, ease: "power2.in"}, 44.330);
+        tl.set("#sc101", {opacity: 0, visibility: "hidden"}, 44.580);
+        tl.set("#pl102", {opacity: 0}, 35.500);
+        tl.fromTo("#pl102", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 35.600);
+        tl.fromTo("#ea103", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.600, ease: "power2.out", immediateRender: false}, 35.700);
+        tl.fromTo("#p104", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 36.000);
+        tl.set("#sa105", {opacity: 0}, 35.500);
+        tl.fromTo("#sa105", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 36.300);
+        tl.fromTo("#sa105", {y: 0}, {y: -10, duration: 1.2, ease: "sine.inOut", repeat: 7, yoyo: true, immediateRender: false}, 36.900);
+        tl.set("#sa106", {opacity: 0}, 35.500);
+        tl.fromTo("#sa106", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 36.450);
+        tl.fromTo("#sa106", {y: 0}, {y: -10, duration: 1.2, ease: "sine.inOut", repeat: 7, yoyo: true, immediateRender: false}, 36.900);
+        tl.set("#sa107", {opacity: 0}, 35.500);
+        tl.fromTo("#sa107", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 36.600);
+        tl.fromTo("#sa107", {y: 0}, {y: -10, duration: 1.2, ease: "sine.inOut", repeat: 7, yoyo: true, immediateRender: false}, 36.900);
+        tl.set("#sa108", {opacity: 0}, 35.500);
+        tl.fromTo("#sa108", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 36.750);
+        tl.fromTo("#sa108", {y: 0}, {y: -10, duration: 1.2, ease: "sine.inOut", repeat: 7, yoyo: true, immediateRender: false}, 36.900);
+        tl.to("#pl102", {opacity: 0, duration: 0.3}, 36.910);
+        tl.set("#t109", {opacity: 0}, 35.500);
+        tl.fromTo("#t109", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.500, ease: "back.out(1.8)", immediateRender: false}, 37.110);
+        tl.fromTo("#t110", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 37.510);
+        tl.set("#pl111", {opacity: 0}, 35.500);
+        tl.fromTo("#pl111", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 38.410);
+        tl.fromTo("#ph113", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 35.550);
+        tl.fromTo("#cp112i", {scale: 1}, {scale: 1.08, transformOrigin: "45% 55%", duration: 9.080, ease: "none", immediateRender: false}, 35.500);
+        tl.fromTo("#t114", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 35.600);
+        tl.set("#sb116", {opacity: 1}, 35.550);
+        tl.set("#sb116", {opacity: 0}, 36.930);
+        tl.set("#sw115", {attr: {fill: "#e8c26a"}}, 35.600);
+        tl.set("#sw115", {attr: {fill: "#ffffff"}}, 36.050);
+        tl.set("#sb119", {opacity: 1}, 36.960);
+        tl.set("#sb119", {opacity: 0}, 39.260);
+        tl.set("#sw117", {attr: {fill: "#e8c26a"}}, 37.010);
+        tl.set("#sw117", {attr: {fill: "#ffffff"}}, 37.460);
+        tl.set("#sw118", {attr: {fill: "#e8c26a"}}, 38.280);
+        tl.set("#sw118", {attr: {fill: "#ffffff"}}, 38.730);
+        tl.set("#sb121", {opacity: 1}, 39.290);
+        tl.set("#sb121", {opacity: 0}, 40.890);
+        tl.set("#sw120", {attr: {fill: "#e8c26a"}}, 39.340);
+        tl.set("#sw120", {attr: {fill: "#ffffff"}}, 39.790);
+        tl.set("#sb124", {opacity: 1}, 40.920);
+        tl.set("#sb124", {opacity: 0}, 43.580);
+        tl.set("#sw122", {attr: {fill: "#e8c26a"}}, 40.970);
+        tl.set("#sw122", {attr: {fill: "#ffffff"}}, 41.420);
+        tl.set("#sw123", {attr: {fill: "#e8c26a"}}, 42.560);
+        tl.set("#sw123", {attr: {fill: "#ffffff"}}, 43.010);
+        tl.set("#sb126", {opacity: 1}, 43.610);
+        tl.set("#sb126", {opacity: 0}, 44.530);
+        tl.set("#sw125", {attr: {fill: "#e8c26a"}}, 43.660);
+        tl.set("#sw125", {attr: {fill: "#ffffff"}}, 44.110);
+        tl.set("#sc127", {visibility: "visible"}, 44.580);
+        tl.fromTo("#sc127", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 44.580);
+        tl.fromTo("#sc127", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 10.980, ease: "none", immediateRender: false}, 44.580);
+        tl.to("#sc127", {opacity: 0, duration: 0.25, ease: "power2.in"}, 55.310);
+        tl.set("#sc127", {opacity: 0, visibility: "hidden"}, 55.560);
+        tl.fromTo("#t128", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 44.680);
+        tl.fromTo("#p129", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 44.780);
+        tl.fromTo("#b1130", {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 45.700);
+        tl.fromTo("#t131", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 46.000);
+        tl.fromTo("#t132", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 46.000);
+        tl.fromTo("#b2133", {opacity: 0, y: 120}, {opacity: 1, y: 0, duration: 0.600, ease: "power2.out", immediateRender: false}, 49.840);
+        tl.set("#t134", {opacity: 0}, 44.580);
+        tl.fromTo("#t134", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 50.240);
+        tl.fromTo("#t135", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 50.240);
+        tl.fromTo("#ph137", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 44.630);
+        tl.fromTo("#cp136i", {scale: 1}, {scale: 1.08, transformOrigin: "50% 50%", duration: 10.980, ease: "none", immediateRender: false}, 44.580);
+        tl.fromTo("#t138", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 44.680);
+        tl.set("#sb140", {opacity: 1}, 44.630);
+        tl.set("#sb140", {opacity: 0}, 45.620);
+        tl.set("#sw139", {attr: {fill: "#e8c26a"}}, 44.680);
+        tl.set("#sw139", {attr: {fill: "#ffffff"}}, 45.130);
+        tl.set("#sb143", {opacity: 1}, 45.650);
+        tl.set("#sb143", {opacity: 0}, 47.540);
+        tl.set("#sw141", {attr: {fill: "#e8c26a"}}, 45.700);
+        tl.set("#sw141", {attr: {fill: "#ffffff"}}, 46.150);
+        tl.set("#sw142", {attr: {fill: "#e8c26a"}}, 46.660);
+        tl.set("#sw142", {attr: {fill: "#ffffff"}}, 47.110);
+        tl.set("#sb145", {opacity: 1}, 47.570);
+        tl.set("#sb145", {opacity: 0}, 49.760);
+        tl.set("#sw144", {attr: {fill: "#e8c26a"}}, 47.620);
+        tl.set("#sw144", {attr: {fill: "#ffffff"}}, 48.070);
+        tl.set("#sb147", {opacity: 1}, 49.790);
+        tl.set("#sb147", {opacity: 0}, 51.820);
+        tl.set("#sw146", {attr: {fill: "#e8c26a"}}, 49.840);
+        tl.set("#sw146", {attr: {fill: "#ffffff"}}, 50.290);
+        tl.set("#sb150", {opacity: 1}, 51.850);
+        tl.set("#sb150", {opacity: 0}, 55.510);
+        tl.set("#sw148", {attr: {fill: "#e8c26a"}}, 51.900);
+        tl.set("#sw148", {attr: {fill: "#ffffff"}}, 52.350);
+        tl.set("#sw149", {attr: {fill: "#e8c26a"}}, 53.100);
+        tl.set("#sw149", {attr: {fill: "#ffffff"}}, 53.550);
+        tl.set("#sc151", {visibility: "visible"}, 55.560);
+        tl.fromTo("#sc151", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 55.560);
+        tl.fromTo("#sc151", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 7.840, ease: "none", immediateRender: false}, 55.560);
+        tl.to("#sc151", {opacity: 0, duration: 0.25, ease: "power2.in"}, 63.150);
+        tl.set("#sc151", {opacity: 0, visibility: "hidden"}, 63.400);
+        tl.fromTo("#sa152", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 55.660);
+        tl.set("#stp153", {opacity: 0}, 55.560);
+        tl.fromTo("#stp153", {opacity: 0, scale: 1.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 56.160);
+        tl.fromTo("#t154", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 60.580);
+        tl.fromTo("#pb155", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 60.680);
+        tl.set("#pl156", {opacity: 0}, 55.560);
+        tl.fromTo("#pl156", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 61.180);
+        tl.fromTo("#ph158", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 55.610);
+        tl.fromTo("#cp157i", {scale: 1}, {scale: 1.08, transformOrigin: "50% 50%", duration: 7.840, ease: "none", immediateRender: false}, 55.560);
+        tl.fromTo("#t159", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 55.660);
+        tl.set("#sb161", {opacity: 1}, 55.610);
+        tl.set("#sb161", {opacity: 0}, 57.410);
+        tl.set("#sw160", {attr: {fill: "#e8c26a"}}, 55.660);
+        tl.set("#sw160", {attr: {fill: "#ffffff"}}, 56.110);
+        tl.set("#sb163", {opacity: 1}, 57.440);
+        tl.set("#sb163", {opacity: 0}, 58.930);
+        tl.set("#sw162", {attr: {fill: "#e8c26a"}}, 57.490);
+        tl.set("#sw162", {attr: {fill: "#ffffff"}}, 57.940);
+        tl.set("#sb165", {opacity: 1}, 58.960);
+        tl.set("#sb165", {opacity: 0}, 60.500);
+        tl.set("#sw164", {attr: {fill: "#e8c26a"}}, 59.010);
+        tl.set("#sw164", {attr: {fill: "#ffffff"}}, 59.460);
+        tl.set("#sb168", {opacity: 1}, 60.530);
+        tl.set("#sb168", {opacity: 0}, 63.350);
+        tl.set("#sw166", {attr: {fill: "#e8c26a"}}, 60.580);
+        tl.set("#sw166", {attr: {fill: "#ffffff"}}, 61.030);
+        tl.set("#sw167", {attr: {fill: "#e8c26a"}}, 61.620);
+        tl.set("#sw167", {attr: {fill: "#ffffff"}}, 62.070);
+        tl.set("#sc169", {visibility: "visible"}, 63.400);
+        tl.fromTo("#sc169", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 63.400);
+        tl.fromTo("#sc169", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 8.960, ease: "none", immediateRender: false}, 63.400);
+        tl.to("#sc169", {opacity: 0, duration: 0.25, ease: "power2.in"}, 72.110);
+        tl.set("#sc169", {opacity: 0, visibility: "hidden"}, 72.360);
+        tl.fromTo("#t170", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 63.500);
+        tl.fromTo("#np171", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 65.390);
+        tl.fromTo("#t172", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 65.490);
+        tl.set("#pl173", {opacity: 0}, 63.400);
+        tl.fromTo("#pl173", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 65.990);
+        tl.to("#np171", {opacity: 0, duration: 0.3}, 67.160);
+        tl.to("#t172", {opacity: 0, duration: 0.3}, 67.160);
+        tl.to("#pl173", {opacity: 0, duration: 0.3}, 67.160);
+        tl.fromTo("#t174", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 67.260);
+        tl.set("#t175", {opacity: 0}, 63.400);
+        tl.fromTo("#t175", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 67.560);
+        tl.fromTo("#t176", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 67.760);
+        tl.to("#t170", {opacity: 0, duration: 0.3}, 69.180);
+        tl.to("#t174", {opacity: 0, duration: 0.3}, 69.180);
+        tl.to("#t175", {opacity: 0, duration: 0.3}, 69.180);
+        tl.to("#t176", {opacity: 0, duration: 0.3}, 69.180);
+        tl.set("#pl177", {opacity: 0}, 63.400);
+        tl.fromTo("#pl177", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 69.280);
+        tl.set("#pl178", {opacity: 0}, 63.400);
+        tl.fromTo("#pl178", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 69.880);
+        tl.fromTo("#fa179", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.400, ease: "power2.out", immediateRender: false}, 70.080);
+        tl.set("#ok180", {opacity: 0}, 63.400);
+        tl.fromTo("#ok180", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 70.380);
+        tl.fromTo("#x181", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 69.680);
+        tl.fromTo("#t182", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 63.500);
+        tl.set("#sb184", {opacity: 1}, 63.450);
+        tl.set("#sb184", {opacity: 0}, 65.310);
+        tl.set("#sw183", {attr: {fill: "#e8c26a"}}, 63.500);
+        tl.set("#sw183", {attr: {fill: "#ffffff"}}, 63.950);
+        tl.set("#sb186", {opacity: 1}, 65.340);
+        tl.set("#sb186", {opacity: 0}, 67.180);
+        tl.set("#sw185", {attr: {fill: "#e8c26a"}}, 65.390);
+        tl.set("#sw185", {attr: {fill: "#ffffff"}}, 65.840);
+        tl.set("#sb189", {opacity: 1}, 67.210);
+        tl.set("#sb189", {opacity: 0}, 69.200);
+        tl.set("#sw187", {attr: {fill: "#e8c26a"}}, 67.260);
+        tl.set("#sw187", {attr: {fill: "#ffffff"}}, 67.710);
+        tl.set("#sw188", {attr: {fill: "#e8c26a"}}, 67.790);
+        tl.set("#sw188", {attr: {fill: "#ffffff"}}, 68.240);
+        tl.set("#sb191", {opacity: 1}, 69.230);
+        tl.set("#sb191", {opacity: 0}, 70.920);
+        tl.set("#sw190", {attr: {fill: "#e8c26a"}}, 69.280);
+        tl.set("#sw190", {attr: {fill: "#ffffff"}}, 69.730);
+        tl.set("#sb193", {opacity: 1}, 70.950);
+        tl.set("#sb193", {opacity: 0}, 72.310);
+        tl.set("#sw192", {attr: {fill: "#e8c26a"}}, 71.000);
+        tl.set("#sw192", {attr: {fill: "#ffffff"}}, 71.450);
+        tl.set("#sc194", {visibility: "visible"}, 72.360);
+        tl.fromTo("#sc194", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 72.360);
+        tl.fromTo("#sc194", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.080, ease: "none", immediateRender: false}, 72.360);
+        tl.to("#sc194", {opacity: 0, duration: 0.25, ease: "power2.in"}, 78.190);
+        tl.set("#sc194", {opacity: 0, visibility: "hidden"}, 78.440);
+        tl.fromTo("#sp196", {opacity: 0}, {opacity: 1, duration: 0.600, ease: "power2.out", immediateRender: false}, 72.460);
+        tl.set("#i197", {opacity: 0}, 72.360);
+        tl.fromTo("#i197", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.700, ease: "back.out(1.8)", immediateRender: false}, 72.460);
+        tl.fromTo("#t198", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 72.760);
+        tl.fromTo("#t199", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 73.880);
+        tl.set("#pl200", {opacity: 0}, 72.360);
+        tl.fromTo("#pl200", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 75.870);
+        tl.fromTo("#so201", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 74.480);
+        tl.fromTo("#t202", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 74.780);
+        tl.to("#mark", {opacity: 0, duration: 0.3}, 72.260);
+        tl.fromTo("#d0", {x: 0, y: 0}, {x: 5, y: -271, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d1", {x: 0, y: 0}, {x: -60, y: -180, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d2", {x: 0, y: 0}, {x: 18, y: -463, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d3", {x: 0, y: 0}, {x: 50, y: -246, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d4", {x: 0, y: 0}, {x: -45, y: -342, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d5", {x: 0, y: 0}, {x: -62, y: -218, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d6", {x: 0, y: 0}, {x: -7, y: -249, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d7", {x: 0, y: 0}, {x: 4, y: -439, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d8", {x: 0, y: 0}, {x: -11, y: -400, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d9", {x: 0, y: 0}, {x: 37, y: -339, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d10", {x: 0, y: 0}, {x: 11, y: -301, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d11", {x: 0, y: 0}, {x: -62, y: -381, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d12", {x: 0, y: 0}, {x: -16, y: -371, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d13", {x: 0, y: 0}, {x: -62, y: -404, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d14", {x: 0, y: 0}, {x: -59, y: -298, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d15", {x: 0, y: 0}, {x: -31, y: -287, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d16", {x: 0, y: 0}, {x: -45, y: -227, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d17", {x: 0, y: 0}, {x: -69, y: -288, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d18", {x: 0, y: 0}, {x: 2, y: -354, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d19", {x: 0, y: 0}, {x: 52, y: -413, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d20", {x: 0, y: 0}, {x: -61, y: -172, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d21", {x: 0, y: 0}, {x: -70, y: -200, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d22", {x: 0, y: 0}, {x: 16, y: -199, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d23", {x: 0, y: 0}, {x: 49, y: -478, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d24", {x: 0, y: 0}, {x: -22, y: -237, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d25", {x: 0, y: 0}, {x: 4, y: -198, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d26", {x: 0, y: 0}, {x: 51, y: -380, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d27", {x: 0, y: 0}, {x: 5, y: -407, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d28", {x: 0, y: 0}, {x: 49, y: -416, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d29", {x: 0, y: 0}, {x: -20, y: -160, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d30", {x: 0, y: 0}, {x: 64, y: -298, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d31", {x: 0, y: 0}, {x: -39, y: -225, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d32", {x: 0, y: 0}, {x: 48, y: -308, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d33", {x: 0, y: 0}, {x: 57, y: -408, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d34", {x: 0, y: 0}, {x: -23, y: -414, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d35", {x: 0, y: 0}, {x: 31, y: -206, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d36", {x: 0, y: 0}, {x: -50, y: -423, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 78.44, ease: "none"}, 0);
+        tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 78.44, ease: "none"}, 0);
+        tl.to("#cover", {opacity: 0, duration: 0.3, ease: "power1.in"}, 0.45);
+        window.__timelines["otm-teraw-th"] = tl;
+      })();
+    </script>
+  </body>
+</html>
