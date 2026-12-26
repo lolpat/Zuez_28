@@ -21,15 +21,26 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; 
 @font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-thai-800-normal.woff2') format('woff2'); }
 @font-face { font-family: 'KanitC'; font-weight: 800; font-display: block; src: url('assets/fonts/kanit-latin-800-normal.woff2') format('woff2'); }
 
-#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at 50% 46%, #4a3812 0%, #241a08 38%, #0b0905 75%, #050403 100%); font-family: KanitC, Kanit, sans-serif; }
-#cover img { width: 300px; filter: drop-shadow(0 0 34px rgba(242,199,92,0.75)); margin-bottom: 40px; }
-#cover .l1 { font-size: 112px; font-weight: 800; color: #fff; line-height: 1.12; text-align: center; padding: 0 40px;
-  text-shadow: 0 4px 0 #000, 0 0 30px rgba(0,0,0,0.6); }
-#cover .l2 { font-size: 112px; font-weight: 800; color: #f2c75c; line-height: 1.12; text-align: center; padding: 0 40px;
-  text-shadow: 0 4px 0 #000, 0 0 36px rgba(242,199,92,0.45); }
-#cover .tag { margin-top: 56px; padding: 14px 38px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 40px;
-  font-weight: 800; letter-spacing: 0.12em; }
+#cover { position: absolute; inset: 0; z-index: 50; background: #ece9e2 url('assets/img/paper_w.jpg') center / cover no-repeat;
+  font-family: KanitC, Kanit, Montserrat, sans-serif; }
+#cover .tg { position: absolute; left: 60px; top: 40px; background: #1f2d5a; color: #fff; font-size: 34px; font-weight: 800;
+  padding: 10px 26px; border-radius: 6px; box-shadow: 0 4px 0 rgba(0,0,0,0.18); letter-spacing: 0.04em; }
+#cover .hd { position: absolute; right: 60px; top: 40px; background: #fff; color: #1f2d5a; font-size: 32px; font-weight: 800;
+  padding: 10px 26px 10px 60px; border-radius: 6px; box-shadow: 0 4px 0 rgba(0,0,0,0.18); font-family: Montserrat, sans-serif; }
+#cover .hd::before { content: ""; position: absolute; left: 22px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #e0322b; }
+#cover .bar { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); background: #1f2d5a; border-radius: 10px;
+  padding: 18px 64px 22px; text-align: center; box-shadow: 0 7px 0 rgba(0,0,0,0.22); white-space: nowrap; }
+#cover .bar .a { color: #fff; font-size: 96px; font-weight: 800; line-height: 1.08; }
+#cover .bar .b { color: #ffd23f; font-size: 104px; font-weight: 800; line-height: 1.08; }
+#cover .ul { position: absolute; left: 50%; top: 432px; width: 140px; height: 10px; margin-left: -70px; background: #e0322b; }
+#cover .row { position: absolute; left: 0; right: 0; top: 490px; display: flex; justify-content: center; gap: 46px; }
+#cover .ph { width: 570px; height: 320px; background: #fff; padding: 12px; box-shadow: 0 10px 18px rgba(0,0,0,0.28); }
+#cover .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#cover .ph:nth-child(1) { transform: rotate(-3deg) translateY(14px); }
+#cover .ph:nth-child(3) { transform: rotate(3deg) translateY(14px); }
+#cover .ft { position: absolute; left: 0; right: 0; top: 905px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+#cover .ft img { width: 96px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.3)); }
+#cover .ft span { color: #1f2d5a; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 0.22em; }
 </style>
   </head>
   <body>
@@ -49,7 +60,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; 
 <g id="sc407" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp409" style="opacity:0"><defs><linearGradient id="gr408" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 910 380 L 1010 380 L 1220 520 L 700 520 Z" fill="url(#gr408)"/><ellipse cx="960" cy="520" rx="270" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i410" href="assets/otm_emblem.png" x="830" y="200" width="260" height="252" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t411" x="960" y="560" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t412" x="960" y="620" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="35" letter-spacing="0em" fill="#ffffff" style="opacity:0">อย่าให้ตลาดเป็นฝ่ายสั่งคุณ</text><g id="pl413" style="opacity:0"><rect x="760" y="682" width="401" height="60" rx="30.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="960" y="724" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so414" style="opacity:0"><rect x="638" y="790" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="656" cy="808" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="666" cy="798" r="2.4" fill="#fff"/><text x="686" y="819" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@otm_rangsong28</text><path d="M 1048 788 V 816 A 9 9 0 1 1 1039 807 M 1048 788 Q 1052 799 1064 800" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="1074" y="819" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@mindset_th</text></g><text id="t415" x="960" y="880" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="26" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g>
       </svg>
       <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
-      <div id="cover"><img src="assets/otm_emblem.png" alt=""/><div class="l1" style="font-size:112px">ทุกไอเดียใหญ่</div><div class="l2" style="font-size:112px">เคยโดนปฏิเสธ</div><div class="tag">ข้อคิด</div></div>
+      <div id="cover"><div class="tg">OTM · ข้อคิด</div><div class="hd">@mindset_th</div><div class="bar"><div class="a">ทุกไอเดียใหญ่</div><div class="b">เคยโดนปฏิเสธ</div></div><div class="ul"></div><div class="row"><div class="ph"><img src="assets/img/workshop.jpg" alt=""/></div><div class="ph"><img src="assets/img/manuscript.jpg" alt=""/></div><div class="ph"><img src="assets/img/rocket.jpg" alt=""/></div></div><div class="ft"><img src="assets/otm_emblem.png" alt=""/><span>ORDER THE MARKET</span></div></div>
       <audio id="otm-no-th-audio" class="clip" src="assets/audio/mix_no_th.wav" data-start="0" data-duration="68.37" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>

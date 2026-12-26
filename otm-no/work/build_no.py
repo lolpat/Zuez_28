@@ -11,7 +11,11 @@ ROOT = f"{REPO}/otm-no{sfx}"
 init(ROOT, lang, f"otm-no{sfx}", "mix_no" + ("_th" if lang == "th" else ""))
 scenes_no.build()
 gwide.write_wide()
-cover.add(ROOT, ("ทุกไอเดียใหญ่", "เคยโดนปฏิเสธ") if lang == "th" else ("EVERY BIG IDEA", "WAS TOLD NO"), "ข้อคิด" if lang == "th" else "MINDSET")
+import cover_news   # news-style cover with pictures (owner's choice)
+if lang == "th":
+    cover_news.add(ROOT, "ทุกไอเดียใหญ่", "เคยโดนปฏิเสธ", "OTM · ข้อคิด", "@mindset_th", ["workshop", "manuscript", "rocket"])
+else:
+    cover_news.add(ROOT, "EVERY BIG IDEA", "WAS TOLD NO", "OTM · MINDSET", "@fxzuez_28", ["workshop", "manuscript", "rocket"])
 p = f"{ROOT}/index.html"; h = open(p).read()
 MONO = "mono" in sys.argv[2:]
 if MONO:
