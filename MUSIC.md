@@ -8,7 +8,7 @@ owner (or this session) for the file.
 | Name | File (git-ignored) | Length | Loudness (as supplied) | Used in |
 |---|---|---|---|---|
 | music1 | `owner-music/music1.mp3` | 2:13 | | GRID EP1/EP2 landscape, worm (voiced + landscape), Terafab |
-| music2: "VYZEE (slowed)" (artists sweetiele, mikeeysmind; added 26 Dec 2026) | `owner-music/music2-vyzee-slowed.mp3` | 1:00 | -21.9 LUFS, peak -9.7 dBTP | not yet |
+| music2: "VYZEE (slowed)" (artists sweetiele, mikeeysmind; added 26 Dec 2026) | `owner-music/music2-vyzee-slowed.mp3` | 1:00 | -21.9 LUFS, peak -9.7 dBTP | The losing streak (landscape) |
 
 How to mix (same as GRID): `DUCK_RATIO=1.5 .claude/skills/news-video/scripts/add_music.sh <voice wav> <track> <out wav> 4`
 (4 dB under the voice, final -16 LUFS). A clip longer than the track loops it (`ffmpeg -stream_loop -1`).

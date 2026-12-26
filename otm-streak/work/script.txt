@@ -1,0 +1,12 @@
+[hook] A trader lost six trades in a row, and quit a system that was still working.
+[reveal] Here's the strange part. [four] The system only won four trades out of ten.
+[math] But every win paid two, and every loss cost one.
+[ten] Ten trades: four wins make plus eight. [six] Six losses cost six. [net] That's plus two, every ten trades.
+[streak] So why did six losses in a row feel like proof it was broken?
+[hundred] Run that same system for a hundred trades. [p6] The chance of six losses in a row somewhere? About eighty-seven percent.
+[p8] Eight in a row? Close to a coin flip.
+[normal] The streak wasn't a sign of failure. It was the math, showing up on schedule.
+[you] So when you hit a losing streak, ask one question: [ask] did I follow my rules?
+[wrong] Here's where most traders go wrong: [switch] they judge a system by its last five trades, [jump] and jump to a new one right before the wins come.
+[cta] Know your numbers before the streak hits, not during it.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
