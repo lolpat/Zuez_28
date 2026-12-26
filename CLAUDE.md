@@ -49,3 +49,7 @@
   half trading mindset. General clips must make sense to someone who has never traded (a one-line trading tie-in is
   optional), open with a blunt "you" line in the first 2 s, run 34-60 s, end on a clear choice, and use the mindset /
   self-improvement hashtag sets in `HASHTAGS.md`.
+- Analytics (owner's request, 26 Dec 2026): before planning any new clip or batch, refresh the numbers with
+  `analytics/README.md` (Buffer metrics -> `analytics/extract.py` -> `analytics/analyze.py`), read `analytics/REPORT.md`
+  and `analytics/LESSONS.md`, update the lessons if something changed, and use them for the hook, length, topic,
+  posting time and how many posts per day. Tell the owner in one or two lines what you applied.
