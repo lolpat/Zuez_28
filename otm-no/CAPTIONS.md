@@ -31,3 +31,7 @@ Instagram 1:
 Instagram 2:
 คนส่วนใหญ่ยอมแพ้ตรงคำว่าไม่ ครั้งสุดท้ายก่อนคำว่าใช่ เก็บไอเดียไว้ แก้สิ่งที่พลาด แล้วลองอีกครั้ง
 #ข้อคิด #พัฒนาตัวเอง #วินัย #OrderTheMarket
+
+## Posted
+27 Dec 2026, about 05:36 Thai time, through Buffer, AI label ON on all 4: TikTok @zuez_28 and IG @fxzuez_28 (Trial Reel)
+with the EN TikTok / Instagram 1 captions; TikTok @mindset_th and IG @otm_rangsong28 with the TH TikTok / Instagram 1 captions.
