@@ -5,7 +5,6 @@ TH Patinya) + music1, so when posted from this session the AI label is ON.
 Facts (checked 26 Dec 2026): announced 21 Mar 2026 by Tesla, SpaceX and xAI; aim of a terawatt of compute a year;
 two chip types (cars/Optimus, space-hardened); Musk said about 80% of the compute is meant for orbit;
 $20-25B at launch, a May 2026 filing put a full build-out at up to $119B (CNBC); critics: unproven, very early stage.
-Sources: CNBC 6 May 2026, TechCrunch 22 Mar 2026, Tom's Hardware, DatacenterDynamics, Electrek.
 
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
 

@@ -7,7 +7,8 @@
   Reels and TikTok; give two captions per language.
 - Posting to Instagram @fxzuez_28 (Buffer channel fxzuez_28): always post as a Trial Reel (Buffer `metadata.instagram.trialReelGraduationStrategy: "automatic"`, so Instagram shares it with followers if it does well). No collaborators on those posts (Trial Reels do not allow them). Other channels post normally.
 - Social captions: keep them short, give two different Instagram captions, and pick hashtags with `HASHTAGS.md`
-  (at most 5, always #OrderTheMarket).
+  (at most 5, always #OrderTheMarket). No "Source:" / "ที่มา:" lines in captions (owner's choice, 26 Dec 2026): fact
+  sources go in the topic's CREDITS.md only. Licence credits that a CC BY / CC BY-SA music or picture needs stay.
 - When a video uses CC BY music, put the credit line in every caption.
 - No end card (the logo / disclaimer / credit / handles-footer page): videos end on the outro scene and fade out.
 - In the outro scene (emblem + "ORDER THE MARKET" + "FOLLOW FOR MORE"), show the social handles under the follow
