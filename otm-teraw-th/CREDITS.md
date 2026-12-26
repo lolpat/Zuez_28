@@ -21,3 +21,6 @@ the animated drawing on the right and subtitles along the bottom. TikTok shows "
 - Build: `work/src/scenes_teraw.py` + `work/src/build_teraw.py`. They run from a checkout of
   `claude/laughing-thompson-5dng1i` (copy them into `otm-tera/work/`, then `python3 otm-tera/work/build_teraw.py en|th <photo dir>`),
   because they reuse that branch's engine (msnr-deep, otm-fish, otm-grid helpers).
+- Cover (first 0.45 s, used as the thumbnail): photo cubesats.jpg (NASA, public domain) behind the title.
+- Posted 26 Dec 2026 via Buffer as Instagram Reels with the AI label on: EN to @fxzuez_28, TH to @otm_rangsong28
+  (caption "Instagram 1" from CAPTIONS.md).

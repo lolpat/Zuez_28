@@ -30,3 +30,18 @@ gwide.write_wide()
 from otm import G
 open(f"{ROOT}/work/total.txt", "w").write(f"{G['TOTAL']:.3f}")
 cover.add(ROOT, ("เขาอยากได้ชิป", "มากกว่าทั้งโลก") if lang == "th" else ("HE WANTS MORE CHIPS", "THAN THE WHOLE WORLD"), "ข่าว" if lang == "th" else "NEWS")
+
+# cover: a real photo (Earth from orbit, NASA, public domain) behind the title, darkened for the text
+COVER_PHOTO, COVER_CREDIT = "cubesats.jpg", "Photo: NASA · public domain"
+p = f"{ROOT}/index.html"; h = open(p).read()
+h = h.replace("#cover img {", "#cover .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; margin: 0;\n"
+              "  filter: brightness(0.62) saturate(1.1); z-index: -2; }\n"
+              "#cover .shade { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.8) 100%); }\n"
+              "#cover .credit { position: absolute; right: 40px; bottom: 28px; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 20px; color: rgba(255,255,255,0.65); }\n"
+              "#cover { isolation: isolate; }\n#cover img.logo {", 1)
+h = h.replace('<div id="cover"><img src="assets/otm_emblem.png" alt=""/>',
+              f'<div id="cover"><img class="bg" src="assets/photos/{COVER_PHOTO}" alt=""/><div class="shade"></div>'
+              f'<img class="logo" src="assets/otm_emblem.png" alt=""/>', 1)
+h = h.replace('<div class="tag">', f'<div class="credit">{COVER_CREDIT}</div><div class="tag">', 1)
+assert h.count('class="bg"') == 1 and "img.logo {" in h
+open(p, "w").write(h)
