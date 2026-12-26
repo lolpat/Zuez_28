@@ -21,6 +21,17 @@ def name(s, x, y, text, t, size=64):
     i = s.label(x, y, text, size, GOLD, 0, 800, 0.14); s.pop(i, t, 0.45, 0.6); cue(t, "swell_1", -24); return i
 
 
+def photo(s, f, t_in, t_dim, t_out, hi=0.95, lo=0.24):
+    """generated illustration (no faces, logos or text): full frame, bright first, then dimmed behind the drawings"""
+    i = s.uid("ph")   # put it at the bottom of the scene, under the drawings and subtitles
+    s.items.insert(0, f'<image id="{i}" href="assets/img/{f}.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" style="opacity:0"/>')
+    tl(f'tl.fromTo("#{i}", {{opacity: 0}}, {{opacity: {hi}, duration: 0.45, immediateRender: false}}, {t_in:.3f});')
+    tl(f'tl.fromTo("#{i}", {{scale: 1.0}}, {{scale: 1.07, transformOrigin: "50% 50%", duration: {max(0.5, t_out - t_in):.3f}, ease: "none", immediateRender: false}}, {t_in:.3f});')
+    tl(f'tl.to("#{i}", {{opacity: {lo}, duration: 0.6}}, {t_dim:.3f});')
+    tl(f'tl.to("#{i}", {{opacity: 0, duration: 0.4}}, {t_out - 0.35:.3f});')
+    return i
+
+
 def hook(o, c):
     s = S(o, c, first=True); subs_w(s, o, c)
     cols, rows, sp = 26, 9, 46; x0 = 960 - sp * (cols - 1) / 2; y0 = 300
@@ -43,25 +54,21 @@ def hook(o, c):
     win = g(s, f'<circle cx="{x:.0f}" cy="{y}" r="15" fill="{GOLD}"/>', "w"); s.pop(win, tR + 0.3, 0.4, 0.2); cue(tR + 0.3, "pop_1", -22)
     set_text(ct, "5,127", tR + 0.3)
     for i in [grid, lb, win, ct] + xs_: out(i, tR + 1.3)
-    s2 = S(tR + 1.5, c)
+    photo(s, "workshop", tR + 1.3, tR + 2.6, c)
+    s2 = S(tR + 1.3, c)
     cyc = ""
     for r in range(6):
         w_ = 150 - r * 20; yy = 470 + r * 46
         cyc += f'<ellipse cx="960" cy="{yy}" rx="{w_}" ry="16" fill="none" stroke="{W_}" stroke-width="4"/>'
     cyc += f'<path d="M 810 470 L 860 740 M 1110 470 L 1060 740" stroke="{W_}" stroke-width="4"/>'
-    cy_ = g(s2, cyc, "cy"); s2.fade(cy_, tR + 1.6, 0.6, y=30)
-    c5 = s2.label(960, 330, L("5,127 PROTOTYPES", "ต้นแบบ 5,127 ชิ้น"), 44, GOLD, 0, 800, 0.1); s2.fade(c5, tR + 1.6, 0.4)
-    nm = name(s2, 960, 860, L("DYSON · BAGLESS VACUUM", "DYSON · เครื่องดูดฝุ่นไร้ถุง"), tR + 2.2, 46)
+    cy_ = g(s2, cyc, "cy"); s2.fade(cy_, tR + 2.7, 0.6, y=30)
+    c5 = s2.label(960, 330, L("5,127 PROTOTYPES", "ต้นแบบ 5,127 ชิ้น"), 44, GOLD, 0, 800, 0.1); s2.fade(c5, tR + 2.7, 0.4)
+    nm = name(s2, 960, 860, L("DYSON · BAGLESS VACUUM", "DYSON · เครื่องดูดฝุ่นไร้ถุง"), tR + 3.0, 46)
 
 
 def book(o, c):
-    s = S(o, c); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
-    bk = s.path("M 960 360 Q 860 320 740 340 L 740 600 Q 860 580 960 620 Q 1060 580 1180 600 L 1180 340 Q 1060 320 960 360 Z M 960 360 L 960 620",
-                W_, 5, drawn=True, style="opacity:0"); s.fade(bk, o + 0.1, 0.2); s.draw(bk, o + 0.1, 0.9)
-    st = g(s, "".join(f'<path d="M {sx} {sy} l 6 -16 l 6 16 l -16 -10 h 20 z" fill="{W_}"/>' for sx, sy in ((900, 300), (1010, 280), (1080, 310))), "st")
-    s.fade(st, o + 0.8, 0.5)
+    s = S(o, c); photo(s, "manuscript", o, K("pub") - 0.2, c); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
     tP = K("pub"); tH = K("hp")
-    for i in (bk, st): out(i, tP - 0.05)
     s2 = S(tP - 0.1, c)
     n = 10
     for j in range(n):
@@ -73,18 +80,17 @@ def book(o, c):
 
 
 def netflix(o, c):
-    s = S(o, c); subs_w(s, o, c); cue(o, "whoosh-short_2", -26)
-    tN = K("nf")
+    s = S(o, c); tN = K("nf"); photo(s, "office", o, tN + 1.4, c); subs_w(s, o, c); cue(o, "whoosh-short_2", -26)
     disc = g(s, f'<circle cx="640" cy="440" r="120" fill="none" stroke="{W_}" stroke-width="5"/><circle cx="640" cy="440" r="22" fill="none" stroke="{W_}" stroke-width="5"/>'
                 f'<path d="M 560 380 A 100 100 0 0 1 640 340" fill="none" stroke="{DIM}" stroke-width="4" stroke-linecap="round"/>', "dc")
-    s.fade(disc, tN + 0.1, 0.5, y=20)
-    ev = g(s, env(820, 540, 150, 100), "ev"); s.fade(ev, tN + 0.6, 0.4, y=20)
-    yr = s.label(640, 260, "2000", 44, DIM, 0, 800, 0.2); s.fade(yr, tN + 0.3, 0.4)
-    ar = s.path("M 980 450 L 1160 450 M 1130 420 L 1160 450 L 1130 480", W_, 6, drawn=True, style="opacity:0"); s.fade(ar, tN + 1.6, 0.2); s.draw(ar, tN + 1.6, 0.4)
+    s.fade(disc, tN + 1.5, 0.5, y=20)
+    ev = g(s, env(820, 540, 150, 100), "ev"); s.fade(ev, tN + 1.8, 0.4, y=20)
+    yr = s.label(640, 260, "2000", 44, DIM, 0, 800, 0.2); s.fade(yr, tN + 1.6, 0.4)
+    ar = s.path("M 980 450 L 1160 450 M 1130 420 L 1160 450 L 1130 480", W_, 6, drawn=True, style="opacity:0"); s.fade(ar, tN + 2.4, 0.2); s.draw(ar, tN + 2.4, 0.4)
     tag = g(s, f'<path d="M 1220 380 L 1560 380 L 1620 450 L 1560 520 L 1220 520 Z" fill="none" stroke="{W_}" stroke-width="5"/><circle cx="1580" cy="450" r="9" fill="{W_}"/>', "tg")
-    s.fade(tag, tN + 2.2, 0.4)
-    pr = s.label(1390, 470, "$50M", 64, GOLD, 0, 800, 0.02); s.pop(pr, tN + 2.6, 0.4, 0.5); cue(tN + 2.6, "pop_2", -24)
-    bl = s.label(1410, 330, "BLOCKBUSTER", 34, DIM, 0, 800, 0.2); s.fade(bl, tN + 2.4, 0.4)
+    s.fade(tag, tN + 2.8, 0.4)
+    pr = s.label(1390, 470, "$50M", 64, GOLD, 0, 800, 0.02); s.pop(pr, K("pass") - 1.5, 0.4, 0.5); cue(K("pass") - 1.5, "pop_2", -24)
+    bl = s.label(1410, 330, "BLOCKBUSTER", 34, DIM, 0, 800, 0.2); s.fade(bl, tN + 3.0, 0.4)
     tP = K("pass")
     stp = g(s, f'<g transform="rotate(-10 1410 450)"><rect x="1250" y="400" width="320" height="100" rx="10" fill="#000" stroke="{W_}" stroke-width="6"/></g>', "sp")
     s.pop(stp, tP, 0.3, 1.6)
@@ -99,15 +105,15 @@ def rocket_svg(x, y, col=W_):
 
 
 def rockets(o, c):
-    s = S(o, c); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
+    s = S(o, c); photo(s, "rocket", o, o + 1.3, c); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
     gr = s.path("M 260 800 L 1660 800", DIM, 3, style="opacity:0"); s.fade(gr, o + 0.1, 0.4)
     orb = g(s, f'<ellipse cx="960" cy="250" rx="760" ry="90" fill="none" stroke="{FAINT}" stroke-width="3" stroke-dasharray="10 12"/>', "ob"); s.fade(orb, o + 0.2, 0.5)
     ol = s.label(1700, 200, L("ORBIT", "วงโคจร"), 28, DIM, 0, 800, 0.2, "end"); s.fade(ol, o + 0.4, 0.4)
     xs = [480, 800, 1120, 1440]; keys = ["rk", "rk2", "rk3", "rk4"]
     for j, (x, kk) in enumerate(zip(xs, keys)):
-        t = K(kk)
-        r = g(s, rocket_svg(x, 790), "rk"); s.fade(r, o + 0.3 + 0.12 * j, 0.4)
-        nl = s.label(x, 850, f"#{j+1}", 30, DIM, 0, 800, 0.1); s.fade(nl, o + 0.4 + 0.12 * j, 0.4)
+        t = K(kk) + (1.5 if j == 0 else 0)
+        r = g(s, rocket_svg(x, 790), "rk"); s.fade(r, o + 1.3 + 0.12 * j, 0.4)
+        nl = s.label(x, 850, f"#{j+1}", 30, DIM, 0, 800, 0.1); s.fade(nl, o + 1.4 + 0.12 * j, 0.4)
         if j < 3:
             tl(f'tl.to("#{r}", {{y: -150, rotation: {(-25, 30, -40)[j]}, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.in"}}, {t + 0.1:.3f});')
             tl(f'tl.to("#{r}", {{opacity: 0.25, duration: 0.3}}, {t + 0.8:.3f});')
@@ -135,7 +141,7 @@ def question(o, c):
 
 
 def wrong(o, c):
-    s = S(o, c); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
+    s = S(o, c); photo(s, "door", o, K("count") - 0.1, K("cta")); subs_w(s, o, c); cue(o, "whoosh-short_1", -26)
     hd = s.label(960, 200, L("WHERE MOST PEOPLE GO WRONG", "จุดที่คนส่วนใหญ่พลาด"), 46, W_, 0, 800, 0.08); s.fade(hd, o + 0.1, 0.4)
     tC = K("count"); tQ = K("quit")
     xs = [300 + 140 * j for j in range(9)]; xe = []

@@ -9,3 +9,7 @@
 - Voice: ElevenLabs eleven_v4, EN Quentin (430 credits), TH Patinya (388 credits). AI label ON when posted here.
 - Music: the owner's "music2" (VYZEE slowed; owner takes responsibility for its rights), 4 dB under the voice,
   DUCK_RATIO=1.5, final -16 LUFS. Kept out of git with every mix that contains it.
+- Pictures (`assets/img/*.jpg`, copied to otm-no-th): generated for OTM with Higgsfield (nano_banana_3, about 0.75
+  credits each): workshop of vacuum prototypes, manuscript and letters on a desk, a 2000-era office with DVD mailers,
+  a plain rocket on an island pad at dawn, a door with light under it. No real faces, logos or readable text. Each one
+  shows bright at the start of its story, then dims behind the drawings (`photo()` in `work/scenes_no.py`).
