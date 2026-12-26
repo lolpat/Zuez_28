@@ -1,5 +1,5 @@
-# OTM · Every big idea was told no (landscape 16:9, pure black-and-white)
-Files (git-ignored, contain the owner's music2): `out-usermusic/otm-no-{en,th}-wide.mp4`. EN 61.5 s, TH 68.4 s, -16.1 LUFS.
+# OTM · Every big idea was told no (landscape 16:9, usual OTM look)
+Files (git-ignored, contain the owner's music2): `out-usermusic/otm-no-{en,th}-wide.mp4` (the usual gold OTM look, the one to post). The `-mono` files are the black-and-white test the owner did not want. EN 61.5 s, TH 68.4 s, -16.1 LUFS.
 AI voice (EN Quentin, TH Patinya): when posted from this session the AI label is ON. General mindset (HASHTAGS.md sets).
 
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)

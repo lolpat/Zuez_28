@@ -18,7 +18,7 @@ def env(x, y, w=110, h=74, col=W_):
             f'<path d="M {x-w/2+6} {y-h/2+8} L {x} {y+6} L {x+w/2-6} {y-h/2+8}" fill="none" stroke="{col}" stroke-width="4" stroke-linejoin="round"/>')
 
 def name(s, x, y, text, t, size=64):
-    i = s.label(x, y, text, size, W_, 0, 800, 0.14); s.pop(i, t, 0.45, 0.6); cue(t, "swell_1", -24); return i
+    i = s.label(x, y, text, size, GOLD, 0, 800, 0.14); s.pop(i, t, 0.45, 0.6); cue(t, "swell_1", -24); return i
 
 
 def hook(o, c):
@@ -40,7 +40,7 @@ def hook(o, c):
     lb = s.label(960, 760, L("PROTOTYPES THAT DIDN'T WORK", "ต้นแบบที่ไม่สำเร็จ"), 34, DIM, 0, 800, 0.16); s.fade(lb, o + 1.2, 0.4)
     # reveal: the last one works
     k = n; x, y = x0 + sp * (k % cols), y0 + sp * (k // cols)
-    win = g(s, f'<circle cx="{x:.0f}" cy="{y}" r="15" fill="{W_}"/>', "w"); s.pop(win, tR + 0.3, 0.4, 0.2); cue(tR + 0.3, "pop_1", -22)
+    win = g(s, f'<circle cx="{x:.0f}" cy="{y}" r="15" fill="{GOLD}"/>', "w"); s.pop(win, tR + 0.3, 0.4, 0.2); cue(tR + 0.3, "pop_1", -22)
     set_text(ct, "5,127", tR + 0.3)
     for i in [grid, lb, win, ct] + xs_: out(i, tR + 1.3)
     s2 = S(tR + 1.5, c)
@@ -50,7 +50,7 @@ def hook(o, c):
         cyc += f'<ellipse cx="960" cy="{yy}" rx="{w_}" ry="16" fill="none" stroke="{W_}" stroke-width="4"/>'
     cyc += f'<path d="M 810 470 L 860 740 M 1110 470 L 1060 740" stroke="{W_}" stroke-width="4"/>'
     cy_ = g(s2, cyc, "cy"); s2.fade(cy_, tR + 1.6, 0.6, y=30)
-    c5 = s2.label(960, 330, L("5,127 PROTOTYPES", "ต้นแบบ 5,127 ชิ้น"), 44, W_, 0, 800, 0.1); s2.fade(c5, tR + 1.6, 0.4)
+    c5 = s2.label(960, 330, L("5,127 PROTOTYPES", "ต้นแบบ 5,127 ชิ้น"), 44, GOLD, 0, 800, 0.1); s2.fade(c5, tR + 1.6, 0.4)
     nm = name(s2, 960, 860, L("DYSON · BAGLESS VACUUM", "DYSON · เครื่องดูดฝุ่นไร้ถุง"), tR + 2.2, 46)
 
 
@@ -83,7 +83,7 @@ def netflix(o, c):
     ar = s.path("M 980 450 L 1160 450 M 1130 420 L 1160 450 L 1130 480", W_, 6, drawn=True, style="opacity:0"); s.fade(ar, tN + 1.6, 0.2); s.draw(ar, tN + 1.6, 0.4)
     tag = g(s, f'<path d="M 1220 380 L 1560 380 L 1620 450 L 1560 520 L 1220 520 Z" fill="none" stroke="{W_}" stroke-width="5"/><circle cx="1580" cy="450" r="9" fill="{W_}"/>', "tg")
     s.fade(tag, tN + 2.2, 0.4)
-    pr = s.label(1390, 470, "$50M", 64, W_, 0, 800, 0.02); s.pop(pr, tN + 2.6, 0.4, 0.5); cue(tN + 2.6, "pop_2", -24)
+    pr = s.label(1390, 470, "$50M", 64, GOLD, 0, 800, 0.02); s.pop(pr, tN + 2.6, 0.4, 0.5); cue(tN + 2.6, "pop_2", -24)
     bl = s.label(1410, 330, "BLOCKBUSTER", 34, DIM, 0, 800, 0.2); s.fade(bl, tN + 2.4, 0.4)
     tP = K("pass")
     stp = g(s, f'<g transform="rotate(-10 1410 450)"><rect x="1250" y="400" width="320" height="100" rx="10" fill="#000" stroke="{W_}" stroke-width="6"/></g>', "sp")
@@ -143,7 +143,7 @@ def wrong(o, c):
         e = g(s, xmark(x, 480, 40, 5), "x"); s.pop(e, tC + 0.12 * j, 0.3, 0.4); xe.append(e)
     cue(tC, "tick-crisp_2", -28)
     ys = g(s, f'<circle cx="1560" cy="480" r="52" fill="none" stroke="{W_}" stroke-width="5" stroke-dasharray="10 8"/>', "ys"); s.fade(ys, tC + 1.2, 0.4)
-    yl = s.label(1560, 494, L("YES", "ใช่"), 34, W_, 0, 800, 0.1); s.fade(yl, tC + 1.2, 0.4)
+    yl = s.label(1560, 494, L("YES", "ใช่"), 34, GOLD, 0, 800, 0.1); s.fade(yl, tC + 1.2, 0.4)
     mk = s.path(f"M {xs[-1]} 560 L {xs[-1]} 640", W_, 4, style="opacity:0"); s.fade(mk, tQ + 0.2, 0.3)
     ql = s.label(xs[-1], 690, L("QUIT HERE", "ยอมแพ้ตรงนี้"), 34, W_, 0, 800, 0.12); s.pop(ql, tQ + 0.2, 0.4, 0.5); cue(tQ + 0.2, "land_1", -22)
     tl(f'tl.to("#{ys}", {{opacity: 0.25, duration: 0.6}}, {tQ + 1.0:.3f});')
