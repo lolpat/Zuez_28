@@ -659,7 +659,7 @@
     el.style.backgroundImage = img ? `url("${img}")` : "";
     el.style.setProperty("--veil", String((+(lsRaw("otm_bg_veil") ?? 55)) / 100));
     document.documentElement.classList.toggle("has-bg", id !== "none" && (id !== "custom" || !!img));
-    document.documentElement.classList.toggle("glass-clear", lsRaw("otm_glass") !== "frost"); // clear glass unless the member chose frosted
+    document.documentElement.classList.toggle("glass-clear", lsRaw("otm_glass") === "clear"); // frosted glass unless the member chose clear
   }
   // a gold name chip beside each icon while the menu is folded to its icon rail
   function railTips() {
@@ -706,7 +706,7 @@
         <button type="button" class="bgp__t ${cur === "custom" ? "is-on" : ""}" data-bg="custom" ${img ? "" : "hidden"}><span class="bgp__sw bgp__sw--img" style="${img ? `background-image:url('${img}')` : ""}"></span><span>${t("bg.custom")}</span></button>
         <label class="bgp__t bgp__up"><input type="file" accept="image/*" id="bg-file" class="sr-only"><span class="bgp__sw bgp__sw--add" aria-hidden="true">+</span><span>${t("bg.upload")}</span></label>
       </div>
-      <div class="bgp__glass"><span>${t("bg.glass")}</span><div class="seg seg--sm" role="group" aria-label="${esc(t("bg.glass"))}">${["clear", "frost"].map((k) => `<button type="button" data-glass="${k}" aria-pressed="${(lsRaw("otm_glass") === "frost" ? "frost" : "clear") === k}">${t("bg.glass." + k)}</button>`).join("")}</div></div>
+      <div class="bgp__glass"><span>${t("bg.glass")}</span><div class="seg seg--sm" role="group" aria-label="${esc(t("bg.glass"))}">${["clear", "frost"].map((k) => `<button type="button" data-glass="${k}" aria-pressed="${(lsRaw("otm_glass") === "clear" ? "clear" : "frost") === k}">${t("bg.glass." + k)}</button>`).join("")}</div></div>
       <label class="field bgp__veil"><span>${t("bg.veil")} <b id="bg-veil-n">${veil}%</b></span><input type="range" min="0" max="90" step="5" value="${veil}" id="bg-veil"></label>
       <div class="pf-mbtns">${img ? `<button type="button" class="btn btn--ghost btn--sm" id="bg-del">${t("bg.remove")}</button>` : ""}<button type="button" class="btn btn--gold btn--sm" data-close>${t("bg.done")}</button></div>`, (box) => {
       const pick = (id) => { lsPut("otm_bg", id); applyBg(); $$("[data-bg]", box).forEach((b) => b.classList.toggle("is-on", b.dataset.bg === id)); };

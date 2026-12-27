@@ -2561,7 +2561,7 @@ html.has-bg .view .dlast { background: var(--glass-card); }
 }
 /* touch screens skip the live blur and get a firmer glass instead */
 @media (hover: none), (pointer: coarse) {
-  :root { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02) 45%, rgba(var(--crimson-rgb), .12)), rgba(14, 10, 11, .78); }
+  :root { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02) 45%, rgba(var(--crimson-rgb), .12)), rgba(14, 10, 11, .92); }
   html.light { --glass-card: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .86)); }
 }
 
@@ -3291,3 +3291,6 @@ html.light .steps .step::before { color: transparent; }
 .gate__home { padding: 0 18px; border: 1px solid rgba(var(--accent-rgb), .45); border-radius: 999px; background: rgba(var(--accent-rgb), .06); transition: background .2s, border-color .2s; }
 .gate__home:hover { background: rgba(var(--accent-rgb), .14); border-bottom-color: rgba(var(--accent-rgb), .45); }
 @media (prefers-reduced-motion: reduce) { .gate__dot { animation: none; } }
+
+/* tiles that sit straight on the background (not inside a card) keep a solid glass even in clear mode, so their text stays readable */
+html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-color: var(--glass-edge); }
