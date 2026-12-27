@@ -3253,3 +3253,41 @@ html.light .hx-card { background: rgba(255, 255, 255, .72); border-color: var(--
 .steps .step::after { height: 2px; background: linear-gradient(90deg, rgba(var(--accent-rgb), .9), rgba(var(--accent-rgb), .25)); }
 html.light .steps .step::before { color: transparent; }
 .gate .auth__top .pal-btn { margin-left: auto; }
+
+/* ---- login / sign-up showcase, style 2: chart grid, rising candles, gold glass ---- */
+.gate__show { background: radial-gradient(70% 55% at 100% 0%, rgba(109, 3, 23, .55), transparent 62%), radial-gradient(60% 45% at 0% 100%, rgba(var(--accent-rgb), .12), transparent 65%), #070607; }
+.gate__mark { display: none; }
+.gate__grid { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 85%); }
+.gate__candles { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 18%; opacity: .18; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 80%, transparent); }
+.gate__candles .u { fill: #d9b65a; stroke: #d9b65a; } .gate__candles .d { fill: #a3122f; stroke: #a3122f; }
+.gate__candles line { stroke-width: 1.4; }
+.gate__glow { background: radial-gradient(circle, rgba(229, 33, 80, .14), transparent 62%); }
+
+.gate__chip { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px;
+  background: rgba(var(--accent-rgb), .07); border: 1px solid rgba(var(--accent-rgb), .3); font-size: .7rem; }
+.gate__dot { width: 7px; height: 7px; border-radius: 50%; background: #f4dc88; box-shadow: 0 0 0 3px rgba(244, 220, 136, .18), 0 0 10px rgba(244, 220, 136, .8); animation: gateDot 2.6s ease-in-out -1s infinite; }
+@keyframes gateDot { 50% { opacity: .45; } }
+.gate__title { margin-top: -6px; font-size: clamp(1.6rem, 2.7vw, 2.15rem); background: linear-gradient(100deg, #fff 0%, #fff 38%, #f4dc88 70%, #cfa94f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.gate__mock { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(34, 30, 26, .78), rgba(14, 12, 13, .86));
+  -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid rgba(var(--accent-rgb), .28); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 60px rgba(109, 3, 23, .25); }
+.gate__mock::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #f4dc88, transparent); opacity: .8; }
+.gate__tiles div { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .06); }
+.gate__tiles div:first-child { border-color: rgba(var(--accent-rgb), .3); background: linear-gradient(160deg, rgba(var(--accent-rgb), .1), rgba(255, 255, 255, .02)); }
+.gate__eq { display: block; width: 100%; height: 54px; margin: -2px 0 -4px; }
+.gate__cal i { aspect-ratio: 1.6; }
+.gate__note { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .06); }
+
+.gate__feats { gap: 0; padding: 4px 18px; border-radius: 18px; background: rgba(255, 255, 255, .025); border: 1px solid rgba(255, 255, 255, .06); }
+.gate__feats li { padding: 14px 0; }
+.gate__feats li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
+.gate__ic { border-radius: 50%; color: #2a1a00; border: 0; background: linear-gradient(135deg, #f6e7a6, #cfa94f 55%, #9c7430); box-shadow: 0 6px 18px rgba(207, 169, 79, .25); }
+
+.gate__home { padding: 0 18px; border: 1px solid rgba(var(--accent-rgb), .45); border-radius: 999px; background: rgba(var(--accent-rgb), .06); transition: background .2s, border-color .2s; }
+.gate__home:hover { background: rgba(var(--accent-rgb), .14); border-bottom-color: rgba(var(--accent-rgb), .45); }
+@media (prefers-reduced-motion: reduce) { .gate__dot { animation: none; } }
