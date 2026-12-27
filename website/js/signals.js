@@ -399,8 +399,8 @@
       // each room's own headline numbers
       const per1 = rs.map((r) => {
         const own = items.filter((x) => x.room === r), i = rooms.indexOf(r);
-        if (r.days && r.days.length) { const s = computeDays(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.greenSub", { p: num((s.green / Math.max(1, s.days)) * 100, 0), n: s.days }), lots: s.lots }; }
-        const s = compute(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.wrSub", { p: num(s.wr, 0), n: s.n }), lots: s.lots };
+        if (r.days && r.days.length) { const s = computeDays(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.greenSub", { p: num((s.green / Math.max(1, s.days)) * 100, 0), n: s.days }), lots: s.lots, rr: null }; }
+        const s = compute(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.wrSub", { p: num(s.wr, 0), n: s.n }), lots: s.lots, rr: s.rr };
       });
       const lots = [0.01, 0.1, 0.5, 1].map((lot, k) => [lot, per1.reduce((a, p) => a + p.lots[k][1], 0)]);
       const topNow = per1.filter((p) => p.month).reduce((a, p) => (!a || p.month > a.month ? p : a), null);
@@ -420,11 +420,12 @@
           <div><b class="gold">${num((greenDays / Math.max(1, dayNets.length)) * 100, 0)}%</b><span>${t("sig.d.green")}</span></div>
         </div>
         <section class="card sig-card sig-cmp"><h4>${t("sig.all.cmp")}</h4>
-          <div class="sig-cmp__head" aria-hidden="true"><span></span><span>${t("sig.all.colNow")}</span><span>${t("sig.pips")}</span></div>
+          <div class="sig-cmp__head" aria-hidden="true"><span></span><span>${t("sig.all.colNow")}</span><span>RR</span><span>${t("sig.pips")}</span></div>
           ${per1.map((p) => `<button type="button" class="sig-cmp__r" data-room="${p.i}">
             <span class="sig-cmp__b">${badge(p.r)}</span>
             <span class="sig-cmp__n"><b>${esc(p.r.name)}</b><small>${p.sub}</small></span>
             <span class="sig-cmp__m ${p.month > 0 ? "up" : p.month < 0 ? "down" : "muted"}">${p.month ? sgn(p.month) : "–"}</span>
+            <span class="sig-cmp__rr ${p.rr ? "gold" : "muted"}" title="${p.rr ? esc(t("sig.all.rrTip", { n: p.rr.n, w: num(p.rr.win, 1) })) : ""}">${p.rr ? `${sgn(p.rr.total, Math.abs(p.rr.total) >= 100 ? 0 : 1)}R<small>1:${num(p.rr.win, 1)}</small>` : "–"}</span>
             <b class="sig-cmp__p ${p.net >= 0 ? "up" : "down"}">${sgn(p.net)}</b><i class="sig-dg__chev" aria-hidden="true"></i></button>`).join("")}
         </section>
         ${summary([
