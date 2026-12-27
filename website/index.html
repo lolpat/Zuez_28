@@ -55,7 +55,13 @@
     <section class="hero hero--stage">
       <div class="wrap">
         <div class="hx-stage">
-          <span class="eyebrow hx-eyebrow" data-i18n="hero.eyebrow">พื้นที่สมาชิก IB เท่านั้น</span>
+          <div class="hx-eyebrow">
+            <span class="eyebrow" data-i18n="hero.eyebrow" data-net-fallback>พื้นที่สมาชิก IB เท่านั้น</span>
+            <div class="hx-net" data-network hidden>
+              <b class="hx-card__num hx-net__num" data-net-total></b>
+              <span class="hx-net__txt"><span data-i18n="net.label">สมาชิกทั้งหมดในเครือข่าย</span><small data-net-sub></small></span>
+            </div>
+          </div>
           <p class="hx-word hx-word--l" aria-hidden="true"><span>O</span><span>R</span><span>D</span><span>E</span><span>R</span></p>
           <div class="hx-slot">
           <div class="orbit cosmos" aria-hidden="true">
@@ -83,24 +89,6 @@
         <div class="hero__copy hx-copy">
           <h1 data-i18n-html="hero.title"><span style="white-space:nowrap">สัญญาณทองคำ</span> + Journal<br><span style="white-space:nowrap">ฟรีผ่าน IB ของเรา</span></h1>
           <p class="lead" data-i18n="hero.lead">พอร์ทัลสำหรับเทรดเดอร์ที่เปิดบัญชีผ่าน IB ของ Order The Market ที่ Vantage, PU Prime และ VT Markets มี Journal ที่เปลี่ยนประวัติการเทรดของคุณเป็นตัวเลขที่เอาไปปรับได้จริง</p>
-        </div>
-        <div class="hx-stats">
-          <div class="hx-card hx-card--net" data-network hidden>
-            <b class="hx-card__num" data-net-total></b>
-            <div class="hx-card__txt"><p data-i18n="net.label">สมาชิกทั้งหมดในเครือข่าย</p><p class="hx-card__sub" data-net-sub></p></div>
-          </div>
-          <div class="hx-card">
-            <b class="hx-card__num">3</b>
-            <div class="hx-card__txt"><p data-i18n="hx.brokers">โบรกเกอร์พาร์ตเนอร์</p><p class="hx-card__sub">Vantage · PU Prime · VT Markets</p></div>
-          </div>
-          <div class="hx-card">
-            <b class="hx-card__num" data-i18n="hx.approve.n">24 ชม.</b>
-            <div class="hx-card__txt"><p data-i18n="hx.approve">ทีมอนุมัติส่วนใหญ่ภายใน 24 ชั่วโมงหลังสมัคร</p></div>
-          </div>
-          <div class="hx-card">
-            <b class="hx-card__num" data-i18n="hx.join.n">10 นาที</b>
-            <div class="hx-card__txt"><p data-i18n="hx.join">สมัครครบสามขั้นตอนในไม่ถึง 10 นาที</p></div>
-          </div>
         </div>
       </div>
     </section>

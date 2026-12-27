@@ -62,6 +62,7 @@
         : n.ibs ? t("net.subIb", { i: fmt(n.ibs) }) : "";
     };
     box.hidden = false; sub(); document.addEventListener("otm:lang", sub);
+    $$("[data-net-fallback]").forEach((el) => { el.hidden = true; });   // the count takes the place of the "IB members only" line
     num.textContent = fmt(total);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const run = () => {
