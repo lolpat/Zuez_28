@@ -3096,7 +3096,7 @@
 
   // ------------------------------------------------------------ boot
   document.addEventListener("DOMContentLoaded", async () => {
-    if (window.__deskHost) return;   // the portal runs in the scaled inner frame (see app.html)
+    if (window.__deskHost) { document.documentElement.classList.remove("i18n-wait"); return; }   // the portal runs in the scaled inner frame (see app.html)
     if (/[?&]desk=1/.test(location.search)) document.querySelectorAll("[data-top]").forEach((x) => { x.target = "_parent"; });
     I.apply();
     $$("[data-telegram]").forEach((a) => { a.href = cfg.TELEGRAM_URL; a.target = "_blank"; a.rel = "noopener"; });

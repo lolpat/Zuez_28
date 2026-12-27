@@ -149,7 +149,7 @@
         <div class="bx-body" role="tabpanel">
           <div class="bx-left">
             ${bonusBox(b.bonus)}
-            ${b.code ? `<div class="broker__code"><span class="broker__codelbl" data-i18n="brokers.code"></span><b>${b.code}</b>
+            ${b.code ? `<div class="broker__code"><span class="broker__codelbl" data-i18n="brokers.code"></span><b class="code0">${b.code}</b>
               <button class="btn btn--quiet btn--sm" type="button" data-copy="${b.code}" data-i18n="app.copy"></button></div>` : ""}
             ${ready ? `<a class="btn btn--gold bx-cta" href="${b.url}" target="_blank" rel="noopener sponsored">${x.first ? t("calc.cta", { name: b.name, pct: x.first }) : t("brokers.open")} ${ext}</a>`
                     : `<span class="badge" data-i18n="brokers.soon"></span>`}
@@ -252,15 +252,37 @@
     const box = $(".form-msg", form);
     box.hidden = false; box.className = "alert alert--ok form-msg"; box.textContent = msg;
   }
+  // Say what's wrong right under the field, in words, not only with a red border.
+  function fieldErr(el, msg) {
+    const lab = el.closest("label") || el.parentElement;
+    let box = lab.querySelector(".field-err");
+    if (!box) {
+      box = document.createElement("small"); box.className = "field-err"; box.id = `err-${el.name}`;
+      box.setAttribute("aria-live", "polite"); lab.appendChild(box);
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") fieldErr(el, ""); });
+    }
+    box.textContent = msg || ""; box.hidden = !msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (msg) el.setAttribute("aria-describedby", box.id); else el.removeAttribute("aria-describedby");
+  }
+  function fieldName(el) {
+    const s = (el.closest("label")?.querySelector("span")?.textContent || el.name).trim();
+    // "Full name" -> "full name", but keep "MT4/MT5 account number" and "Telegram username" as they are
+    return window.OTMI18n.lang === "en" && /^[A-Z][a-z]/.test(s) && !/^Telegram/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+  }
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function require(form, names) {
-    let ok = true;
+    let first = null;
     names.forEach((n) => {
-      const el = form.elements[n];
-      const bad = !String(el.value || "").trim();
-      el.setAttribute("aria-invalid", bad ? "true" : "false");
-      if (bad && ok) { el.focus(); ok = false; }
+      const el = form.elements[n], v = String(el.value || "").trim();
+      let msg = "";
+      if (!v) msg = t("auth.err.fieldEmpty", { f: fieldName(el) });
+      else if (el.type === "email" && !EMAIL.test(v)) msg = t("auth.err.email");
+      fieldErr(el, msg);
+      if (msg && !first) first = el;
     });
-    return ok;
+    if (first) first.focus();
+    return !first;
   }
   const errText = (e) => e.message === "bad-login" ? t("auth.err.login") : e.message === "email-taken" ? t("auth.err.taken") : t("auth.err.generic", { msg: e.message });
 
@@ -279,13 +301,13 @@
     if (login) {
       login.addEventListener("submit", async (e) => {
         e.preventDefault(); setError(login, "");
-        if (!require(login, ["email", "password"])) return setError(login, t("auth.err.required"));
+        if (!require(login, ["email", "password"])) return setError(login, t("auth.err.someEmpty"));
         const btn = $("button[type=submit]", login); btn.disabled = true;
         try { await store.signIn(login.email.value.trim(), login.password.value); location.href = "app.html"; }
         catch (err) { setError(login, errText(err)); btn.disabled = false; }
       });
       $("#forgot").addEventListener("click", async () => {
-        if (!require(login, ["email"])) return setError(login, t("auth.err.required"));
+        if (!require(login, ["email"])) return setError(login, "");
         try { await store.resetPassword(login.email.value.trim()); setOk(login, t("auth.sent")); }
         catch (err) { setError(login, errText(err)); }
       });
@@ -303,12 +325,12 @@
       apply(reg);
       reg.addEventListener("submit", async (e) => {
         e.preventDefault(); setError(reg, "");
-        if (!require(reg, ["full_name", "email", "telegram"])) return setError(reg, t("auth.err.required"));
+        if (!require(reg, ["full_name", "email", "telegram"])) return setError(reg, t("auth.err.someEmpty"));
         const pick = $("#broker-pick", reg);
         pick.setAttribute("aria-invalid", reg.broker.value ? "false" : "true");
         if (!reg.broker.value) { pick.querySelector("input").focus(); return setError(reg, t("auth.err.broker")); }
-        if (!require(reg, ["account_number", "password"])) return setError(reg, t("auth.err.required"));
-        if (reg.password.value.length < 8) { reg.password.setAttribute("aria-invalid", "true"); return setError(reg, t("auth.err.short")); }
+        if (!require(reg, ["account_number", "password"])) return setError(reg, t("auth.err.someEmpty"));
+        if (reg.password.value.length < 8) { fieldErr(reg.password, t("auth.err.pwLen", { n: reg.password.value.length })); reg.password.focus(); return setError(reg, ""); }
         if (!reg.agree.checked) return setError(reg, t("auth.err.agree"));
         const btn = $("button[type=submit]", reg); btn.disabled = true;
         let tg = reg.telegram.value.trim(); if (tg && !tg.startsWith("@")) tg = "@" + tg;

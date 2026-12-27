@@ -236,6 +236,10 @@
       "auth.err.generic": "มีบางอย่างผิดพลาด: {msg}",
       "auth.err.required": "กรอกช่องนี้ด้วย",
       "auth.err.short": "รหัสผ่านสั้นเกินไป",
+      "auth.err.fieldEmpty": "กรุณากรอก{f}",
+      "auth.err.someEmpty": "ยังมีช่องที่ต้องกรอก ดูข้อความสีแดงใต้ช่องนั้น",
+      "auth.err.email": "อีเมลต้องมี @ และชื่อโดเมน เช่น name@gmail.com",
+      "auth.err.pwLen": "ต้องมีอย่างน้อย 8 ตัวอักษร ตอนนี้มี {n}",
       "auth.err.agree": "ติ๊กยอมรับคำเตือนความเสี่ยงก่อน",
       "auth.err.broker": "เลือกโบรกเกอร์ที่คุณเปิดบัญชีไว้",
       "auth.sent": "ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว",
@@ -1556,6 +1560,10 @@
       "auth.err.generic": "Something went wrong: {msg}",
       "auth.err.required": "Please fill this in",
       "auth.err.short": "Password is too short",
+      "auth.err.fieldEmpty": "Enter your {f}",
+      "auth.err.someEmpty": "A few fields still need filling in. Look for the red note under each one.",
+      "auth.err.email": "An email needs an @ and a domain, like name@gmail.com",
+      "auth.err.pwLen": "Use at least 8 characters. This one has {n}.",
       "auth.err.agree": "Tick the risk acknowledgement first",
       "auth.err.broker": "Choose the broker your account is with",
       "auth.sent": "We sent a password reset link to your email",
@@ -2659,6 +2667,7 @@
     scope.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
     scope.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     scope.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    if (scope === document) document.documentElement.classList.remove("i18n-wait");
   }
   function setLang(l) {
     lang = D[l] ? l : "th";
