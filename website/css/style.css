@@ -3294,3 +3294,14 @@ html.light .steps .step::before { color: transparent; }
 
 /* tiles that sit straight on the background (not inside a card) keep a solid glass even in clear mode, so their text stays readable */
 html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-color: var(--glass-edge); }
+
+/* trade rows in the day popup and the rail open that trade's note */
+.jr-recent li:has(> .jr-tr) { display: block; padding: 0; }
+.jr-tr { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto 12px; gap: 10px; align-items: center; padding: 10px 6px; border-radius: 10px; transition: background .2s ease; }
+.jr-tr:hover, .jr-tr:focus-visible { background: rgba(255, 255, 255, .045); }
+.jr-tr:focus-visible { outline: 2px solid var(--gold, #d9b45a); outline-offset: 1px; }
+.jr-tr > span:first-child { min-width: 0; }
+.jr-tr__n { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-style: normal; font-size: .74rem; color: var(--gold, #d9b45a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jr-tr__n--add { color: var(--muted); opacity: .75; }
+.jr-tr__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.jr-tr__chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-top: 1.5px solid var(--muted); transform: rotate(45deg); opacity: .6; }

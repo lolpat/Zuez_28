@@ -49,9 +49,10 @@
   const fail = (e) => toast(t("app.error", { msg: e && e.message ? e.message : String(e) }));
 
   // ------------------------------------------------------------ modal
-  let lastFocus = null;
+  let lastFocus = null, modalTimer = 0;
   function openModal(title, html, onMount) {
     const m = $("#modal");
+    clearTimeout(modalTimer);   // a popup opened right after another closes must not be wiped by that close
     lastFocus = document.activeElement;
     $("#modal-title").textContent = title;
     $("#modal-body").innerHTML = html;
@@ -63,7 +64,7 @@
   }
   function closeModal() {
     const m = $("#modal"); m.classList.remove("show");
-    setTimeout(() => { m.hidden = true; $("#modal-body").innerHTML = ""; }, 220);
+    modalTimer = setTimeout(() => { m.hidden = true; $("#modal-body").innerHTML = ""; }, 220);
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
@@ -747,7 +748,18 @@
     try { await state.store.saveDay(key, row); return true; } catch (err) { fail(err); return false; }
   }
   const moodChips = (cur, attr = "data-mood") => `<div class="chips dy-moods">${MOODS.map((m) => `<button type="button" class="chip" ${attr}="${m}" aria-pressed="${cur === m}">${t("mood." + m)}</button>`).join("")}</div>`;
-  const tradeLi = (x, sub) => `<li><span><b>${esc(x.symbol)}</b><small>${sub}</small></span><span class="jr-side jr-side--${x.side}">${(x.side || "").toUpperCase()}</span><b class="${cls(S.net(x))}">${money(S.net(x))}</b></li>`;
+  // each trade row opens its note; a small line shows the system / note already written
+  const tradeLi = (x, sub) => {
+    const su = x.setup_id && state.setups.find((s) => s.id === x.setup_id);
+    const hint = su || x.note
+      ? `<em class="jr-tr__n">${su ? `<i class="jr-tr__dot"></i>${esc(su.name)}` : ""}${su && x.note ? " · " : ""}${x.note ? esc(x.note.slice(0, 60)) : ""}</em>`
+      : `<em class="jr-tr__n jr-tr__n--add">${t("note.add")}</em>`;
+    return `<li><button type="button" class="jr-tr" data-tid="${esc(x.id)}"><span><b>${esc(x.symbol)}</b><small>${sub}</small>${hint}</span><span class="jr-side jr-side--${x.side}">${(x.side || "").toUpperCase()}</span><b class="${cls(S.net(x))}">${money(S.net(x))}</b><i class="jr-tr__chev" aria-hidden="true"></i></button></li>`;
+  };
+  const wireTradeLis = (box, back) => $$("[data-tid]", box).forEach((b) => b.addEventListener("click", () => {
+    const tr = state.trades.find((x) => x.id === b.dataset.tid); if (!tr) return;
+    closeModal(); noteModal(tr, back);
+  }));
   function journalRail(scoped) {
     const day = dayOf(new Date()), dd = dayGet(day), done = dd.checks || [], note = dd.note || "";
     const recent = scoped.slice().sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time)).slice(0, 8);
@@ -805,6 +817,7 @@
       $$("[data-dm-mood]", box).forEach((b) => b.addEventListener("click", () => { mood = mood === b.dataset.dmMood ? "" : b.dataset.dmMood; $$("[data-dm-mood]", box).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.dmMood === mood))); }));
       $("#dm-save", box).addEventListener("click", async () => { if (await daySave(key, { note: $("#dm-note", box).value.slice(0, 4000), mood })) { closeModal(); toast(t("pf.saved")); render(); } });
       const sh = $("#dm-show", box); if (sh) sh.addEventListener("click", () => { closeModal(); showTrades(); });
+      wireTradeLis(box, () => dayModal(key, scoped, showTrades));
     });
   }
 
@@ -1090,6 +1103,7 @@
       $$("[data-cal]", v).forEach((b) => b.addEventListener("click", () => {
         const d = +b.dataset.cal; state.cal = d ? new Date(y, mo + d, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1); drawCal();
       }));
+      wireTradeLis(v);   // the rail's recent trades open their note too
       $$("#cal-card [data-day]", v).forEach((b) => b.addEventListener("click", () => dayModal(b.dataset.day, scoped, () => {
         f.period = "custom"; f.from = f.to = b.dataset.day; state.shown = 25; render();
         const tr = $("#trade-rows"); if (tr) tr.closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2266,7 +2280,7 @@
   }
 
   const FEELINGS = ["calm", "focused", "confident", "anxious", "fomo", "revenge", "tired"];
-  function noteModal(tr) {
+  function noteModal(tr, back) {
     if (!tr) return;
     const n = S.net(tr);
     let tags = [...(tr.tags || [])], exec = tr.execution || 0, feel = tr.feeling || "";
@@ -2274,10 +2288,10 @@
       <p class="muted" style="margin-top:-8px"><b class="${tr.side === "buy" ? "side-buy" : "side-sell"}">${tr.side === "buy" ? "Buy" : "Sell"}</b> ${esc(tr.symbol)} · ${fmt.num(tr.volume, 2)} lot · ${fmt.dateTime(tr.open_time)} → ${fmt.dateTime(tr.close_time)} · <b class="${cls(n)}">${money(n)}</b></p>
       <form class="form-grid" id="note-form" style="margin-top:18px" novalidate>
         <div class="form-grid form-grid--2">
-          <label class="field"><span>${t("note.setup")}</span><select class="input" name="setup"><option value="">${t("note.setup.none")}</option>${state.setups.map((s) => `<option value="${esc(s.id)}" ${tr.setup_id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
+          <label class="field"><span>${t("note.setup")}</span><select class="input" name="setup"><option value="">${t("note.setup.none")}</option>${state.setups.map((s) => `<option value="${esc(s.id)}" ${tr.setup_id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="__new">+ ${t("note.setup.new")}</option></select></label>
           <label class="field"><span>${t("note.shot")}</span><input class="input" name="shot" type="url" inputmode="url" maxlength="500" placeholder="https://www.tradingview.com/x/..." value="${esc(tr.shot || "")}"></label>
         </div>
-        ${state.setups.length ? "" : `<a class="note-mk" href="#playbook" data-close>+ ${t("note.setup.make")}</a>`}
+        <label class="field" id="setup-new" hidden><span>${t("note.setup.newName")}</span><input class="input" name="setupNew" maxlength="60" placeholder="${esc(t("note.setup.newPh"))}"></label>
         ${safeUrl(tr.shot) ? `<a class="note-shot" href="${esc(safeUrl(tr.shot))}" target="_blank" rel="noopener noreferrer">${CAM} ${t("note.shot.open")}</a>` : ""}
         <label class="field"><span>${t("note.what")}</span><textarea class="input" name="note" placeholder="${esc(t("note.what.ph"))}">${esc(tr.note || "")}</textarea></label>
         <div class="field"><span>${t("note.feel")}</span><div class="chips" id="feel">${FEELINGS.map((k) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${feel === k}">${t("feel." + k)}</button>`).join("")}</div></div>
@@ -2305,13 +2319,22 @@
         }
       });
       drawStars(); drawTags();
+      const sel = $("select[name=setup]", box), nw = $("#setup-new", box);
+      sel.addEventListener("change", () => { nw.hidden = sel.value !== "__new"; if (!nw.hidden) nw.querySelector("input").focus(); });
       $("#note-form", box).addEventListener("submit", async (e) => {
         e.preventDefault();
         const pending = $("#tag-in", box).value.trim(); if (pending && !tags.includes(pending)) tags.push(pending.slice(0, 30));
         const shotRaw = e.target.shot.value.trim(), shot = safeUrl(shotRaw);
         if (shotRaw && !shot) { toast(t("note.shot.bad")); e.target.shot.focus(); return; }
-        const fields = { note: e.target.note.value.trim(), lesson: e.target.lesson.value.trim(), feeling: feel, execution: exec || null, tags, setup_id: e.target.setup.value || null, shot };
-        try { await state.store.updateTrade(tr.id, fields); Object.assign(tr, fields); closeModal(); toast(t("app.saved")); render(); } catch (err) { fail(err); }
+        let setupId = e.target.setup.value || null;
+        if (setupId === "__new") {
+          const nm = e.target.setupNew.value.trim();
+          if (!nm) { e.target.setupNew.focus(); return; }
+          // a system typed here becomes a Playbook setup, so the Trades table and stats can group by it
+          try { const row = await state.store.addSetup({ name: nm.slice(0, 60) }); await reload(["setups"]); setupId = row && row.id || (state.setups.find((x) => x.name === nm) || {}).id || null; } catch (err) { fail(err); return; }
+        }
+        const fields = { note: e.target.note.value.trim(), lesson: e.target.lesson.value.trim(), feeling: feel, execution: exec || null, tags, setup_id: setupId, shot };
+        try { await state.store.updateTrade(tr.id, fields); Object.assign(tr, fields); closeModal(); toast(t("app.saved")); render(); if (back) back(); } catch (err) { fail(err); }
       });
       $("#del", box).addEventListener("click", async (e) => {
         const btn = e.currentTarget;
