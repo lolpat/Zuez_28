@@ -562,7 +562,7 @@
   function signals(v) {
     v.innerHTML = `<div class="view-head"><div><p class="muted">${t("sig.kicker")}</p><h2>${t("sig.title")}</h2></div></div>
       <div class="sig" data-signals></div>
-      ${approved() && window.OTMPosChart ? `<section class="card sp" id="sig-pos"></section>` : ""}${riskNote()}`;
+      ${riskNote()}`;   // the per-signal chart section was taken off this page (owner, 27 Dec)
     const box = $("#sig-pos", v);
     let shown = "";
     if (window.OTMSignals) window.OTMSignals.render(v.querySelector("[data-signals]"), { room: state.sigRoom, onRoom: (room, from, to) => {
