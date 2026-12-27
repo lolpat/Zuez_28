@@ -2285,6 +2285,7 @@
     const n = S.net(tr);
     let tags = [...(tr.tags || [])], exec = tr.execution || 0, feel = tr.feeling || "";
     openModal(t("note.title"), `
+      ${back ? `<button type="button" class="note-back" id="note-back"><i aria-hidden="true"></i>${t("note.back")}</button>` : ""}
       <p class="muted" style="margin-top:-8px"><b class="${tr.side === "buy" ? "side-buy" : "side-sell"}">${tr.side === "buy" ? "Buy" : "Sell"}</b> ${esc(tr.symbol)} · ${fmt.num(tr.volume, 2)} lot · ${fmt.dateTime(tr.open_time)} → ${fmt.dateTime(tr.close_time)} · <b class="${cls(n)}">${money(n)}</b></p>
       <form class="form-grid" id="note-form" style="margin-top:18px" novalidate>
         <div class="form-grid form-grid--2">
@@ -2300,7 +2301,7 @@
         <label class="field"><span>${t("note.lesson")}</span><textarea class="input" name="lesson" placeholder="${esc(t("note.lesson.ph"))}">${esc(tr.lesson || "")}</textarea></label>
         <div class="modal__foot" style="justify-content:space-between">
           <button type="button" class="btn btn--danger btn--sm" id="del">${t("app.delete")}</button>
-          <span style="display:flex;gap:10px"><button type="button" class="btn btn--quiet" data-close>${t("app.cancel")}</button><button class="btn btn--gold" type="submit">${t("app.save")}</button></span>
+          <span style="display:flex;gap:10px"><button type="button" class="btn btn--quiet" id="note-cancel" data-close>${t("app.cancel")}</button><button class="btn btn--gold" type="submit">${t("app.save")}</button></span>
         </div>
       </form>`, (box) => {
       const drawStars = () => $$("#stars button", box).forEach((b) => b.classList.toggle("on", +b.dataset.v <= exec));
@@ -2320,6 +2321,12 @@
       });
       drawStars(); drawTags();
       const sel = $("select[name=setup]", box), nw = $("#setup-new", box);
+      if (back) {
+        // back to the day popup, without saving; cancel does the same
+        const goBack = (e) => { e.preventDefault(); e.stopPropagation(); closeModal(); back(); };
+        $("#note-back", box).addEventListener("click", goBack);
+        $("#note-cancel", box).addEventListener("click", goBack);
+      }
       sel.addEventListener("change", () => { nw.hidden = sel.value !== "__new"; if (!nw.hidden) nw.querySelector("input").focus(); });
       $("#note-form", box).addEventListener("submit", async (e) => {
         e.preventDefault();

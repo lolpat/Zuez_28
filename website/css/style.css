@@ -3305,3 +3305,8 @@ html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-col
 .jr-tr__n--add { color: var(--muted); opacity: .75; }
 .jr-tr__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .jr-tr__chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-top: 1.5px solid var(--muted); transform: rotate(45deg); opacity: .6; }
+
+/* back to the day popup from a trade note */
+.note-back { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 12px; margin: -6px 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: .86rem; font-weight: 600; color: var(--text); background: rgba(255, 255, 255, .04); transition: background .2s ease, border-color .2s ease; }
+.note-back:hover, .note-back:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--gold, #d9b45a); }
+.note-back i { width: 7px; height: 7px; border-left: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg); margin-left: 3px; }
