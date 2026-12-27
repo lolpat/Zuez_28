@@ -1227,7 +1227,17 @@ button.jc-d:hover { transform: translateY(-2px); }
 .jx-card__h em { font-size: .78rem; color: var(--muted); }
 .jx-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
 .jx-cal small { text-align: center; font-size: .75rem; letter-spacing: .08em; color: var(--muted); padding-bottom: 2px; }
-.jx-cal i { aspect-ratio: 1.5; border-radius: 8px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .03); }
+.jx-cal i { position: relative; aspect-ratio: 1.15; border-radius: 8px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .03);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-style: normal; min-width: 0; overflow: hidden; }
+.jx-cal i .jx-d { position: absolute; top: 3px; left: 5px; font-size: .62rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.jx-cal i b { font-size: .74rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 6px; }
+.jx-cal i em { font-style: normal; font-size: .6rem; color: var(--muted); line-height: 1; }
+.jx-cal i.g b { color: #7be39c; }
+.jx-cal i.r b { color: #ff7a98; }
+.jx-cal__sum { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.jx-cal__sum b { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jx-cal__sum b.up { color: #7be39c; } .jx-cal__sum b.dn { color: #ff7a98; }
+.jx-cal__sum span { font-size: .8rem; color: var(--muted); }
 .jx-cal i.g { background: rgba(90, 209, 127, var(--a)); border-color: rgba(90, 209, 127, calc(var(--a) + .08)); }
 .jx-cal i.r { background: rgba(229, 33, 80, var(--a)); border-color: rgba(229, 33, 80, calc(var(--a) + .1)); }
 .jx-link { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; }

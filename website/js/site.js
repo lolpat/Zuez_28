@@ -227,9 +227,25 @@
     const cal = $("#jx-cal"), eq = $("#jx-eq");
     if (cal) {
       let seed = 41; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-      const tiles = [];
-      for (let i = 0; i < 35; i++) { if (i % 7 > 4) { tiles.push("<i></i>"); continue; } const up = rnd() < 0.72; tiles.push(`<i class="${up ? "g" : "r"}" style="--a:${(up ? 0.1 + rnd() * 0.26 : 0.16 + rnd() * 0.2).toFixed(2)}"></i>`); }
-      const drawCal = () => { cal.innerHTML = t("jx.days").split(",").map((d) => `<small>${d}</small>`).join("") + tiles.join(""); };
+      // each weekday gets a day number, a profit or loss in dollars and a trade count, like the real calendar
+      const days = []; let net = 0, nTr = 0, nWin = 0;
+      for (let i = 0; i < 35; i++) {
+        const day = i + 1 <= 31 ? i + 1 : 0;
+        if (!day || i % 7 > 4) { days.push({ day }); continue; }
+        const up = rnd() < 0.72, amt = Math.round(up ? 18 + rnd() * 160 : -(12 + rnd() * 95)), n = 1 + Math.floor(rnd() * 5);
+        const a = Math.min(0.42, 0.1 + Math.abs(amt) / 520);
+        net += amt; nTr += n; if (up) nWin++;
+        days.push({ day, amt, n, a });
+      }
+      const usd = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("en-US");
+      const drawCal = () => {
+        const head = `<div class="jx-cal__sum"><b class="${net >= 0 ? "up" : "dn"}">${usd(net)}</b><span>${t("jx.calSum", { n: nTr, d: days.filter((x) => x.amt).length, g: nWin })}</span></div>`;
+        cal.innerHTML = head + t("jx.days").split(",").map((d) => `<small>${d}</small>`).join("") + days.map((x) => {
+          if (!x.day) return "<i></i>";
+          if (x.amt == null) return `<i><span class="jx-d">${x.day}</span></i>`;
+          return `<i class="${x.amt > 0 ? "g" : "r"}" style="--a:${x.a.toFixed(2)}"><span class="jx-d">${x.day}</span><b>${usd(x.amt)}</b><em>${t("jx.calTr", { n: x.n })}</em></i>`;
+        }).join("");
+      };
       drawCal(); document.addEventListener("otm:lang", drawCal);
       if (eq) {
         const N = 70, pts = []; let v = 10;
