@@ -3114,7 +3114,7 @@ html.light .tm-orb b { color: #fff; }
 
 /* ---- Home hero, stage layout: the orbit in the middle with the brand name spread either side,
    a notched bar holding the call to action, then the headline and four quick facts ---- */
-.hero--stage { padding: 24px 0 56px; }
+.hero--stage { padding: 24px 0 8px; }
 .hero--stage::before { display: none; }
 .hx-stage { position: relative; display: grid; justify-items: center; gap: 14px; }
 .hx-eyebrow { position: relative; z-index: 1; display: flex; justify-content: center; }
@@ -3157,7 +3157,7 @@ html.light .hx-copy .lead { text-shadow: none; }
 .hx-card__txt .hx-card__sub { margin-top: 4px; font-size: .82rem; color: var(--muted); }
 html.light .hx-card { background: rgba(255, 255, 255, .72); border-color: var(--line); }
 @media (min-width: 900px) {
-  .hero--stage { padding: 28px 0 72px; }
+  .hero--stage { padding: 28px 0 8px; }
   .hx-stage { grid-template-columns: minmax(0, 1fr) min(440px, 36vw) minmax(0, 1fr); align-items: center; column-gap: 0; }
   .hx-eyebrow { grid-column: 1 / -1; }
   .hx-slot { width: 100%; }
