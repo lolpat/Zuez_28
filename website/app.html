@@ -12,6 +12,7 @@
     (function () {
       if (Math.min(screen.width, screen.height) >= 768) return;
       var framed = window.self !== window.top, inner = /[?&]desk=1/.test(location.search);
+      try { inner = inner || (framed && window.parent.__deskHost === true); } catch (e) {}
       if (!framed || inner) { document.querySelector('meta[name="viewport"]').setAttribute("content", "width=1100, viewport-fit=cover"); return; }
       // Inside a frame (e.g. a preview) the viewport tag is ignored, so the portal runs in an inner frame
       // that is 1100px wide and scaled down to the screen.

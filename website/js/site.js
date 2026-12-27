@@ -350,6 +350,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
+    if (window.__deskHost) return;   // phones in a preview frame: the page runs in the inner frame
     landing();
     common();
     if ($("#login-form") || $("#register-form")) {
