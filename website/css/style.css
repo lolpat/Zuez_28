@@ -3195,3 +3195,8 @@ html.light .hx-card { background: rgba(255, 255, 255, .72); border-color: var(--
 }
 @media (max-width: 419.98px) { .hx-note { display: none; } }
 @media (max-width: 359.98px) { .site-header .logo__word { font-size: .78rem; letter-spacing: .16em; } }
+
+/* how to join: step numbers and top lines in solid metallic gold, not faint */
+.steps .step::before { background: var(--metal-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.steps .step::after { height: 2px; background: linear-gradient(90deg, rgba(var(--accent-rgb), .9), rgba(var(--accent-rgb), .25)); }
+html.light .steps .step::before { color: transparent; }
