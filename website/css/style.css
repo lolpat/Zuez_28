@@ -1247,6 +1247,16 @@ button.jc-d:hover { transform: translateY(-2px); }
 .jx-link .jx-sync { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; color: var(--text); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
 .jx-sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--profit); box-shadow: 0 0 8px var(--profit); }
 .jx-eq svg { width: 100%; height: auto; display: block; }
+/* sample trade note: why the trade was taken */
+.jx-tn__top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.jx-tn__sym { font: 600 1rem var(--font-head); }
+.jx-tn__side { display: inline-block; margin: 0 4px; padding: 1px 8px; border-radius: 6px; font-size: .75rem; background: rgba(90, 209, 127, .16); color: #7be39c; }
+.jx-tn__pl { font: 600 1.15rem var(--font-head); color: #7be39c; font-variant-numeric: tabular-nums; }
+.jx-tn__px { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 10px 0; border-block: 1px solid var(--line); }
+.jx-tn__px span { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.jx-tn__px small, .jx-tn__why small { font-size: .7rem; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.jx-tn__why { margin-top: 12px; }
+.jx-tn__why p { margin: 4px 0 0; font-size: .85rem; line-height: 1.55; color: var(--text); padding-left: 10px; border-left: 2px solid rgba(var(--accent-rgb), .55); }
 .jx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .jx-chips span { font-size: .78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(255, 255, 255, .02); }
 @media (max-width: 760px) { .jx { padding: 22px 18px; } .jx-grid { grid-template-columns: 1fr; } .jx-cal { gap: 5px; } .jx-link { grid-template-columns: 42px 1fr; } .jx-link__ic { width: 42px; height: 42px; } .jx-link .jx-sync { grid-column: 2; justify-self: start; } }
