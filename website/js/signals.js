@@ -428,11 +428,6 @@
             <span class="sig-cmp__rr ${p.rr ? "gold" : "muted"}" title="${p.rr ? esc(t("sig.all.rrTip", { n: p.rr.n, w: num(p.rr.win, 1) })) : ""}">${p.rr ? `${sgn(p.rr.total, Math.abs(p.rr.total) >= 100 ? 0 : 1)}R<small>1:${num(p.rr.win, 1)}</small>` : "–"}</span>
             <b class="sig-cmp__p ${p.net >= 0 ? "up" : "down"}">${sgn(p.net)}</b><i class="sig-dg__chev" aria-hidden="true"></i></button>`).join("")}
         </section>
-        ${summary([
-          ...(bestM ? [stat(t("sig.all.bestM"), sgn(bestM.pips), "up", months(bestM.m))] : []),
-          ...(bestD ? [stat(t("sig.bestDayL"), sgn(bestD[1]), "up", shortD(bestD[0]))] : []),
-          ...(topNow ? [stat(t("sig.all.topNow"), sgn(topNow.month), "gold", esc(topNow.r.name))] : []),
-          { lots }])}
         <div class="sig-row2">
           <section class="card sig-card"><h4>${t("sig.monthly")}</h4>
             <div class="table-wrap"><table class="table sig-mtab sig-mtab--all"><thead><tr><th>${t("sig.col.month")}</th><th>${t("sig.all.colBest")}</th><th class="r">Pips</th></tr></thead>
