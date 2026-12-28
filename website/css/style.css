@@ -724,13 +724,15 @@ html[lang="th"] .netcard__lbl { letter-spacing: .02em; font-size: .82rem; }
 .pod__banner { width: 100%; max-width: 170px; transform-origin: 50% 12%; animation: sway 7s ease-in-out infinite; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55)); }
 .pod--1 .pod__banner { max-width: 210px; animation-delay: -2s; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)) drop-shadow(0 0 26px rgba(var(--accent-rgb), .28)); }
 .pod--3 .pod__banner { animation-delay: -4.5s; }
-.pod__banner svg { display: block; width: 100%; height: auto; overflow: visible; }
 @keyframes sway { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.7deg); } }
-.bn-num { font: 600 52px var(--font-head); }
-/* a slow glint that crosses the silk now and then */
-.bn-sheen { animation: bn-sheen 9s ease-in-out infinite; }
-.pod--2 .bn-sheen { animation-delay: -3s; } .pod--3 .bn-sheen { animation-delay: -6s; }
-@keyframes bn-sheen { 0%, 62% { transform: skewX(-14deg) translateX(0); } 100% { transform: skewX(-14deg) translateX(330px); } }
+/* banner artwork with the place number laid into the medallion */
+.pod__banner { position: relative; container-type: inline-size; }
+.bn-img { display: block; width: 100%; height: auto; }
+.bn-n { position: absolute; left: 50%; top: 37.3%; transform: translate(-50%, -52%); font: 600 25cqw/1 var(--font-head); font-feature-settings: "lnum" 1;
+  background: linear-gradient(180deg, #fff6d6, #f4dc88 50%, #b78e4a); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+.pod--2 .bn-n { background-image: linear-gradient(180deg, #ffffff, #e3e6ec 50%, #9aa0aa); }
+.pod--3 .bn-n { background-image: linear-gradient(180deg, #ffe7d4, #f0b38a 50%, #a8653a); }
 .pod__name { margin-top: 6px; font: 600 clamp(.92rem, 2vw, 1.08rem) var(--font-head); letter-spacing: .08em; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: linear-gradient(180deg, #ffffff, #c9ccd4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pod--1 .pod__name { background-image: var(--metal-gold-text); font-size: clamp(1rem, 2.4vw, 1.22rem); }
@@ -803,7 +805,7 @@ html.light .pod__plate { background: rgba(255, 255, 255, .86); box-shadow: 0 10p
   .lb-num { padding-left: 4px; }
   .lb-medal { width: 32px; height: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { .pod__banner, .podium__sparks i, .lb-tr::after, .bn-sheen { animation: none !important; } .podium__sparks { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pod__banner, .podium__sparks i, .lb-tr::after { animation: none !important; } .podium__sparks { display: none; } }
 .lb-more { display: flex; justify-content: center; margin-top: 14px; }
 .lb-gap { display: flex; align-items: center; gap: 12px; padding: 6px 4px 0; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .lb-gap::before, .lb-gap::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
