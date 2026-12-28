@@ -132,13 +132,12 @@
     const ext = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>`;
     const draw = (focus) => {
       const b = cfg.BROKERS.find((o) => o.id === cur), x = b.bonus || {}, ready = b.url && b.url !== "#";
-      const mult = x.first ? String(+(1 + x.first / 100).toFixed(2)) : "";
       const tiles = x.first ? [300, 500, 1000].map((d) => {
         const bonus = Math.min(d * x.first / 100, x.firstMax || Infinity);
         return `<div class="calc__tile">
             <span class="calc__dep">${usd(d)} <i aria-hidden="true">→</i></span>
-            <b class="calc__bal">${usd(d + bonus)}</b>
-            <small>+${usd(bonus)} <span data-i18n="calc.credit"></span></small>
+            <b class="calc__bal">+${usd(bonus)}</b>
+            <small data-i18n="calc.creditOnly"></small>
           </div>`;
       }).join("") : "";
       box.innerHTML = `
@@ -157,7 +156,7 @@
           </div>
           <div class="bx-right">
             <div class="calc__head">${shield}<h3 data-i18n="calc.title"></h3></div>
-            ${x.first ? `<p class="calc__lead">${t("calc.lead", { name: b.name, pct: x.first, mult })}${x.firstMax ? " " + t("calc.max", { max: usd(x.firstMax) }) : ""}</p>` : ""}
+            ${x.first ? `<p class="calc__lead">${t("calc.lead", { name: b.name, pct: x.first })}${x.firstMax ? " " + t("calc.max", { max: usd(x.firstMax) }) : ""}</p>` : ""}
             <ol class="calc__steps"><li data-i18n="calc.s1"></li><li data-i18n="calc.s2"></li><li data-i18n="calc.s3"></li></ol>
             ${tiles ? `<div class="calc__tiles">${tiles}</div>` : ""}
           </div>
@@ -222,7 +221,7 @@
     members();
     tagline();
     if (window.OTMWins) window.OTMWins.marquee($("[data-wins]"));
-    if (window.OTMSignals) window.OTMSignals.render($("[data-signals]"));
+    if (window.OTMSignals) window.OTMSignals.render($("[data-signals]"), { public: true });
     // sample journal card: a made-up month and equity line (labelled as samples on the card)
     const cal = $("#jx-cal"), eq = $("#jx-eq");
     if (cal) {

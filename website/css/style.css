@@ -141,6 +141,7 @@ textarea.input { min-height: 90px; resize: vertical; line-height: 1.6; }
 .lang-btn { min-width: 52px; }
 
 /* ================================================================ PUBLIC PAGES */
+html { scroll-padding-top: 84px; }   /* in-page links land below the sticky header */
 .site-header {
   position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   background: rgba(11, 10, 11, .78); border-bottom: 1px solid rgba(39, 34, 35, .6);
@@ -1212,7 +1213,7 @@ button.jc-d:hover { transform: translateY(-2px); }
 .sig .gold { background: var(--metal-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sig-row3 { display: grid; gap: 14px; }
 @media (min-width: 900px) { .sig-row3 { grid-template-columns: repeat(3, 1fr); } }
-.sig-row2 { display: grid; gap: 14px; }
+.sig-row2 { display: grid; gap: 14px; align-items: start; }
 @media (min-width: 900px) { .sig-row2 { grid-template-columns: 1fr 1fr; } }
 .sig-card h4 { margin: 0 0 12px; font: 600 .85rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
 .sig-card small { color: var(--muted); font-size: .78rem; }
@@ -2813,7 +2814,8 @@ html.is-scrolling .cosmos, html.is-scrolling .cosmos * { animation-play-state: p
 .sig-cmp__p { text-align: right; font: 600 1rem var(--font-head); font-feature-settings: "tnum" 1; }
 .sig-cmp__r .sig-dg__chev { justify-self: end; }
 @media (max-width: 420px) {
-  .sig-cmp__head, .sig-cmp__r { grid-template-columns: 34px minmax(0, 1fr) 58px 62px 70px 10px; gap: 8px; }
+  .sig-cmp__head, .sig-cmp__r { grid-template-columns: 34px minmax(0, 1fr) 62px 70px 10px; gap: 8px; }
+  .sig-cmp__r .sig-cmp__m { display: none; }
   .sig-cmp__b { width: 34px; height: 34px; }
   .sig-cmp__head span:nth-child(3) { padding-right: 18px; }
 }

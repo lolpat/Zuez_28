@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /app.html
+Disallow: /home.html
+
+Sitemap: https://orderthemarket.com/sitemap.xml

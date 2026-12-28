@@ -96,8 +96,9 @@ The site is a small web app, not a one-page brochure. Phase 1 (this build):
    - Performance by symbol, by weekday, by session.
    - Trade list; each trade opens a note: what happened, feeling (Calm, Focused, Confident,
      Anxious, FOMO, Revenge, Tired), execution 1–5 stars, tags, lesson.
-   - Data in: import an MT4/MT5 history report (HTML/CSV) + add trade manually. MT5 auto-sync is
-     designed in but switched off until the owner approves a sync service and its monthly price.
+   - Data in: import an MT4/MT5 history report (HTML/CSV) + add trade manually, or MT5 auto-sync
+     through MetaApi with the investor (read-only) password. Auto-sync is live (mt-sync function,
+     30-minute schedule); only approved members can connect, at most once every 2 minutes per account.
 6. **Tools** — Lot size calculator, compound growth calculator.
 7. **Profile** — name, Telegram username, language, linked broker accounts.
 8. **Contact** — "Talk to the team on Telegram" (opens Telegram), not a live chat in phase 1.

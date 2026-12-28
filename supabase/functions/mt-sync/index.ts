@@ -259,6 +259,10 @@ Deno.serve(async (req) => {
 
   try {
     if (input.action === "connect") {
+      // every connect provisions a paid MetaApi terminal: approved members (or the owner) only, and not in a loop
+      const { data: me } = await db.from("profiles").select("status, role").eq("id", user.id).single();
+      if (!me || (me.status !== "approved" && me.role !== "owner")) return json({ error: "not-approved" }, 403);
+      if (acc.consent_at && Date.now() - new Date(acc.consent_at).getTime() < 120_000) return json({ error: "too-soon" }, 429);
       const server = String(input.server ?? "").trim(), password = String(input.password ?? "");
       if (!server || !password) return json({ error: "missing" }, 400);
       // the account owner must agree to read-only access; the time of that agreement is kept

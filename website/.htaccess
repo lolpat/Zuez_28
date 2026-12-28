@@ -1,1 +1,26 @@
 ErrorDocument 404 /404.html
+
+# www.orderthemarket.com -> orderthemarket.com (one address for search engines)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.orderthemarket\.com$ [NC]
+  RewriteRule ^(.*)$ https://orderthemarket.com/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Security: HTTPS only, no framing by other sites (the phone layout frames our own pages, so 'self' stays allowed)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Pages are re-checked on every visit, so a new deploy shows at once.
+  # CSS and JS carry ?v= in their links, so they can stay cached.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

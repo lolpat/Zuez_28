@@ -1,6 +1,10 @@
 // Signal results: one tab per signal room, every figure computed from the room's trade log
 // in js/signals-data.js. No numbers are typed in by hand.
 (function (root) {
+  // Signal days are Thai calendar days (GMT+7), the same day the leaderboard uses.
+  const sigDay = (t) => new Date(+new Date(t) + 7 * 3600e3).toISOString().slice(0, 10);
+  const sigMonday = (day) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  root.OTM_SIGDAY = { sigDay, sigMonday };
   const cfg = root.OTM_CONFIG || {};
   const live = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
   const t = (k, v) => root.OTMI18n.t(k, v);
@@ -141,15 +145,15 @@
     const ALL = () => ({ id: "all", all: true, real: true, name: t("sig.all.name"), source: [...new Set(realRooms().flatMap((r) => Object.keys(r.pipValue || {})))].join(", ") });
     const curRoom = () => (cur < 0 ? ALL() : rooms[cur]);
     const realRooms = () => rooms.filter((r) => r.real);
-    // period filter (signal dates are UTC days, like the rest of the site; weeks start on Monday)
+    // period filter (signal days are Thai days, GMT+7, like the leaderboard; weeks start on Monday)
     let per = opts.per || "all";
     let dayPick = "", monthPick = opts.month || "";
     const periodFrom = (p) => {
       if (p === "all") return "";
-      const now = new Date(), today = now.toISOString().slice(0, 10);
+      const today = sigDay(Date.now());
       if (p === "day") return dayPick || today;
       if (p === "month") return (monthPick || today.slice(0, 7)) + "-01";
-      const m = new Date(now); m.setUTCDate(m.getUTCDate() - ((m.getUTCDay() + 6) % 7)); return m.toISOString().slice(0, 10);
+      return sigMonday(today);
     };
     const periodTo = (p) => (p === "day" ? dayPick : p === "month" && monthPick ? monthPick + "-31" : "9999");
     const inPer = (r) => { const f = periodFrom(per); return f ? { ...r, trades: (r.trades || []).filter((x) => x[0] >= f), days: r.days ? r.days.filter((x) => x[0] >= f) : r.days } : r; };
@@ -246,9 +250,9 @@
       if (r.all) return realRooms().flatMap((rm) => itemsOf(rm).map((x) => ({ ...x, room: rm, risk: rm.days && rm.days.length ? null : x.risk })))
         .sort((a, b) => (a.d + (a.at || "")).localeCompare(b.d + (b.at || "")));
       const mine = liveRows.filter((x) => x.room === r.id && x.pips != null);
-      const liveDays = new Set(mine.map((x) => x.opened_at.slice(0, 10)));
+      const liveDays = new Set(mine.map((x) => sigDay(x.opened_at)));
       const used = new Set();
-      const fromLive = (x) => ({ d: x.opened_at.slice(0, 10), at: x.opened_at, side: x.side, symbol: x.symbol, pips: Number(x.pips), risk: x.risk == null ? null : Number(x.risk),
+      const fromLive = (x) => ({ d: sigDay(x.opened_at), at: x.opened_at, side: x.side, symbol: x.symbol, pips: Number(x.pips), risk: x.risk == null ? null : Number(x.risk),
         entry: x.entry, entry2: x.entry2, sl: x.sl });
       const out = [];
       if (r.days && r.days.length) {
@@ -257,7 +261,7 @@
       } else {
         for (const x of r.trades || []) {
           // attach prices from the bot: same opening time, or the same day, side and result
-          const m = mine.find((y, i) => !used.has(i) && (x[5] ? y.opened_at === x[5] : y.opened_at.slice(0, 10) === x[0] && y.side === x[2] && Math.round(y.pips) === Math.round(x[3])));
+          const m = mine.find((y, i) => !used.has(i) && (x[5] ? y.opened_at === x[5] : sigDay(y.opened_at) === x[0] && y.side === x[2] && Math.round(y.pips) === Math.round(x[3])));
           if (m) used.add(mine.indexOf(m));
           out.push(m ? fromLive(m) : { d: x[0], at: x[5] || "", side: x[2], symbol: x[1], pips: x[3], risk: x[4] ?? null });
         }
@@ -320,7 +324,7 @@
     };
     const drawList = (r) => {
       const all = itemsOf(r), dates = [...new Set(all.map((x) => x.d))].sort();
-      const today = new Date().toISOString().slice(0, 10);
+      const today = sigDay(Date.now());
       if (per === "day" && !dayPick) dayPick = dates.includes(today) || !dates.length ? today : dates[dates.length - 1];
       // months that have signals, newest last; the current month is always offered
       const mList = [...new Set([...dates.map((d) => d.slice(0, 7)), today.slice(0, 7)])].sort();
@@ -386,7 +390,7 @@
     const drawAll = () => {
       const rs = realRooms(), items = itemsOf({ all: true });
       if (!items.length) { el.innerHTML = `${tabs()}${perSeg()}<p class="sig-soon">${t("sig.soon")}</p>`; return wire(); }
-      const dd = D.deduct ?? 0.15, today = new Date().toISOString().slice(0, 10), mNow = today.slice(0, 7), wFrom = periodFrom("week");
+      const dd = D.deduct ?? 0.15, today = sigDay(Date.now()), mNow = today.slice(0, 7), wFrom = periodFrom("week");
       const sum = (xs) => xs.reduce((a, x) => a + x.pips, 0);
       const days = byDayOf(items), mons = new Map();
       for (const x of items) { const m = x.d.slice(0, 7), g = mons.get(m) || { m, pips: 0, by: new Map() }; g.pips += x.pips; g.by.set(x.room, (g.by.get(x.room) || 0) + x.pips); mons.set(m, g); }
@@ -399,7 +403,7 @@
       // each room's own headline numbers
       const per1 = rs.map((r) => {
         const own = items.filter((x) => x.room === r), i = rooms.indexOf(r);
-        if (r.days && r.days.length) { const s = computeDays(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.greenSub", { p: num((s.green / Math.max(1, s.days)) * 100, 0), n: s.days }), lots: s.lots, rr: null }; }
+        if (r.days && r.days.length) { const s = computeDays(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: opts.public ? t("sig.pub.daysSub", { n: s.days }) : t("sig.all.greenSub", { p: num((s.green / Math.max(1, s.days)) * 100, 0), n: s.days }), lots: s.lots, rr: null }; }
         const s = compute(r, dd); return { r, i, net: sum(own), month: sum(own.filter((x) => x.d.startsWith(mNow))), sub: t("sig.all.wrSub", { p: num(s.wr, 0), n: s.n }), lots: s.lots, rr: s.rr };
       });
       const lots = [0.01, 0.1, 0.5, 1].map((lot, k) => [lot, per1.reduce((a, p) => a + p.lots[k][1], 0)]);
@@ -416,8 +420,11 @@
           <div><b class="${total >= 0 ? "gold" : ""}">${sgn(total)}</b><span>${t("sig.pips")}</span></div>
           <div><b class="${month >= 0 ? "gold" : ""}">${sgn(month)}</b><span>${t("sig.all.month")}</span></div>
           <div><b>${sgn(week)}</b><span>${t("sig.all.week")}</span></div>
-          <div><b class="gold">${ml.filter((g) => g.pips > 0).length}/${ml.length}</b><span>${t("sig.all.greenM")}</span></div>
-          <div><b class="gold">${num((greenDays / Math.max(1, dayNets.length)) * 100, 0)}%</b><span>${t("sig.d.green")}</span></div>
+          ${opts.public
+            ? `<div><b>${ml.filter((g) => g.pips > 0).length} / ${ml.filter((g) => g.pips < 0).length}</b><span>${t("sig.pub.months")}</span></div>
+          <div><b>${greenDays} / ${dayNets.length - greenDays}</b><span>${t("sig.pub.days")}</span></div>`
+            : `<div><b class="gold">${ml.filter((g) => g.pips > 0).length}/${ml.length}</b><span>${t("sig.all.greenM")}</span></div>
+          <div><b class="gold">${num((greenDays / Math.max(1, dayNets.length)) * 100, 0)}%</b><span>${t("sig.d.green")}</span></div>`}
         </div>
         <section class="card sig-card sig-cmp"><h4>${t("sig.all.cmp")}</h4>
           <div class="sig-cmp__head" aria-hidden="true"><span></span><span>${t("sig.all.colNow")}</span><span>RR</span><span>${t("sig.pips")}</span></div>
@@ -455,7 +462,7 @@
         <div class="sig-kpis">
           <div><b class="gold">${sgn(s.net)}</b><span>${t("sig.d.net")}</span></div>
           <div><b>${s.days}</b><span>${t("sig.d.days")}</span></div>
-          <div><b class="gold">${num((s.green / s.days) * 100, 0)}%</b><span>${t("sig.d.green")}</span></div>
+          ${opts.public ? `<div><b>${s.green} / ${s.days - s.green}</b><span>${t("sig.pub.days")}</span></div>` : `<div><b class="gold">${num((s.green / s.days) * 100, 0)}%</b><span>${t("sig.d.green")}</span></div>`}
           <div><b>${s.sls}</b><span>${t("sig.d.sl")}</span></div>
           <div><b class="gold">${pf}</b><span>${t("sig.k.pf")}</span></div>
         </div>
@@ -489,18 +496,18 @@
     for (const r of rooms) {
       const mine = (rows || []).filter((x) => x.room === r.id && x.pips != null);
       const last = [...(r.days || []), ...(r.real ? r.trades || [] : [])].reduce((m, x) => (x[0] > m ? x[0] : m), "");
-      const fresh = mine.filter((x) => x.opened_at.slice(0, 10) > last);
+      const fresh = mine.filter((x) => sigDay(x.opened_at) > last);
       if (!fresh.length) continue;
       if (r.days && r.days.length) {
         const by = new Map();
         for (const x of fresh) {
-          const d = x.opened_at.slice(0, 10), g = by.get(d) || [d, 0, 0, 0, 0, ""];
+          const d = sigDay(x.opened_at), g = by.get(d) || [d, 0, 0, 0, 0, ""];
           if (x.pips > 0) g[1] += x.pips; else if (x.pips < 0) { g[2] += -x.pips; g[3]++; }
           g[4]++; if (x.opened_at > g[5]) g[5] = x.opened_at; by.set(d, g);
         }
         r.days = [...r.days, ...by.values()];
       } else {
-        r.trades = [...(r.real ? r.trades : []), ...fresh.map((x) => [x.opened_at.slice(0, 10), x.symbol, x.side, Math.round(x.pips), x.risk, x.opened_at])];
+        r.trades = [...(r.real ? r.trades : []), ...fresh.map((x) => [sigDay(x.opened_at), x.symbol, x.side, Math.round(x.pips), x.risk, x.opened_at])];
         r.real = true;
       }
       changed = true;

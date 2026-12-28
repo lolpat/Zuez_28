@@ -455,9 +455,8 @@
         <i class="droom__go" aria-hidden="true">→</i></a>`).join("")}</div>`;
   }
   function periodRows(list, per) {
-    const now = new Date(), today = now.toISOString().slice(0, 10);
-    const mon = new Date(now); mon.setUTCDate(mon.getUTCDate() - ((mon.getUTCDay() + 6) % 7));
-    const from = per === "week" ? mon.toISOString().slice(0, 10) : per === "month" ? today.slice(0, 8) + "01" : today;
+    const SD = window.OTM_SIGDAY, today = SD.sigDay(Date.now());   // Thai days (GMT+7), as on the signals page
+    const from = per === "week" ? SD.sigMonday(today) : per === "month" ? today.slice(0, 8) + "01" : today;
     const span = per === "day" ? shortDate(today) : `${shortDate(from)} – ${shortDate(today)}`;
     return (list || []).filter((r) => r.byDay).map((r) => {
       const rows = r.byDay.filter((x) => x.date >= from && x.date <= today);
@@ -583,7 +582,7 @@
     try { list = await state.store.signalPositions(room); }
     catch (e) { box.innerHTML = `<div class="sp__head"><h3>${t("sp.title")}</h3></div><p class="muted">${t(e.message === "not-configured" ? "sp.notReady" : "sp.fail")}</p>`; return; }
     if (currentRoute() !== "signals") return;
-    list = list.filter((p) => (!from || p.opened_at.slice(0, 10) >= from) && p.opened_at.slice(0, 10) <= to).sort((a, b) => b.opened_at.localeCompare(a.opened_at));
+    list = list.filter((p) => (!from || window.OTM_SIGDAY.sigDay(p.opened_at) >= from) && window.OTM_SIGDAY.sigDay(p.opened_at) <= to).sort((a, b) => b.opened_at.localeCompare(a.opened_at));
     if (!list.length) { box.innerHTML = `<div class="sp__head"><h3>${t("sp.title")}</h3></div><p class="muted">${t("sp.none")}</p>`; return; }
     const P = window.OTMPosChart, n2 = (x) => (x == null ? "–" : fmt.num(+x, 2));
     const when = (iso) => fmt.date(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -756,10 +755,11 @@
       : `<em class="jr-tr__n jr-tr__n--add">${t("note.add")}</em>`;
     return `<li><button type="button" class="jr-tr" data-tid="${esc(x.id)}"><span><b>${esc(x.symbol)}</b><small>${sub}</small>${hint}</span><span class="jr-side jr-side--${x.side}">${(x.side || "").toUpperCase()}</span><b class="${cls(S.net(x))}">${money(S.net(x))}</b><i class="jr-tr__chev" aria-hidden="true"></i></button></li>`;
   };
-  const wireTradeLis = (box, back) => $$("[data-tid]", box).forEach((b) => b.addEventListener("click", () => {
+  // each button is wired once: the journal re-wires the view on every calendar redraw
+  const wireTradeLis = (box, back) => $$("[data-tid]", box).forEach((b) => { if (b._tl) return; b._tl = true; b.addEventListener("click", () => {
     const tr = state.trades.find((x) => x.id === b.dataset.tid); if (!tr) return;
     closeModal(); noteModal(tr, back);
-  }));
+  }); });
   function journalRail(scoped) {
     const day = dayOf(new Date()), dd = dayGet(day), done = dd.checks || [], note = dd.note || "";
     const recent = scoped.slice().sort((a, b) => +new Date(b.close_time) - +new Date(a.close_time)).slice(0, 8);
@@ -988,6 +988,7 @@
       </div>${journalRail(scoped)}</div>
       ${riskNote()}`;
     wireRail(v);
+    wireTradeLis(v);   // the rail's recent trades open their note, even when this period has none
 
     // controls
     $$("[data-f]", v).forEach((b) => b.addEventListener("click", () => {
@@ -1069,6 +1070,7 @@
     const amt = (n) => `<span class="jc-amt" data-n="${n}">${money(n)}</span>`;
     // one form for the whole month, so the cells read alike: the longest one every cell can hold
     const fitAmounts = (root) => {
+      if (!root || !root.isConnected) return;
       fitGroup($$(".jc-d .jc-amt", root)); fitGroup($$(".jc-tot .jc-amt", root));   // days and week totals each read alike
       // the win rate under each day goes when it doesn't fit (the day popup still shows it)
       const wr = $$(".jc-wr", root); wr.forEach((x) => { x.hidden = false; });
@@ -1136,7 +1138,7 @@
     };
     drawCal();
     // cells change width with the window: pick the form again
-    if (window.ResizeObserver) { let rw = 0; new ResizeObserver((es) => { const w = Math.round(es[0].contentRect.width); if (w !== rw) { rw = w; fitAmounts($("#cal-card", v)); } }).observe($("#cal-card", v)); }
+    if (window.ResizeObserver) { let rw = 0; const card = $("#cal-card", v); const ro = new ResizeObserver((es) => { if (!card.isConnected) { ro.disconnect(); return; } const w = Math.round(es[0].contentRect.width); if (w !== rw) { rw = w; fitAmounts(card); } }); ro.observe(card); }
 
     // trade rows
     const sorted = [...list].sort((a, b) => new Date(b.close_time) - new Date(a.close_time));
@@ -2002,10 +2004,10 @@
     $$("[data-lb]", v).forEach((b) => b.addEventListener("click", () => { L[b.dataset.lb] = b.dataset.v; state.lbMore = false; render(); }));
     if (L.period !== "all") state.timer = setInterval(() => { const el = $("#lb-reset"); if (el) el.textContent = lbReset(L.period); }, 1000);
 
-    let rows;
+    let rows; const lbReq = state.lbReq = (state.lbReq || 0) + 1;   // a slower earlier answer must not overwrite this one
     try { rows = await state.store.leaderboard(L.period, L.type, false); }   // every trade counts; people whose trades come from MT5 carry the ✓ MT5 badge
-    catch (err) { $("#lb-body", v).innerHTML = `<p class="alert alert--err">${esc(err.message)}</p>`; return; }
-    if (currentRoute() !== "leaderboard" || !$("#lb-body", v)) return;
+    catch (err) { if (lbReq === state.lbReq && $("#lb-body", v)) $("#lb-body", v).innerHTML = `<p class="alert alert--err">${esc(err.message)}</p>`; return; }
+    if (lbReq !== state.lbReq || currentRoute() !== "leaderboard" || !$("#lb-body", v)) return;
 
     // my own numbers for this period and account type (from my journal, whether or not I joined)
     const { start } = S.lbPeriod(L.period);
@@ -2078,7 +2080,7 @@
     if (pod) {
       fitBannerNames(pod);
       if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => fitBannerNames(pod));
-      new ResizeObserver(() => fitBannerNames(pod)).observe(pod);
+      const pro = new ResizeObserver(() => { if (!pod.isConnected) { pro.disconnect(); return; } fitBannerNames(pod); }); pro.observe(pod);
       waveBanners(pod);
     }
     const mb = $("#lb-more", v);
@@ -2101,7 +2103,7 @@
   const syncOn = () => cfg.AUTO_SYNC !== false;
   const syncErrText = (code) => {
     const c = String(code || "").split(":")[0].trim();
-    return ["bad-login", "bad-server", "password-change", "account-disabled", "slow", "not-configured", "missing"].includes(c) ? t("sync.err." + c) : t("sync.err.generic", { msg: c || "?" });
+    return ["bad-login", "bad-server", "password-change", "account-disabled", "slow", "not-configured", "missing", "not-approved", "too-soon"].includes(c) ? t("sync.err." + c) : t("sync.err.generic", { msg: c || "?" });
   };
   function syncChip(a) {
     const s = a.sync_status || "off";

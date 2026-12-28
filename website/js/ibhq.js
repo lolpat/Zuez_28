@@ -249,17 +249,23 @@
       S.playing = requestAnimationFrame(step); timeLabel();
     });
     $("#hq-live").addEventListener("click", () => { stop(); setAsOf(N - 1); });
+    // el is the shared #view: the last visit's listeners are dropped, and these drop themselves once HQ is gone
+    if (el._hqAbort) el._hqAbort.abort();
+    const ac = el._hqAbort = new AbortController(), hqRoot = $("#hq-play");
+    const gone = () => { if (hqRoot && hqRoot.isConnected) return false; ac.abort(); return true; };
     el.addEventListener("keydown", (e) => {
+      if (gone()) return;
       if (e.target.closest("input, textarea, select")) return;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { stop(); setAsOf(S.asOf + (e.key === "ArrowLeft" ? -1 : 1)); }
-    });
+    }, { signal: ac.signal });
 
     el.addEventListener("click", (e) => {
+      if (gone()) return;
       const r = e.target.closest("[data-range]");
       if (r) { S.range = r.dataset.range; try { localStorage.setItem("otm_hq_range", S.range); } catch { /* blocked */ } syncRanges(); paint(); return; }
       const tb = e.target.closest("[data-tab]");
       if (tb) { S.tab = tb.dataset.tab; growth(); }
-    });
+    }, { signal: ac.signal });
     const syncRanges = () => el.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === S.range)));
 
     syncRanges(); hist(); paint(); top();
