@@ -12,3 +12,5 @@ __pycache__/
 # Ruflo runtime databases and installer backups
 .swarm/
 .claude/settings.json.bak-*
+.claude-flow/mods/session.json
+.claude-flow/protector-mod/
