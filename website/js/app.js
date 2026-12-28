@@ -9,7 +9,7 @@
   const state = {
     store: null, me: null, accounts: [], trades: [], setups: [], days: [], desk: [], events: [], upline: null, downline: null, links: [], teamLinks: [],
     f: { account: "all", broker: "all", period: "month", side: "all", outcome: "all", symbol: "all" },
-    eq: "cum", cal: null, shown: 25, timer: null, netQuery: "", lb: { period: "week", type: "live", verified: true }
+    eq: "cum", cal: null, shown: 25, timer: null, netQuery: "", lb: { period: "week", type: "live" }
   };
 
   const ICON = {
@@ -1963,17 +1963,15 @@
         <div class="lb-controls">
           ${seg("type", [["live", "lb.live"], ["demo", "lb.demo"]])}
           ${seg("period", [["day", "lb.day"], ["week", "lb.week"], ["month", "lb.month"], ["all", "lb.all"]])}
-          <label class="lb-verify"><input type="checkbox" id="lb-verified" ${L.verified ? "checked" : ""}><span>✓ ${t("lb.verifiedOnly")}</span></label>
         </div>
       </div>
       <div id="lb-body"><div class="loading"><img src="assets/img/mark.svg" alt="" width="56" height="56"></div></div>
       ${riskNote()}`;
     $$("[data-lb]", v).forEach((b) => b.addEventListener("click", () => { L[b.dataset.lb] = b.dataset.v; state.lbMore = false; render(); }));
-    const vb = $("#lb-verified", v); if (vb) vb.addEventListener("change", () => { L.verified = vb.checked; state.lbMore = false; render(); });
     if (L.period !== "all") state.timer = setInterval(() => { const el = $("#lb-reset"); if (el) el.textContent = lbReset(L.period); }, 1000);
 
     let rows;
-    try { rows = await state.store.leaderboard(L.period, L.type, L.verified); }
+    try { rows = await state.store.leaderboard(L.period, L.type, false); }   // every trade counts; people whose trades come from MT5 carry the ✓ MT5 badge
     catch (err) { $("#lb-body", v).innerHTML = `<p class="alert alert--err">${esc(err.message)}</p>`; return; }
     if (currentRoute() !== "leaderboard" || !$("#lb-body", v)) return;
 
