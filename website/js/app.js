@@ -1997,8 +1997,8 @@
       const place = [2, 1, 3][i], P = lbParts(r);
       return `<div class="pod pod--${place} ${r.is_me ? "is-me" : ""}">
           <div class="pod__banner">${bannerSvg(place)}</div>
-          <b class="pod__name">${F && F.ok(r.country) ? F.img(r.country, I.lang, "pod__flag") + " " : ""}${esc(r.display_name)}${r.verified ? ` ${vBadge}` : ""}${r.is_me ? ` <span class="lb-you">${t("lb.you")}</span>` : ""}</b>
-          <span class="pod__line"><span class="pod__net">${money(r.net)}</span><i aria-hidden="true"></i><span>${fmt.num(P.wr, 0)}% WR</span>${r.return_pct != null ? `<i aria-hidden="true"></i><span>${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%</span>` : ""}</span>
+          <div class="pod__plate"><b class="pod__name">${F && F.ok(r.country) ? F.img(r.country, I.lang, "pod__flag") + " " : ""}${esc(r.display_name)}${r.verified ? ` ${vBadge}` : ""}${r.is_me ? ` <span class="lb-you">${t("lb.you")}</span>` : ""}</b>
+          <span class="pod__line"><span class="pod__net">${money(r.net)}</span><i aria-hidden="true"></i><span>${fmt.num(P.wr, 0)}% WR</span>${r.return_pct != null ? `<i aria-hidden="true"></i><span>${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%</span>` : ""}</span></div>
         </div>`;
     }).join("") : "";
 
