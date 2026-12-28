@@ -737,10 +737,9 @@ html[lang="th"] .netcard__lbl { letter-spacing: .02em; font-size: .82rem; }
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)); }
 .bn-n { top: 65.5%; width: 46%; display: flex; justify-content: center; }
 .bn-n > span { display: block; white-space: nowrap; font: 600 11cqw/1 var(--font-head); font-feature-settings: "tnum" 1, "lnum" 1;
-  background: linear-gradient(180deg, #fff6d6, #f4dc88 50%, #b78e4a); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8)); }
-.pod--2 .bn-n > span, .pod--2 .bn-name > span { background-image: linear-gradient(180deg, #ffffff, #e3e6ec 50%, #9aa0aa); }
-.pod--3 .bn-n > span, .pod--3 .bn-name > span { background-image: linear-gradient(180deg, #ffe7d4, #f0b38a 50%, #a8653a); }
+  color: var(--profit); text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .6); }
+.pod--2 .bn-name > span { background-image: linear-gradient(180deg, #ffffff, #e3e6ec 50%, #9aa0aa); }
+.pod--3 .bn-name > span { background-image: linear-gradient(180deg, #ffe7d4, #f0b38a 50%, #a8653a); }
 .bn-name > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .bn-name > span.is-2l { white-space: normal; text-align: center; line-height: 1.05; }
 .pod__tags { display: inline-flex; align-items: center; gap: 6px; }
