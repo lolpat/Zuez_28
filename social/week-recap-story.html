@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Weekly signal recap (1080x1920 Instagram story; content kept inside the top and bottom ~220px safe zones). Open with ?lang=th or ?lang=en; render with Playwright from this folder. Numbers are typed in from the signal_trades table for the week shown. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Kanit"; font-weight: 600; src: url(../website/assets/fonts/kanit-600-latin.woff2) format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url(../website/assets/fonts/kanit-600-thai.woff2) format("woff2"); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url(../website/assets/fonts/kanit-500-latin.woff2) format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 500; src: url(../website/assets/fonts/kanit-500-thai.woff2) format("woff2"); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Plex"; font-weight: 400; src: url(../website/assets/fonts/ibm-plex-sans-thai-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 400; src: url(../website/assets/fonts/ibm-plex-sans-thai-400-thai.woff2) format("woff2"); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Plex"; font-weight: 600; src: url(../website/assets/fonts/ibm-plex-sans-thai-600-latin.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 600; src: url(../website/assets/fonts/ibm-plex-sans-thai-600-thai.woff2) format("woff2"); unicode-range: U+0E00-0E7F; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; background: #0b0a0b; color: #f4efe6; font-family: "Plex", system-ui, sans-serif; overflow: hidden; }
+.s { position: relative; width: 1080px; height: 1920px; padding: 216px 80px 220px; display: flex; flex-direction: column;
+  background: radial-gradient(70% 40% at 50% 18%, rgba(109, 3, 23, .55), transparent 70%), radial-gradient(60% 30% at 85% 95%, rgba(229, 33, 80, .13), transparent 70%), #0b0a0b; }
+.s::before { content: ""; position: absolute; inset: 34px; border-radius: 48px; border: 2px solid rgba(220, 184, 74, .28); pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 20px; }
+.brand img { width: 78px; height: 78px; }
+.brand b { font: 600 30px "Kanit"; letter-spacing: .32em; }
+h1 { margin-top: 34px; font: 600 66px/1.1 "Kanit"; }
+.range { margin-top: 8px; font-size: 30px; color: #b7aea2; }
+.gold { background: linear-gradient(180deg, #f8e9b4 8%, #dcb84a 56%, #a8832c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero { margin-top: 32px; text-align: center; padding: 30px 30px 30px; border-radius: 36px; border: 2px solid rgba(229, 33, 80, .45);
+  background: radial-gradient(120% 140% at 50% 0%, rgba(109, 3, 23, .55), transparent 70%), #141213; }
+.hero small { display: block; font: 600 26px "Kanit"; letter-spacing: .26em; color: #ff7d9b; }
+.hero b { display: block; font: 600 132px/1.08 "Kanit"; }
+.hero span { font-size: 28px; color: #b7aea2; }
+.kpis { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpis div { text-align: center; padding: 22px 8px 20px; border-radius: 26px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); }
+.kpis b { display: block; font: 600 48px/1.1 "Kanit"; white-space: nowrap; }
+.kpis span { display: block; margin-top: 4px; font-size: 21px; letter-spacing: .08em; color: #b7aea2; }
+.rooms { margin-top: 22px; border-radius: 32px; background: #141213; border: 2px solid rgba(255, 255, 255, .06); padding: 14px 34px; }
+.row { display: grid; grid-template-columns: 1fr 150px 160px 150px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 28px; }
+.row:first-child { border-top: 0; }
+.row.head { font: 500 20px "Kanit"; letter-spacing: .14em; color: #dcb84a; padding: 14px 0 10px; }
+.row .n b { display: block; font: 600 32px "Kanit"; }
+.row .n small { font-size: 21px; color: #8f877c; }
+.row .c { text-align: right; font-feature-settings: "tnum" 1; }
+.up { color: #7cfc00; } .muted { color: #8f877c; }
+.wl b { color: #f4efe6; font-weight: 600; } .wl i { font-style: normal; color: #ff7d9b; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 28px; padding-top: 20px; }
+.foot b { font-weight: 600; color: #f0d68c; }
+.note { margin-top: 12px; font-size: 20px; line-height: 1.45; color: #8f877c; }
+</style></head>
+<body><div class="s" id="s"></div>
+<script>
+const W = { // Mon 21 - Sun 27 Dec 2026, Thai time; closed signals only
+  rooms: [
+    { name: "Swing Elite", sym: "XAUUSD", n: 10, w: 10, l: 0, pips: 3400, r: 15.8 },
+    { name: "Scalping Pro", sym: "XAUUSD", n: 12, w: 7, l: 5, pips: 1173, r: 31.4 },
+    { name: "RR High Reward", sym: "XAUUSD", n: 5, w: 3, l: 2, pips: 790, r: 18.7 },
+    { name: "BTCUSD / NAS100", sym: "BTC · NAS", n: 1, w: 1, l: 0, pips: 40, r: null },
+  ],
+  open: 9,
+};
+const T = {
+  en: { title: "Weekly signal recap", range: "Mon 21 – Sun 27 Dec 2026 · Thai time", net: "NET PIPS", sub: (n, w, l) => `${n} closed signals · ${w} wins · ${l} losses`,
+    k: ["Signals", "Win rate", "Win / Loss", "Total R"], head: ["ROOM", "W / L", "PIPS", "R"], foot: "Signals on Telegram",
+    note: (o) => `Counts signals that closed this week. ${o} signals opened this week are still running and are not counted. Total R counts signals with a stated risk. Past results don't guarantee future results. Not financial advice.` },
+  th: { title: "สรุปสัญญาณประจำสัปดาห์", range: "จันทร์ 21 – อาทิตย์ 27 ธ.ค. 2026 · เวลาไทย", net: "PIPS สุทธิ", sub: (n, w, l) => `ปิด ${n} ไม้ · ชนะ ${w} · แพ้ ${l}`,
+    k: ["ไม้ที่ปิด", "Win rate", "ชนะ / แพ้", "R รวม"], head: ["ห้อง", "ชนะ / แพ้", "PIPS", "R"], foot: "ห้องสัญญาณบน Telegram",
+    note: (o) => `นับเฉพาะไม้ที่ปิดในสัปดาห์นี้ ยังมี ${o} ไม้ที่เปิดในสัปดาห์นี้และยังไม่ปิด จึงยังไม่นับ R รวมนับเฉพาะไม้ที่ระบุ risk ผลในอดีตไม่รับประกันผลในอนาคต ไม่ใช่คำแนะนำการลงทุน` },
+};
+const L = new URLSearchParams(location.search).get("lang") === "th" ? "th" : "en", t = T[L];
+document.documentElement.lang = L;
+const num = (v, d = 0) => Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d);
+const n = W.rooms.reduce((a, r) => a + r.n, 0), w = W.rooms.reduce((a, r) => a + r.w, 0), l = W.rooms.reduce((a, r) => a + r.l, 0);
+const pips = W.rooms.reduce((a, r) => a + r.pips, 0), R = W.rooms.reduce((a, r) => a + (r.r || 0), 0);
+document.getElementById("s").innerHTML = `
+  <div class="brand"><img src="../website/assets/img/mark.svg" alt=""><b>ORDER THE MARKET</b></div>
+  <h1>${t.title}</h1><p class="range">${t.range}</p>
+  <div class="hero"><small>${t.net}</small><b class="gold">${sgn(pips)}</b><span>${t.sub(n, w, l)}</span></div>
+  <div class="kpis">
+    <div><b>${n}</b><span>${t.k[0]}</span></div>
+    <div><b class="gold">${num(w / n * 100)}%</b><span>${t.k[1]}</span></div>
+    <div><b>${w} / ${l}</b><span>${t.k[2]}</span></div>
+    <div><b class="gold">${sgn(R, 1)}R</b><span>${t.k[3]}</span></div>
+  </div>
+  <div class="rooms">
+    <div class="row head"><span>${t.head[0]}</span><span class="c">${t.head[1]}</span><span class="c">${t.head[2]}</span><span class="c">${t.head[3]}</span></div>
+    ${W.rooms.map((r) => `<div class="row"><span class="n"><b>${r.name}</b><small>${r.sym} · ${num(r.w / r.n * 100)}%</small></span>
+      <span class="c wl"><b>${r.w}</b> / <i>${r.l}</i></span><span class="c up">${sgn(r.pips)}</span><span class="c ${r.r == null ? "muted" : "up"}">${r.r == null ? "–" : sgn(r.r, 1) + "R"}</span></div>`).join("")}
+  </div>
+  <div class="foot"><span>${t.foot}</span><b>@zuez_28</b></div>
+  <p class="note">${t.note(W.open)}</p>`;
+</script>
+</body></html>
