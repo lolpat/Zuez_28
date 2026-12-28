@@ -851,7 +851,7 @@ button.jc-d:hover { transform: translateY(-2px); }
 .jc-tot.is-up { background: linear-gradient(160deg, rgba(90, 209, 127, .16), rgba(255, 255, 255, .02)); }
 .jc-tot.is-down { background: linear-gradient(160deg, rgba(255, 107, 94, .16), rgba(255, 255, 255, .02)); }
 .jc-tot.is-empty { border-color: rgba(255, 255, 255, .06); background: rgba(255, 255, 255, .02); box-shadow: none; }
-.jc-tot b { font: 600 1rem var(--font-head); white-space: nowrap; font-feature-settings: "tnum" 1; }
+.jc-tot b { font: 600 1rem var(--font-head); white-space: nowrap; overflow: hidden; max-width: 100%; font-feature-settings: "tnum" 1; }
 .jc-tot small { font-size: .7rem; color: var(--muted); }
 .jc-short { display: none; }
 @media (max-width: 900px) { .jc-d small { display: none; } .jc-d, .jc-tot { min-height: 74px; } }

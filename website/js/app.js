@@ -1059,7 +1059,29 @@
     const calList = S.filterTrades(scoped, { ...fx, period: "all", from: null, to: null });
     if (!state.cal) { const last = list.length ? new Date(Math.max(...list.map((x) => +new Date(x.close_time)))) : new Date(); state.cal = new Date(last.getFullYear(), last.getMonth(), 1); }
     const calDays = S.compute(calList).byDay;
-    const shortM = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.abs(n).toFixed(0));
+    // amounts in the calendar take the longest form that fits their cell: +$23,345.67, then +$23,346, then +$23.3K
+    const sgn = (n) => (n > 0 ? "+" : n < 0 ? "−" : "");
+    const amtForms = (n) => {
+      const a = Math.abs(n), whole = sgn(n) + "$" + fmt.num(Math.round(a), 0);
+      const k = a >= 1e6 ? fmt.num(a / 1e6, a >= 1e7 ? 1 : 2) + "M" : a >= 1000 ? fmt.num(a / 1000, a >= 1e5 ? 0 : 1) + "K" : fmt.num(Math.round(a), 0);
+      return [money(n), whole, sgn(n) + "$" + k, sgn(n) + k];
+    };
+    const amt = (n) => `<span class="jc-amt" data-n="${n}">${money(n)}</span>`;
+    // one form for the whole month, so the cells read alike: the longest one every cell can hold
+    const fitAmounts = (root) => {
+      fitGroup($$(".jc-d .jc-amt", root)); fitGroup($$(".jc-tot .jc-amt", root));   // days and week totals each read alike
+      // the win rate under each day goes when it doesn't fit (the day popup still shows it)
+      const wr = $$(".jc-wr", root); wr.forEach((x) => { x.hidden = false; });
+      if (wr.some((x) => x.parentElement.scrollWidth > x.parentElement.clientWidth)) wr.forEach((x) => { x.hidden = true; });
+    };
+    const fitGroup = (els) => {
+      if (!els.length) return;
+      const forms = els.map((el) => amtForms(+el.dataset.n));
+      for (let lvl = 0; lvl < 4; lvl++) {
+        els.forEach((el, i) => { el.textContent = forms[i][lvl]; });
+        if (els.every((el) => el.parentElement.scrollWidth <= el.parentElement.clientWidth)) return;
+      }
+    };
     const drawCal = () => {
       const first = state.cal, y = first.getFullYear(), mo = first.getMonth();
       const lead = (first.getDay() + 6) % 7, nDays = new Date(y, mo + 1, 0).getDate();
@@ -1078,11 +1100,11 @@
           const a = g ? 0.1 + Math.min(1, Math.abs(g.net) / maxAbs) * 0.3 : 0;
           cells += g
             ? `<button type="button" class="jc-d ${g.net >= 0 ? "is-up" : "is-down"} ${k === today ? "is-today" : ""}" data-day="${k}" style="--a:${a.toFixed(2)}" title="${esc(`${fmt.date(k + "T12:00:00", { day: "numeric", month: "long" })}: ${money(g.net)} · ${t("j.cal.trades", { n: g.count })} · ${fmt.num(g.winRate, 0)}%`)}">
-                <i>${dn}</i><b><span class="jc-full">${money(g.net)}</span><span class="jc-short">${shortM(g.net)}</span></b><small>${t("j.cal.trades", { n: g.count })} · ${fmt.num(g.winRate, 0)}%</small></button>`
+                <i>${dn}</i><b>${amt(g.net)}</b><small>${t("j.cal.trades", { n: g.count })}<span class="jc-wr"> · ${fmt.num(g.winRate, 0)}%</span></small></button>`
             : `<div class="jc-d ${k === today ? "is-today" : ""}"><i>${dn}</i></div>`;
         }
         if (i % 7 === 6) {
-          cells += `<div class="jc-tot ${wk.any ? (wk.net >= 0 ? "is-up" : "is-down") : "is-empty"}">${wk.any ? `<b class="${cls(wk.net)}"><span class="jc-full">${money(wk.net)}</span><span class="jc-short">${shortM(wk.net)}</span></b><small>${t("j.cal.trades", { n: wk.n })}</small>` : `<b class="muted">–</b>`}</div>`;
+          cells += `<div class="jc-tot ${wk.any ? (wk.net >= 0 ? "is-up" : "is-down") : "is-empty"}">${wk.any ? `<b class="${cls(wk.net)}">${amt(wk.net)}</b><small>${t("j.cal.trades", { n: wk.n })}</small>` : `<b class="muted">–</b>`}</div>`;
           wk = { net: 0, n: 0, any: false };
         }
       }
@@ -1101,6 +1123,8 @@
           ${[0, 1, 2, 3, 4, 5, 6].map((d) => `<span class="jc-wd">${t("wd." + d)}</span>`).join("")}<span class="jc-wd jc-wd--tot"><span class="jc-full">${t("j.cal.total")}</span><span class="jc-short">${t("j.cal.totalShort")}</span></span>
           ${cells}
         </div>`;
+      fitAmounts($("#cal-card", v));
+      if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => fitAmounts($("#cal-card", v)));   // the heading font is wider than its fallback
       $$("[data-cal]", v).forEach((b) => b.addEventListener("click", () => {
         const d = +b.dataset.cal; state.cal = d ? new Date(y, mo + d, 1) : new Date(new Date().getFullYear(), new Date().getMonth(), 1); drawCal();
       }));
@@ -1111,6 +1135,8 @@
       })));
     };
     drawCal();
+    // cells change width with the window: pick the form again
+    if (window.ResizeObserver) { let rw = 0; new ResizeObserver((es) => { const w = Math.round(es[0].contentRect.width); if (w !== rw) { rw = w; fitAmounts($("#cal-card", v)); } }).observe($("#cal-card", v)); }
 
     // trade rows
     const sorted = [...list].sort((a, b) => new Date(b.close_time) - new Date(a.close_time));
