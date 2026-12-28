@@ -23,3 +23,5 @@ __pycache__/
 .claude-flow/metrics/security-audit.json
 .claude-flow/metrics/*
 .claude-flow/policy/*
+# Ruflo writes runtime state all over .claude-flow/; files committed at install stay tracked
+.claude-flow/*
