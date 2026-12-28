@@ -143,9 +143,17 @@ async function dealsToTrades(deals: Deal[], region: string, metaId: string) {
 
 // ------------------------------------------------------------------ balance, equity and the broker's live/demo flag
 // MetaApi account information: { balance, equity, margin, currency, type: ACCOUNT_TRADE_MODE_DEMO | _CONTEST | _REAL, ... }
-async function readInfo(region: string, metaId: string) {
-  const { res, body } = await metaapi(`${clientApi(region)}/users/current/accounts/${metaId}/account-information`);
-  return res.ok ? body : null;
+// the first read of a sync: tells a working terminal from one still connecting (timeouts, 5xx, 409, 429)
+async function probeInfo(region: string, metaId: string) {
+  try {
+    const { res, body } = await metaapi(`${clientApi(region)}/users/current/accounts/${metaId}/account-information`, { signal: AbortSignal.timeout(20_000) });
+    if (res.ok) return { ok: true, waiting: false, body, reason: "" };
+    const name = String(body?.error ?? "");
+    const waiting = res.status >= 500 || res.status === 404 || res.status === 409 || res.status === 429 || /Timeout|NotConnected|NotSynchroni/i.test(name);
+    return { ok: false, waiting, body, reason: `${res.status} ${name} ${String(body?.message ?? "")}`.trim() };
+  } catch (e) {
+    return { ok: false, waiting: true, body: null, reason: String(e).slice(0, 120) };
+  }
 }
 export function infoPatch(info: any, acc: any) {
   if (!info) return {};
@@ -171,11 +179,18 @@ async function syncAccount(db: SupabaseClient, acc: any) {
       await setAcc({ sync_status: "connecting", sync_error: "" });
       return { status: "connecting", added: 0 };
     }
-    if (meta.connectionStatus && meta.connectionStatus !== "CONNECTED") {
-      await setAcc({ sync_status: "connecting", sync_error: String(meta.connectionStatus) });
-      return { status: "connecting", added: 0 };
-    }
     const region = meta.region || REGION;
+    // Ask the terminal directly instead of waiting for connectionStatus: MetaApi can keep reporting
+    // DISCONNECTED until an application actually reads the account, so waiting for CONNECTED first
+    // could wait forever. A slow or not-yet-connected terminal is "connecting", not an error.
+    const probe = await probeInfo(region, acc.metaapi_id);
+    if (!probe.ok) {
+      if (probe.waiting) {
+        await setAcc({ sync_status: "connecting", sync_error: `${meta.connectionStatus || "DISCONNECTED"}: ${probe.reason}`.slice(0, 300) });
+        return { status: "connecting", added: 0 };
+      }
+      throw mapError(probe.body);
+    }
     const firstRun = !acc.last_sync_at;
     // re-read a week before the last sync so late partial closes are not missed; tickets dedupe it
     const from = firstRun ? new Date("2000-01-01T00:00:00Z") : new Date(new Date(acc.last_sync_at).getTime() - 7 * 864e5);
@@ -196,7 +211,7 @@ async function syncAccount(db: SupabaseClient, acc: any) {
       added = fresh.length;
     }
     const patch: Record<string, unknown> = { sync_status: "ok", sync_error: "", last_sync_at: new Date().toISOString(),
-      ...infoPatch(await readInfo(region, acc.metaapi_id), acc) };
+      ...infoPatch(probe.body, acc) };
     // first full read: deposits minus withdrawals become the starting balance, if the member left it at 0
     if (firstRun && !(+acc.start_balance)) {
       const net = deals.filter((d) => d.type === "DEAL_TYPE_BALANCE").reduce((s, d) => s + (d.profit || 0), 0);
@@ -258,8 +273,8 @@ Deno.serve(async (req) => {
         consent_at: new Date().toISOString() }).eq("id", acc.id);
       // give the terminal a moment to log in, then try a first read
       // (kept short: the whole call must finish inside Supabase's function time limit)
-      for (let i = 0; i < 4; i++) {
-        await sleep(8_000);
+      for (let i = 0; i < 3; i++) {
+        await sleep(6_000);
         const r = await syncAccount(db, { ...acc, server, metaapi_id: metaId, last_sync_at: null });
         if (r.status !== "connecting") return json(r, r.status === "error" ? 400 : 200);
       }
