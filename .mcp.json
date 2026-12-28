@@ -1,12 +1,10 @@
 {
   "mcpServers": {
     "claude-flow": {
-      "command": "npx",
+      "command": "sh",
       "args": [
-        "-y",
-        "ruflo@3.88.1",
-        "mcp",
-        "start"
+        "-c",
+        "command -v ruflo >/dev/null 2>&1 && exec ruflo mcp start || exec npx -y ruflo@3.88.1 mcp start"
       ],
       "env": {
         "npm_config_update_notifier": "false",
