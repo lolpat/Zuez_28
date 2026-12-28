@@ -1979,15 +1979,9 @@
     requestAnimationFrame(frame);
   }
   // small eight-point star medal for the top three rows
+  // Table ranks 1-3: crowned shield badges (the owner's artwork, background removed)
   function rowMedal(place) {
-    const [d, b, l, h] = METAL[place], id = "rm" + place;
-    const pts = Array.from({ length: 16 }, (_, k) => { const r = k % 2 ? 13 : 19, a = (k * Math.PI) / 8 - Math.PI / 2; return `${(20 + r * Math.cos(a)).toFixed(1)},${(20 + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
-    return `<svg class="lb-medal" viewBox="0 0 40 40" width="38" height="38" role="img" aria-label="${place}">
-      <defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${h}"/><stop offset=".45" stop-color="${l}"/><stop offset=".75" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs>
-      <polygon points="${pts}" fill="url(#${id})" stroke="${d}" stroke-width=".8"/>
-      <circle cx="20" cy="20" r="10" fill="#14030a" stroke="${l}" stroke-width="1"/>
-      <text x="20" y="24.5" text-anchor="middle" fill="${l}" style="font:600 12px var(--font-head)">${place}</text>
-    </svg>`;
+    return `<img class="lb-medal" src="assets/img/rank-${BANNER[place]}.webp" width="181" height="200" alt="${place}" decoding="async">`;
   }
 
   async function leaderboard(v) {
