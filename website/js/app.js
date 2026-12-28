@@ -1896,48 +1896,59 @@
 
   // metal palettes for 1st / 2nd / 3rd: [shadow, base, light, highlight]
   const METAL = { 1: ["#6e4f12", "#c89f3a", "#f6e4a6", "#fff6d6"], 2: ["#5c6069", "#b4b8c1", "#eef0f4", "#ffffff"], 3: ["#5a2e14", "#b06a3b", "#f0b38a", "#ffe1c9"] };
-  // A hanging banner on a rod: folded metallic cloth, a medallion with the place in a laurel wreath,
-  // a crown for first place. Original artwork drawn in SVG.
+  // Modern luxury banner: a crimson silk pennant with a swallowtail hem, edged in polished metal,
+  // hung from a slim metal rod; a metal-ringed medallion carries the place. First place wears a crown.
+  // Original artwork drawn in SVG.
   function bannerSvg(place) {
     const [d, b, l, h] = METAL[place], id = "bn" + place;
-    const leaves = (side) => Array.from({ length: 7 }, (_, k) => {
-      const ang = (side < 0 ? 118 : 62) + side * -k * 15, rad = (ang * Math.PI) / 180;
-      const x = 100 + 60 * Math.cos(rad), y = 205 + 60 * Math.sin(rad);
-      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.5" ry="3.2" transform="rotate(${(ang + 90 * side).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#${id}m)" stroke="${d}" stroke-width=".6"/>`;
-    }).join("");
+    const body = "M28 64 H172 V414 L100 372 L28 414 Z";
     const crown = place === 1 ? `<g class="bn-crown">
-        <path d="M66 40 L60 10 L80 24 L100 0 L120 24 L140 10 L134 40 Z" fill="url(#${id}v)" stroke="${d}" stroke-width="1.2" stroke-linejoin="round"/>
-        <rect x="64" y="36" width="72" height="9" rx="3" fill="url(#${id}v)" stroke="${d}" stroke-width="1"/>
-        <circle cx="100" cy="22" r="4.5" fill="#e52150" stroke="${h}" stroke-width="1"/><circle cx="80" cy="30" r="2.6" fill="#e52150"/><circle cx="120" cy="30" r="2.6" fill="#e52150"/>
-        <circle cx="60" cy="10" r="3" fill="${h}"/><circle cx="100" cy="0" r="3.4" fill="${h}"/><circle cx="140" cy="10" r="3" fill="${h}"/>
-      </g>` : `<path d="M100 14 L108 32 L100 44 L92 32 Z" fill="url(#${id}v)" stroke="${d}" stroke-width="1"/>`;
-    return `<svg viewBox="0 -6 200 476" role="img" aria-label="${place}">
+        <path d="M70 44 L64 14 L84 28 L100 6 L116 28 L136 14 L130 44 Z" fill="url(#${id}p)" stroke="${d}" stroke-width="1" stroke-linejoin="round"/>
+        <rect x="68" y="40" width="64" height="7" rx="2" fill="url(#${id}p)" stroke="${d}" stroke-width=".8"/>
+        <path d="M100 18 l5 8 -5 8 -5 -8 z" fill="#e52150" stroke="${h}" stroke-width=".8"/>
+        <circle cx="64" cy="14" r="2.6" fill="${h}"/><circle cx="100" cy="6" r="3" fill="${h}"/><circle cx="136" cy="14" r="2.6" fill="${h}"/>
+      </g>` : `<path d="M100 28 l7 11 -7 11 -7 -11 z" fill="url(#${id}p)" stroke="${d}" stroke-width=".8"/>`;
+    return `<svg viewBox="0 0 200 470" role="img" aria-label="${place}">
       <defs>
-        <linearGradient id="${id}f" x1="0" x2="1">
-          <stop offset="0" stop-color="${d}"/><stop offset=".12" stop-color="${b}"/><stop offset=".27" stop-color="${l}"/><stop offset=".4" stop-color="${b}"/>
-          <stop offset=".55" stop-color="${d}" stop-opacity=".9"/><stop offset=".7" stop-color="${b}"/><stop offset=".84" stop-color="${l}"/><stop offset="1" stop-color="${d}"/>
+        <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${h}"/><stop offset=".32" stop-color="${l}"/><stop offset=".5" stop-color="${b}"/><stop offset=".53" stop-color="${d}"/><stop offset=".75" stop-color="${b}"/><stop offset="1" stop-color="${l}"/>
         </linearGradient>
-        <linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}"/><stop offset=".45" stop-color="${l}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></linearGradient>
-        <radialGradient id="${id}m" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${h}"/><stop offset=".45" stop-color="${l}"/><stop offset=".75" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>
-        <radialGradient id="${id}e" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#4a0816"/><stop offset=".7" stop-color="#1c030a"/><stop offset="1" stop-color="#0b0205"/></radialGradient>
-        <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".14" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
-        <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}"/><stop offset=".5" stop-color="${l}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+        <linearGradient id="${id}x" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="${h}"/><stop offset=".25" stop-color="${b}"/><stop offset=".45" stop-color="${l}"/><stop offset=".6" stop-color="${d}"/><stop offset=".8" stop-color="${l}"/><stop offset="1" stop-color="${b}"/>
+        </linearGradient>
+        <linearGradient id="${id}s" x1="0" x2="1">
+          <stop offset="0" stop-color="#1e0006"/><stop offset=".14" stop-color="#5a0214"/><stop offset=".3" stop-color="#8c0a24"/><stop offset=".44" stop-color="#4a0010"/>
+          <stop offset=".6" stop-color="#6d0317"/><stop offset=".76" stop-color="#a0142e"/><stop offset=".9" stop-color="#4a0010"/><stop offset="1" stop-color="#1e0006"/>
+        </linearGradient>
+        <linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".1" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+        </linearGradient>
+        <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="${id}e" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5a0418"/><stop offset=".65" stop-color="#22020a"/><stop offset="1" stop-color="#0d0104"/></radialGradient>
+        <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}"/><stop offset=".55" stop-color="${l}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+        <clipPath id="${id}c"><path d="${body}"/></clipPath>
       </defs>
       ${crown}
-      <rect x="14" y="54" width="172" height="10" rx="5" fill="url(#${id}v)" stroke="${d}" stroke-width=".8"/>
-      <circle cx="12" cy="59" r="9" fill="url(#${id}m)" stroke="${d}" stroke-width=".8"/><circle cx="188" cy="59" r="9" fill="url(#${id}m)" stroke="${d}" stroke-width=".8"/>
-      <path d="M30 68 H170 V368 L100 420 L30 368 Z" fill="url(#${id}f)"/>
-      <path d="M30 68 H170 V368 L100 420 L30 368 Z" fill="url(#${id}s)"/>
-      <path d="M40 78 H160 V362 L100 406 L40 362 Z" fill="none" stroke="${d}" stroke-width="2" opacity=".55"/>
-      <path d="M44 82 H156 V360 L100 401 L44 360 Z" fill="none" stroke="${h}" stroke-width=".8" opacity=".5"/>
-      ${[50, 100, 150].map((x) => `<rect x="${x - 4}" y="60" width="8" height="12" rx="2" fill="url(#${id}v)" stroke="${d}" stroke-width=".6"/>`).join("")}
-      ${leaves(-1)}${leaves(1)}
-      <circle cx="100" cy="205" r="52" fill="url(#${id}m)" stroke="${d}" stroke-width="1.2"/>
-      <circle cx="100" cy="205" r="42" fill="url(#${id}e)" stroke="${h}" stroke-width="1" stroke-opacity=".7"/>
-      <text x="100" y="224" text-anchor="middle" class="bn-num" fill="url(#${id}t)">${place}</text>
-      <path d="M62 298 L100 322 L138 298" fill="none" stroke="${d}" stroke-width="3" opacity=".45" stroke-linecap="round"/>
-      <path d="M70 318 L100 337 L130 318" fill="none" stroke="${h}" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>
-      <path d="M100 420 V436" stroke="${d}" stroke-width="2"/><path d="M93 436 h14 l-3 26 h-8 z" fill="url(#${id}v)" stroke="${d}" stroke-width=".8"/>
+      <path d="M58 58 L100 50 L142 58" fill="none" stroke="${b}" stroke-width="1" opacity=".8"/>
+      <rect x="18" y="55" width="164" height="7" rx="3.5" fill="url(#${id}p)" stroke="${d}" stroke-width=".6"/>
+      <circle cx="15" cy="58.5" r="7" fill="url(#${id}x)" stroke="${d}" stroke-width=".6"/><circle cx="185" cy="58.5" r="7" fill="url(#${id}x)" stroke="${d}" stroke-width=".6"/>
+      <g clip-path="url(#${id}c)">
+        <rect x="0" y="60" width="200" height="360" fill="url(#${id}s)"/>
+        <rect x="0" y="60" width="200" height="360" fill="url(#${id}v)"/>
+        <rect class="bn-sheen" x="-60" y="60" width="60" height="360" fill="url(#${id}g)" transform="skewX(-14)"/>
+      </g>
+      <path d="${body}" fill="none" stroke="url(#${id}x)" stroke-width="5" stroke-linejoin="miter"/>
+      <path d="M37 74 H163 V398 L100 361 L37 398 Z" fill="none" stroke="${l}" stroke-width=".7" opacity=".55"/>
+      <circle cx="100" cy="186" r="52" fill="url(#${id}x)" stroke="${d}" stroke-width=".8"/>
+      <circle cx="100" cy="186" r="45" fill="url(#${id}e)"/>
+      <circle cx="100" cy="186" r="40" fill="none" stroke="${l}" stroke-width=".8" opacity=".75"/>
+      <text x="100" y="205" text-anchor="middle" class="bn-num" fill="url(#${id}t)">${place}</text>
+      <path d="M52 274 H90 M110 274 H148" stroke="${l}" stroke-width="1.2" opacity=".8"/>
+      <path d="M100 267 l6 7 -6 7 -6 -7 z" fill="url(#${id}x)" stroke="${d}" stroke-width=".6"/>
+      <path d="M78 300 H122" stroke="${l}" stroke-width=".7" opacity=".45"/>
+      <path d="M28 414 l-3 9 6 0 z M172 414 l-3 9 6 0 z" fill="url(#${id}x)"/>
     </svg>`;
   }
   // small eight-point star medal for the top three rows
