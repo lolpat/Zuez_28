@@ -730,11 +730,21 @@ html[lang="th"] .netcard__lbl { letter-spacing: .02em; font-size: .82rem; }
 .bn-img { display: block; width: 100%; height: auto; }
 .bn-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .pod__banner.is-waving .bn-img { visibility: hidden; }
-.bn-n { position: absolute; left: 50%; top: 37.3%; transform: translate(-50%, -52%); font: 600 25cqw/1 var(--font-head); font-feature-settings: "lnum" 1;
+.bn-ov { position: absolute; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.bn-name { top: 37.3%; width: 40%; display: flex; justify-content: center; }
+.bn-name > span { display: block; white-space: nowrap; font: 600 12cqw/1.1 var(--font-head); letter-spacing: .04em; text-transform: uppercase;
+  background: linear-gradient(180deg, #fff6d6, #f4dc88 55%, #b78e4a); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)); }
+.bn-n { top: 65.5%; width: 46%; display: flex; justify-content: center; }
+.bn-n > span { display: block; white-space: nowrap; font: 600 11cqw/1 var(--font-head); font-feature-settings: "tnum" 1, "lnum" 1;
   background: linear-gradient(180deg, #fff6d6, #f4dc88 50%, #b78e4a); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
-.pod--2 .bn-n { background-image: linear-gradient(180deg, #ffffff, #e3e6ec 50%, #9aa0aa); }
-.pod--3 .bn-n { background-image: linear-gradient(180deg, #ffe7d4, #f0b38a 50%, #a8653a); }
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8)); }
+.pod--2 .bn-n > span, .pod--2 .bn-name > span { background-image: linear-gradient(180deg, #ffffff, #e3e6ec 50%, #9aa0aa); }
+.pod--3 .bn-n > span, .pod--3 .bn-name > span { background-image: linear-gradient(180deg, #ffe7d4, #f0b38a 50%, #a8653a); }
+.bn-name > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.bn-name > span.is-2l { white-space: normal; text-align: center; line-height: 1.05; }
+.pod__tags { display: inline-flex; align-items: center; gap: 6px; }
+.pod__tags:empty { display: none; }
 .pod__name { margin-top: 6px; font: 600 clamp(.92rem, 2vw, 1.08rem) var(--font-head); letter-spacing: .08em; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: linear-gradient(180deg, #ffffff, #c9ccd4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pod--1 .pod__name { background-image: var(--metal-gold-text); font-size: clamp(1rem, 2.4vw, 1.22rem); }

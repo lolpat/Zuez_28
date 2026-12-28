@@ -1899,20 +1899,41 @@
   // Podium banners: gold / silver / bronze artwork (made in ChatGPT for the owner, background removed),
   // all three aligned on one canvas so the place number sits in the medallion's centre.
   const BANNER = { 1: "gold", 2: "silver", 3: "bronze" };
-  function bannerSvg(place) {
-    return `<img class="bn-img" src="assets/img/banner-${BANNER[place]}.webp" alt="" width="520" height="1005" decoding="async"><span class="bn-n" aria-label="${place}">${place}</span>`;
+  // The trader's name sits in the medallion; their profit sits on the cloth below the diamond rule.
+  function bannerSvg(place, name, net) {
+    return `<img class="bn-img" src="assets/img/banner-${BANNER[place]}.webp" alt="${place}" width="520" height="1005" decoding="async">`
+      + `<span class="bn-ov bn-name" data-y=".373"><span>${esc(name || "")}</span></span><span class="bn-ov bn-n" data-y=".655"><span>${esc(net || "")}</span></span>`;
+  }
+  // shrink each medallion name until it fits on one line inside the circle
+  function fitBannerNames(root) {
+    $$(".bn-n", root).forEach((box) => {
+      const inner = box.firstElementChild; if (!inner) return;
+      const w = box.clientWidth; let fs = w * 0.2; inner.style.fontSize = fs + "px";
+      while (fs > 8 && inner.scrollWidth > w) inner.style.fontSize = (fs *= 0.93) + "px";
+    });
+    $$(".bn-name", root).forEach((box) => {
+      const inner = box.firstElementChild; if (!inner) return;
+      const w = box.clientWidth, set = (v) => { inner.style.fontSize = v + "px"; };
+      let fs = w * 0.3;
+      inner.classList.remove("is-2l"); set(fs);
+      while (fs > Math.max(8, w * 0.13) && inner.scrollWidth > w) set(fs *= 0.92);
+      if (inner.scrollWidth > w && /\s/.test(inner.textContent.trim())) {   // several words: use two lines
+        inner.classList.add("is-2l"); fs = w * 0.2; set(fs);
+        while (fs > 8 && (inner.scrollWidth > w || inner.scrollHeight > w * 0.62)) set(fs *= 0.92);
+      }
+    });
   }
   // Flutter: each banner is redrawn on a canvas in thin horizontal strips, every strip nudged sideways
   // by a travelling wave that is zero at the rod and grows toward the hem, with a little light and shade
   // on the folds. The crown and rod stay still. Off-screen, hidden tabs and reduced motion: no animation.
   function waveBanners(root) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ROD = 0.15, MED = 0.373, STRIP = 2;
+    const ROD = 0.15, STRIP = 2;
     const items = $$(".pod__banner", root).map((box, i) => {
       const img = $(".bn-img", box); if (!img) return null;
       const cv = document.createElement("canvas"); cv.className = "bn-cv"; cv.setAttribute("aria-hidden", "true");
       box.insertBefore(cv, img);
-      return { box, img, num: $(".bn-n", box), cv, ctx: cv.getContext("2d"), phase: i * 2.3, w: 0, h: 0, d: 1, ready: false };
+      return { box, img, ovs: $$(".bn-ov", box), cv, ctx: cv.getContext("2d"), phase: i * 2.3, w: 0, h: 0, d: 1, ready: false };
     }).filter(Boolean);
     if (!items.length) return;
     const size = (it) => { const r = it.img.getBoundingClientRect(); it.d = Math.min(2, window.devicePixelRatio || 1);
@@ -1949,7 +1970,7 @@
           ctx.fillStyle = sl > 0 ? `rgba(0,0,0,${(0.16 * sl).toFixed(3)})` : `rgba(255,240,220,${(-0.06 * sl).toFixed(3)})`;
           ctx.fillRect(0, y, w, STRIP + 0.6);
         }
-        if (it.num) it.num.style.transform = `translate(calc(-50% + ${(wave(it, (MED - ROD) / (1 - ROD), t)[0] / it.d).toFixed(2)}px), -52%)`;
+        it.ovs.forEach((ov) => { ov.style.transform = `translate(calc(-50% + ${(wave(it, (+ov.dataset.y - ROD) / (1 - ROD), t)[0] / it.d).toFixed(2)}px), -50%)`; });
       });
       requestAnimationFrame(frame);
     };
@@ -2009,9 +2030,9 @@
       if (!r) return `<div class="pod pod--empty"></div>`;
       const place = [2, 1, 3][i], P = lbParts(r);
       return `<div class="pod pod--${place} ${r.is_me ? "is-me" : ""}">
-          <div class="pod__banner">${bannerSvg(place)}</div>
-          <div class="pod__plate"><b class="pod__name">${F && F.ok(r.country) ? F.img(r.country, I.lang, "pod__flag") + " " : ""}${esc(r.display_name)}${r.verified ? ` ${vBadge}` : ""}${r.is_me ? ` <span class="lb-you">${t("lb.you")}</span>` : ""}</b>
-          <span class="pod__line"><span class="pod__net">${money(r.net)}</span><i aria-hidden="true"></i><span>${fmt.num(P.wr, 0)}% WR</span>${r.return_pct != null ? `<i aria-hidden="true"></i><span>${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%</span>` : ""}</span></div>
+          <div class="pod__banner">${bannerSvg(place, r.display_name, money(r.net))}</div>
+          <div class="pod__plate">${(() => { const tags = [F && F.ok(r.country) ? F.img(r.country, I.lang, "pod__flag") : "", r.verified ? vBadge : "", r.is_me ? `<span class="lb-you">${t("lb.you")}</span>` : ""].filter(Boolean); return tags.length ? `<span class="pod__tags">${tags.join(" ")}</span>` : ""; })()}
+          <span class="pod__line"><span>${fmt.num(P.wr, 0)}% WR</span>${r.return_pct != null ? `<i aria-hidden="true"></i><span>${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%</span>` : ""}</span></div>
         </div>`;
     }).join("") : "";
 
@@ -2057,7 +2078,13 @@
           <p class="card__sub" style="margin-top:10px">${t("lb.auto.note")}</p>
         </section>` : `<p class="lb-hidden">${t("lb.hidden")} <button class="btn btn--quiet btn--sm" type="button" id="lb-show">${t("lb.show")}</button></p>`}`;
 
-    const pod = $(".podium", v); if (pod) waveBanners(pod);
+    const pod = $(".podium", v);
+    if (pod) {
+      fitBannerNames(pod);
+      if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => fitBannerNames(pod));
+      new ResizeObserver(() => fitBannerNames(pod)).observe(pod);
+      waveBanners(pod);
+    }
     const mb = $("#lb-more", v);
     if (mb) mb.addEventListener("click", () => { state.lbMore = !state.lbMore; render(); });
     const saveLb = async (f, msg) => {
