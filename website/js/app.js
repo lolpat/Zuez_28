@@ -1900,7 +1900,60 @@
   // all three aligned on one canvas so the place number sits in the medallion's centre.
   const BANNER = { 1: "gold", 2: "silver", 3: "bronze" };
   function bannerSvg(place) {
-    return `<img class="bn-img" src="assets/img/banner-${BANNER[place]}.webp" alt="" width="490" height="1005" decoding="async"><span class="bn-n" aria-label="${place}">${place}</span>`;
+    return `<img class="bn-img" src="assets/img/banner-${BANNER[place]}.webp" alt="" width="520" height="1005" decoding="async"><span class="bn-n" aria-label="${place}">${place}</span>`;
+  }
+  // Flutter: each banner is redrawn on a canvas in thin horizontal strips, every strip nudged sideways
+  // by a travelling wave that is zero at the rod and grows toward the hem, with a little light and shade
+  // on the folds. The crown and rod stay still. Off-screen, hidden tabs and reduced motion: no animation.
+  function waveBanners(root) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ROD = 0.15, MED = 0.373, STRIP = 2;
+    const items = $$(".pod__banner", root).map((box, i) => {
+      const img = $(".bn-img", box); if (!img) return null;
+      const cv = document.createElement("canvas"); cv.className = "bn-cv"; cv.setAttribute("aria-hidden", "true");
+      box.insertBefore(cv, img);
+      return { box, img, num: $(".bn-n", box), cv, ctx: cv.getContext("2d"), phase: i * 2.3, w: 0, h: 0, d: 1, ready: false };
+    }).filter(Boolean);
+    if (!items.length) return;
+    const size = (it) => { const r = it.img.getBoundingClientRect(); it.d = Math.min(2, window.devicePixelRatio || 1);
+      it.w = Math.round(r.width * it.d); it.h = Math.round(r.height * it.d); it.cv.width = it.w; it.cv.height = it.h; };
+    items.forEach((it) => { const go = () => { size(it); it.ready = true; it.box.classList.add("is-waving"); };
+      if (it.img.complete && it.img.naturalWidth) go(); else it.img.addEventListener("load", go, { once: true }); });
+    const ro = new ResizeObserver(() => items.forEach((it) => { if (it.ready) size(it); }));
+    items.forEach((it) => ro.observe(it.box));
+    let onScreen = true; const io = new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }); io.observe(root);
+    // sideways shift (canvas px) and fold slope at height k (0 = rod, 1 = hem)
+    const wave = (it, k, t) => {
+      const a = it.w * 0.026 * Math.pow(k, 1.15), p1 = t * 0.0022 + it.phase - k * 7.5, p2 = t * 0.0013 + it.phase * 1.7 - k * 3.2;
+      return [a * (Math.sin(p1) + 0.4 * Math.sin(p2)), Math.pow(k, 1.15) * Math.cos(p1)];
+    };
+    let last = 0;
+    const frame = (t) => {
+      if (!root.isConnected) { ro.disconnect(); io.disconnect(); return; }
+      if (t - last < 32) { requestAnimationFrame(frame); return; }   // slow cloth: about 30 frames a second is plenty
+      last = t;
+      if (onScreen && !document.hidden) items.forEach((it) => {
+        if (!it.ready || !it.w) return;
+        const { ctx, w, h, img } = it, iw = img.naturalWidth, ih = img.naturalHeight, top = Math.round(h * ROD);
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(img, 0, 0, iw, ih * ROD, 0, 0, w, top);
+        const shades = [];
+        for (let y = top; y < h; y += STRIP) {
+          const k = (y - top) / (h - top), [dx, slope] = wave(it, k, t), squeeze = 1 - 0.018 * Math.abs(slope);
+          ctx.drawImage(img, 0, (y / h) * ih, iw, (STRIP / h) * ih, (w - w * squeeze) / 2 + dx, y, w * squeeze, STRIP + 0.6);
+          shades.push([y, slope]);
+        }
+        ctx.globalCompositeOperation = "source-atop";       // shade only the banner's own pixels
+        for (const [y, sl] of shades) {
+          ctx.fillStyle = sl > 0 ? `rgba(0,0,0,${(0.16 * sl).toFixed(3)})` : `rgba(255,240,220,${(-0.06 * sl).toFixed(3)})`;
+          ctx.fillRect(0, y, w, STRIP + 0.6);
+        }
+        if (it.num) it.num.style.transform = `translate(calc(-50% + ${(wave(it, (MED - ROD) / (1 - ROD), t)[0] / it.d).toFixed(2)}px), -52%)`;
+      });
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
   // small eight-point star medal for the top three rows
   function rowMedal(place) {
@@ -2004,6 +2057,7 @@
           <p class="card__sub" style="margin-top:10px">${t("lb.auto.note")}</p>
         </section>` : `<p class="lb-hidden">${t("lb.hidden")} <button class="btn btn--quiet btn--sm" type="button" id="lb-show">${t("lb.show")}</button></p>`}`;
 
+    const pod = $(".podium", v); if (pod) waveBanners(pod);
     const mb = $("#lb-more", v);
     if (mb) mb.addEventListener("click", () => { state.lbMore = !state.lbMore; render(); });
     const saveLb = async (f, msg) => {
