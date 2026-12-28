@@ -1925,7 +1925,7 @@
   }
   // Flutter: each banner is redrawn on a canvas in thin horizontal strips, every strip nudged sideways
   // by a travelling wave that is zero at the rod and grows toward the hem, with a little light and shade
-  // on the folds. The crown and rod stay still. Off-screen, hidden tabs and reduced motion: no animation.
+  // on the folds. The crown, rod, name and profit stay still. Off-screen, hidden tabs and reduced motion: no animation.
   function waveBanners(root) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ROD = 0.15, STRIP = 2;
@@ -1933,10 +1933,12 @@
       const img = $(".bn-img", box); if (!img) return null;
       const cv = document.createElement("canvas"); cv.className = "bn-cv"; cv.setAttribute("aria-hidden", "true");
       box.insertBefore(cv, img);
-      return { box, img, ovs: $$(".bn-ov", box), cv, ctx: cv.getContext("2d"), phase: i * 2.3, w: 0, h: 0, d: 1, ready: false };
+      return { box, img, cv, ctx: cv.getContext("2d"), lag: 0, w: 0, h: 0, d: 1, ready: false };
     }).filter(Boolean);
     if (!items.length) return;
+    // one wind from the left: each banner gets the same gust a moment after the one to its left
     const size = (it) => { const r = it.img.getBoundingClientRect(); it.d = Math.min(2, window.devicePixelRatio || 1);
+      it.lag = ((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 1.6;
       it.w = Math.round(r.width * it.d); it.h = Math.round(r.height * it.d); it.cv.width = it.w; it.cv.height = it.h; };
     items.forEach((it) => { const go = () => { size(it); it.ready = true; it.box.classList.add("is-waving"); };
       if (it.img.complete && it.img.naturalWidth) go(); else it.img.addEventListener("load", go, { once: true }); });
@@ -1944,9 +1946,10 @@
     items.forEach((it) => ro.observe(it.box));
     let onScreen = true; const io = new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }); io.observe(root);
     // sideways shift (canvas px) and fold slope at height k (0 = rod, 1 = hem)
+    // the cloth leans downwind (to the right) and ripples; ripples travel from the rod down to the hem
     const wave = (it, k, t) => {
-      const a = it.w * 0.026 * Math.pow(k, 1.15), p1 = t * 0.0022 + it.phase - k * 7.5, p2 = t * 0.0013 + it.phase * 1.7 - k * 3.2;
-      return [a * (Math.sin(p1) + 0.4 * Math.sin(p2)), Math.pow(k, 1.15) * Math.cos(p1)];
+      const e = Math.pow(k, 1.15), a = it.w * 0.03 * e, p1 = t * 0.0022 - it.lag - k * 7.5, gust = 0.75 + 0.25 * Math.sin(t * 0.0006 - it.lag);
+      return [a * gust * (0.6 + 0.4 * Math.sin(p1)), e * Math.cos(p1)];
     };
     let last = 0;
     const frame = (t) => {
@@ -1970,7 +1973,6 @@
           ctx.fillStyle = sl > 0 ? `rgba(0,0,0,${(0.16 * sl).toFixed(3)})` : `rgba(255,240,220,${(-0.06 * sl).toFixed(3)})`;
           ctx.fillRect(0, y, w, STRIP + 0.6);
         }
-        it.ovs.forEach((ov) => { ov.style.transform = `translate(calc(-50% + ${(wave(it, (+ov.dataset.y - ROD) / (1 - ROD), t)[0] / it.d).toFixed(2)}px), -50%)`; });
       });
       requestAnimationFrame(frame);
     };
