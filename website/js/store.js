@@ -695,7 +695,8 @@
   async function syncFn(body) {
     const { data, error } = await sb.functions.invoke("mt-sync", { body });
     if (error) {
-      let code = "not-configured";
+      // no JSON answer: the function is missing (404) or the request was cut off while the broker was slow
+      let code = error.context && error.context.status === 404 ? "not-configured" : "slow";
       try { const j = await error.context.json(); code = j.error || code; } catch (_) { /* function not deployed or offline */ }
       throw new Error(code);
     }

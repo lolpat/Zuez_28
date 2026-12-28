@@ -909,8 +909,9 @@
         const on = state.accounts.filter((a) => a.metaapi_id);
         const last = on.map((a) => a.last_sync_at).filter(Boolean).sort().pop();
         const bad = on.find((a) => a.sync_status === "error");
+        const stuck = !bad && on.find((a) => a.sync_status === "connecting" && /DISCONNECTED/.test(a.sync_error || ""));
         return on.length
-          ? `<div class="sync-bar ${bad ? "is-err" : ""}"><span class="sync-bar__dot" aria-hidden="true"></span><div><b>${t("sync.banner.on")}</b><small>${bad ? esc(syncErrText(bad.sync_error)) : last ? t("sync.last", { t: fmt.dateTime(last) }) : t("sync.connecting")}</small>${(() => {
+          ? `<div class="sync-bar ${bad || stuck ? "is-err" : ""}"><span class="sync-bar__dot" aria-hidden="true"></span><div><b>${t("sync.banner.on")}</b><small>${bad ? esc(syncErrText(bad.sync_error)) : stuck ? esc(t("sync.err.loginWait")) : last ? t("sync.last", { t: fmt.dateTime(last) }) : t("sync.connecting")}</small>${(() => {
             // balance and equity of the connected accounts, as the broker reported them
             const withInfo = on.filter((a) => a.info_at && a.balance != null);
             if (!withInfo.length) return "";
@@ -2046,6 +2047,8 @@
   }
   function syncLine(a) {
     if (a.sync_status === "error") return `<small class="sync-err">${esc(syncErrText(a.sync_error))}</small>`;
+    // the terminal is deployed but the broker keeps refusing it: almost always the server name or the password
+    if (a.sync_status === "connecting" && /DISCONNECTED/.test(a.sync_error || "")) return `<small class="sync-err">${esc(t("sync.err.loginWait"))}</small>`;
     // balance, equity and live/demo as the broker reported them on the last sync
     const info = a.info_at && a.balance != null ? `<span class="acc-figs"><span>${t("acc.balance")} <b>${money(+a.balance, false)}</b></span><span>${t("acc.equity")} <b>${money(+a.equity, false)}</b></span>
       <span>${t("acc.float")} <b class="${cls(+a.equity - +a.balance)}">${money(+a.equity - +a.balance)}</b></span>${a.broker_mode ? `<span class="badge ${a.broker_mode === "real" ? "badge--ok" : ""}">${t("acc.mode." + a.broker_mode)}</span>` : ""}</span>` : "";
@@ -2097,8 +2100,11 @@
           render();
         } catch (err) {
           btn.disabled = false; F.password.value = "";
-          msg.innerHTML = `<p class="alert alert--err">${esc(syncErrText(err.message))}</p>`;
           await reload(["accounts"]);
+          // the request was cut off but the account was handed over: it keeps connecting on its own
+          const now = state.accounts.find((x) => x.id === id);
+          if (err.message === "slow" && now && now.metaapi_id && now.sync_status === "connecting") { closeModal(); toast(t("sync.pending")); render(); return; }
+          msg.innerHTML = `<p class="alert alert--err">${esc(syncErrText(err.message))}</p>`;
         }
       });
     });
