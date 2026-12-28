@@ -14,3 +14,8 @@ __pycache__/
 .claude/settings.json.bak-*
 .claude-flow/mods/session.json
 .claude-flow/protector-mod/
+.claude-flow/daemon.pid
+.claude-flow/daemon-state.json
+.claude-flow/cost/
+.claude-flow/policy/state.json
+.claude-flow/harness-active-policy.json
