@@ -17,16 +17,16 @@ import subprocess
 import sys
 
 START = 0.30      # voice begins here (s)
-GAP = 0.15        # longest pause kept between words (s)
+GAP = 0.25        # longest pause kept between words (s): a breath, never a stop
 END_CARD = 2.5    # end card holds this long after the last word (s)
 LEAD = 0.30       # a scene starts this long before its line
 SFX_GAIN = 0.55
-# where each scene's line starts in the raw take (ElevenLabs word timestamps)
+# where each scene's line starts in the raw take (ElevenLabs word timestamps / sentence gaps)
 LINES = {
-    "th": [("hook2", 1.64), ("logo", 3.60), ("journal", 5.20), ("popup", 7.60), ("rooms", 9.84),
-           ("podium", 12.48), ("mt5", 14.16), ("cta", 16.56)],
-    "en": [("hook2", 1.84), ("logo", 3.60), ("journal", 4.88), ("popup", 7.28), ("rooms", 9.20),
-           ("podium", 11.60), ("mt5", 13.04), ("cta", 15.28)],
+    "th": [("hook2", 1.41), ("logo", 3.46), ("journal", 5.85), ("popup", 10.87), ("rooms", 14.65),
+           ("podium", 17.27), ("mt5", 19.95), ("cta", 23.58)],
+    "en": [("hook2", 1.76), ("logo", 3.52), ("journal", 5.60), ("popup", 10.16), ("rooms", 13.52),
+           ("podium", 16.48), ("mt5", 18.72), ("cta", 22.16)],
 }
 
 lang = sys.argv[1]
