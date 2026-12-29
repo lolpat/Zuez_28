@@ -129,12 +129,12 @@ const TEXT = {
 
 // cards: crop image, fit box, highlight / cursor targets in card fractions
 const CARDS = {
-  journal: { img: "calendar", w: 1200, h: 1425, fitW: 820, fitH: 980, demo: true },
-  popup:   { img: "popup", w: 1240, h: 1652, fitW: 820, fitH: 980, demo: true, zoom: 1.2,
+  journal: { img: "calendar", w: 1200, h: 1425, fitW: 820, fitH: 980 },
+  popup:   { img: "popup", w: 1240, h: 1652, fitW: 820, fitH: 980, zoom: 1.2,
              hl: { x: .046, y: .183, w: .44, h: .064 }, tap: { x: .40, y: .222 } },
   rooms:   { img: "rooms", w: 1134, h: 640, fitW: 820, fitH: 1000 },
-  podium:  { img: "podium", w: 1880, h: 1580, fitW: 840, fitH: 1000, origin: "50% 56%", demo: true },
-  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, demo: true, zoom: 1.15 },
+  podium:  { img: "podium", w: 1880, h: 1580, fitW: 840, fitH: 1000, origin: "50% 56%" },
+  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, zoom: 1.15 },
 };
 
 let S = null; // scene state
@@ -215,7 +215,6 @@ window.setup = function (lang, cut) {
       const face = document.createElement("div"); face.className = "face"; face.style.width = W + "px"; face.style.height = H + "px";
       face.innerHTML = `<img src="crops/${lang}-${c.img}.jpg" alt=""><div class="sheen"></div>`;
       card.appendChild(face);
-      if (c.demo) face.insertAdjacentHTML("beforeend", `<div class="demo">${T.demo}</div>`);
       if (c.hl) {
         const hl = document.createElement("div"); hl.className = "hl";
         Object.assign(hl.style, { left: c.hl.x * W + "px", top: c.hl.y * H + "px", width: c.hl.w * W + "px", height: c.hl.h * H + "px" });

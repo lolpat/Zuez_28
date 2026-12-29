@@ -36,7 +36,7 @@ There is no music, so the owner adds it in the app. The voice mix follows the ho
 ## News-director review (applied)
 - Signal rooms: the crop shows the room table with this month's figure only (a red month included). No total pips and no up/down month strip.
 - End card: the URL types in. Then the channel handles for that language (TH @otm_rangsong28 · @mindset_th, EN @fxzuez_28 · @zuez_28) and a grey risk line ("Trading involves risk · Not financial advice" / "การเทรดมีความเสี่ยง · ไม่ใช่คำแนะนำการลงทุน"). It holds 1 s after the last word.
-- A "DEMO ACCOUNT" / "บัญชีเดโม" chip sits on every card with $ figures or win rates. The tagline is gone from the logo.
+- The tagline is gone from the logo. (A "demo account" chip was tried and removed at the owner's request.)
 - Hook: the journal calendar shows faintly behind the question from frame 0. The logo beat is 1.3 s.
 - Cards are 820 px wide and centred at x 490, so key UI stays inside x 80–900, clear of the IG/TikTok side buttons. The trade note and MT5 cards push in on their highlighted element.
 - When posting: IG @fxzuez_28 goes as a Trial Reel, and the AI-voice label is on for every channel.
