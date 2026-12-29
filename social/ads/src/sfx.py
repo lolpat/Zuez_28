@@ -3,7 +3,6 @@
     python3 social/ads/src/sfx.py <th|en>   -> social/ads/audio/sfx-<lang>-<N>s.wav
 
 Event times come from the TL25 line in promo.html, so the effects follow the picture:
-  - a soft whoosh into every scene change
   - a low hit and a gold shimmer when the logo lands
   - a click on the cursor tap in the trade-note scene
   - a tick as each card arrives, and a shimmer on the end card
@@ -85,9 +84,7 @@ def tick(d=0.12):
     return sig / np.abs(sig).max()
 
 
-W = whoosh()
 for name, a, b in TL[1:]:
-    add(W, a - 0.42, 0.22)                                  # whoosh peaks on the cut
     if name == "logo":
         add(hit(), a + 0.25, 0.5)
         add(shimmer(), a + 0.3, 0.13, 0.25)
