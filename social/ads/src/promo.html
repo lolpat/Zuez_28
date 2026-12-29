@@ -36,7 +36,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 /* 3D world */
 #world { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 540px 1000px; }
-.card { position: absolute; left: 540px; top: 1030px; transform-style: preserve-3d; will-change: transform, opacity; opacity: 0; }
+.card { position: absolute; left: 490px; top: 1030px; transform-style: preserve-3d; will-change: transform, opacity; opacity: 0; }
 .card .face { position: relative; border-radius: 30px; overflow: hidden;
   box-shadow: 0 50px 120px rgba(0,0,0,.75), 0 0 90px rgba(229,33,80,.2), 0 0 0 1.5px rgba(248,233,180,.22); }
 .card img { display: block; width: 100%; height: 100%; }
@@ -46,6 +46,13 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   box-shadow: 0 0 30px 6px rgba(220,184,74,.55), inset 0 0 24px rgba(220,184,74,.35); }
 .cursor { position: absolute; left: 0; top: 0; width: 70px; height: 70px; opacity: 0; z-index: 5; }
 .ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid #F8E9B4; opacity: 0; z-index: 4; }
+
+.demo { position: absolute; right: 18px; bottom: 16px; padding: 6px 16px; border-radius: 999px; z-index: 6;
+  font-family: Plex, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: .08em; color: rgba(241,231,210,.85);
+  background: rgba(11,10,11,.72); border: 1px solid rgba(248,233,180,.3); }
+#hookbg { position: absolute; left: 540px; top: 960px; width: 900px; margin-left: -450px; margin-top: -535px; opacity: 0;
+  filter: blur(3px) saturate(.9); border-radius: 30px; overflow: hidden; transform-style: preserve-3d; }
+#hookbg img { display: block; width: 100%; }
 
 /* type */
 .gold { background: linear-gradient(180deg, var(--g1) 0%, var(--g2) 48%, var(--g3) 100%);
@@ -67,6 +74,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .logo .name { margin-top: 46px; font-size: 76px; font-weight: 600; letter-spacing: .16em; padding-left: .16em; white-space: nowrap; }
 .logo .tag { margin-top: 10px; font-family: Plex, sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .18em; color: rgba(248,233,180,.75); text-transform: uppercase; }
 .logo .url { margin-top: 70px; font-size: 80px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.logo .url .c { display: inline-block; }
+.logo .handles { margin-top: 64px; font-family: Plex, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: .04em; color: rgba(248,233,180,.85); }
+.logo .risk { margin-top: 16px; font-family: Plex, sans-serif; font-weight: 500; font-size: 28px; color: rgba(200,192,180,.7); text-align: center; padding: 0 80px; }
 .logo .sub { margin-top: 22px; font-family: Plex, sans-serif; font-weight: 500; font-size: 46px; color: #f1e7d2; text-align: center; padding: 0 70px; line-height: 1.35; }
 .logo .rule { width: 0; height: 3px; margin-top: 40px; background: linear-gradient(90deg, rgba(220,184,74,0), #DCB84A, rgba(220,184,74,0)); }
 
@@ -105,24 +115,26 @@ const TEXT = {
     hook1: "เทรดมา|ทั้งเดือน…", hook2: "รู้ไหม|ว่าพลาด/ตรงไหน?",
     journal: "ทุกเทรด/อยู่ใน|ปฏิทิน|เดียว", popup: "จดว่า|เข้าเพราะ|อะไร",
     rooms: "ผลห้องสัญญาณ/เปิดให้ดู|ทุกเดือน", podium: "แข่งกันบน/Leaderboard",
-    mt5: "ซิงก์จาก\u00a0|MT5/อัตโนมัติ", sub: "ใช้ฟรีสำหรับสมาชิก IB ของเรา", lang: "th"
+    mt5: "ซิงก์จาก\u00a0|MT5/อัตโนมัติ", sub: "ใช้ฟรีสำหรับสมาชิก IB ของเรา", lang: "th",
+    demo: "บัญชีเดโม", handles: "@otm_rangsong28 · @mindset_th", risk: "การเทรดมีความเสี่ยง · ไม่ใช่คำแนะนำการลงทุน"
   },
   en: {
     hook1: "Traded|all|month…", hook2: "Know|where it/went|wrong?",
     journal: "Every|trade,/one|calendar", popup: "Write|why/you|entered",
     rooms: "Signal|rooms,/every|month|shown", podium: "Climb|the/leaderboard",
-    mt5: "Auto-sync/from|MT5", sub: "Free for traders under our IB", lang: "en"
+    mt5: "Auto-sync/from|MT5", sub: "Free for traders under our IB", lang: "en",
+    demo: "DEMO ACCOUNT", handles: "@fxzuez_28 · @zuez_28", risk: "Trading involves risk · Not financial advice"
   }
 };
 
 // cards: crop image, fit box, highlight / cursor targets in card fractions
 const CARDS = {
-  journal: { img: "calendar", w: 1200, h: 1425, fitW: 880, fitH: 1000 },
-  popup:   { img: "popup", w: 1240, h: 1652, fitW: 880, fitH: 1000,
+  journal: { img: "calendar", w: 1200, h: 1425, fitW: 820, fitH: 980, demo: true },
+  popup:   { img: "popup", w: 1240, h: 1652, fitW: 820, fitH: 980, demo: true, zoom: 1.2,
              hl: { x: .046, y: .183, w: .44, h: .064 }, tap: { x: .40, y: .222 } },
-  rooms:   { img: "rooms", w: 2260, h: 1390, fitW: 1480, fitH: 1080 },
-  podium:  { img: "podium", w: 1880, h: 1580, fitW: 980, fitH: 1000, origin: "50% 56%" },
-  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 900, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 } },
+  rooms:   { img: "rooms", w: 1134, h: 640, fitW: 820, fitH: 1000 },
+  podium:  { img: "podium", w: 1880, h: 1580, fitW: 840, fitH: 1000, origin: "50% 56%", demo: true },
+  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, demo: true, zoom: 1.15 },
 };
 
 let S = null; // scene state
@@ -151,7 +163,7 @@ window.setup = function (lang, cut) {
   document.documentElement.lang = lang;
   // timeline
   // 25 s beats follow the voice (continuous read, see voiceover.py); sfx.py reads this line too
-  const TL25 = {"th":[["hook1",0.0,1.38],["hook2",1.38,3.21],["logo",3.21,5.43],["journal",5.43,10.37],["popup",10.37,14.0],["rooms",14.0,16.57],["podium",16.57,19.14],["mt5",19.14,22.73],["cta",22.73,31]],"en":[["hook1",0.0,1.59],["hook2",1.59,3.18],["logo",3.18,5.09],["journal",5.09,9.58],["popup",9.58,12.75],["rooms",12.75,15.61],["podium",15.61,17.75],["mt5",17.75,21.06],["cta",21.06,28]]};
+  const TL25 = {"th":[["hook1",0.0,1.38],["hook2",1.38,3.21],["logo",3.21,4.51],["journal",4.51,10.37],["popup",10.37,14.0],["rooms",14.0,16.57],["podium",16.57,19.14],["mt5",19.14,22.73],["cta",22.73,29]],"en":[["hook1",0.0,1.59],["hook2",1.59,3.18],["logo",3.18,4.48],["journal",4.48,9.58],["popup",9.58,12.75],["rooms",12.75,15.61],["podium",15.61,17.75],["mt5",17.75,21.06],["cta",21.06,27]]};
   const tl25 = TL25[lang];
   const tl15 = [
     ["hook1", 0, 1.7], ["hook2", 1.7, 3.4], ["logo", 3.4, 5],
@@ -169,6 +181,9 @@ window.setup = function (lang, cut) {
   }
 
   const world = document.getElementById("world"), type = document.getElementById("typeLayer");
+  // the journal calendar sits faintly behind the hook, so the first frames already say "journal"
+  const hb = document.createElement("div"); hb.id = "hookbg"; hb.innerHTML = `<img src="crops/${lang}-calendar.jpg" alt="">`;
+  world.appendChild(hb); S.hookbg = hb;
   let dir = 1;
   for (const [name, a, b] of S.tl) {
     const it = { name, a, b };
@@ -180,12 +195,14 @@ window.setup = function (lang, cut) {
       const l = document.createElement("div"); l.className = "logo";
       l.innerHTML = `<div class="markwrap"><div class="bloom"></div><img src="/website/assets/img/mark.svg" alt=""></div>
         <div class="name gold">ORDER THE MARKET</div>` +
-        (name === "logo" ? `<div class="tag">Your success is our mission</div>`
-                         : `<div class="rule"></div><div class="url gold">orderthemarket.com</div><div class="sub">${T.sub}</div>`);
+        (name === "logo" ? ""
+                         : `<div class="rule"></div><div class="url">${[..."orderthemarket.com"].map(ch => `<span class="c gold">${ch}</span>`).join("")}</div>` +
+                           `<div class="sub">${T.sub}</div><div class="handles">${T.handles}</div><div class="risk">${T.risk}</div>`);
       it.el = l; it.mark = l.querySelector(".markwrap"); it.bloom = l.querySelector(".bloom");
       it.nameEl = l.querySelector(".name"); it.tag = l.querySelector(".tag"); it.url = l.querySelector(".url");
       it.sub = l.querySelector(".sub"); it.rule = l.querySelector(".rule");
-      if (name === "cta") { l.style.justifyContent = "flex-start"; l.style.paddingTop = "430px"; }
+      it.chars = [...l.querySelectorAll(".url .c")]; it.handles = l.querySelector(".handles"); it.risk = l.querySelector(".risk");
+      if (name === "cta") { l.style.justifyContent = "flex-start"; l.style.paddingTop = "360px"; }
       type.appendChild(l);
     } else {
       const c = CARDS[name];
@@ -194,10 +211,11 @@ window.setup = function (lang, cut) {
       const card = document.createElement("div"); card.className = "card";
       card.style.width = W + "px"; card.style.height = H + "px";
       card.style.marginLeft = (-W / 2) + "px"; card.style.marginTop = (-H / 2) + "px";
-      card.style.transformOrigin = c.origin || "50% 50%";
+      card.style.transformOrigin = c.zoom && c.hl ? `${(c.hl.x + c.hl.w / 2) * 100}% ${(c.hl.y + c.hl.h / 2) * 100}%` : (c.origin || "50% 50%");
       const face = document.createElement("div"); face.className = "face"; face.style.width = W + "px"; face.style.height = H + "px";
       face.innerHTML = `<img src="crops/${lang}-${c.img}.jpg" alt=""><div class="sheen"></div>`;
       card.appendChild(face);
+      if (c.demo) face.insertAdjacentHTML("beforeend", `<div class="demo">${T.demo}</div>`);
       if (c.hl) {
         const hl = document.createElement("div"); hl.className = "hl";
         Object.assign(hl.style, { left: c.hl.x * W + "px", top: c.hl.y * H + "px", width: c.hl.w * W + "px", height: c.hl.h * H + "px" });
@@ -210,6 +228,7 @@ window.setup = function (lang, cut) {
         cur.innerHTML = `<svg viewBox="0 0 70 70" width="70" height="70"><path d="M8 4 L8 56 L22 43 L32 66 L42 61 L32 39 L52 39 Z" fill="#fff" stroke="#0b0a0b" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
         face.appendChild(cur); it.cursor = cur; it.tapX = c.tap.x * W; it.tapY = c.tap.y * H;
       }
+      it.zoom = c.zoom || 0;
       it.el = card; it.sheen = face.querySelector(".sheen"); it.W = W; it.H = H; it.dir = dir; dir = -dir;
       world.appendChild(card);
       // headline
@@ -253,6 +272,13 @@ window.render = function (t) {
     d.el.style.opacity = d.a * (.6 + .4 * Math.sin(t * 1.3 + d.ph));
   }
 
+  const logoIt = S.items.find(i => i.name === "logo");
+  if (logoIt) {
+    const hf = 1 - eio(prog(t, logoIt.a - .3, logoIt.a + .3));
+    S.hookbg.style.opacity = .2 * hf;
+    S.hookbg.style.visibility = hf <= 0.001 ? "hidden" : "visible";
+    S.hookbg.style.transform = `translateZ(${-500 + t * 60}px) rotateX(14deg) rotateY(${-10 + t * 2}deg)`;
+  }
   const firstCard = S.items.find(i => CARDS[i.name]);
   const cta = S.items.find(i => i.name === "cta");
   const footIn = prog(t, firstCard.a, firstCard.a + .6), footOut = prog(t, cta.a - .4, cta.a + .1);
@@ -277,23 +303,30 @@ window.render = function (t) {
       it.bloom.style.transform = `scale(${lerp(.4, 1.1, p)})`;
       const pn = eout(prog(t, a + .35, a + 1.05));
       it.nameEl.style.opacity = pn; it.nameEl.style.letterSpacing = lerp(.5, .16, pn) + "em";
-      it.tag.style.opacity = eout(prog(t, a + .75, a + 1.3)) * .9;
       it.el.style.filter = out > .01 ? `blur(${out * 14}px)` : "none";
     } else if (name === "cta") {
       const p = eout(prog(t, a - .15, a + .85));
       it.el.style.opacity = clamp(p * 1.3);
-      it.el.style.transform = `scale(${lerp(.8, 1, p) * (1 + .03 * prog(t, a + .85, S.dur))})`;
+      it.el.style.transform = `scale(${lerp(.8, 1, p) * (1 + .06 * prog(t, a + .85, S.dur))})`;
       it.bloom.style.opacity = .55 + .25 * Math.sin(t * 2.2);
       it.bloom.style.transform = `scale(${lerp(.5, 1, p)})`;
       it.mark.style.transform = `scale(.82)`;
       const pn = eout(prog(t, a + .2, a + .8));
       it.nameEl.style.opacity = pn; it.nameEl.style.letterSpacing = lerp(.4, .16, pn) + "em"; it.nameEl.style.fontSize = "64px";
       it.rule.style.width = lerp(0, 700, eio(prog(t, a + .4, a + 1.0))) + "px";
-      const pu = eoutx(prog(t, a + .55, a + 1.15));
-      it.url.style.opacity = pu; it.url.style.transform = `translateY(${(1 - pu) * 40}px)`;
-      it.url.style.filter = pu < .98 ? `blur(${(1 - pu) * 10}px)` : "none";
-      const ps = eout(prog(t, a + .85, a + 1.4));
+      // URL types in, then a light sweep runs across it now and then
+      const n = it.chars.length, ty0 = a + .6, ty1 = a + 1.9;
+      it.chars.forEach((c, i) => {
+        const pc = eout(prog(t, ty0 + (ty1 - ty0) * i / n, ty0 + (ty1 - ty0) * i / n + .18));
+        const sw = Math.max(0, 1 - Math.abs(((t - ty1) * 9 % 22) - i) / 2.5) * (t > ty1 ? 1 : 0);
+        c.style.opacity = pc; c.style.transform = `translateY(${(1 - pc) * 26}px) scale(${1 + sw * .08})`;
+        c.style.filter = sw > .02 ? `brightness(${1 + sw * .6})` : "none";
+      });
+      const ps = eout(prog(t, ty1 - .1, ty1 + .5));
       it.sub.style.opacity = ps; it.sub.style.transform = `translateY(${(1 - ps) * 30}px)`;
+      const ph = eout(prog(t, ty1 + .4, ty1 + 1.0));
+      it.handles.style.opacity = ph; it.handles.style.transform = `translateY(${(1 - ph) * 24}px)`;
+      it.risk.style.opacity = eout(prog(t, ty1 + .6, ty1 + 1.2));
     } else {
       // floating 3D screen: in from depth, slow push-in + drift, out past the camera
       const pin = eio(prog(t, a - .45, a + .6));
@@ -307,7 +340,8 @@ window.render = function (t) {
       rx = lerp(24, 0, pin) + lerp(7, 3, hold);
       ry = lerp(-28 * d, 0, pin) + lerp(6 * d, -5 * d, hold) - pout * 22 * d;
       sc = lerp(1, 1.09, eio(hold));
-      if (name === "rooms") { tx += lerp(200, -200, eio(prog(t, a + .2, b - .25))); ry *= .4; sc = lerp(1, 1.04, hold); }
+      if (name === "rooms") { tx += lerp(30, -30, eio(prog(t, a + .2, b - .25))); ry *= .5; sc = lerp(1, 1.12, eio(hold)); }
+      if (it.zoom) { sc = lerp(1, it.zoom, eio(prog(t, a + .7, b - .35))); }
       if (name === "podium") { sc = lerp(1, 1.16, eio(hold)); }
       op = clamp(pin * 1.5) * (1 - clamp(pout * 1.3));
       it.el.style.opacity = op;

@@ -18,8 +18,9 @@ import sys
 
 START = 0.30      # voice begins here (s)
 GAP = 0.25        # longest pause kept between words (s): a breath, never a stop
-END_CARD = 2.5    # end card holds this long after the last word (s)
+END_CARD = 1.0    # end card holds this long after the last word (s)
 LEAD = 0.30       # a scene starts this long before its line
+LOGO_BEAT = 1.3   # the logo holds this long, then the journal comes in under the rest of its line
 SFX_GAIN = 0.55
 # where each scene's line starts in the raw take (ElevenLabs word timestamps / sentence gaps)
 LINES = {
@@ -71,6 +72,8 @@ dur = round(START + voice_len + END_CARD)
 
 if "--timeline" in sys.argv:
     pts = [("hook1", 0.0)] + [(n, round(max(0.0, START + tmap(w, keep) - LEAD), 2)) for n, w in LINES[lang]]
+    li = [n for n, _ in pts].index("logo")
+    pts[li + 1] = (pts[li + 1][0], min(pts[li + 1][1], round(pts[li][1] + LOGO_BEAT, 2)))
     tl = [[n, a, pts[i + 1][1] if i + 1 < len(pts) else dur] for i, (n, a) in enumerate(pts)]
     html = open(HTML, encoding="utf-8").read()
     allt = json.loads(re.search(r"const TL25 = (\{.*?\});", html).group(1))
