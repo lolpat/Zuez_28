@@ -1,7 +1,7 @@
 # OTM · The quiet hour (landscape 16:9, voice-free)
 Files (git-ignored, contain the owner's music2): `out-usermusic/otm-quiethour-{en,th}-wide.mp4` (AI voice, EN 47.1 s, TH 51.7 s,
 -16 LUFS). Realistic AI voice (ElevenLabs), disclosed by a visible "AI VOICE" / "เสียง AI" tag top right for the whole clip
-(after the 0.45 s cover) and in the TikTok caption. TikTok accepts an on-video tag/caption as the AI disclosure, so TikTok may
+(after the 0.45 s cover); no AI note in captions (owner, 29 Dec 2026). TikTok accepts an on-video tag as the AI disclosure, so TikTok may
 go with isAiGenerated off; Instagram (Meta) still needs its AI label ON for realistic audio.
 Also made: `-novoice` versions (text + music only, label could be off); the owner chose the voiced ones (29 Dec 2026).
 General mindset (HASHTAGS.md sets).
@@ -9,7 +9,7 @@ General mindset (HASHTAGS.md sets).
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
 
 TikTok:
-She didn't get lucky. She got quiet 🌙 (AI voice)
+She didn't get lucky. She got quiet 🌙
 What's your one hour? 👇
 #mindset #selfimprovement #discipline #motivation #OrderTheMarket
 
@@ -24,7 +24,7 @@ Pick one hour tonight. Guard it for 30 days. Fun now, or a different life later?
 ## TH (TikTok @mindset_th, IG @otm_rangsong28)
 
 TikTok:
-เธอไม่ได้โชคดี เธอแค่เงียบ 🌙 (เสียง AI)
+เธอไม่ได้โชคดี เธอแค่เงียบ 🌙
 หนึ่งชั่วโมงของคุณคืออะไร? 👇
 #ข้อคิด #พัฒนาตัวเอง #วินัย #แรงบันดาลใจ #OrderTheMarket
 
