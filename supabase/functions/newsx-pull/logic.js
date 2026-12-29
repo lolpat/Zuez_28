@@ -82,7 +82,13 @@ function monthly(now, dayOf, dstTime, stdTime) {
   }
   return null;
 }
-const firstFriday = (y, m) => { const d = new Date(Date.UTC(y, m, 1)); while (d.getUTCDay() !== 5) d.setUTCDate(d.getUTCDate() + 1); return d; };
+// BLS moves some jobs reports off the first Friday; NewsX lists those months and the date wins (copied from its app)
+export const NFP_OVERRIDES = { "2027-01": "2027-01-08", "2027-10": "2027-10-08" };
+const firstFriday = (y, m) => {
+  const n = new Date(Date.UTC(y, m, 1)), o = NFP_OVERRIDES[`${n.getUTCFullYear()}-${pad(n.getUTCMonth() + 1)}`];
+  if (o) return new Date(`${o}T00:00:00Z`);
+  const d = new Date(Date.UTC(y, m, 1)); while (d.getUTCDay() !== 5) d.setUTCDate(d.getUTCDate() + 1); return d;
+};
 const firstBusinessDay = (y, m) => { const d = new Date(Date.UTC(y, m, 1)); while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1); return d; };
 
 // when NewsX's next occurrence of this event is (UTC ms), the way its app decides: a future admin override wins
@@ -108,10 +114,9 @@ export function eventViews(docs, now) {
     if (!usd || !gold) continue;
     const ms = nextAt(id, base, now);
     if (!ms) continue;
-    // NFP and ISM dates are computed by rule (first Friday / first business day), which misses holidays, and NewsX
-    // keeps last month's view on them until it posts a new one: those only update a release already in the calendar
-    const ov = /^\d{4}-\d{2}-\d{2}$/.test(base.nextDate || "") ? at8(base.nextDate, /^\d{2}:\d{2}$/.test(base.nextTime || "") ? base.nextTime : "21:30") : 0;
-    const insert = !!SCHEDULE[id] || ov > now;
+    // every event NewsX has a view on goes into the calendar at NewsX's own time, the rule-computed NFP and ISM
+    // dates included, so OTM's News Direction shows exactly what NewsX shows (owner's choice, 29 Dec 2026)
+    const insert = true;
     out.push({ id, at: new Date(ms).toISOString(), usd_bias: usd, gold_bias: gold, titles: TITLES[id], insert });
   }
   return out;

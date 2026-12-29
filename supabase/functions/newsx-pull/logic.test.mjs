@@ -28,7 +28,7 @@ assert.equal(new Date(nextAt("fomc", {}, now)).toISOString(), "2026-12-09T19:00:
 assert.equal(new Date(nextAt("cpi", {}, now)).toISOString(), "2026-12-10T13:30:00.000Z");
 assert.equal(new Date(nextAt("ppi", {}, now)).toISOString(), "2026-12-15T13:30:00.000Z");
 assert.equal(new Date(nextAt("gdp", {}, now)).toISOString(), "2026-12-23T13:30:00.000Z");
-assert.equal(new Date(nextAt("nfp", {}, now)).toISOString(), "2027-01-01T13:30:00.000Z");  // first Friday of Jan, as NewsX computes it
+assert.equal(new Date(nextAt("nfp", {}, now)).toISOString(), "2027-01-08T13:30:00.000Z");  // NewsX moves Jan 2027 to the 8th (New Year)
 assert.equal(new Date(nextAt("cpi", { nextDate: "2026-12-11", nextTime: "21:30" }, now)).toISOString(), "2026-12-11T13:30:00.000Z");
 assert.equal(new Date(nextAt("cpi", { nextDate: "2026-12-01", nextTime: "21:30" }, now)).toISOString(), "2026-12-10T13:30:00.000Z"); // past override ignored
 
@@ -43,7 +43,11 @@ assert.deepEqual(views.map((v) => [v.id, v.at, v.usd_bias, v.gold_bias]), [
   ["ppi", "2026-12-15T13:30:00.000Z", "bull", "sell"],
 ]);
 const nfp = eventViews([doc("nfp", { bias: s("bear"), signal: s("buy") })], now)[0];
-assert.equal(nfp.insert, false);                              // rule-computed date: only updates a calendar row
+assert.equal(nfp.insert, true);                               // rule-computed dates are copied too (mirror NewsX)
 assert.equal(views[0].insert, true);
 assert.equal(eventViews([doc("nfp", { bias: s("bear"), signal: s("buy"), nextDate: s("2027-01-08"), nextTime: s("21:30") })], now)[0].insert, true);
+// NFP overrides: Jan 2027 is the 8th (New Year's Day is the first Friday), Oct 2027 the 8th
+assert.equal(nextAt("nfp", {}, Date.parse("2026-12-29T18:00:00Z")), Date.parse("2027-01-08T13:30:00Z"));
+assert.equal(nextAt("nfp", {}, Date.parse("2027-09-20T00:00:00Z")), Date.parse("2027-10-08T12:30:00Z"));
+assert.equal(nextAt("ism", {}, Date.parse("2026-12-29T18:00:00Z")), Date.parse("2027-01-01T15:00:00Z"));
 console.log("newsx-pull logic: all tests pass");

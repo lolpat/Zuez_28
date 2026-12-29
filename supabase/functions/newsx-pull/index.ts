@@ -96,6 +96,13 @@ async function run() {
       const k = key([v.at, v.usd_bias, v.gold_bias]);
       if (seen["ev:" + v.id] === k) continue;
       const at = Date.parse(v.at);
+      // NewsX moved this event: drop the row this function added at the old time (never a Forex Factory row)
+      let prevAt = 0;
+      try { prevAt = Date.parse(JSON.parse(seen["ev:" + v.id] || "[]")[0] || ""); } catch { prevAt = 0; }
+      if (prevAt && Math.abs(prevAt - at) > 3 * 3600e3 && prevAt > Date.now()) {
+        const { error: ed } = await db.from("econ_events").delete().eq("source", "manual").eq("title", v.titles[0]).eq("at", new Date(prevAt).toISOString());
+        if (ed) throw new Error(`econ_events: ${ed.message}`);
+      }
       const { data: rows, error } = await db.from("econ_events").select("id, title, at")
         .in("title", v.titles).gte("at", new Date(at - 3 * 3600e3).toISOString()).lte("at", new Date(at + 3 * 3600e3).toISOString());
       if (error) throw new Error(`econ_events: ${error.message}`);
