@@ -40,4 +40,6 @@ Instagram 2:
 - 29 Dec 2026 ~22:00 Thai time, through Buffer, share now, AI voice version with the on-video "AI VOICE" / "เสียง AI" tag
   and "(AI voice)" / "(เสียง AI)" in the caption; TikTok's AI-generated toggle off (owner's choice; the on-video tag and
   caption are the disclosure). TikTok @zuez_28 (EN, post 6b33caf92a68e87cc65eb070), TikTok @mindset_th (TH, post 6b33cb1a2a68e87cc65ee2bc).
-- Instagram not posted yet: Meta needs its own AI label for realistic AI audio.
+- 30 Dec 2026 ~01:00 Thai time: Instagram got the VOICE-FREE version (`-novoice`, no AI voice or AI images), AI label off,
+  caption "Instagram 1": IG @fxzuez_28 as Trial Reel (post 6b33f4f3ee76f8b08e11705a), IG @otm_rangsong28 (post 6b33f51183506ddaddd9b23c).
+  The voiced version did not go to Instagram (Meta needs its own AI label for realistic AI audio).
