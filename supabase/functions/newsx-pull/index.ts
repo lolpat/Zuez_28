@@ -3,6 +3,8 @@
 //   events/*  bias+signal -> econ_events usd_bias / gold_bias on the matching release (on by default)
 //   signals/daily         -> desk_posts 'intraday'      (off until newsx_sync.sync_intraday = true)
 //   signals/swing         -> desk_posts 'swing'         (off until newsx_sync.sync_swing = true)
+//   dailySignalHistory / swingSignalHistory -> desk_signal_log (every closed signal, TP/SL and pips)
+//   events/* reviewOutcome + reviewText    -> econ_events result / result_note on that day's release
 //
 // It signs in with the owner's NewsX member login (Firebase email + password) and reads the same Firestore documents
 // the NewsX app reads. A value is written only when NewsX changes it, so an edit made by hand in OTM stays until
@@ -16,7 +18,7 @@
 //   CRON_SECRET                   the same value the other schedules use
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { fields, directionRow, signalRow, eventViews, key } from "./logic.js";
+import { fields, directionRow, signalRow, eventViews, key, historyRow, reviewOf, dayWindow, docId } from "./logic.js";
 
 // NewsX's public web config (it is in the page source of the NewsX app; it is not a secret)
 const FIREBASE_KEY = "AIzaSyAYoiOrn3RCxmEQyJOieunRsyaXFg0draE";
@@ -119,9 +121,48 @@ async function run() {
     }
   }
 
+  // signal history: every closed daily and swing signal, kept in OTM after NewsX archives it
+  // a history NewsX won't serve (plan, renamed collection) is noted but doesn't stop the rest of the sync
+  let warn: string | null = null;
+  for (const [kind, coll] of [["intraday", "dailySignalHistory"], ["swing", "swingSignalHistory"]]) {
+    let list: any;
+    try { list = await get(`${coll}?pageSize=100&orderBy=postedAt%20desc`, token); } catch (e) { warn = String((e as Error)?.message || e).slice(0, 200); continue; }
+    const rows = (list?.documents || []).map((d: any) => historyRow(kind, docId(d), fields(d))).filter(Boolean);
+    const k = key(rows);
+    if (!rows.length || seen["hist:" + kind] === k) continue;
+    const { data: fixed, error: e1 } = await db.from("desk_signal_log").select("nx_id").eq("by_owner", true).in("nx_id", rows.map((r: any) => r.nx_id));
+    if (e1) throw new Error(`desk_signal_log: ${e1.message}`);
+    const skip = new Set((fixed || []).map((r: any) => r.nx_id));   // the owner corrected these: leave them
+    const put = rows.filter((r: any) => !skip.has(r.nx_id));
+    if (put.length) {
+      const { error: e2 } = await db.from("desk_signal_log").upsert(put, { onConflict: "nx_id" });
+      if (e2) throw new Error(`desk_signal_log: ${e2.message}`);
+    }
+    seen["hist:" + kind] = k; changed.push("hist:" + kind);
+  }
+
+  // news results: was the gold view right? written on the lead release of that day (not over an owner's mark)
+  if (s.sync_events) {
+    const list = await get("events?pageSize=50", token);
+    for (const v of (list?.documents || []).map(reviewOf).filter(Boolean) as any[]) {
+      const k = key([v.day, v.result, v.note]);
+      if (seen["rv:" + v.id] === k) continue;
+      const [from, to] = dayWindow(v.day);
+      const { data: rows, error } = await db.from("econ_events").select("id, title, result_by").in("title", v.titles).gte("at", from).lt("at", to);
+      if (error) throw new Error(`econ_events: ${error.message}`);
+      const lead = (rows || []).sort((a: any, b: any) => v.titles.indexOf(a.title) - v.titles.indexOf(b.title))[0];
+      if (!lead) continue;                               // that release is not in the calendar: try again next run
+      if (lead.result_by !== "owner") {
+        const { error: e2 } = await db.from("econ_events").update({ result: v.result, result_note: v.note, result_by: "newsx", updated_at: new Date().toISOString() }).eq("id", lead.id);
+        if (e2) throw new Error(`econ_events: ${e2.message}`);
+      }
+      seen["rv:" + v.id] = k; changed.push("rv:" + v.id);
+    }
+  }
+
   const now = new Date().toISOString();
-  await db.from("newsx_sync").upsert({ id: 1, seen, pulled_at: now, last_error: null, ...(changed.length ? { last_change_at: now } : {}) });
-  return { ok: true, changed };
+  await db.from("newsx_sync").upsert({ id: 1, seen, pulled_at: now, last_error: warn, ...(changed.length ? { last_change_at: now } : {}) });
+  return { ok: true, changed, warn };
 }
 
 Deno.serve(async (req) => {

@@ -1694,18 +1694,20 @@
 
     // signal record: every intraday / swing signal and how it ended (a database trigger logs them; the owner can correct)
     const slog = state.sigLog || [], sDone = slog.filter((l) => l.status === "tp" || l.status === "sl");
-    const pts = (l) => l.status === "tp" && l.tp != null ? Math.abs(l.tp - l.entry) : l.status === "sl" && l.sl != null ? -Math.abs(l.entry - l.sl) : null;
+    // pips, as NewsX counts them (gold: 1.00 in price = 10 pips); its history carries pips, a typed signal its levels
+    const pts = (l) => { const p = l.pips != null ? Math.abs(+l.pips) : l.entry == null ? null : l.status === "tp" && l.tp != null ? Math.abs(l.tp - l.entry) * 10 : l.status === "sl" && l.sl != null ? Math.abs(l.entry - l.sl) * 10 : null;
+      return p == null ? null : l.status === "tp" ? p : l.status === "sl" ? -p : null; };
     const ptsTxt = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n * 10) / 10);
     const sTp = sDone.filter((l) => l.status === "tp").length, sSl = sDone.length - sTp, sNet = sDone.reduce((a, l) => a + (pts(l) || 0), 0);
     const sBadge = (l) => { const p = pts(l);
-      if (l.status === "tp") return `<span class="dk-res dk-res--win">✓ TP${p != null ? " " + ptsTxt(p) : ""}</span>`;
-      if (l.status === "sl") return `<span class="dk-res dk-res--loss">✗ SL${p != null ? " " + ptsTxt(p) : ""}</span>`;
+      if (l.status === "tp") return `<span class="dk-res dk-res--win">✓ TP${p != null ? " " + ptsTxt(p) + " pips" : ""}</span>`;
+      if (l.status === "sl") return `<span class="dk-res dk-res--loss">✗ SL${p != null ? " " + ptsTxt(p) + " pips" : ""}</span>`;
       return `<span class="dk-res dk-res--pend">${t(l.status === "void" ? "desk.slog.void" : l.status === "closed" ? "desk.slog.be" : "desk.st." + l.status)}</span>`; };
     const sItem = (l) => { const d = new Date(l.opened_at), cls = l.status === "tp" ? "win" : l.status === "sl" ? "loss" : "pend";
       return `<li class="dk-rec__i is-${cls}">
       <span class="dk-rec__d"><b>${d.getDate()}</b><small>${fmt.date(d, { month: "short" })}</small></span>
       <span class="dk-rec__m"><b>${t("desk." + l.kind)}</b><small>${[l.tp != null ? "TP " + l.tp : "", l.sl != null ? "SL " + l.sl : ""].filter(Boolean).join(" · ")}</small></span>
-      <span class="dk-rec__b"><span class="dk-chip dk-chip--${l.side}">${l.side.toUpperCase()} <b>${esc(String(l.entry))}</b></span></span>
+      <span class="dk-rec__b"><span class="dk-chip dk-chip--${l.side}">${l.side.toUpperCase()}${l.entry != null ? ` <b>${esc(String(l.entry))}</b>` : ""}</span></span>
       ${sBadge(l)}
       ${own ? `<span class="dk-rec__own">${[["tp", "TP"], ["sl", "SL"], ["closed", "BE"]].map(([r, lb]) => `<button type="button" class="dk-rb dk-rb--${r === "tp" ? "win" : r === "sl" ? "loss" : "be"}" data-slres="${r}" data-id="${esc(l.id)}" aria-pressed="${l.status === r}" aria-label="${esc(t("desk.slog.mark", { s: lb }))}" title="${esc(t("desk.slog.mark", { s: lb }))}">${lb}</button>`).join("")}</span>` : ""}
     </li>`; };
@@ -1717,7 +1719,7 @@
         <div><b>${Math.round((sTp * 100) / sDone.length)}%</b><span>${t("desk.slog.rate")}</span></div>
         <div class="${sNet > 0 ? "is-win" : sNet < 0 ? "is-loss" : ""}"><b>${ptsTxt(sNet)}</b><span>${t("desk.slog.pts")}</span></div>
       </div>` : ""}
-      ${slog.length ? `<ul class="dk-rec__list">${slog.slice(0, 15).map(sItem).join("")}</ul>` : `<p class="muted dk-rec__none">${t("desk.slog.none")}</p>`}
+      ${slog.length ? `<ul class="dk-rec__list">${slog.slice(0, 20).map(sItem).join("")}</ul>` : `<p class="muted dk-rec__none">${t("desk.slog.none")}</p>`}
     </section>`;
 
     v.innerHTML = `

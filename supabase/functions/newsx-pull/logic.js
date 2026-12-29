@@ -124,3 +124,30 @@ export function eventViews(docs, now) {
 
 // a short fingerprint of what NewsX said, so a value is written only when NewsX changes it
 export const key = (o) => JSON.stringify(o);
+
+// ---------------------------------------------------------------- history
+// dailySignalHistory / swingSignalHistory doc { postedAt, direction, status, pips } -> desk_signal_log row (null when unreadable)
+const HIST = { hit_tp: "tp", hit_sl: "sl" };
+export function historyRow(kind, id, d) {
+  const side = d.direction === "sell" ? "sell" : d.direction === "buy" ? "buy" : "";
+  const entry = num(d.entry), opened = Date.parse(d.postedAt || "");
+  if (!side || !Number.isFinite(opened)) return null;          // NewsX history has no entry/TP/SL, only pips
+  const closed = Date.parse(d.closedAt || d.updatedAt || "");
+  return {
+    nx_id: `${kind}:${id}`, kind, side, entry, tp: num(d.tp), sl: num(d.sl), pips: num(d.pips),
+    status: HIST[d.status] || "closed", opened_at: new Date(opened).toISOString(),
+    closed_at: new Date(Number.isFinite(closed) ? closed : opened).toISOString(),
+  };
+}
+
+// events doc -> the result NewsX wrote for one release: { id, day (GMT+8 date), result, note } or null
+export function reviewOf(doc) {
+  const id = docId(doc), b = fields(doc);
+  if (!TITLES[id] || !/^\d{4}-\d{2}-\d{2}$/.test(b.reviewDate || "")) return null;
+  const result = b.reviewOutcome === "correct" ? "win" : b.reviewOutcome === "wrong" ? "loss" : "";
+  const note = clip(String(b.reviewText || "").replace(/<[^>]*>/g, " "), 400);
+  if (!result && !note) return null;
+  return { id, day: b.reviewDate, result, note, titles: TITLES[id] };
+}
+// the UTC window of one GMT+8 calendar day
+export const dayWindow = (day) => { const s = at8(day, "00:00"); return [new Date(s).toISOString(), new Date(s + 864e5).toISOString()]; };
