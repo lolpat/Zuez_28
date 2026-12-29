@@ -1,46 +1,47 @@
 # OTM clip analytics
 
-Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h old and counted. Times are Thailand time. Refresh: see `analytics/README.md`.
+Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h old and counted. Times are Thailand time. Refresh: see `analytics/README.md`.
 
-## tt_zuez_28 (50 posts, median 239 views)
+## tt_zuez_28 (53 posts, median 161 views)
 
 **By posting time (Thai time)**
 
 | time | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 00-03 | 4 | 1134 | 61639 | 8% |
-| 03-06 | 12 | 444 | 1666 | 10% |
 | 15-18 | 3 | 388 | 1421 | 13% |
+| 03-06 | 13 | 386 | 1666 | 9% |
 | 18-21 | 11 | 327 | 2060 | 13% |
-| 21-24 | 10 | 272 | 3657 | 11% |
+| 21-24 | 10 | 279 | 3657 | 11% |
 | 06-09 | 10 | 136 | 180 | 8% |
+| 00-03 | 6 | 122 | 61639 | 8% |
 
 **By weekday**
 
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| Sat | 6 | 927 | 2060 | 12% |
 | Mon | 6 | 811 | 61639 | 10% |
-| Fri | 4 | 328 | 1353 | 20% |
-| Wed | 10 | 215 | 1535 | 9% |
+| Sat | 7 | 433 | 2060 | 12% |
+| Fri | 4 | 341 | 1353 | 21% |
+| Wed | 10 | 216 | 1535 | 9% |
+| Sun | 3 | 141 | 2142 | 7% |
 | Tue | 16 | 139 | 1666 | 9% |
-| Thu | 7 | 100 | 805 | 14% |
+| Thu | 7 | 113 | 805 | 14% |
 
 **By length**
 
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 35-50 s | 5 | 1243 | 2060 | 12% |
 | <35 s | 3 | 1103 | 1666 |  |
-| 65 s+ | 22 | 344 | 61639 | 10% |
-| 50-65 s | 20 | 126 | 2142 | 8% |
+| 35-50 s | 6 | 785 | 2060 | 12% |
+| 65 s+ | 23 | 303 | 61639 | 10% |
+| 50-65 s | 21 | 130 | 2142 | 7% |
 
 **General mindset vs trading**
 
 | topic | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | trading | 35 | 433 | 61639 | 11% |
-| general | 15 | 110 | 141 | 6% |
+| general | 18 | 116 | 141 | 7% |
 
 **Top 5**
 
@@ -56,11 +57,11 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 
 | views | watched % | sent (TH) | caption |
 |---|---|---|---|
-| 60 | 14% | 24 Dec 23:05 | He got the bigger salary, with no sleep, no time with his kids, and a  |
-| 83 | 4% | 24 Dec 04:04 | He's talked about his business for eight years. He isn't lazy. He's pr |
-| 88 | 4% | 23 Dec 23:05 | She saw the new car and the new job. She didn't see six years of night |
+| 78 | 14% | 24 Dec 23:05 | He got the bigger salary, with no sleep, no time with his kids, and a  |
+| 92 | 6% | 24 Dec 04:04 | He's talked about his business for eight years. He isn't lazy. He's pr |
+| 95 | 6% | 27 Dec 00:25 | Terafab explained: he wants more chips than every chip maker on Earth  |
 
-## tt_mindset_th (24 posts, median 85 views)
+## tt_mindset_th (28 posts, median 86 views)
 
 **By posting time (Thai time)**
 
@@ -68,32 +69,37 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 |---|---|---|---|---|
 | 18-21 | 8 | 248 | 270 | 4% |
 | 15-18 | 4 | 94 | 352 | 5% |
-| 06-09 | 4 | 84 | 88 | 6% |
-| 12-15 | 3 | 82 | 84 | 4% |
-| 09-12 | 3 | 11 | 95 | 7% |
+| 00-03 | 2 | 94 | 98 | 6% |
+| 06-09 | 4 | 86 | 88 | 6% |
+| 12-15 | 3 | 82 | 86 | 4% |
+| 03-06 | 2 | 57 | 91 | 6% |
+| 21-24 | 2 | 50 | 86 | 6% |
+| 09-12 | 3 | 13 | 95 | 7% |
 
 **By weekday**
 
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | Mon | 6 | 265 | 352 | 4% |
+| Sun | 2 | 91 | 91 | 5% |
 | Wed | 5 | 87 | 95 | 11% |
-| Thu | 5 | 84 | 93 | 4% |
-| Tue | 7 | 9 | 23 | 6% |
+| Fri | 2 | 87 | 88 | 5% |
+| Thu | 5 | 86 | 94 | 4% |
+| Tue | 7 | 10 | 23 | 6% |
 
 **By length**
 
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 65 s+ | 10 | 248 | 352 | 5% |
-| 50-65 s | 14 | 83 | 95 | 6% |
+| 65 s+ | 13 | 91 | 352 | 5% |
+| 50-65 s | 15 | 86 | 98 | 6% |
 
 **General mindset vs trading**
 
 | topic | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| trading | 8 | 257 | 352 | 4% |
-| general | 16 | 82 | 95 | 6% |
+| trading | 10 | 248 | 352 | 4% |
+| general | 18 | 85 | 98 | 6% |
 
 **Top 5**
 
@@ -110,27 +116,29 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 | views | watched % | sent (TH) | caption |
 |---|---|---|---|
 | 4 | 4% | 22 Dec 20:04 | ไม่มีเงินเก็บ ไม่มีเส้นสาย ไม่มีใครให้ถาม แต่เธอก็เป็นคนแรกของบ้านได้  |
-| 5 | 3% | 22 Dec 14:02 | ไม่ผ่านเก้าครั้ง ครั้งที่สิบได้ สิ่งเดียวที่เปลี่ยนคือจำนวนครั้ง ตอนนี |
+| 7 | 3% | 22 Dec 14:02 | ไม่ผ่านเก้าครั้ง ครั้งที่สิบได้ สิ่งเดียวที่เปลี่ยนคือจำนวนครั้ง ตอนนี |
 | 8 | 7% | 22 Dec 11:02 | เก็บเดือนละ $200 เท่ากัน คนหนึ่งเริ่มอายุ 20 อีกคนเริ่ม 40 ทำไมได้ต่าง |
 
-## ig_fxzuez_28 (45 posts, median 125 views)
+## ig_fxzuez_28 (50 posts, median 126 views)
 
 **By posting time (Thai time)**
 
 | time | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 00-03 | 5 | 1600 | 9565 | 13% |
+| 00-03 | 6 | 888 | 9565 | 14% |
 | 15-18 | 2 | 782 | 1438 |  |
-| 03-06 | 10 | 334 | 8810 | 15% |
+| 03-06 | 11 | 127 | 8810 | 16% |
 | 06-09 | 6 | 127 | 1508 | 9% |
-| 21-24 | 14 | 120 | 1561 | 14% |
+| 21-24 | 17 | 124 | 1561 | 14% |
 | 18-21 | 7 | 110 | 7404 | 12% |
 
 **By weekday**
 
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| Sun | 6 | 1662 | 9565 |  |
+| Sun | 7 | 1618 | 9565 | 17% |
+| Fri | 2 | 233 | 342 | 16% |
+| Sat | 3 | 176 | 230 | 15% |
 | Wed | 12 | 132 | 1508 | 9% |
 | Mon | 15 | 125 | 7404 | 15% |
 | Tue | 5 | 117 | 127 | 14% |
@@ -141,15 +149,16 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | <35 s | 23 | 1469 | 9565 |  |
-| 65 s+ | 8 | 120 | 1383 | 15% |
-| 50-65 s | 14 | 113 | 127 | 12% |
+| 35-50 s | 2 | 150 | 176 | 17% |
+| 65 s+ | 10 | 124 | 1383 | 15% |
+| 50-65 s | 15 | 113 | 127 | 13% |
 
 **General mindset vs trading**
 
 | topic | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| trading | 30 | 304 | 9565 | 15% |
-| general | 15 | 113 | 1561 | 12% |
+| trading | 33 | 230 | 9565 | 15% |
+| general | 17 | 113 | 1561 | 13% |
 
 **Top 5**
 
@@ -169,7 +178,7 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 | 0 |  | 21 Dec 22:24 | He started trading properly and his friends laughed. Why do some peopl |
 | 61 | 11% | 24 Dec 06:09 | Heart racing, cold hands, everything said leave. She walked in anyway. |
 
-## ig_otm_rangsong28 (34 posts, median 44 views)
+## ig_otm_rangsong28 (38 posts, median 45 views)
 
 **By posting time (Thai time)**
 
@@ -177,44 +186,48 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 |---|---|---|---|---|
 | 09-12 | 3 | 59 | 106 | 7% |
 | 06-09 | 6 | 56 | 70 | 9% |
-| 12-15 | 3 | 49 | 53 | 7% |
+| 21-24 | 3 | 53 | 113 | 12% |
+| 12-15 | 3 | 49 | 54 | 7% |
 | 18-21 | 9 | 41 | 54 | 8% |
 | 15-18 | 11 | 30 | 60 | 6% |
+| 03-06 | 2 | 15 | 23 | 9% |
 
 **By weekday**
 
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| Wed | 5 | 53 | 56 | 10% |
+| Sat | 2 | 116 | 118 | 13% |
+| Fri | 2 | 54 | 59 | 8% |
+| Wed | 5 | 54 | 56 | 10% |
 | Thu | 5 | 50 | 59 | 7% |
 | Tue | 7 | 48 | 106 | 9% |
 | Mon | 6 | 30 | 44 | 5% |
-| Sun | 10 | 26 | 70 |  |
+| Sun | 11 | 23 | 70 | 8% |
 
 **By length**
 
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 50-65 s | 14 | 50 | 59 | 9% |
-| 65 s+ | 9 | 33 | 106 | 6% |
+| 50-65 s | 15 | 50 | 118 | 10% |
+| 65 s+ | 12 | 37 | 113 | 7% |
 | <35 s | 11 | 28 | 70 |  |
 
 **General mindset vs trading**
 
 | topic | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| general | 19 | 50 | 70 | 10% |
-| trading | 15 | 22 | 106 | 6% |
+| general | 21 | 50 | 118 | 10% |
+| trading | 17 | 28 | 113 | 6% |
 
 **Top 5**
 
 | views | watched % | likes | sent (TH) | caption |
 |---|---|---|---|---|
+| 118 | 10% | 3 | 26 Dec 01:13 | "เจอไก่ วิ่งเลย" ไส้เดือนบอก ลองดูว่าคุณฟังคำแนะนำจากใครอยู่ 🪱 #ข้อคิด |
+| 113 | 17% | 1 | 26 Dec 22:49 | Terafab ชิปพลังประมวลผลหนึ่งเทราวัตต์ต่อปี และส่วนใหญ่จะขึ้นไปบนวงโคจร |
 | 106 | 7% | 3 | 22 Dec 11:01 | เวลาคือ edge ที่แท้จริง จ่ายให้ตัวเองก่อน ฝึกด้วยไม้เล็ก ๆ เวลาที่ดีที |
 | 70 |  | 3 | 20 Dec 07:42 | นี่คือเหตุผล ที่คนรวยยิ่งรวยขึ้น 🌱 คุณขายผลผลิต หรือเป็นเจ้าของเมล็ด?  |
 | 60 |  | 2 | 20 Dec 07:44 | ล้างพอร์ตมาสามรอบ ปัญหาไม่ใช่การขาดทุน แต่คือความผิดพลาดเดิมซ้ำ ๆ พอร์ |
-| 60 |  | 3 | 20 Dec 17:17 | อยากนั่งกินข้าวกับซาตาน มากกว่ากับคนที่บอกให้หลับหูหลับตาไว้ใจ 🍷 คุณเห |
-| 59 | 15% | 1 | 24 Dec 11:02 | 1% เล็กเกินกว่าจะเห็นในวันเดียว แต่ใหญ่เกินกว่าจะมองข้ามในหนึ่งปี เลือ |
 
 **Bottom 3**
 
@@ -236,13 +249,13 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 | 2026-11-30 | 4 | 467 | 519 | 12% |
 | 2026-12-07 | 4 | 344 | 388 | 13% |
 | 2026-12-14 | 2 | 358 | 398 | 15% |
-| 2026-12-21 | 25 | 124 | 180 | 8% |
+| 2026-12-21 | 28 | 127 | 180 | 8% |
 
 **tt_mindset_th**
 
 | week from | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 2026-12-21 | 24 | 85 | 352 | 5% |
+| 2026-12-21 | 28 | 86 | 352 | 5% |
 
 **ig_fxzuez_28**
 
@@ -253,17 +266,17 @@ Built from 200 posts in Buffer (2026-11-07 to 2026-12-26); 153 are at least 24 h
 | 2026-11-16 | 2 | 4464 | 8810 |  |
 | 2026-11-30 | 3 | 1561 | 2866 |  |
 | 2026-12-07 | 6 | 139 | 1501 |  |
-| 2026-12-21 | 23 | 115 | 1383 | 14% |
+| 2026-12-21 | 28 | 117 | 1383 | 14% |
 
 **ig_otm_rangsong28**
 
 | week from | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | 2026-12-14 | 10 | 26 | 70 |  |
-| 2026-12-21 | 24 | 45 | 106 | 7% |
+| 2026-12-21 | 28 | 46 | 118 | 8% |
 
 ## AI label (TikTok)
 
 | label | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| no label | 74 | 136 | 61639 | 8% |
+| no label | 81 | 133 | 61639 | 8% |
