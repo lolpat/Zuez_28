@@ -35,3 +35,9 @@ Instagram 1:
 Instagram 2:
 เลือกหนึ่งชั่วโมงคืนนี้ เฝ้ามันไว้ 30 วัน สนุกตอนนี้ หรือชีวิตที่ต่างไปในวันหน้า?
 #ข้อคิด #พัฒนาตัวเอง #แรงบันดาลใจ #OrderTheMarket
+
+## Posted
+- 29 Dec 2026 ~22:00 Thai time, through Buffer, share now, AI voice version with the on-video "AI VOICE" / "เสียง AI" tag
+  and "(AI voice)" / "(เสียง AI)" in the caption; TikTok's AI-generated toggle off (owner's choice; the on-video tag and
+  caption are the disclosure). TikTok @zuez_28 (EN, post 6b33caf92a68e87cc65eb070), TikTok @mindset_th (TH, post 6b33cb1a2a68e87cc65ee2bc).
+- Instagram not posted yet: Meta needs its own AI label for realistic AI audio.
