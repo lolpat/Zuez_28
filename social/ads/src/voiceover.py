@@ -1,66 +1,103 @@
-"""Cut the ElevenLabs voiceover into lines and place each line on its beat,
-then mux it onto the rendered video.
+"""Voiceover for the long promo cut: one continuous read with the pauses closed up,
+plus the synthesized sound effects, muxed onto the rendered video.
 
-Run from the repo root after render.js:
-    python3 social/ads/src/voiceover.py th 25
-    -> social/ads/out/otm-promo-25s-th-vo.mp4  (the silent cut stays as is)
+Run from the repo root:
+    python3 social/ads/src/voiceover.py th --timeline   # 1. time the picture to the voice (edits promo.html)
+    node social/ads/src/render.js th 25                  # 2. render the picture
+    python3 social/ads/src/sfx.py th                     # 3. sound effects on the picture's beats
+    python3 social/ads/src/voiceover.py th               # 4. mix voice + sfx and mux -> out/otm-promo-<N>s-th-vo.mp4
 
 Source takes: social/ads/audio/vo-{th,en}-raw.mp3 (one take each, eleven_v4;
-TH voice "Patinya", EN voice "Quentin" (the OTM house voices)). Cut points come from the word
-timestamps ElevenLabs returned. Times in seconds.
+TH voice "Patinya", EN voice "Quentin": the OTM house voices).
+Every silence in the take longer than GAP is shortened to GAP, so the read runs without breaks.
 """
+import json
+import re
 import subprocess
 import sys
 
-# (src_start, src_end, place_at, tempo)
-SEGMENTS = {
-    ("th", 25): [
-        (0.00, 1.62, 0.15, 1.0),    # เทรดมาทั้งเดือน...
-        (1.62, 3.25, 2.05, 1.0),    # รู้ไหมว่าพลาดตรงไหน?
-        (3.70, 4.95, 3.95, 1.0),    # Order The Market.
-        (5.05, 7.38, 5.80, 1.0),    # ทุกเทรด อยู่ในปฏิทินเดียว
-        (7.42, 9.70, 9.20, 1.0),    # จดไว้ว่าเข้าเพราะอะไร
-        (9.72, 12.30, 12.60, 1.0),  # ผลห้องสัญญาณ เปิดให้ดูทุกเดือน
-        (12.34, 13.95, 15.60, 1.0), # แข่งกันบน Leaderboard
-        (14.00, 16.44, 18.20, 1.0), # ซิงก์จาก MT5 อัตโนมัติ
-        (16.46, 21.30, 20.66, 1.13),# orderthemarket.com ใช้ฟรี สำหรับสมาชิก IB ของเรา
-    ],
-    ("en", 25): [
-        (0.00, 1.75, 0.15, 1.0),    # Traded all month...
-        (1.75, 3.25, 2.05, 1.0),    # do you know where it went wrong?
-        (3.55, 4.78, 3.95, 1.0),    # Order The Market.
-        (4.80, 7.05, 5.80, 1.0),    # Every trade, in one calendar.
-        (7.10, 9.00, 9.20, 1.0),    # Write down why you entered.
-        (9.05, 11.45, 12.60, 1.0),  # Signal rooms, every month shown.
-        (11.48, 12.90, 15.60, 1.0), # Climb the leaderboard.
-        (12.95, 15.12, 18.40, 1.0), # Auto-sync from MT5.
-        (15.12, 19.10, 20.90, 1.0), # orderthemarket.com. Free for traders under our IB.
-    ],
+START = 0.30      # voice begins here (s)
+GAP = 0.15        # longest pause kept between words (s)
+END_CARD = 2.5    # end card holds this long after the last word (s)
+LEAD = 0.30       # a scene starts this long before its line
+SFX_GAIN = 0.55
+# where each scene's line starts in the raw take (ElevenLabs word timestamps)
+LINES = {
+    "th": [("hook2", 1.64), ("logo", 3.60), ("journal", 5.20), ("popup", 7.60), ("rooms", 9.84),
+           ("podium", 12.48), ("mt5", 14.16), ("cta", 16.56)],
+    "en": [("hook2", 1.84), ("logo", 3.60), ("journal", 4.88), ("popup", 7.28), ("rooms", 9.20),
+           ("podium", 11.60), ("mt5", 13.04), ("cta", 15.28)],
 }
 
-lang, cut = sys.argv[1], int(sys.argv[2])
-segs = SEGMENTS[(lang, cut)]
+lang = sys.argv[1]
 src = f"social/ads/audio/vo-{lang}-raw.mp3"
-video = f"social/ads/out/otm-promo-{cut}s-{lang}.mp4"
-track = f"social/ads/audio/vo-{lang}-{cut}s.wav"
-out = f"social/ads/out/otm-promo-{cut}s-{lang}-vo.mp4"
+HTML = "social/ads/src/promo.html"
 
-parts, labels = [], []
-for i, (a, b, at, tempo) in enumerate(segs):
-    d = (b - a) / tempo
-    f = f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS"
-    if tempo != 1.0:
-        f += f",atempo={tempo}"
-    f += f",afade=t=in:d=0.02,afade=t=out:st={max(0, d - 0.06):.3f}:d=0.06,adelay={int(at * 1000)}:all=1[s{i}]"
-    parts.append(f)
-    labels.append(f"[s{i}]")
-    assert at + d <= cut + 0.01, f"segment {i} runs past the end ({at + d:.2f}s)"
-graph = ";".join(parts) + ";" + "".join(labels) + \
-    f"amix=inputs={len(segs)}:normalize=0,apad,atrim=0:{cut},deesser=i=0.4,acompressor=threshold=0.125:ratio=2.5:attack=10:release=150:makeup=1.5,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.84:level=false[vo]"
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-filter_complex", graph, "-map", "[vo]",
-                "-ac", "2", "-ar", "48000", track], check=True)
+
+def keep_intervals():
+    """Parts of the take to keep: speech, with each silence trimmed down to GAP."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", "silencedetect=n=-45dB:d=0.18", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", log).groups()
+    total = int(h) * 3600 + int(m) * 60 + float(s)
+    sil = list(zip(map(float, re.findall(r"silence_start: ([\d.]+)", log)),
+                   map(float, re.findall(r"silence_end: ([\d.]+)", log))))
+    keep, pos = [], 0.0
+    for a, b in sil:
+        if a <= 0.05:                      # leading silence: drop it
+            pos = b - 0.02
+            continue
+        keep.append((pos, a + GAP / 2))
+        pos = b - GAP / 2
+    keep.append((pos, total))
+    return keep
+
+
+def tmap(t, keep):
+    """Raw-take time -> time in the tightened read."""
+    out = 0.0
+    for a, b in keep:
+        if t <= a:
+            return out
+        if t <= b:
+            return out + t - a
+        out += b - a
+    return out
+
+
+keep = keep_intervals()
+voice_len = sum(b - a for a, b in keep)
+dur = round(START + voice_len + END_CARD)
+
+if "--timeline" in sys.argv:
+    pts = [("hook1", 0.0)] + [(n, round(max(0.0, START + tmap(w, keep) - LEAD), 2)) for n, w in LINES[lang]]
+    tl = [[n, a, pts[i + 1][1] if i + 1 < len(pts) else dur] for i, (n, a) in enumerate(pts)]
+    html = open(HTML, encoding="utf-8").read()
+    allt = json.loads(re.search(r"const TL25 = (\{.*?\});", html).group(1))
+    allt[lang] = tl
+    html = re.sub(r"const TL25 = \{.*?\};", "const TL25 = " + json.dumps(allt, separators=(",", ":")) + ";", html)
+    open(HTML, "w", encoding="utf-8").write(html)
+    sys.exit(print(f"{lang}: voice {voice_len:.2f}s, video {dur}s\n", tl))
+
+sfx = f"social/ads/audio/sfx-{lang}-{dur}s.wav"
+video = f"social/ads/out/otm-promo-{dur}s-{lang}.mp4"
+track = f"social/ads/audio/vo-{lang}-{dur}s.wav"
+out = f"social/ads/out/otm-promo-{dur}s-{lang}-vo.mp4"
+
+parts = [f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,"
+         f"afade=t=out:st={b - a - 0.008:.3f}:d=0.008[k{i}]" for i, (a, b) in enumerate(keep)]
+graph = ";".join(parts) + ";" + "".join(f"[k{i}]" for i in range(len(keep))) + \
+    f"concat=n={len(keep)}:v=0:a=1,adelay={int(START * 1000)}:all=1," \
+    "deesser=i=0.4,acompressor=threshold=0.125:ratio=2.5:attack=10:release=150:makeup=1.5," \
+    "aresample=48000,aformat=channel_layouts=stereo[v];" \
+    f"[1:a]volume={SFX_GAIN},aformat=channel_layouts=stereo[fx];" \
+    f"[v][fx]amix=inputs=2:normalize=0:duration=longest,apad,atrim=0:{dur}," \
+    "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.84:level=false," \
+    f"afade=t=out:st={dur - 0.6}:d=0.6[mix]"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-i", sfx, "-filter_complex", graph,
+                "-map", "[mix]", "-ac", "2", "-ar", "48000", track], check=True)
 if "--track-only" in sys.argv:
     sys.exit(print("wrote", track))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", track, "-map", "0:v", "-map", "1:a",
-                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(cut), "-movflags", "+faststart", out], check=True)
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(dur), "-movflags", "+faststart", out], check=True)
 print("wrote", out)

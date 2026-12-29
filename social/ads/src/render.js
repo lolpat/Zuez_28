@@ -38,23 +38,24 @@ function serve() {
   page.on("console", (m) => { if (m.type() === "error") console.error("page:", m.text()); });
   page.on("pageerror", (e) => console.error("pageerror:", e.message));
   await page.goto(`http://127.0.0.1:${port}/social/ads/src/promo.html`);
-  await page.evaluate(([l, c]) => window.setup(l, c), [lang, cut]);
+  const dur = await page.evaluate(([l, c]) => { window.setup(l, c); return window.__dur; }, [lang, cut]);
+  const label = `${Math.round(dur)}s`; // the long cut's length follows the voice
 
   if (stills) {
     const dir = path.join(ROOT, "social/ads/review");
     fs.mkdirSync(dir, { recursive: true });
     for (const t of stills) {
       await page.evaluate((x) => window.render(x), t);
-      await page.screenshot({ path: path.join(dir, `${cut}s-${lang}-t${String(t).padStart(5, "0")}.png`) });
+      await page.screenshot({ path: path.join(dir, `${label}-${lang}-t${String(t).padStart(5, "0")}.png`) });
     }
   } else {
     const outDir = path.join(ROOT, "social/ads/out");
     fs.mkdirSync(outDir, { recursive: true });
-    const out = path.join(outDir, `otm-promo-${cut}s-${lang}.mp4`);
+    const out = path.join(outDir, `otm-promo-${label}-${lang}.mp4`);
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
       "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", String(FPS),
       "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
-    const total = Math.round(cut * FPS);
+    const total = Math.round(dur * FPS);
     for (let f = 0; f < total; f++) {
       await page.evaluate((x) => window.render(x), f / FPS);
       const buf = await page.screenshot({ type: "jpeg", quality: 95 });

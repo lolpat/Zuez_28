@@ -150,18 +150,16 @@ window.setup = function (lang, cut) {
   const T = TEXT[lang];
   document.documentElement.lang = lang;
   // timeline
-  const tl25 = [
-    // retimed to the voiceover (social/ads/src/voiceover.py)
-    ["hook1", 0, 2], ["hook2", 2, 3.8], ["logo", 3.8, 5.6],
-    ["journal", 5.6, 9], ["popup", 9, 12.4], ["rooms", 12.4, 15.4],
-    ["podium", 15.4, 18.4], ["mt5", 18.4, 20.8], ["cta", 20.8, 25]
-  ];
+  // 25 s beats follow the voice (continuous read, see voiceover.py); sfx.py reads this line too
+  const TL25 = {"th":[["hook1",0.0,1.56],["hook2",1.56,3.1],["logo",3.1,4.39],["journal",4.39,6.5],["popup",6.5,8.36],["rooms",8.36,10.86],["podium",10.86,12.24],["mt5",12.24,14.24],["cta",14.24,22]],"en":[["hook1",0.0,1.62],["hook2",1.62,3.03],["logo",3.03,4.06],["journal",4.06,6.12],["popup",6.12,7.82],["rooms",7.82,9.98],["podium",9.98,11.23],["mt5",11.23,13.28],["cta",13.28,20]]};
+  const tl25 = TL25[lang];
   const tl15 = [
     ["hook1", 0, 1.7], ["hook2", 1.7, 3.4], ["logo", 3.4, 5],
     ["journal", 5, 8.6], ["podium", 8.6, 12.2], ["cta", 12.2, 15]
   ];
   S.tl = cut === 15 ? tl15 : tl25;
-  S.dur = cut === 15 ? 15 : 25;
+  S.dur = cut === 15 ? 15 : tl25[tl25.length - 1][2]; // long cut ends with the voice + end card
+  window.__dur = S.dur;
 
   // dust
   const r = rng(7); const dl = document.getElementById("dustLayer"); S.dust = [];
@@ -327,7 +325,7 @@ window.render = function (t) {
       }
       // cursor tap (popup)
       if (it.cursor) {
-        const c0 = a + .9, c1 = a + 2.0, tap = a + 2.05;
+        const tap = a + Math.min(2.05, b - a - .95), c1 = tap - .05, c0 = a + Math.min(.9, (tap - a) * .45); // sfx.py mirrors tap
         const pc = eio(prog(t, c0, c1));
         const cx = lerp(it.W * .78, it.tapX, pc), cy = lerp(it.H * .62, it.tapY, pc);
         const press = Math.sin(Math.PI * prog(t, tap - .08, tap + .18));

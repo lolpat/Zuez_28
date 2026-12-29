@@ -1,31 +1,34 @@
 # OTM website promo video
 
-Vertical promo ads (1080×1920, 30 fps, H.264, no audio) built from the real demo-site screenshots. The brief is in `BRIEF.md`.
+Vertical promo ads (1080×1920, 30 fps, H.264) built from the real demo-site screenshots. The brief is in `BRIEF.md`.
 
 ## Files
 - `shots/`: full-page demo screenshots (input).
 - `src/crop.py`: crops the cards each beat uses into `src/crops/`.
 - `src/promo.html`: the stage. `setup(lang, cut)` builds the scenes, and `render(t)` draws the frame at time `t`. Everything is driven by `t`, so frames are deterministic.
 - `src/render.js`: serves the repo locally, renders every frame with Playwright, and pipes the frames into ffmpeg.
-- `src/voiceover.py`: cuts the voiceover take into lines and places each one on its beat, then muxes it.
+- `src/voiceover.py`: plays the voiceover take as one continuous read (every pause over 0.15 s is closed up), times the picture to it (`--timeline` writes `TL25` in promo.html), mixes in the sound effects and muxes.
+- `src/sfx.py`: synthesizes the sound effects in code (whoosh into each scene, low hit + shimmer on the logo, tick as each card lands, click on the cursor tap, shimmer on the end card). No samples and no credits.
 - `audio/vo-{th,en}-raw.mp3`: ElevenLabs takes in the OTM house voices (eleven_v4; TH "Patinya", voice_id `weRAVUYgqjjfUEEu5BsB`; EN "Quentin", voice_id `Aa6nEBJJMKJwJkCx8VU2`; 119 + 129 credits). Use these two voices for every OTM ad. An earlier take in Pro Chaiz / Everett is in git history.
-- `out/otm-promo-25s-{th,en}.mp4`: silent cuts, for adding music in the app.
-- `out/otm-promo-25s-{th,en}-vo.mp4`: the same cuts with the voiceover.
+- `out/otm-promo-22s-th.mp4`, `out/otm-promo-20s-en.mp4`: the long cut, silent, for adding music in the app.
+- `out/otm-promo-22s-th-vo.mp4`, `out/otm-promo-20s-en-vo.mp4`: the same with voiceover and sound effects.
 
 ## Rebuild
 From the repo root:
 
 ```bash
 python3 social/ads/src/crop.py              # only if shots/ changed
-node social/ads/src/render.js th 25         # or: en 25, th 15, en 15
-node social/ads/src/render.js th 25 --stills 3,8,24.9   # PNG stills to social/ads/review/
-python3 social/ads/src/voiceover.py th 25  # adds the voiceover -> out/otm-promo-25s-th-vo.mp4
+python3 social/ads/src/voiceover.py th --timeline   # time the long cut to the voice (edits promo.html)
+node social/ads/src/render.js th 25         # long cut; or: en 25, th 15, en 15
+node social/ads/src/render.js th 25 --stills 3,8   # PNG stills to social/ads/review/
+python3 social/ads/src/sfx.py th            # sound effects on the picture's beats
+python3 social/ads/src/voiceover.py th      # voice + sfx -> out/otm-promo-22s-th-vo.mp4
 ```
 
-A 25-second cut takes about 15–20 minutes to render in the cloud container (software rendering).
+A long cut takes about 15 minutes to render in the cloud container (software rendering).
 
 ## Timelines
-- **25 s** (retimed to the voiceover): hook 0–2 · hook 2 2–3.8 · logo 3.8–5.6 · journal calendar 5.6–9 · trade note + tap 9–12.4 · signal rooms pan 12.4–15.4 · leaderboard 15.4–18.4 · MT5 auto-sync 18.4–20.8 · CTA 20.8–25.
+- **Long cut** (follows the voice; was 25 s before the pauses were closed up, so the length is now voice + a 2.5 s end card): TH 22 s, EN 20 s. Scene times per language are in `TL25` in promo.html; voiceover.py `--timeline` recomputes them.
 - **15 s:** hook 0–1.7 · hook 2 1.7–3.4 · logo 3.4–5 · journal 5–8.6 · leaderboard 8.6–12.2 · CTA 12.2–15.
 
-There is no music, so the owner adds it in the app. The voice mix follows the house chain: de-esser, gentle compressor, -16 LUFS, limiter. Nothing is posted from here.
+There is no music, so the owner adds it in the app. The voice mix follows the house chain: de-esser, gentle compressor, -16 LUFS, limiter, with the sound effects mixed under the voice. Nothing is posted from here.
