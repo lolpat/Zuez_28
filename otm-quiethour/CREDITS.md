@@ -8,8 +8,8 @@
   `references/helloworld-price-of-success.md`). No wording, scene or drawing copied; no money claims; the chart is
   labelled as an illustration.
 - Voice: ElevenLabs eleven_v4, EN "Quentin - Narrator and Educator" (284 credits), TH "Patinya – Calm Thai Narrator &
-  Explainer" (268 credits); word timings by `msnr-deep/work/align.py`. Realistic AI voice, so the AI label is ON when
-  posted. A voice-free version (`build_quiet.py <lang> novoice`, text timed by `work/fakealign.py`) was made first.
+  Explainer" (268 credits); word timings by `msnr-deep/work/align.py`. Realistic AI voice: an "AI VOICE" tag sits top right for the whole clip;
+  TikTok may post with that on-video disclosure, Instagram keeps its AI label ON. A voice-free version (`build_quiet.py <lang> novoice`, text timed by `work/fakealign.py`) was made first.
 - Music: the owner's own "music2" (vyzee, slowed; from a TikTok video; the owner takes responsibility for its rights),
   4 dB under the voice with light ducking, soft kit SFX, final -16 LUFS (`work/mix_quiet.sh`). That mp3 and every mix with it stay out of git.
 - Post cover: news-style layout on the black dark-gold page (`otm-no/work/cover_news.py`); its three pictures are

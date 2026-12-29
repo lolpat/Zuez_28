@@ -33,5 +33,15 @@ if "nocover" not in sys.argv[2:]:
         cover_news.add(ROOT, "เธอไม่ได้โชคดี", "เธอแค่เงียบ", "OTM · ข้อคิด", "@mindset_th", pics)
     else:
         cover_news.add(ROOT, "SHE DIDN'T GET LUCKY", "SHE GOT QUIET", "OTM · MINDSET", "@fxzuez_28", pics)
+if VOICE:   # visible "AI voice" tag, top right, whole clip (under the frame-0 cover): TikTok's on-video AI disclosure
+    p = f"{ROOT}/index.html"; h = open(p).read()
+    tag = "เสียง AI" if lang == "th" else "AI VOICE"
+    font = "KanitC" if lang == "th" else "Montserrat"
+    css = ("#aitag { position: absolute; top: 50px; right: 70px; padding: 6px 18px; border: 2px solid rgba(214,217,222,0.6); "
+           f"border-radius: 20px; background: rgba(0,0,0,0.55); color: #d6d9de; font: 700 26px '{font}', sans-serif; "
+           "letter-spacing: 0.12em; }")
+    h = h.replace("</style>", css + "\n</style>", 1)
+    h = h.replace('<div id="cover">', f'<div id="aitag">{tag}</div>\n      <div id="cover">', 1)
+    open(p, "w").write(h)
 open(f"{ROOT}/work/total.txt", "w").write(f"{G['TOTAL']:.3f}")
 print(ROOT, "total", G["TOTAL"])
