@@ -1,6 +1,8 @@
 # OTM · The quiet hour (landscape 16:9, voice-free)
-Files (git-ignored, contain the owner's music2): `out-usermusic/otm-quiethour-{en,th}-wide.mp4`. EN 52.9 s, TH 53.4 s, about -15.7 LUFS.
-No voice, own line drawings (no AI images or voice): can be posted with the AI label OFF. General mindset (HASHTAGS.md sets).
+Files (git-ignored, contain the owner's music2): `out-usermusic/otm-quiethour-{en,th}-wide.mp4` (AI voice, EN 47.1 s, TH 51.7 s,
+-16 LUFS). Realistic AI voice (ElevenLabs): post with the AI label ON (TikTok isAiGenerated, IG isAiGenerated).
+Also made: `-novoice` versions (text + music only, label could be off); the owner chose the voiced ones (29 Dec 2026).
+General mindset (HASHTAGS.md sets).
 
 ## EN (TikTok @zuez_28, IG @fxzuez_28 as Trial Reel)
 

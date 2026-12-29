@@ -1,5 +1,6 @@
-"""Build 'The quiet hour' (landscape, voice-free): python3 build_quiet.py en|th [nocover] -> otm-quiethour[-th]/
-Text timed at reading pace (fakealign.py), usual OTM dark-gold look, news-style post cover whose three pictures are
+"""Build 'The quiet hour' (landscape): python3 build_quiet.py en|th [nocover] [novoice] [realign] -> otm-quiethour[-th]/
+Default: AI voice (ElevenLabs Quentin / Patinya, work/voice.mp3, timed by align.py), AI label ON when posted.
+"novoice": text timed at reading pace (fakealign.py), usual OTM dark-gold look, news-style post cover whose three pictures are
 frames of this video (our own drawings, no AI images), so the clip can go out with the AI label off."""
 import os, sys, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -15,7 +16,13 @@ for d in ("kit", "vendor", "fonts"):
 for f in ("assets/otm_emblem.png", "hyperframes.json", "package.json", "assets/img/paper_w.jpg"):
     shutil.copy(f"{SRC}/{f}", f"{ROOT}/{f}")
 mix = "mix_quiet" + ("_th" if lang == "th" else "")
-subprocess.run([sys.executable, f"{HERE}/fakealign.py", lang, ROOT, "quiet"], check=True)
+VOICE = "novoice" not in sys.argv[2:]          # default: AI voice (ElevenLabs, work/voice.mp3), timed by align.py
+if VOICE:
+    shutil.copy(f"{HERE}/quietv_{lang}.txt", f"{ROOT}/work/script.txt")
+    if "realign" in sys.argv[2:] or not os.path.exists(f"{ROOT}/work/words.json") or os.path.getmtime(f"{ROOT}/work/words.json") < os.path.getmtime(f"{ROOT}/work/voice.mp3"):
+        subprocess.run([sys.executable, f"{REPO}/msnr-deep/work/align.py", lang, ROOT], check=True)
+else:
+    subprocess.run([sys.executable, f"{HERE}/fakealign.py", lang, ROOT, "quiet"], check=True)
 open(f"{ROOT}/.gitignore", "w").write(f"out*.mp4\nwork/base.wav\nassets/audio/{mix}.wav\n")
 init(ROOT, lang, os.path.basename(ROOT), mix)
 scenes_quiet.build()
