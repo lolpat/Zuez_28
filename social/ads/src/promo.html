@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>OTM promo stage</title>
+<style>
+@font-face { font-family: Kanit; font-weight: 600; src: url(/website/assets/fonts/kanit-600-thai.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: Kanit; font-weight: 600; src: url(/website/assets/fonts/kanit-600-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Kanit; font-weight: 500; src: url(/website/assets/fonts/kanit-500-thai.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: Kanit; font-weight: 500; src: url(/website/assets/fonts/kanit-500-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: Plex; font-weight: 500; src: url(/website/assets/fonts/ibm-plex-sans-thai-500-thai.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: Plex; font-weight: 500; src: url(/website/assets/fonts/ibm-plex-sans-thai-500-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+
+:root {
+  --bg: #0b0a0b; --crimson: #6D0317; --pink: #E52150;
+  --g1: #F8E9B4; --g2: #DCB84A; --g3: #A8832C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: Kanit, sans-serif; }
+
+/* background life */
+.glow { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+#glowA { width: 1500px; height: 1500px; left: -500px; top: 900px; background: radial-gradient(circle, rgba(109,3,23,.85) 0%, rgba(109,3,23,.35) 35%, rgba(109,3,23,0) 68%); }
+#glowB { width: 1100px; height: 1100px; left: 420px; top: -260px; background: radial-gradient(circle, rgba(229,33,80,.32) 0%, rgba(229,33,80,.1) 40%, rgba(229,33,80,0) 70%); }
+#glowC { width: 900px; height: 900px; left: 90px; top: 510px; background: radial-gradient(circle, rgba(220,184,74,.22) 0%, rgba(220,184,74,.06) 40%, rgba(220,184,74,0) 70%); }
+#ring { position: absolute; left: 540px; top: 1000px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%;
+  border: 2px solid rgba(220,184,74,.16); }
+#ring::after { content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 0%, #DCB84A 45%, rgba(220,184,74,0) 72%); box-shadow: 0 0 30px 10px rgba(248,233,180,.45); }
+#ring2 { position: absolute; left: 540px; top: 1000px; width: 980px; height: 980px; margin: -490px 0 0 -490px; border-radius: 50%;
+  border: 1.5px solid rgba(229,33,80,.18); border-left-color: rgba(229,33,80,.55); border-bottom-color: rgba(229,33,80,0); }
+.dust { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #F8E9B4; box-shadow: 0 0 8px 2px rgba(248,233,180,.5); }
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 50%, rgba(11,10,11,0) 55%, rgba(5,4,5,.85) 100%); }
+
+/* 3D world */
+#world { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 540px 1000px; }
+.card { position: absolute; left: 540px; top: 1030px; transform-style: preserve-3d; will-change: transform, opacity; opacity: 0; }
+.card .face { position: relative; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 50px 120px rgba(0,0,0,.75), 0 0 90px rgba(229,33,80,.2), 0 0 0 1.5px rgba(248,233,180,.22); }
+.card img { display: block; width: 100%; height: 100%; }
+.card .sheen { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,244,214,.16) 48%, rgba(255,255,255,0) 60%); background-size: 300% 100%; }
+.hl { position: absolute; border-radius: 18px; border: 4px solid #DCB84A; opacity: 0;
+  box-shadow: 0 0 30px 6px rgba(220,184,74,.55), inset 0 0 24px rgba(220,184,74,.35); }
+.cursor { position: absolute; left: 0; top: 0; width: 70px; height: 70px; opacity: 0; z-index: 5; }
+.ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid #F8E9B4; opacity: 0; z-index: 4; }
+
+/* type */
+.gold { background: linear-gradient(180deg, var(--g1) 0%, var(--g2) 48%, var(--g3) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.line { display: block; white-space: nowrap; }
+.w { display: inline-block; will-change: transform, opacity, filter; padding: 0.06em 0.02em 0.12em; }
+.headline { position: absolute; left: 60px; right: 60px; top: 250px; text-align: center; font-weight: 600; font-size: 84px; line-height: 1.12;
+  filter: drop-shadow(0 6px 26px rgba(0,0,0,.9)) drop-shadow(0 0 30px rgba(229,33,80,.25)); }
+.hook { position: absolute; left: 50px; right: 50px; top: 0; height: 1920px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  font-weight: 600; font-size: 112px; line-height: 1.15; filter: drop-shadow(0 6px 30px rgba(0,0,0,.9)) drop-shadow(0 0 40px rgba(229,33,80,.3)); }
+.hook.white .w { color: #f5efe6; }
+
+/* logo */
+.logo { position: absolute; left: 0; right: 0; top: 0; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; will-change: transform, opacity; }
+.logo .markwrap { position: relative; width: 430px; height: 430px; }
+.logo .bloom { position: absolute; inset: -260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(248,233,180,.42) 0%, rgba(229,33,80,.22) 30%, rgba(109,3,23,0) 62%); }
+.logo img { position: relative; width: 100%; height: 100%; }
+.logo .name { margin-top: 46px; font-size: 76px; font-weight: 600; letter-spacing: .16em; padding-left: .16em; white-space: nowrap; }
+.logo .tag { margin-top: 10px; font-family: Plex, sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .18em; color: rgba(248,233,180,.75); text-transform: uppercase; }
+.logo .url { margin-top: 70px; font-size: 80px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.logo .sub { margin-top: 22px; font-family: Plex, sans-serif; font-weight: 500; font-size: 46px; color: #f1e7d2; text-align: center; padding: 0 70px; line-height: 1.35; }
+.logo .rule { width: 0; height: 3px; margin-top: 40px; background: linear-gradient(90deg, rgba(220,184,74,0), #DCB84A, rgba(220,184,74,0)); }
+
+/* footer watermark */
+#foot { position: absolute; left: 0; right: 0; top: 1622px; display: flex; align-items: center; justify-content: center; gap: 16px; opacity: 0; }
+#foot img { width: 56px; height: 56px; }
+#foot span { font-size: 38px; font-weight: 500; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="glowA"></div>
+  <div class="glow" id="glowB"></div>
+  <div class="glow" id="glowC"></div>
+  <div id="ring"></div>
+  <div id="ring2"></div>
+  <div id="dustLayer"></div>
+  <div id="world"></div>
+  <div id="typeLayer"></div>
+  <div id="foot"><img src="/website/assets/img/mark.svg" alt=""><span class="gold">orderthemarket.com</span></div>
+  <div id="vignette"></div>
+</div>
+<script>
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eout = (p) => 1 - Math.pow(1 - p, 3);
+const eoutx = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const ein = (p) => p * p * p;
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+const TEXT = {
+  th: {
+    hook1: "เทรดมา|ทั้งเดือน…", hook2: "รู้ไหม|ว่าพลาด/ตรงไหน?",
+    journal: "ทุกเทรด/อยู่ใน|ปฏิทิน|เดียว", popup: "จดว่า|เข้าเพราะ|อะไร",
+    rooms: "ผลห้องสัญญาณ/เปิดให้ดู|ทุกเดือน", podium: "แข่งกันบน/Leaderboard",
+    mt5: "ซิงก์จาก\u00a0|MT5/อัตโนมัติ", sub: "ใช้ฟรีสำหรับสมาชิก IB ของเรา", lang: "th"
+  },
+  en: {
+    hook1: "Traded|all|month…", hook2: "Know|where it/went|wrong?",
+    journal: "Every|trade,/one|calendar", popup: "Write|why/you|entered",
+    rooms: "Signal|rooms,/every|month|shown", podium: "Climb|the/leaderboard",
+    mt5: "Auto-sync/from|MT5", sub: "Free for traders under our IB", lang: "en"
+  }
+};
+
+// cards: crop image, fit box, highlight / cursor targets in card fractions
+const CARDS = {
+  journal: { img: "calendar", w: 1200, h: 1425, fitW: 880, fitH: 1000 },
+  popup:   { img: "popup", w: 1240, h: 1652, fitW: 880, fitH: 1000,
+             hl: { x: .046, y: .183, w: .44, h: .064 }, tap: { x: .40, y: .222 } },
+  rooms:   { img: "rooms", w: 2260, h: 1390, fitW: 1480, fitH: 1080 },
+  podium:  { img: "podium", w: 1880, h: 1580, fitW: 980, fitH: 1000, origin: "50% 56%" },
+  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 900, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 } },
+};
+
+let S = null; // scene state
+
+function splitWords(str) {
+  // "/" = new line, "|" = word break
+  return str.split("/").map(l => l.split("|"));
+}
+function makeWords(container, str, cls) {
+  const els = [];
+  splitWords(str).forEach((ws, li) => {
+    const line = document.createElement("span"); line.className = "line";
+    ws.forEach((w, i) => {
+      const s = document.createElement("span"); s.className = "w " + (cls || "");
+      s.textContent = w; line.appendChild(s); els.push(s);
+      if (i < ws.length - 1 && S.lang === "en") line.appendChild(document.createTextNode(" "));
+    });
+    container.appendChild(line);
+  });
+  return els;
+}
+
+window.setup = function (lang, cut) {
+  S = { lang, cut, T: TEXT[lang], items: [] };
+  const T = TEXT[lang];
+  document.documentElement.lang = lang;
+  // timeline
+  const tl25 = [
+    ["hook1", 0, 2], ["hook2", 2, 4], ["logo", 4, 6],
+    ["journal", 6, 10], ["popup", 10, 14], ["rooms", 14, 17],
+    ["podium", 17, 21], ["mt5", 21, 23], ["cta", 23, 25]
+  ];
+  const tl15 = [
+    ["hook1", 0, 1.7], ["hook2", 1.7, 3.4], ["logo", 3.4, 5],
+    ["journal", 5, 8.6], ["podium", 8.6, 12.2], ["cta", 12.2, 15]
+  ];
+  S.tl = cut === 15 ? tl15 : tl25;
+  S.dur = cut === 15 ? 15 : 25;
+
+  // dust
+  const r = rng(7); const dl = document.getElementById("dustLayer"); S.dust = [];
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement("div"); d.className = "dust"; dl.appendChild(d);
+    S.dust.push({ el: d, x: r() * 1080, y: r() * 1920, s: .4 + r() * 1.3, v: 14 + r() * 36, ph: r() * 6.28, a: .25 + r() * .6 });
+  }
+
+  const world = document.getElementById("world"), type = document.getElementById("typeLayer");
+  let dir = 1;
+  for (const [name, a, b] of S.tl) {
+    const it = { name, a, b };
+    if (name === "hook1" || name === "hook2") {
+      const h = document.createElement("div"); h.className = "hook" + (name === "hook1" ? " white" : "");
+      const inner = document.createElement("div"); h.appendChild(inner);
+      it.words = makeWords(inner, T[name], name === "hook2" ? "gold" : ""); it.el = h; type.appendChild(h);
+    } else if (name === "logo" || name === "cta") {
+      const l = document.createElement("div"); l.className = "logo";
+      l.innerHTML = `<div class="markwrap"><div class="bloom"></div><img src="/website/assets/img/mark.svg" alt=""></div>
+        <div class="name gold">ORDER THE MARKET</div>` +
+        (name === "logo" ? `<div class="tag">Your success is our mission</div>`
+                         : `<div class="rule"></div><div class="url gold">orderthemarket.com</div><div class="sub">${T.sub}</div>`);
+      it.el = l; it.mark = l.querySelector(".markwrap"); it.bloom = l.querySelector(".bloom");
+      it.nameEl = l.querySelector(".name"); it.tag = l.querySelector(".tag"); it.url = l.querySelector(".url");
+      it.sub = l.querySelector(".sub"); it.rule = l.querySelector(".rule");
+      if (name === "cta") { l.style.justifyContent = "flex-start"; l.style.paddingTop = "430px"; }
+      type.appendChild(l);
+    } else {
+      const c = CARDS[name];
+      const sc = Math.min(c.fitW / c.w, c.fitH / c.h);
+      const W = c.w * sc, H = c.h * sc;
+      const card = document.createElement("div"); card.className = "card";
+      card.style.width = W + "px"; card.style.height = H + "px";
+      card.style.marginLeft = (-W / 2) + "px"; card.style.marginTop = (-H / 2) + "px";
+      card.style.transformOrigin = c.origin || "50% 50%";
+      const face = document.createElement("div"); face.className = "face"; face.style.width = W + "px"; face.style.height = H + "px";
+      face.innerHTML = `<img src="crops/${lang}-${c.img}.jpg" alt=""><div class="sheen"></div>`;
+      card.appendChild(face);
+      if (c.hl) {
+        const hl = document.createElement("div"); hl.className = "hl";
+        Object.assign(hl.style, { left: c.hl.x * W + "px", top: c.hl.y * H + "px", width: c.hl.w * W + "px", height: c.hl.h * H + "px" });
+        face.appendChild(hl); it.hl = hl;
+      }
+      if (c.tap) {
+        const rp = document.createElement("div"); rp.className = "ripple";
+        rp.style.left = c.tap.x * W + "px"; rp.style.top = c.tap.y * H + "px"; face.appendChild(rp); it.ripple = rp;
+        const cur = document.createElement("div"); cur.className = "cursor";
+        cur.innerHTML = `<svg viewBox="0 0 70 70" width="70" height="70"><path d="M8 4 L8 56 L22 43 L32 66 L42 61 L32 39 L52 39 Z" fill="#fff" stroke="#0b0a0b" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+        face.appendChild(cur); it.cursor = cur; it.tapX = c.tap.x * W; it.tapY = c.tap.y * H;
+      }
+      it.el = card; it.sheen = face.querySelector(".sheen"); it.W = W; it.H = H; it.dir = dir; dir = -dir;
+      world.appendChild(card);
+      // headline
+      const hd = document.createElement("div"); hd.className = "headline";
+      if (lang === "en") hd.style.fontSize = "86px";
+      it.words = makeWords(hd, T[name], "gold"); it.head = hd; type.appendChild(hd);
+    }
+    S.items.push(it);
+  }
+  return document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+};
+
+// word reveal / exit
+function words(ws, t, inStart, outStart, opts = {}) {
+  const st = opts.stagger ?? .11, dur = opts.dur ?? .5, rise = opts.rise ?? 46;
+  ws.forEach((w, i) => {
+    const pi = eoutx(prog(t, inStart + i * st, inStart + i * st + dur));
+    const po = outStart == null ? 0 : eio(prog(t, outStart + i * .04, outStart + i * .04 + (opts.outDur ?? .4)));
+    const op = pi * (1 - po);
+    const y = (1 - pi) * rise - po * (opts.outRise ?? 34);
+    const blur = (1 - pi) * 12 + po * (opts.outBlur ?? 10);
+    const sc = lerp(opts.fromScale ?? .92, 1, pi) * (1 + po * (opts.outScale ?? 0));
+    w.style.opacity = op;
+    w.style.transform = `translateY(${y}px) scale(${sc})`;
+    w.style.filter = blur > .05 ? `blur(${blur}px)` : "none";
+  });
+}
+
+window.render = function (t) {
+  // background drift (continuous across the whole film)
+  const g = document;
+  g.getElementById("glowA").style.transform = `translate(${Math.sin(t * .23) * 90 + t * 8}px, ${Math.cos(t * .19) * 70 - t * 10}px)`;
+  g.getElementById("glowB").style.transform = `translate(${Math.cos(t * .21) * 110 - t * 6}px, ${Math.sin(t * .17) * 80 + t * 9}px)`;
+  g.getElementById("glowC").style.transform = `translate(${Math.sin(t * .3) * 60}px, ${Math.cos(t * .26) * 50}px) scale(${1 + .08 * Math.sin(t * .5)})`;
+  g.getElementById("ring").style.transform = `rotate(${t * 9}deg) scale(${1 + t * .006})`;
+  g.getElementById("ring2").style.transform = `rotate(${-t * 14}deg)`;
+  for (const d of S.dust) {
+    let y = (d.y - t * d.v) % 1920; if (y < 0) y += 1920;
+    const x = d.x + Math.sin(t * .6 + d.ph) * 18;
+    d.el.style.transform = `translate(${x}px, ${y}px) scale(${d.s})`;
+    d.el.style.opacity = d.a * (.6 + .4 * Math.sin(t * 1.3 + d.ph));
+  }
+
+  const firstCard = S.items.find(i => CARDS[i.name]);
+  const cta = S.items.find(i => i.name === "cta");
+  const footIn = prog(t, firstCard.a, firstCard.a + .6), footOut = prog(t, cta.a - .4, cta.a + .1);
+  const foot = g.getElementById("foot");
+  foot.style.opacity = eio(footIn) * (1 - eio(footOut)) * .9;
+
+  for (const it of S.items) {
+    const { a, b, name } = it;
+    if (name === "hook1") {
+      // white question, word by word; morphs away into blur as hook2 forms
+      words(it.words, t, a + .15, b - .25, { stagger: .16, dur: .55, outDur: .45, outBlur: 18, outScale: .12, outRise: -10 });
+      it.el.style.transform = `scale(${1 + .03 * prog(t, a, b)})`;
+    } else if (name === "hook2") {
+      words(it.words, t, a + .05, b - .35, { stagger: .14, dur: .55, rise: 30, fromScale: 1.12, outDur: .45, outBlur: 22, outScale: .25, outRise: 0 });
+      it.el.style.transform = `scale(${1 + .04 * prog(t, a, b)})`;
+    } else if (name === "logo") {
+      const p = eout(prog(t, a - .1, a + .9));
+      const out = eio(prog(t, b - .3, b + .35));
+      it.el.style.opacity = clamp(p * 1.4) * Math.pow(1 - out, 2);
+      it.el.style.transform = `scale(${lerp(.72, 1, p) * (1 + out * .7)})`;
+      it.bloom.style.opacity = .35 + .65 * Math.sin(Math.PI * prog(t, a, b - .2));
+      it.bloom.style.transform = `scale(${lerp(.4, 1.1, p)})`;
+      const pn = eout(prog(t, a + .35, a + 1.05));
+      it.nameEl.style.opacity = pn; it.nameEl.style.letterSpacing = lerp(.5, .16, pn) + "em";
+      it.tag.style.opacity = eout(prog(t, a + .75, a + 1.3)) * .9;
+      it.el.style.filter = out > .01 ? `blur(${out * 14}px)` : "none";
+    } else if (name === "cta") {
+      const p = eout(prog(t, a - .15, a + .85));
+      it.el.style.opacity = clamp(p * 1.3);
+      it.el.style.transform = `scale(${lerp(.8, 1, p) * (1 + .03 * prog(t, a + .85, S.dur))})`;
+      it.bloom.style.opacity = .55 + .25 * Math.sin(t * 2.2);
+      it.bloom.style.transform = `scale(${lerp(.5, 1, p)})`;
+      it.mark.style.transform = `scale(.82)`;
+      const pn = eout(prog(t, a + .2, a + .8));
+      it.nameEl.style.opacity = pn; it.nameEl.style.letterSpacing = lerp(.4, .16, pn) + "em"; it.nameEl.style.fontSize = "64px";
+      it.rule.style.width = lerp(0, 700, eio(prog(t, a + .4, a + 1.0))) + "px";
+      const pu = eoutx(prog(t, a + .55, a + 1.15));
+      it.url.style.opacity = pu; it.url.style.transform = `translateY(${(1 - pu) * 40}px)`;
+      it.url.style.filter = pu < .98 ? `blur(${(1 - pu) * 10}px)` : "none";
+      const ps = eout(prog(t, a + .85, a + 1.4));
+      it.sub.style.opacity = ps; it.sub.style.transform = `translateY(${(1 - ps) * 30}px)`;
+    } else {
+      // floating 3D screen: in from depth, slow push-in + drift, out past the camera
+      const pin = eio(prog(t, a - .45, a + .6));
+      const pout = ein(prog(t, b - .5, b + .3));
+      const hold = prog(t, a, b);
+      const d = it.dir;
+      let tx = 0, ty = 0, tz, rx, ry, sc, op;
+      tz = lerp(-1600, 0, pin) + pout * 900;
+      ty = lerp(260, 0, pin) - pout * 120;
+      tx = lerp(-380 * d, 0, pin) + pout * 520 * -d;
+      rx = lerp(24, 0, pin) + lerp(7, 3, hold);
+      ry = lerp(-28 * d, 0, pin) + lerp(6 * d, -5 * d, hold) - pout * 22 * d;
+      sc = lerp(1, 1.09, eio(hold));
+      if (name === "rooms") { tx += lerp(200, -200, eio(prog(t, a + .2, b - .25))); ry *= .4; sc = lerp(1, 1.04, hold); }
+      if (name === "podium") { sc = lerp(1, 1.16, eio(hold)); }
+      op = clamp(pin * 1.5) * (1 - clamp(pout * 1.3));
+      it.el.style.opacity = op;
+      it.el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
+      it.el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+      // sheen sweep on arrival
+      it.sheen.style.backgroundPosition = `${lerp(120, -40, eio(prog(t, a - .1, a + 1.1)))}% 0`;
+      // headline
+      words(it.words, t, a + .25, b - .45, { stagger: .12 });
+      // highlight
+      if (it.hl) {
+        const hs = name === "popup" ? a + 2.2 : a + .55;
+        const hp = eout(prog(t, hs, hs + .35));
+        it.hl.style.opacity = hp * (.75 + .25 * Math.sin((t - hs) * 6));
+      }
+      // cursor tap (popup)
+      if (it.cursor) {
+        const c0 = a + .9, c1 = a + 2.0, tap = a + 2.05;
+        const pc = eio(prog(t, c0, c1));
+        const cx = lerp(it.W * .78, it.tapX, pc), cy = lerp(it.H * .62, it.tapY, pc);
+        const press = Math.sin(Math.PI * prog(t, tap - .08, tap + .18));
+        it.cursor.style.opacity = eout(prog(t, c0 - .2, c0 + .2)) * (1 - prog(t, b - .7, b - .4));
+        it.cursor.style.transform = `translate(${cx - 6}px, ${cy - 3}px) scale(${1.25 - press * .18})`;
+        const rp = prog(t, tap, tap + .7);
+        it.ripple.style.opacity = rp > 0 && rp < 1 ? (1 - rp) : 0;
+        it.ripple.style.transform = `scale(${.3 + rp * 1.6})`;
+      }
+    }
+  }
+};
+</script>
+</body>
+</html>
