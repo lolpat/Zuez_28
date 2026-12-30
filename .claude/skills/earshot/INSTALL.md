@@ -6,6 +6,17 @@ only tells Claude how to use the earshot tool. The tool does the listening, so i
 earshot is open source (MIT licence, by Leon Lin): https://github.com/Leonxlnx/earshot. It runs on your own computer's
 CPU, and your audio never leaves the machine.
 
+## Quick install (earshot 1.0, Dec 2026)
+
+The README of earshot 1.0 gives a shorter route. Install from GitHub: the name `earshot` on PyPI belongs to another project.
+
+```bash
+pip install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"
+earshot make "a soft success sound" -o success.wav
+# optional, to let it listen (downloads about 1.1 GB of open models once):
+pip install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot" && earshot doctor --fetch
+```
+
 ## 1. Install the earshot tool
 
 You need Python 3.10+ and ffmpeg on your PATH. Then run:
