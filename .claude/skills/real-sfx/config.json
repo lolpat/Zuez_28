@@ -1,9 +1,27 @@
 {
-  "libraries": [],
+  "libraries": [
+    {
+      "name": "main",
+      "path": "/home/user/Zuez_28/sfx-library/main",
+      "tier": "main"
+    },
+    {
+      "name": "ui",
+      "path": "/home/user/Zuez_28/sfx-library/ui",
+      "tier": "main"
+    },
+    {
+      "name": "extra",
+      "path": "/home/user/Zuez_28/sfx-library/extra",
+      "tier": "extra"
+    }
+  ],
   "uisfx": {
     "path": "vendor/node_modules/uisfx",
     "default_pack": "studio"
   },
-  "skip_dir_names": ["_mister horse previews"],
+  "skip_dir_names": [
+    "_mister horse previews"
+  ],
   "index_path": "library_index.json"
 }
