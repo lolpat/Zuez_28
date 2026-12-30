@@ -1,6 +1,6 @@
 # What the numbers say (update after each refresh)
 
-Last refresh: 26 Dec 2026, 200 posts (7 Nov to 26 Dec), 153 counted (at least 24 h old). Thai time.
+Last refresh: 30 Dec 2026, 219 posts (7 Nov to 30 Dec), 169 counted. Same picture as 26 Dec: trading > general on 3 of 4 channels, EN 35-50 s best.
 The numbers are small and things overlap (November posts were a different style on a newer account), so treat
 these as strong hints, not proof. Full tables: `REPORT.md`.
 

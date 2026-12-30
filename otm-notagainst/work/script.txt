@@ -1,0 +1,9 @@
+[hook] You think the market is against you.
+[reveal] It isn't. It doesn't even know you exist.
+[proof] Every candle is thousands of people deciding. [proof2] Your stop loss is one tiny order in a sea of millions.
+[q] So why does it feel so personal?
+[ans] Because your size is too big, [ans2] so every tick hurts.
+[wrong] Here's where most traders go wrong: [w2] they fight the chart, instead of fixing their size.
+[cta] Cut your risk in half. [cta2] Then watch how calm you get.
+[choose] Fight the market, or trade your plan?
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

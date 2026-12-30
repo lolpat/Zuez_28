@@ -15,3 +15,4 @@ How to mix (same as GRID): `DUCK_RATIO=1.5 .claude/skills/news-video/scripts/add
 music2 is 60 s, so clips over 1 minute loop it. scan_beeps.py finds 1 beep-like note in it (18.6 s, 1078 Hz); that
 check is meant for our own generated beds and is listed only for information.
 - music2 also used in `otm-quiethour` / `otm-quiethour-th` (The quiet hour, voice-free, 29 Dec 2026).
+- music2 also used in `otm-notagainst` / `otm-notagainst-th` (The market is not against you, 30 Dec 2026).

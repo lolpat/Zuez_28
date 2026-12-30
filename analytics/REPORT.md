@@ -1,6 +1,6 @@
 # OTM clip analytics
 
-Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h old and counted. Times are Thailand time. Refresh: see `analytics/README.md`.
+Built from 219 posts in Buffer (2026-11-07 to 2026-12-30); 169 are at least 24 h old and counted. Times are Thailand time. Refresh: see `analytics/README.md`.
 
 ## tt_zuez_28 (53 posts, median 161 views)
 
@@ -72,7 +72,7 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 | 00-03 | 2 | 94 | 98 | 6% |
 | 06-09 | 4 | 86 | 88 | 6% |
 | 12-15 | 3 | 82 | 86 | 4% |
-| 03-06 | 2 | 57 | 91 | 6% |
+| 03-06 | 2 | 58 | 92 | 6% |
 | 21-24 | 2 | 50 | 86 | 6% |
 | 09-12 | 3 | 13 | 95 | 7% |
 
@@ -81,7 +81,7 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | Mon | 6 | 265 | 352 | 4% |
-| Sun | 2 | 91 | 91 | 5% |
+| Sun | 2 | 92 | 92 | 5% |
 | Wed | 5 | 87 | 95 | 11% |
 | Fri | 2 | 87 | 88 | 5% |
 | Thu | 5 | 86 | 94 | 4% |
@@ -91,7 +91,7 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 65 s+ | 13 | 91 | 352 | 5% |
+| 65 s+ | 13 | 92 | 352 | 5% |
 | 50-65 s | 15 | 86 | 98 | 6% |
 
 **General mindset vs trading**
@@ -116,8 +116,8 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 | views | watched % | sent (TH) | caption |
 |---|---|---|---|
 | 4 | 4% | 22 Dec 20:04 | ไม่มีเงินเก็บ ไม่มีเส้นสาย ไม่มีใครให้ถาม แต่เธอก็เป็นคนแรกของบ้านได้  |
-| 7 | 3% | 22 Dec 14:02 | ไม่ผ่านเก้าครั้ง ครั้งที่สิบได้ สิ่งเดียวที่เปลี่ยนคือจำนวนครั้ง ตอนนี |
 | 8 | 7% | 22 Dec 11:02 | เก็บเดือนละ $200 เท่ากัน คนหนึ่งเริ่มอายุ 20 อีกคนเริ่ม 40 ทำไมได้ต่าง |
+| 9 | 3% | 22 Dec 14:02 | ไม่ผ่านเก้าครั้ง ครั้งที่สิบได้ สิ่งเดียวที่เปลี่ยนคือจำนวนครั้ง ตอนนี |
 
 ## ig_fxzuez_28 (50 posts, median 126 views)
 
@@ -125,40 +125,40 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 
 | time | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| 00-03 | 6 | 888 | 9565 | 14% |
+| 00-03 | 6 | 902 | 9565 | 14% |
 | 15-18 | 2 | 782 | 1438 |  |
 | 03-06 | 11 | 127 | 8810 | 16% |
 | 06-09 | 6 | 127 | 1508 | 9% |
 | 21-24 | 17 | 124 | 1561 | 14% |
-| 18-21 | 7 | 110 | 7404 | 12% |
+| 18-21 | 7 | 113 | 7404 | 11% |
 
 **By weekday**
 
 | day | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | Sun | 7 | 1618 | 9565 | 17% |
-| Fri | 2 | 233 | 342 | 16% |
-| Sat | 3 | 176 | 230 | 15% |
+| Fri | 2 | 266 | 407 | 16% |
+| Sat | 3 | 204 | 232 | 15% |
 | Wed | 12 | 132 | 1508 | 9% |
 | Mon | 15 | 125 | 7404 | 15% |
 | Tue | 5 | 117 | 127 | 14% |
-| Thu | 6 | 108 | 8810 | 11% |
+| Thu | 6 | 112 | 8810 | 11% |
 
 **By length**
 
 | length | posts | median views | best | median watched % |
 |---|---|---|---|---|
 | <35 s | 23 | 1469 | 9565 |  |
-| 35-50 s | 2 | 150 | 176 | 17% |
+| 35-50 s | 2 | 164 | 204 | 17% |
 | 65 s+ | 10 | 124 | 1383 | 15% |
-| 50-65 s | 15 | 113 | 127 | 13% |
+| 50-65 s | 15 | 113 | 139 | 13% |
 
 **General mindset vs trading**
 
 | topic | posts | median views | best | median watched % |
 |---|---|---|---|---|
-| trading | 33 | 230 | 9565 | 15% |
-| general | 17 | 113 | 1561 | 13% |
+| trading | 33 | 232 | 9565 | 15% |
+| general | 17 | 115 | 1561 | 13% |
 
 **Top 5**
 
@@ -266,7 +266,7 @@ Built from 210 posts in Buffer (2026-11-07 to 2026-12-29); 169 are at least 24 h
 | 2026-11-16 | 2 | 4464 | 8810 |  |
 | 2026-11-30 | 3 | 1561 | 2866 |  |
 | 2026-12-07 | 6 | 139 | 1501 |  |
-| 2026-12-21 | 28 | 117 | 1383 | 14% |
+| 2026-12-21 | 28 | 118 | 1383 | 14% |
 
 **ig_otm_rangsong28**
 
