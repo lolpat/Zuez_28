@@ -1,0 +1,130 @@
+[
+ {
+  "cat": "riser",
+  "q": "riser"
+ },
+ {
+  "cat": "riser",
+  "q": "uplifter"
+ },
+ {
+  "cat": "riser",
+  "q": "tension rise"
+ },
+ {
+  "cat": "subdrop",
+  "q": "sub drop"
+ },
+ {
+  "cat": "subdrop",
+  "q": "bass drop"
+ },
+ {
+  "cat": "hit",
+  "q": "cinematic impact"
+ },
+ {
+  "cat": "hit",
+  "q": "cinematic boom"
+ },
+ {
+  "cat": "whoosh",
+  "q": "whoosh transition"
+ },
+ {
+  "cat": "whoosh",
+  "q": "fast swoosh"
+ },
+ {
+  "cat": "glitch",
+  "q": "glitch"
+ },
+ {
+  "cat": "glitch",
+  "q": "digital glitch"
+ },
+ {
+  "cat": "notification",
+  "q": "notification"
+ },
+ {
+  "cat": "success",
+  "q": "success chime"
+ },
+ {
+  "cat": "coin",
+  "q": "cash register"
+ },
+ {
+  "cat": "coin",
+  "q": "coin drop"
+ },
+ {
+  "cat": "camera",
+  "q": "camera shutter"
+ },
+ {
+  "cat": "pop",
+  "q": "bubble pop"
+ },
+ {
+  "cat": "pop",
+  "q": "pop"
+ },
+ {
+  "cat": "swipe",
+  "q": "swipe"
+ },
+ {
+  "cat": "ding",
+  "q": "ding"
+ },
+ {
+  "cat": "clock",
+  "q": "clock ticking"
+ },
+ {
+  "cat": "heartbeat",
+  "q": "heartbeat"
+ },
+ {
+  "cat": "beep",
+  "q": "countdown beep"
+ },
+ {
+  "cat": "phone",
+  "q": "phone vibration"
+ },
+ {
+  "cat": "crowd",
+  "q": "applause"
+ },
+ {
+  "cat": "crowd",
+  "q": "cheering crowd"
+ },
+ {
+  "cat": "ambience",
+  "q": "office ambience"
+ },
+ {
+  "cat": "ambience",
+  "q": "city ambience"
+ },
+ {
+  "cat": "ambience",
+  "q": "trading floor"
+ },
+ {
+  "cat": "typing",
+  "q": "keyboard typing"
+ },
+ {
+  "cat": "click",
+  "q": "mouse click"
+ },
+ {
+  "cat": "paper",
+  "q": "page turn"
+ }
+]
