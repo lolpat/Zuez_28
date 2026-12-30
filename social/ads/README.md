@@ -10,8 +10,8 @@ Vertical promo ads (1080×1920, 30 fps, H.264) built from the real demo-site scr
 - `src/voiceover.py`: plays the voiceover take as one continuous read (every pause over 0.25 s is closed up), times the picture to it (`--timeline` writes `TL25` in promo.html), mixes in the sound effects and muxes.
 - `src/sfx.py`: synthesizes the sound effects in code (low hit + shimmer on the logo, tick as each card lands, click on the cursor tap, shimmer on the end card). No samples and no credits. The whoosh on scene changes was removed at the owner's request.
 - `audio/vo-{th,en}-raw.mp3`: ElevenLabs takes in the OTM house voices (eleven_v4; TH "Patinya", voice_id `weRAVUYgqjjfUEEu5BsB`; EN "Quentin", voice_id `Aa6nEBJJMKJwJkCx8VU2`; current take 180 + 195 credits, a longer script after the owner found the first one too fast). Use these two voices for every OTM ad. Earlier takes are in git history.
-- `out/otm-promo-29s-th.mp4`, `out/otm-promo-27s-en.mp4`: the long cut, silent, for adding music in the app.
-- `out/otm-promo-29s-th-vo.mp4`, `out/otm-promo-27s-en-vo.mp4`: the same with voiceover and sound effects.
+- `out/otm-promo-35s-th.mp4`, `out/otm-promo-32s-en.mp4`: the long cut, silent, for adding music in the app.
+- `out/otm-promo-35s-th-vo.mp4`, `out/otm-promo-32s-en-vo.mp4`: the same with voiceover and sound effects.
 
 ## Rebuild
 From the repo root:
@@ -22,13 +22,13 @@ python3 social/ads/src/voiceover.py th --timeline   # time the long cut to the v
 node social/ads/src/render.js th 25         # long cut; or: en 25, th 15, en 15
 node social/ads/src/render.js th 25 --stills 3,8   # PNG stills to social/ads/review/
 python3 social/ads/src/sfx.py th            # sound effects on the picture's beats
-python3 social/ads/src/voiceover.py th      # voice + sfx -> out/otm-promo-29s-th-vo.mp4
+python3 social/ads/src/voiceover.py th      # voice + sfx -> out/otm-promo-35s-th-vo.mp4
 ```
 
 A long cut takes about 15 minutes to render in the cloud container (software rendering).
 
 ## Timelines
-- **Long cut** (follows the voice; was 25 s before the pauses were closed up, so the length is now voice + a 1 s end card): TH 29 s, EN 27 s. Scene times per language are in `TL25` in promo.html; voiceover.py `--timeline` recomputes them.
+- **Long cut** (follows the voice; was 25 s before the pauses were closed up, so the length is now voice + a 1 s end card): TH 35 s, EN 32 s. Scene times per language are in `TL25` in promo.html; voiceover.py `--timeline` recomputes them.
 - **15 s:** hook 0–1.7 · hook 2 1.7–3.4 · logo 3.4–5 · journal 5–8.6 · leaderboard 8.6–12.2 · CTA 12.2–15.
 
 There is no music, so the owner adds it in the app. The voice mix follows the house chain: de-esser, gentle compressor, -16 LUFS, limiter, with the sound effects mixed under the voice. Nothing is posted from here.
@@ -40,3 +40,10 @@ There is no music, so the owner adds it in the app. The voice mix follows the ho
 - Hook: the journal calendar shows faintly behind the question from frame 0. The logo beat is 1.3 s.
 - Cards are 820 px wide and centred at x 490, so key UI stays inside x 80–900, clear of the IG/TikTok side buttons. The trade note and MT5 cards push in on their highlighted element.
 - When posting: IG @fxzuez_28 goes as a Trial Reel, and the AI-voice label is on for every channel.
+
+## Pass 2–3 and the News Direction page
+- New scene after the signal rooms: the whole News Direction page (shots/{th,en}-news-direction.jpg, taken from the demo site) scrolls through a window for about 5.5 s. The voice pauses there (no new voice was bought); `NEWS` in voiceover.py sets the length.
+- End card: "Screens show sample data" / "หน้าจอเป็นข้อมูลตัวอย่าง" above the risk line. The Thai lines are a little larger to match the English.
+- The footer URL fades while a card pushes in close (trade note, MT5). The MT5 push-in keeps the sync bar sharp and softens the result tiles.
+- Signal-room table: the grey "xx% win · N signals" lines are painted out in crop.py.
+- Leaderboard push-in is smaller (stays inside x 900). The hook calendar is a little stronger.

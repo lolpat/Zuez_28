@@ -10,7 +10,7 @@ BOX = {
   'kpis':     ('journal', {'th': (640, 640, 1840, 1640), 'en': (640, 640, 1840, 1640)}),
   'popup':    ('trade-popup', {'th': (660, 72, 1900, 1724), 'en': (660, 72, 1900, 1724)}),
   'podium':   ('leaderboard', {'th': (640, 160, 2520, 1740), 'en': (640, 160, 2520, 1740)}),
-  'news':     ('news-direction', {'th': (620, 380, 2490, 1370), 'en': (620, 380, 2490, 1370)}),
+  'news':     ('news-direction', {'th': (620, 150, 2490, 9480), 'en': (620, 150, 2490, 9480)}),  # the whole page, it scrolls
   'rooms':    ('landing', {'th': (166, 5890, 1960, 6530), 'en': (166, 6408, 1960, 7045)}),  # room table + this month only
 }
 os.makedirs(OUT, exist_ok=True)
@@ -32,5 +32,6 @@ for name, (f, boxes) in BOX.items():
                 if m < 215:
                     for y in range(y0 - 4, y1 + 5):   # copy the row just above the line, so the card's gradient carries on
                         for x in range(145, 980): px[x, y] = px[x, y0 - 6]
+        if name == 'news': im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
         im.save(f'{OUT}/{lang}-{name}.jpg', quality=92)
         print(lang, name, im.size)

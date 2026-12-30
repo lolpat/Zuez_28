@@ -22,6 +22,7 @@ END_CARD = 1.0    # end card holds this long after the last word (s)
 LEAD = 0.30       # a scene starts this long before its line
 LOGO_BEAT = 1.3   # the logo holds this long, then the journal comes in under the rest of its line
 SFX_GAIN = 0.55
+NEWS = 5.5        # the News Direction page scrolls through here, between the signal-room and leaderboard lines (no words)
 # where each scene's line starts in the raw take (ElevenLabs word timestamps / sentence gaps)
 LINES = {
     "th": [("hook2", 1.41), ("logo", 3.46), ("journal", 5.85), ("popup", 10.87), ("rooms", 14.65),
@@ -67,11 +68,21 @@ def tmap(t, keep):
 
 
 keep = keep_intervals()
+pod = dict(LINES[lang])["podium"]
+cut_at = next(i for i, (a, b) in enumerate(keep) if b > pod)   # the news pause goes in before this piece of the take
+keep_raw_start = keep[cut_at][0]
 voice_len = sum(b - a for a, b in keep)
-dur = round(START + voice_len + END_CARD)
+dur = round(START + voice_len + NEWS + END_CARD)
+
+
+def vt(t):
+    """Raw-take time -> time in the finished track (the news pause included)."""
+    return START + tmap(t, keep) + (NEWS if t >= keep_raw_start else 0)
 
 if "--timeline" in sys.argv:
-    pts = [("hook1", 0.0)] + [(n, round(max(0.0, START + tmap(w, keep) - LEAD), 2)) for n, w in LINES[lang]]
+    pts = [("hook1", 0.0)] + [(n, round(max(0.0, vt(w) - LEAD), 2)) for n, w in LINES[lang]]
+    pi = [n for n, _ in pts].index("podium")
+    pts.insert(pi, ("news", round(START + tmap(keep_raw_start, keep) - .1, 2)))
     li = [n for n, _ in pts].index("logo")
     pts[li + 1] = (pts[li + 1][0], min(pts[li + 1][1], round(pts[li][1] + LOGO_BEAT, 2)))
     tl = [[n, a, pts[i + 1][1] if i + 1 < len(pts) else dur] for i, (n, a) in enumerate(pts)]
@@ -80,7 +91,7 @@ if "--timeline" in sys.argv:
     allt[lang] = tl
     html = re.sub(r"const TL25 = \{.*?\};", "const TL25 = " + json.dumps(allt, separators=(",", ":")) + ";", html)
     open(HTML, "w", encoding="utf-8").write(html)
-    sys.exit(print(f"{lang}: voice {voice_len:.2f}s, video {dur}s\n", tl))
+    sys.exit(print(f"{lang}: voice {voice_len:.2f}s + news {NEWS}s, video {dur}s\n", tl))
 
 sfx = f"social/ads/audio/sfx-{lang}-{dur}s.wav"
 video = f"social/ads/out/otm-promo-{dur}s-{lang}.mp4"
@@ -88,9 +99,13 @@ track = f"social/ads/audio/vo-{lang}-{dur}s.wav"
 out = f"social/ads/out/otm-promo-{dur}s-{lang}-vo.mp4"
 
 parts = [f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,"
-         f"afade=t=out:st={b - a - 0.008:.3f}:d=0.008[k{i}]" for i, (a, b) in enumerate(keep)]
-graph = ";".join(parts) + ";" + "".join(f"[k{i}]" for i in range(len(keep))) + \
-    f"concat=n={len(keep)}:v=0:a=1,adelay={int(START * 1000)}:all=1," \
+         f"afade=t=out:st={b - a - 0.008:.3f}:d=0.008,aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono[k{i}]"
+         for i, (a, b) in enumerate(keep)]
+parts.append(f"aevalsrc=0:d={NEWS}:s=44100,aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono[pause]")
+order = [f"[k{i}]" for i in range(len(keep))]
+order.insert(cut_at, "[pause]")
+graph = ";".join(parts) + ";" + "".join(order) + \
+    f"concat=n={len(order)}:v=0:a=1,adelay={int(START * 1000)}:all=1," \
     "deesser=i=0.4,acompressor=threshold=0.125:ratio=2.5:attack=10:release=150:makeup=1.5," \
     "aresample=48000,aformat=channel_layouts=stereo[v];" \
     f"[1:a]volume={SFX_GAIN},aformat=channel_layouts=stereo[fx];" \

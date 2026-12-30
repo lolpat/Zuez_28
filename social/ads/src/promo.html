@@ -135,7 +135,7 @@ const CARDS = {
   popup:   { img: "popup", w: 1240, h: 1652, fitW: 820, fitH: 980, zoom: 1.2,
              hl: { x: .046, y: .183, w: .44, h: .064 }, tap: { x: .40, y: .222 } },
   rooms:   { img: "rooms", w: 1134, h: 640, fitW: 820, fitH: 1000 },
-  news:    { img: "news", w: 1870, h: 990, fitW: 820, fitH: 1000, hl: { x: .785, y: .075, w: .2, h: .105 } },
+  news:    { img: "news", w: 1000, h: 4989, fitW: 820, scroll: 1080 },   // the whole News Direction page scrolls through a window
   podium:  { img: "podium", w: 1880, h: 1580, fitW: 840, fitH: 1000, origin: "50% 56%" },
   mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, zoom: 1.3, soft: .13 },
 };
@@ -166,7 +166,7 @@ window.setup = function (lang, cut) {
   document.documentElement.lang = lang;
   // timeline
   // 25 s beats follow the voice (continuous read, see voiceover.py); sfx.py reads this line too
-  const TL25 = {"th":[["hook1",0.0,1.38],["hook2",1.38,3.21],["logo",3.21,4.51],["journal",4.51,10.37],["popup",10.37,14.0],["rooms",14.0,16.57],["podium",16.57,19.14],["mt5",19.14,22.73],["cta",22.73,29]],"en":[["hook1",0.0,1.59],["hook2",1.59,3.18],["logo",3.18,4.48],["journal",4.48,9.58],["popup",9.58,12.75],["rooms",12.75,15.61],["podium",15.61,17.75],["mt5",17.75,21.06],["cta",21.06,27]]};
+  const TL25 = {"th":[["hook1",0.0,1.38],["hook2",1.38,3.21],["logo",3.21,4.51],["journal",4.51,10.37],["popup",10.37,14.0],["rooms",14.0,16.65],["news",16.65,22.07],["podium",22.07,24.64],["mt5",24.64,28.23],["cta",28.23,35]],"en":[["hook1",0.0,1.59],["hook2",1.59,3.18],["logo",3.18,4.48],["journal",4.48,9.58],["popup",9.58,12.75],["rooms",12.75,15.66],["news",15.66,21.11],["podium",21.11,23.25],["mt5",23.25,26.56],["cta",26.56,32]]};
   const tl25 = TL25[lang];
   const tl15 = [
     ["hook1", 0, 1.7], ["hook2", 1.7, 3.4], ["logo", 3.4, 5],
@@ -210,8 +210,8 @@ window.setup = function (lang, cut) {
       type.appendChild(l);
     } else {
       const c = CARDS[name];
-      const sc = Math.min(c.fitW / c.w, c.fitH / c.h);
-      const W = c.w * sc, H = c.h * sc;
+      const sc = c.scroll ? c.fitW / c.w : Math.min(c.fitW / c.w, c.fitH / c.h);
+      const W = c.w * sc, H = c.scroll ? c.scroll : c.h * sc;
       const card = document.createElement("div"); card.className = "card";
       card.style.width = W + "px"; card.style.height = H + "px";
       card.style.marginLeft = (-W / 2) + "px"; card.style.marginTop = (-H / 2) + "px";
@@ -219,6 +219,7 @@ window.setup = function (lang, cut) {
       const face = document.createElement("div"); face.className = "face"; face.style.width = W + "px"; face.style.height = H + "px";
       face.innerHTML = `<img src="crops/${lang}-${c.img}.jpg" alt=""><div class="sheen"></div>`;
       card.appendChild(face);
+      if (c.scroll) { it.page = face.querySelector("img"); it.page.style.height = c.h * sc + "px"; it.travel = c.h * sc - H; }
       if (c.hl) {
         const hl = document.createElement("div"); hl.className = "hl";
         Object.assign(hl.style, { left: c.hl.x * W + "px", top: c.hl.y * H + "px", width: c.hl.w * W + "px", height: c.hl.h * H + "px" });
@@ -353,6 +354,7 @@ window.render = function (t) {
       sc = lerp(1, 1.09, eio(hold));
       if (name === "rooms") { tx += lerp(30, -30, eio(prog(t, a + .2, b - .25))); ry *= .5; sc = lerp(1, 1.12, eio(hold)); }
       if (it.zoom) { sc = lerp(1, it.zoom, eio(prog(t, a + .7, b - .35))); }
+      if (it.page) it.page.style.transform = `translateY(${-it.travel * eio(prog(t, a + .7, b - .55))}px)`;
       if (it.soft) it.soft.style.opacity = eio(prog(t, a + .5, a + 1.3));
       if (name === "podium") { sc = lerp(1, 1.05, eio(hold)); }
       op = clamp(pin * 1.5) * (1 - clamp(pout * 1.3));
