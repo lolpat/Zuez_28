@@ -23,31 +23,36 @@
   const GEN = [5000, 10000, 25000, 50000, 100000, 200000];
   root.OTM_PROP_RULES = [
     {
-      firm: "FundedNext", id: "fn", programs: [
+      firm: "FundedNext", id: "fn", site: "https://fundednext.com/", programs: [
         { id: "fn2", name: "Stellar 2-Step", kind: "2step", sizes: [6000, 15000, 25000, 50000, 100000, 200000],
           price: { 6000: 59.99, 15000: 119.99, 25000: 199.99, 50000: 299.99, 100000: 549.99, 200000: 999.99 }, cur: "$",
           steps: [8, 5], daily: 5, max: 10, maxType: "static", minDays: 5, cap: 3, split: "80%",
           note: { th: "บัญชีจริงรับกำไรรอบแรกหลัง 21 วัน แล้วทุก 14 วัน", en: "Funded: first reward after 21 days, then every 14 days" },
+          priceInfo: { th: "ได้ค่าสมัครคืนตอนถอนกำไร (ครั้งแรกหรือครั้งที่ 3 ขึ้นกับวันที่ซื้อ)", en: "The fee is refunded with a reward (the first or the third, depending on the purchase date)" },
           src: "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge" },
         { id: "fn1", name: "Stellar 1-Step", kind: "1step", sizes: [6000, 15000, 25000, 50000, 100000, 200000],
           price: { 6000: 65.99, 15000: 129.99, 25000: 219.99, 50000: 329.99, 100000: 569.99, 200000: 1099.99 }, cur: "$",
           steps: [10], daily: 3, max: 6, maxType: "static", minDays: 2, cap: 3, split: "80%",
           note: { th: "บัญชีจริงรับกำไรได้ทุก 5 วันทำการ", en: "Funded: reward every 5 business days" },
+          priceInfo: { th: "ได้ค่าสมัครคืนพร้อมการถอนกำไรครั้งที่ 3", en: "The fee is refunded with the third reward" },
           src: "https://help.fundednext.com/en/articles/17252927-stellar-1-step-account" },
         { id: "fnlite", name: "Stellar Lite", kind: "2step", sizes: [5000, 10000, 25000, 50000, 100000, 200000],
           price: { 5000: 32.99, 10000: 59.99, 25000: 139.99, 50000: 229.99, 100000: 399.99, 200000: 798.99 }, cur: "$",
           steps: [8, 4], daily: 4, max: 8, maxType: "static", minDays: 2, cap: 3, split: "80%",
           note: { th: "ซื้อ add-on ขยายขาดทุนรวมเป็น 10% ได้ บัญชีจริงรับกำไรทุก 10 วันทำการ", en: "Add-on raises the max loss to 10%. Funded: reward every 10 business days" },
+          priceInfo: { th: "ได้ค่าสมัครคืนพร้อมการถอนกำไรครั้งที่ 3", en: "The fee is refunded with the third reward" },
           src: "https://help.fundednext.com/en/articles/17253939-stellar-lite-account" },
         { id: "fninst", name: "Stellar Instant", kind: "instant", sizes: [2000, 5000, 10000, 20000],
           price: { 2000: 59.99, 5000: 149.99, 10000: 299.99, 20000: 599.99 }, cur: "$",
           steps: [], daily: null, max: 6, maxType: "intraday", lock: true, cap: 3, split: "70% → 80%",
           note: { th: "ถอนได้เมื่อกำไรถึง 5% หรือทุก 14 วันถ้ากำไรอย่างน้อย 1%", en: "Withdraw at 5% growth, or every 14 days with at least 1%" },
+          priceInfo: { th: "ไม่มีคืนค่าสมัคร", en: "No refund of the fee" },
           src: "https://help.fundednext.com/en/articles/17253243-stellar-instant-account" },
         { id: "fnunb", name: "CFDs-Unbound (FNL:007)", kind: "1step", sizes: [25000],
           price: { 25000: 199.99 }, cur: "$", priceNote: "from",
           steps: [10], daily: null, max: 4, maxType: "static", split: "80%", limited: true,
           note: { th: "ไม่มีขาดทุนต่อวันและไม่มีกฎ consistency บัญชีจริงรับกำไรรายวัน มีจำนวนจำกัด", en: "No daily loss and no consistency rule. Daily rewards once funded. Limited release" },
+          priceInfo: { th: "มี 2 แบบ: $199.99 ถอนกำไรรวมได้ถึง $5,000 หรือ $349.99 ถอนได้ไม่จำกัด", en: "Two options: $199.99 with rewards capped at $5,000 in total, or $349.99 with no cap" },
           src: "https://help.fundednext.com/en/articles/18947153-what-is-cfds-fnl-007" },
         { id: "fnfut", name: "Futures Direct", kind: "direct", sizes: [50000, 100000, 150000],
           price: { 50000: 249.99, 100000: 516.99, 150000: 666.99 }, cur: "$", priceNote: "once",
@@ -55,14 +60,16 @@
           dailySoft: true, maxType: "eod", lock: true, consFunded: 20, split: "90%",
           contracts: { 50000: "3 mini / 30 micro", 100000: "6 mini / 60 micro", 150000: "8 mini / 80 micro" },
           note: { th: "ไม่ต้องสอบ ต้องเทรดอย่างน้อยสัปดาห์ละครั้ง จบบัญชีหลังถอนครั้งที่ 5", en: "No evaluation. Trade at least once a week. The account ends after the 5th reward" },
+          priceInfo: { th: "ซื้อครั้งแรก $129.99 / $269.99 / $349.99 (ราคาโปรตามเว็บ)", en: "First purchase $129.99 / $269.99 / $349.99 (the site's offer price)" },
           src: "https://helpfutures.fundednext.com/en/articles/17430065-fundednext-futures-direct-account-all-rules" },
       ]
     },
     {
-      firm: "FTMO", id: "ftmo", programs: [
+      firm: "FTMO", id: "ftmo", site: "https://ftmo.com/en/", programs: [
         { id: "ftmo2", name: "Challenge 2-Step", kind: "2step", sizes: [10000, 25000, 50000, 100000, 200000], sizesKnown: false, cur: "€", priceFrom: 89,
           steps: [10, 5], daily: 5, max: 10, maxType: "static", minDays: 4, split: "80%",
           note: { th: "บัญชีแบบ Swing ถือข้ามคืนและข้ามสุดสัปดาห์ได้ เลเวอเรจ 1:30", en: "Swing type: hold overnight and over weekends, leverage 1:30" },
+          priceInfo: { th: "ได้ค่าสมัครคืน 100% (เงื่อนไขดูที่เว็บ FTMO)", en: "100% refundable (see FTMO's terms)" },
           src: "https://ftmo.com/en/trading-objectives/" },
         { id: "ftmo1", name: "Challenge 1-Step", kind: "1step", sizes: [10000, 25000, 50000, 100000, 200000], sizesKnown: false, cur: "€", priceFrom: 79,
           steps: [10], daily: 3, max: 10, maxType: "eod", cons: 50, consFunded: 50, split: "90%",
@@ -73,7 +80,7 @@
       ]
     },
     {
-      firm: "Alpha Futures", id: "alphaf", programs: [
+      firm: "Alpha Futures", id: "alphaf", site: "https://alpha-futures.com/", programs: [
         { id: "afstd", name: "Standard", kind: "1step", sizes: [50000, 100000, 150000],
           price: { 50000: 149, 100000: 249, 150000: 349 }, cur: "$", priceNote: "/mo",
           usd: { 50000: { target: 3000, max: 2000, fdaily: 1000 }, 100000: { target: 6000, max: 3000, fdaily: 2000 }, 150000: { target: 9000, max: 4500, fdaily: 3000 } },
@@ -119,7 +126,7 @@
       ]
     },
     {
-      firm: "Goat Funded Trader", id: "goat", programs: [
+      firm: "Goat Funded Trader", id: "goat", site: "https://goatfundedtrader.com/", programs: [
         { id: "g1", name: "1 Step", kind: "1step", sizes: GEN, sizesKnown: false,
           steps: [10], daily: 3, max: 6, maxType: "static", minDays: 3, payDays: 4, split: "80%",
           note: { th: "เลือกขาดทุนต่อวัน 2% ได้ตอนซื้อ บัญชีจริงกำไรวันละไม่เกิน $4,000", en: "A 2% daily loss can be chosen at checkout. Funded: at most $4,000 profit counted per day" },
@@ -167,14 +174,16 @@
       ]
     },
     {
-      firm: "FundingPips", id: "fp", unverified: true, programs: [
+      firm: "FundingPips", id: "fp", unverified: true, site: "https://fundingpips.com/", programs: [
         { id: "fp2", name: "2-Step", kind: "2step", sizes: [5000, 10000, 25000, 50000, 100000], sizesKnown: false,
           steps: [8, 5], daily: 5, max: 10, maxType: "static", minDays: 3,
           src: "https://fundingpips.com/" },
       ]
     },
     {
-      firm: "AlphaFunded", id: "alphafunded", programs: [
+      firm: "AlphaFunded", id: "alphafunded", site: "https://www.alphafunded.com/",
+      promo: { th: "เช็กเมื่อ 30 ธ.ค.: หน้าเว็บ AlphaFunded มีโค้ดส่วนลด 60–70% ราคาสุดท้ายดูตอนจ่ายเงิน", en: "Checked 30 Dec: AlphaFunded's site shows 60–70% discount codes; the final price is set at checkout" },
+      programs: [
         { id: "afflex", name: "Futures One Step Flex", kind: "1step", sizes: [50000, 100000, 150000, 300000, 450000],
           steps: [6], daily: 3, max: 5, maxType: "eod", lock: true, cons: 50, payDays: 5, split: "90%",
           contracts: { 50000: "4 mini / 40 micro", 100000: "8 mini / 80 micro", 150000: "12 mini / 120 micro", 300000: "15 mini / 150 micro", 450000: "15 mini / 150 micro" },

@@ -2900,9 +2900,27 @@
       P.split ? t("pf.r.sSplit", { s: esc(P.split) }) : "",
       P.note ? esc(P.note[lang]) : "",
     ].filter(Boolean);
-    const price = P.price && P.price[Z] != null
-      ? t("pf.r.price", { a: money(P.price[Z]) }) + (P.priceNote === "/mo" ? t("pf.r.mo") : P.priceNote === "once" ? " " + t("pf.r.once") : P.priceNote === "from" ? " " + t("pf.r.fromTxt") : "")
-      : P.priceFrom ? t("pf.r.from", { a: money(P.priceFrom) }) : "";
+    // Price box: the price of the chosen size, how it is paid, the refund if any, and every size's price to compare.
+    const payKey = P.priceNote === "/mo" ? "pf.p.monthly" : P.priceNote === "from" ? "pf.p.options" : P.kind === "direct" || P.kind === "instant" ? "pf.p.onceFunded" : "pf.p.once";
+    const priceBox = (() => {
+      const link = P.src ? `<a href="${esc(P.src)}" target="_blank" rel="noopener">${t("pf.r.src", { f: esc(F.firm) })}</a>` : "";
+      const cur = P.cur === "€" ? `<p class="muted">${t("pf.p.eur")}</p>` : "";
+      if (P.price && P.price[Z] != null) {
+        const all = Object.keys(P.price).map(Number).sort((a, b) => a - b);
+        return `<div class="pf-price">
+          <div class="pf-price__main"><small>${t("pf.p.title", { a: usd(Z) })}</small>
+            <b>${money(P.price[Z])}${P.priceNote === "/mo" ? `<span>${t("pf.p.perMo")}</span>` : ""}</b>
+            <p>${t(payKey)}</p>${P.priceInfo ? `<p class="pf-price__refund">${esc(P.priceInfo[lang])}</p>` : ""}${cur}</div>
+          ${all.length > 1 ? `<div class="pf-price__all"><small>${t("pf.p.all")}</small><ul>${all.map((z) => `<li${z === Z ? ' class="is-on"' : ""}><button type="button" data-rsz="${z}"><span>$${fmt.num(z / 1000, z % 1000 ? 1 : 0)}K</span><b>${money(P.price[z])}</b></button></li>`).join("")}</ul></div>` : ""}
+        </div>`;
+      }
+      const site = F.site ? `<a href="${esc(F.site)}" target="_blank" rel="noopener">${t("pf.p.site", { f: esc(F.firm) })}</a>` : link;
+      const promo = F.promo ? `<p class="muted">${esc(F.promo[lang])}</p>` : "";
+      if (P.priceFrom) return `<div class="pf-price"><div class="pf-price__main"><small>${t("pf.p.titleAny")}</small>
+          <b><span class="pf-price__from">${t("pf.p.fromLbl")}</span>${money(P.priceFrom)}</b><p>${t("pf.p.fromTxt", { f: esc(F.firm) })} ${site}</p>${P.priceInfo ? `<p class="pf-price__refund">${esc(P.priceInfo[lang])}</p>` : ""}${cur}</div></div>`;
+      return `<div class="pf-price pf-price--none"><div class="pf-price__main"><small>${t("pf.p.titleAny")}</small>
+          <p>${t("pf.p.none", { f: esc(F.firm) })} ${site}</p>${promo}</div></div>`;
+    })();
     // Consistency: how much of the total profit one day may be. Explained with this account's own dollars.
     const tgt1 = R.steps.length ? (Z * lo(R.steps[0])) / 100 : 0;
     const consPanel = (() => {
@@ -2937,7 +2955,8 @@
           <label class="pf-rules__sel"><span>${t("pf.r.prog")}</span><select class="input" id="pf-rp">${F.programs.map((p) => `<option value="${p.id}" ${p.id === P.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
           <label class="pf-rules__sel"><span>${t("pf.f.size")}</span><select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === Z ? "selected" : ""}>$${fmt.num(z / 1000, z % 1000 ? 1 : 0)}K</option>`).join("")}</select></label>
         </div>
-        <p class="pf-rules__prog"><b>${esc(F.firm)}</b> · ${esc(P.name)} · ${t("pf.r.size", { a: usd(Z) })}${price ? " · " + price : ""} ${tags}</p>
+        <p class="pf-rules__prog"><b>${esc(F.firm)}</b> · ${esc(P.name)} · ${t("pf.r.size", { a: usd(Z) })} ${tags}</p>
+        ${priceBox}
         ${P.sizesKnown === false ? `<p class="muted pf-rules__note">${t("pf.r.sizesEx")}</p>` : ""}
         <div class="pf-rules__wrap"><table class="pf-rules__t">
           <thead><tr><th scope="col">${t("pf.f.phase")}</th><th scope="col">${t("pf.target")}</th><th scope="col">${t("pf.daily")}</th><th scope="col">${t("pf.max")}</th><th scope="col">${t("pf.r.other")}</th></tr></thead>
@@ -3018,6 +3037,7 @@
     const rf = $("#pf-rf", v); if (rf) rf.addEventListener("change", () => { ui.rf = rf.value; ui.rp = null; redraw(); });
     const rp = $("#pf-rp", v); if (rp) rp.addEventListener("change", () => { ui.rp = rp.value; redraw(); });
     const rs = $("#pf-rs", v); if (rs) rs.addEventListener("change", () => { ui.rs = +rs.value; redraw(); });
+    v.querySelectorAll("[data-rsz]").forEach((b) => b.addEventListener("click", () => { ui.rs = +b.dataset.rsz; redraw(); }));
     const cd = $("#pf-cons-day", v), co = $("#pf-cons-out", v);
     if (cd && co) cd.addEventListener("input", () => {
       const box = cd.closest(".pf-cons__calc"), p = +box.dataset.p, tg = +box.dataset.t, d = +cd.value;

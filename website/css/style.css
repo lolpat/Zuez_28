@@ -3357,6 +3357,23 @@ html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-col
 @media (max-width: 560px) { .pf-rules .pf-rules__pick { grid-template-columns: 1.6fr 1fr; } .pf-rules__sel:nth-child(2) { grid-column: 1 / -1; order: 3; } }
 .pf-rules__b2 { display: block; margin-top: .45rem; }
 .pf-rules__prog .badge { margin-left: .3rem; vertical-align: middle; }
+.pf-price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1rem; margin: .4rem 0 1rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid rgba(244, 220, 136, .28); background: linear-gradient(135deg, rgba(244, 220, 136, .07), rgba(255, 255, 255, .02)); }
+.pf-price--none, .pf-price:not(:has(.pf-price__all)) { grid-template-columns: 1fr; }
+.pf-price__main { display: grid; gap: .25rem; align-content: start; }
+.pf-price__main small, .pf-price__all > small { color: var(--muted); font-size: .8rem; letter-spacing: .02em; }
+.pf-price__main > b { font-size: 2rem; line-height: 1.1; color: #f4dc88; font-variant-numeric: tabular-nums; }
+.pf-price__main > b span { font-size: 1rem; color: var(--muted); font-weight: 500; margin-left: .2rem; }
+.pf-price__main > b .pf-price__from { font-size: .95rem; margin: 0 .25rem 0 0; }
+.pf-price__main p { margin: 0; line-height: 1.55; }
+.pf-price__refund { color: #8fd6a4; }
+.pf-price__all ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .4rem; }
+.pf-price__all button { width: 100%; min-height: 44px; display: grid; gap: .1rem; padding: .45rem .6rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pf-price__all button span { font-size: .78rem; color: var(--muted); }
+.pf-price__all button b { font-variant-numeric: tabular-nums; }
+.pf-price__all .is-on button { border-color: rgba(244, 220, 136, .6); background: rgba(244, 220, 136, .1); }
+@media (max-width: 560px) { .pf-price { grid-template-columns: 1fr; } }
+html.light .pf-price__main > b { color: #8a6a1c; }
+html.light .pf-price__refund { color: #1f7a3d; }
 .pf-cons { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); display: grid; gap: .6rem; }
 .pf-cons .pf-rules__h4 { margin: 0; }
 .pf-cons p { margin: 0; line-height: 1.6; }
