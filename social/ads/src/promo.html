@@ -75,8 +75,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .logo .tag { margin-top: 10px; font-family: Plex, sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .18em; color: rgba(248,233,180,.75); text-transform: uppercase; }
 .logo .url { margin-top: 70px; font-size: 80px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .logo .url .c { display: inline-block; }
-.logo .handles { margin-top: 64px; font-family: Plex, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: .04em; color: rgba(248,233,180,.85); }
-.logo .risk { margin-top: 16px; font-family: Plex, sans-serif; font-weight: 500; font-size: 28px; color: rgba(200,192,180,.7); text-align: center; padding: 0 80px; }
+.logo .handles { margin-top: 56px; font-family: Plex, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: .04em; color: rgba(248,233,180,.85); }
+.logo .risk { margin-top: 10px; font-family: Plex, sans-serif; font-weight: 500; font-size: 28px; color: rgba(200,192,180,.7); text-align: center; padding: 0 80px; }
 .logo .sub { margin-top: 22px; font-family: Plex, sans-serif; font-weight: 500; font-size: 46px; color: #f1e7d2; text-align: center; padding: 0 70px; line-height: 1.35; }
 .logo .rule { width: 0; height: 3px; margin-top: 40px; background: linear-gradient(90deg, rgba(220,184,74,0), #DCB84A, rgba(220,184,74,0)); }
 
@@ -115,6 +115,7 @@ const TEXT = {
     hook1: "เทรดมา|ทั้งเดือน…", hook2: "รู้ไหม|ว่าพลาด/ตรงไหน?",
     journal: "ทุกเทรด/อยู่ใน|ปฏิทิน|เดียว", popup: "จดว่า|เข้าเพราะ|อะไร",
     rooms: "ผลห้องสัญญาณ/เปิดให้ดู|ทุกเดือน", podium: "แข่งกันบน/Leaderboard",
+    news: "ทิศทางทอง/และ|ข่าวแรง|ทุกวัน", sample: "หน้าจอเป็นข้อมูลตัวอย่าง",
     mt5: "ซิงก์จาก\u00a0|MT5/อัตโนมัติ", sub: "ใช้ฟรีสำหรับสมาชิก IB ของเรา", lang: "th",
     demo: "บัญชีเดโม", handles: "@otm_rangsong28 · @mindset_th", risk: "การเทรดมีความเสี่ยง · ไม่ใช่คำแนะนำการลงทุน"
   },
@@ -122,6 +123,7 @@ const TEXT = {
     hook1: "Traded|all|month…", hook2: "Know|where it/went|wrong?",
     journal: "Every|trade,/one|calendar", popup: "Write|why/you|entered",
     rooms: "Signal|rooms,/every|month|shown", podium: "Climb|the/leaderboard",
+    news: "Gold|direction/and|big|news,|daily", sample: "Screens show sample data",
     mt5: "Auto-sync/from|MT5", sub: "Free for traders under our IB", lang: "en",
     demo: "DEMO ACCOUNT", handles: "@fxzuez_28 · @zuez_28", risk: "Trading involves risk · Not financial advice"
   }
@@ -133,8 +135,9 @@ const CARDS = {
   popup:   { img: "popup", w: 1240, h: 1652, fitW: 820, fitH: 980, zoom: 1.2,
              hl: { x: .046, y: .183, w: .44, h: .064 }, tap: { x: .40, y: .222 } },
   rooms:   { img: "rooms", w: 1134, h: 640, fitW: 820, fitH: 1000 },
+  news:    { img: "news", w: 1870, h: 990, fitW: 820, fitH: 1000, hl: { x: .785, y: .075, w: .2, h: .105 } },
   podium:  { img: "podium", w: 1880, h: 1580, fitW: 840, fitH: 1000, origin: "50% 56%" },
-  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, zoom: 1.15 },
+  mt5:     { img: "kpis", w: 1200, h: 1000, fitW: 820, fitH: 1000, hl: { x: .006, y: .004, w: .985, h: .118 }, zoom: 1.3, soft: .13 },
 };
 
 let S = null; // scene state
@@ -197,11 +200,12 @@ window.setup = function (lang, cut) {
         <div class="name gold">ORDER THE MARKET</div>` +
         (name === "logo" ? ""
                          : `<div class="rule"></div><div class="url">${[..."orderthemarket.com"].map(ch => `<span class="c gold">${ch}</span>`).join("")}</div>` +
-                           `<div class="sub">${T.sub}</div><div class="handles">${T.handles}</div><div class="risk">${T.risk}</div>`);
+                           `<div class="sub">${T.sub}</div><div class="handles">${T.handles}</div><div class="risk">${T.sample}</div><div class="risk">${T.risk}</div>`);
       it.el = l; it.mark = l.querySelector(".markwrap"); it.bloom = l.querySelector(".bloom");
       it.nameEl = l.querySelector(".name"); it.tag = l.querySelector(".tag"); it.url = l.querySelector(".url");
       it.sub = l.querySelector(".sub"); it.rule = l.querySelector(".rule");
-      it.chars = [...l.querySelectorAll(".url .c")]; it.handles = l.querySelector(".handles"); it.risk = l.querySelector(".risk");
+      it.chars = [...l.querySelectorAll(".url .c")]; it.handles = l.querySelector(".handles"); it.risk = [...l.querySelectorAll(".risk")];
+      if (lang === "th") it.risk.forEach(r => { r.style.fontSize = "31px"; r.style.color = "rgba(208,200,188,.8)"; });
       if (name === "cta") { l.style.justifyContent = "flex-start"; l.style.paddingTop = "360px"; }
       type.appendChild(l);
     } else {
@@ -228,6 +232,12 @@ window.setup = function (lang, cut) {
         face.appendChild(cur); it.cursor = cur; it.tapX = c.tap.x * W; it.tapY = c.tap.y * H;
       }
       it.zoom = c.zoom || 0;
+      if (c.soft) {
+        const sf = document.createElement("div");
+        Object.assign(sf.style, { position: "absolute", left: 0, right: 0, bottom: 0, top: c.soft * H + "px", opacity: 0,
+          background: "linear-gradient(180deg, rgba(12,6,9,.15), rgba(12,6,9,.5) 45%)", backdropFilter: "blur(5px)" });
+        face.appendChild(sf); it.soft = sf;
+      }
       it.el = card; it.sheen = face.querySelector(".sheen"); it.W = W; it.H = H; it.dir = dir; dir = -dir;
       world.appendChild(card);
       // headline
@@ -274,7 +284,7 @@ window.render = function (t) {
   const logoIt = S.items.find(i => i.name === "logo");
   if (logoIt) {
     const hf = 1 - eio(prog(t, logoIt.a - .3, logoIt.a + .3));
-    S.hookbg.style.opacity = .2 * hf;
+    S.hookbg.style.opacity = .32 * hf;
     S.hookbg.style.visibility = hf <= 0.001 ? "hidden" : "visible";
     S.hookbg.style.transform = `translateZ(${-500 + t * 60}px) rotateX(14deg) rotateY(${-10 + t * 2}deg)`;
   }
@@ -282,7 +292,9 @@ window.render = function (t) {
   const cta = S.items.find(i => i.name === "cta");
   const footIn = prog(t, firstCard.a, firstCard.a + .6), footOut = prog(t, cta.a - .4, cta.a + .1);
   const foot = g.getElementById("foot");
-  foot.style.opacity = eio(footIn) * (1 - eio(footOut)) * .9;
+  let footAway = 0;
+  for (const it of S.items) if (it.zoom) footAway = Math.max(footAway, eio(prog(t, it.a + .4, it.a + .9)) * (1 - eio(prog(t, it.b - .45, it.b - .05))));
+  foot.style.opacity = eio(footIn) * (1 - eio(footOut)) * (1 - footAway) * .9;
 
   for (const it of S.items) {
     const { a, b, name } = it;
@@ -325,7 +337,7 @@ window.render = function (t) {
       it.sub.style.opacity = ps; it.sub.style.transform = `translateY(${(1 - ps) * 30}px)`;
       const ph = eout(prog(t, ty1 + .4, ty1 + 1.0));
       it.handles.style.opacity = ph; it.handles.style.transform = `translateY(${(1 - ph) * 24}px)`;
-      it.risk.style.opacity = eout(prog(t, ty1 + .6, ty1 + 1.2));
+      it.risk.forEach(r => r.style.opacity = eout(prog(t, ty1 + .6, ty1 + 1.2)));
     } else {
       // floating 3D screen: in from depth, slow push-in + drift, out past the camera
       const pin = eio(prog(t, a - .45, a + .6));
@@ -341,7 +353,8 @@ window.render = function (t) {
       sc = lerp(1, 1.09, eio(hold));
       if (name === "rooms") { tx += lerp(30, -30, eio(prog(t, a + .2, b - .25))); ry *= .5; sc = lerp(1, 1.12, eio(hold)); }
       if (it.zoom) { sc = lerp(1, it.zoom, eio(prog(t, a + .7, b - .35))); }
-      if (name === "podium") { sc = lerp(1, 1.16, eio(hold)); }
+      if (it.soft) it.soft.style.opacity = eio(prog(t, a + .5, a + 1.3));
+      if (name === "podium") { sc = lerp(1, 1.05, eio(hold)); }
       op = clamp(pin * 1.5) * (1 - clamp(pout * 1.3));
       it.el.style.opacity = op;
       it.el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
