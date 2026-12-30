@@ -3390,3 +3390,8 @@ html.light .pf-cons { background: rgba(0,0,0,.02); }
 .pf-rules__steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .9rem; line-height: 1.5; }
 .pf-rules__steps b { color: var(--text); }
 .pf-rules__note { margin: 0; font-size: .8rem; }
+
+/* IB prompt to connect MT5 */
+.nudge { display: grid; gap: 14px; }
+.nudge p { margin: 0; }
+.nudge__list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--muted); font-size: .9rem; }

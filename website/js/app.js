@@ -2179,6 +2179,25 @@
     });
   }
 
+  // IBs: until every live account is connected to MT5, signing in brings up a prompt to connect (at most once a day)
+  function mt5Nudge() {
+    if (!syncOn() || !state.me || state.me.role !== "ib" || state.me.status !== "approved" || /[?&]desk=1/.test(location.search)) return;
+    const live = state.accounts.filter((a) => (a.account_type || "live") === "live");
+    const off = live.filter((a) => !a.metaapi_id);
+    if (live.length && !off.length) return;
+    const key = "otm_mt5_nudge_" + state.me.id;
+    if (Date.now() - (+lsRaw(key) || 0) < 20 * 3600e3) return;
+    lsPut(key, String(Date.now()));
+    openModal(t("nudge.title"), `
+      <div class="nudge">
+        <p>${live.length ? t("nudge.off", { n: off.length }) : t("nudge.none")}</p>
+        <ul class="nudge__list"><li>${t("nudge.p1")}</li><li>${t("nudge.p2")}</li><li>${t("nudge.p3")}</li></ul>
+        <div class="modal__foot"><button type="button" class="btn btn--quiet" data-close>${t("nudge.later")}</button><button class="btn btn--gold" type="button" id="nudge-go">${t("nudge.go")}</button></div>
+      </div>`, (box) => {
+      $("#nudge-go", box).addEventListener("click", () => { closeModal(); if (off.length) connectModal(off[0]); else addAccountModal(); });
+    });
+  }
+
   const maxAcc = () => cfg.MAX_ACCOUNTS || 10;
   const JORDER = ["puprime", "vtmarkets", "vantage"];
   // one form adds the account and connects it: broker, account number, server, investor password
@@ -3174,7 +3193,7 @@
           <div><b>${esc(u.full_name || u.email)} ${u.role !== "member" ? `<span class="badge badge--gold">${t("app.role." + u.role)}</span>` : ""}</b>
           <small>${esc(u.telegram || "")} · ${esc(u.email || "")}</small></div>
         </div>
-        <div class="net-row__meta"><span class="badge ${st}">${t("net.status." + u.status)}</span><span>${esc((u.brokers || "").split(",").filter(Boolean).map(brokerName).join(", "))} ${esc(u.accounts || "")}</span><span>${t("net.joined", { d: fmt.date(u.created_at) })}</span>${(state.teamLinks || []).filter((l) => l.user_id === u.id).map((l) => `<span class="badge ${l.status === "verified" ? "badge--ok" : l.status === "rejected" ? "badge--bad" : "badge--warn"}">${esc(brokerName(l.broker))} ${l.status === "verified" ? "✓" : l.status === "rejected" ? "✗" : "…"} ${esc(l.client_id)}</span>`).join("")}${upName(u) ? `<span>${esc(t("net.under", { name: upName(u) }))}</span>` : ""}</div>
+        <div class="net-row__meta"><span class="badge ${st}">${t("net.status." + u.status)}</span>${u.status === "approved" ? (u.synced ? `<span class="badge badge--ok">${t("net.mt5On")}</span>` : u.role === "ib" ? `<span class="badge badge--warn">${t("net.mt5Off")}</span>` : "") : ""}<span>${esc((u.brokers || "").split(",").filter(Boolean).map(brokerName).join(", "))} ${esc(u.accounts || "")}</span><span>${t("net.joined", { d: fmt.date(u.created_at) })}</span>${(state.teamLinks || []).filter((l) => l.user_id === u.id).map((l) => `<span class="badge ${l.status === "verified" ? "badge--ok" : l.status === "rejected" ? "badge--bad" : "badge--warn"}">${esc(brokerName(l.broker))} ${l.status === "verified" ? "✓" : l.status === "rejected" ? "✗" : "…"} ${esc(l.client_id)}</span>`).join("")}${upName(u) ? `<span>${esc(t("net.under", { name: upName(u) }))}</span>` : ""}</div>
         <div class="net-row__meta">${u.trade_count ? `<span>${u.trade_count} ${t("dash.trades")}</span><b class="${cls(u.net_profit)}">${money(+u.net_profit)}</b><span>${t("net.wr", { v: fmt.num(u.win_rate || 0, 0) })}</span>` : `<span>${t("net.noTrades")}</span>`}</div>
         <div class="net-row__act">
           ${u.status !== "approved" ? `<button class="btn btn--gold btn--sm" data-st="approved" data-id="${u.id}">${t("net.approve")}</button>` : ""}
@@ -3203,7 +3222,7 @@
       <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
         <div class="card kpi"><span class="kpi__lbl">${t("net.total")}</span><span class="kpi__val">${list.length}</span></div>
         <div class="card kpi"><span class="kpi__lbl">${t("net.pending")}</span><span class="kpi__val">${pend.length}</span></div>
-        <div class="card kpi"><span class="kpi__lbl">${t("net.ibs")}</span><span class="kpi__val">${list.filter((u) => u.role === "ib").length}</span></div>
+        <div class="card kpi"><span class="kpi__lbl">${t("net.ibs")}</span><span class="kpi__val">${list.filter((u) => u.role === "ib").length}</span>${(() => { const ibs = list.filter((u) => u.role === "ib" && u.status === "approved"); return ibs.length ? `<span class="kpi__sub">${t("net.ibMt5", { c: ibs.filter((u) => u.synced).length, n: ibs.length })}</span>` : ""; })()}</div>
         <div class="card kpi"><span class="kpi__lbl">${t("net.net")}</span><span class="kpi__val ${cls(teamNet)}">${money(teamNet)}</span></div>
       </div>
       ${(() => {
@@ -3389,5 +3408,6 @@
     window.addEventListener("hashchange", () => { pillTo(currentRoute(), true); leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }); });
     render();
     intro();
+    setTimeout(mt5Nudge, document.documentElement.classList.contains("intro") ? 1800 : 600);
   });
 })();
