@@ -345,7 +345,8 @@
         const pick = $("#broker-pick", reg);
         pick.setAttribute("aria-invalid", reg.broker.value ? "false" : "true");
         if (!reg.broker.value) { pick.querySelector("input").focus(); return setError(reg, t("auth.err.broker")); }
-        if (!require(reg, ["account_number", "password"])) return setError(reg, t("auth.err.someEmpty"));
+        if (!require(reg, ["client_id", "password"])) return setError(reg, t("auth.err.someEmpty"));
+        if (!/^[A-Za-z0-9-]{3,40}$/.test(reg.client_id.value.trim())) { fieldErr(reg.client_id, t("auth.err.uid")); reg.client_id.focus(); return setError(reg, ""); }
         if (reg.password.value.length < 8) { fieldErr(reg.password, t("auth.err.pwLen", { n: reg.password.value.length })); reg.password.focus(); return setError(reg, ""); }
         if (!reg.agree.checked) return setError(reg, t("auth.err.agree"));
         const btn = $("button[type=submit]", reg); btn.disabled = true;
@@ -353,8 +354,8 @@
         try {
           const r = await store.signUp({
             full_name: reg.full_name.value.trim(), email: reg.email.value.trim(), password: reg.password.value,
-            telegram: tg, broker: reg.broker.value, platform: reg.platform.value,
-            account_number: reg.account_number.value.trim(), referral_code: reg.referral_code.value.trim().toUpperCase(),
+            telegram: tg, broker: reg.broker.value,
+            client_id: reg.client_id.value.trim().toUpperCase(), referral_code: reg.referral_code.value.trim().toUpperCase(),
             language: window.OTMI18n.lang
           });
           if (r.needsConfirm) { setOk(reg, t("auth.confirm")); btn.disabled = false; }

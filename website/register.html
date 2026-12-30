@@ -38,7 +38,7 @@
   <link rel="preload" href="assets/fonts/kanit-600-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-thai-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261231b">
+  <link rel="stylesheet" href="css/style.css?v=20261231c">
 </head>
 <body>
   <div class="gate">
@@ -57,8 +57,7 @@
           <label class="field span-2"><span data-i18n="auth.email">อีเมล</span><input class="input" name="email" type="email" autocomplete="email" inputmode="email" required></label>
           <label class="field span-2"><span data-i18n="auth.telegram">ชื่อผู้ใช้ Telegram</span><input class="input" name="telegram" autocomplete="off" placeholder="@" required><small data-i18n="auth.telegram.hint">เช่น @yourname ทีมจะติดต่อคุณทางนี้</small></label>
           <fieldset class="field span-2 broker-field"><legend data-i18n="auth.broker">โบรกเกอร์</legend><div class="broker-pick" id="broker-pick" role="radiogroup"></div></fieldset>
-          <label class="field"><span data-i18n="auth.platform">แพลตฟอร์ม</span><select class="input" name="platform"><option>MT5</option><option>MT4</option></select></label>
-          <label class="field span-2"><span data-i18n="auth.account">เลขบัญชี MT4/MT5</span><input class="input" name="account_number" inputmode="numeric" autocomplete="off" required><small data-i18n="auth.account.hint">เลขบัญชีเทรด ไม่ต้องใส่รหัสผ่าน</small></label>
+          <label class="field span-2"><span data-i18n="auth.uid">UID ลูกค้าของโบรก</span><input class="input" name="client_id" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="40" required><small data-i18n="auth.uid.hint">เลข UID ในหน้าโปรไฟล์ของพอร์ทัลลูกค้าโบรก ไม่ใช่เลขบัญชีเทรด และไม่ต้องใส่รหัสผ่าน</small></label>
           <label class="field span-2"><span data-i18n="auth.ref">รหัสแนะนำ</span><input class="input" name="referral_code" autocomplete="off" style="text-transform:uppercase"><small data-i18n="auth.ref.hint">รหัสของ IB ที่ชวนคุณมา ถ้าไม่มี ปล่อยว่างได้</small></label>
           <label class="field span-2"><span data-i18n="auth.password">รหัสผ่าน</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required><small data-i18n="auth.password.hint">อย่างน้อย 8 ตัวอักษร</small></label>
           <label class="check span-2"><input type="checkbox" name="agree"><span data-i18n="auth.agree">ฉันเข้าใจว่าการเทรดมีความเสี่ยง และข้อมูลในพอร์ทัลไม่ใช่คำแนะนำการลงทุน</span></label>
@@ -103,12 +102,12 @@
       </div>
     </aside>
   </div>
-  <script src="js/config.js?v=20261231b"></script>
-  <script src="js/i18n.js?v=20261231b"></script>
-  <script src="js/palette.js?v=20261231b"></script>
-  <script src="js/charts.js?v=20261231b"></script>
-  <script src="js/desk-snapshot.js?v=20261231b"></script>
-  <script src="js/store.js?v=20261231b"></script>
-  <script src="js/site.js?v=20261231b"></script>
+  <script src="js/config.js?v=20261231c"></script>
+  <script src="js/i18n.js?v=20261231c"></script>
+  <script src="js/palette.js?v=20261231c"></script>
+  <script src="js/charts.js?v=20261231c"></script>
+  <script src="js/desk-snapshot.js?v=20261231c"></script>
+  <script src="js/store.js?v=20261231c"></script>
+  <script src="js/site.js?v=20261231c"></script>
 </body>
 </html>

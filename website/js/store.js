@@ -260,7 +260,17 @@
         referral_code: Math.random().toString(36).slice(2, 10).toUpperCase(), created_at: new Date().toISOString()
       };
       db.users.push(u);
-      db.accounts.push({ id: uid(), user_id: u.id, broker: d.broker, account_number: d.account_number, server: "", platform: d.platform || "MT5", currency: "USD", start_balance: 0, created_at: u.created_at });
+      // demo: the UID is checked against a sample IB report; UIDs starting with 7 are "in the report"
+      db.links = db.links || [];
+      const cid = String(d.client_id || "").trim().toUpperCase();
+      if (cid && !db.links.some((l) => l.broker === d.broker && l.client_id === cid)) {
+        const inReport = /^7/.test(cid);
+        db.links.push({ id: uid(), user_id: u.id, broker: d.broker, client_id: cid, status: inReport ? "verified" : "pending", created_at: u.created_at, verified_at: inReport ? u.created_at : null });
+        if (inReport) {
+          u.status = "approved"; if (!u.upline_id) u.upline_id = "owner";
+          [1, 2].forEach((k) => db.accounts.push({ id: uid(), user_id: u.id, broker: d.broker, account_number: String(81000000 + Math.floor(Math.random() * 899999)), server: "", platform: "MT5", currency: "USD", start_balance: 0, account_type: "live", created_at: u.created_at }));
+        }
+      }
       db.session = u.id; saveDemo(); return { user: u, needsConfirm: false };
     },
     async signOut() { db.session = null; saveDemo(); },
@@ -546,7 +556,7 @@
     async signUp(d) {
       const { data, error } = await sb.auth.signUp({
         email: d.email, password: d.password,
-        options: { data: { full_name: d.full_name, telegram: d.telegram, broker: d.broker, account_number: d.account_number, platform: d.platform, referral_code: d.referral_code, language: d.language },
+        options: { data: { full_name: d.full_name, telegram: d.telegram, broker: d.broker, client_id: d.client_id, referral_code: d.referral_code, language: d.language },
           emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, "") + "app.html" }
       });
       if (error) throw new Error(/registered/i.test(error.message) ? "email-taken" : error.message);
