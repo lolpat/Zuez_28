@@ -102,6 +102,7 @@
     if (!db || !db.users) { db = seed(); saveDemo(); }
     if (!db.lb) addLeaderboardDemo();
     if (db.lb < 2) addMoreDemoMembers();
+    lbFloor();
     if (!db.ownerSample) {   // the owner's demo login gets sample accounts and trades too, so every page shows something
       const at = new Date().toISOString();
       if (!db.accounts.some((a) => a.user_id === "owner")) {
@@ -158,6 +159,30 @@
       ];
       saveDemo();
     }
+  }
+  // demo preview only: every sample member on the board shows more than $200 net in every period (today, this week,
+  // this month, all time). Checked on each load, so "today" stays true on later days. The live site never runs this.
+  function lbFloor() {
+    const P = root.OTMStats && root.OTMStats.lbPeriod; if (!P) return;
+    const n = (t) => (+t.profit || 0) + (+t.commission || 0) + (+t.swap || 0);
+    const starts = ["day", "week", "month", "all"].map((p) => P(p).start);
+    let added = 0;
+    db.users.filter((u) => u.status === "approved" && u.leaderboard_opt_in !== false).forEach((u) => {
+      const acc = db.accounts.find((a) => a.user_id === u.id && (a.account_type || "live") === "live"); if (!acc) return;
+      const mine = db.trades.filter((t) => t.account_id === acc.id);
+      const low = Math.min(...starts.map((st) => mine.filter((t) => !st || new Date(t.close_time) >= st).reduce((a, t) => a + n(t), 0)));
+      if (low > 200) return;
+      const vol = [0.3, 0.5, 0.8, 1][Math.floor(Math.random() * 4)], fee = -+(vol * 7).toFixed(2);
+      const want = 200 - low + 60 + Math.random() * 640;
+      const mins = Math.max(0.5, (Date.now() - starts[0]) / 6e4 - 0.5);   // close inside today (Bangkok), even just after midnight
+      const close = new Date(Date.now() - Math.random() * Math.min(40, mins) * 6e4), open = new Date(close.getTime() - (20 + Math.random() * 120) * 6e4);
+      const op = +(4450 * (1 + (Math.random() - 0.5) * 0.01)).toFixed(2), profit = +(want - fee).toFixed(2);
+      db.trades.push({ id: uid(), user_id: u.id, account_id: acc.id, ticket: String(48000000 + Math.floor(Math.random() * 1e6)), symbol: "XAUUSD", side: "buy", volume: vol,
+        open_time: open.toISOString(), close_time: close.toISOString(), open_price: op, close_price: +(op + profit / (vol * 100)).toFixed(2), sl: null, tp: null,
+        commission: fee, swap: 0, profit, note: "", feeling: "", execution: null, tags: [], lesson: "" });
+      added++;
+    });
+    if (added) saveDemo();
   }
   // demo preview only: extra sample members so ranks 11-20 can be seen. The live site never has these.
   function addMoreDemoMembers() {
