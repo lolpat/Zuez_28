@@ -41,3 +41,15 @@ Free for traders under our IB 👉 orderthemarket.com (link in bio)
 Journal screens in this video show sample data. News and signal results are as published for December. Past results don't guarantee future results. Trading involves risk. Not financial advice.
 
 #XAUUSD #GoldTrading #TradingJournal #Forex #MT5 #Traders #OrderTheMarket
+
+## Short versions
+
+TH:
+เทรดมาทั้งเดือน รู้ไหมว่าพลาดตรงไหน? 📒 บันทึกเทรด + ทิศทางทองรายวัน ฟรีสำหรับสมาชิก IB 👉 orderthemarket.com
+ผลในอดีตไม่รับประกันอนาคต · การเทรดมีความเสี่ยง
+#เทรดทอง #XAUUSD #OrderTheMarket
+
+EN:
+Traded all month, but where did it go wrong? 📒 Trade journal + daily gold direction, free under our IB 👉 orderthemarket.com
+Past results don't guarantee future results · Trading involves risk
+#XAUUSD #TradingJournal #OrderTheMarket
