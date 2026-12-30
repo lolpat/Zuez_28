@@ -53,3 +53,9 @@ EN:
 Traded all month, but where did it go wrong? 📒 Trade journal + daily gold direction, free under our IB 👉 orderthemarket.com
 Past results don't guarantee future results · Trading involves risk
 #XAUUSD #TradingJournal #OrderTheMarket
+
+## Posted 30 Dec 2026 (owner said "post now"), via Buffer, short captions, AI label on
+- TikTok @mindset_th (TH 38 s): https://tiktok.com/@mindset_th/video/7725015658802515233
+- IG @otm_rangsong28 (TH 38 s): https://www.instagram.com/reel/DhkQXfOvBbE/
+- IG @fxzuez_28 (EN 33 s, Trial Reel, automatic graduation): https://www.instagram.com/reel/DhkQaf_qRXG/
+- TikTok @zuez_28 (EN 33 s): https://tiktok.com/@zuez_28/video/7725015901237497109
