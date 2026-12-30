@@ -2893,10 +2893,8 @@
         : t(P.dailySoft ? "pf.r.sSoft" : "pf.r.sDaily", { a: amt(evalDaily) }),
       R.max != null ? t(P.maxType === "eod" ? "pf.r.sTrail" : P.maxType === "intraday" ? "pf.r.sTrailI" : P.maxType === "static" ? "pf.r.sFloor" : "pf.r.sMax", { a: usd(Z - (Z * R.max) / 100), b: amt(R.max) })
         + (P.lock && P.maxType !== "static" ? " " + t("pf.r.sLock") : "") : "",
-      P.cons ? t("pf.r.sCons", { a: usd((Z * lo(R.steps[0]) * P.cons) / 10000), p: P.cons }) : "",
       P.minDays ? t("pf.r.sDays", { n: P.minDays }) : "",
       P.contracts && P.contracts[Z] ? t("pf.r.sContracts", { c: esc(P.contracts[Z]) }) : "",
-      P.consFunded ? t("pf.r.sConsF", { p: P.consFunded }) : "",
       P.payDays ? t("pf.r.sPay", { n: P.payDays }) : "",
       P.cap ? t("pf.r.sCap", { a: amt(P.cap), p: P.cap }) : "",
       P.split ? t("pf.r.sSplit", { s: esc(P.split) }) : "",
@@ -2905,6 +2903,32 @@
     const price = P.price && P.price[Z] != null
       ? t("pf.r.price", { a: money(P.price[Z]) }) + (P.priceNote === "/mo" ? t("pf.r.mo") : P.priceNote === "once" ? " " + t("pf.r.once") : P.priceNote === "from" ? " " + t("pf.r.fromTxt") : "")
       : P.priceFrom ? t("pf.r.from", { a: money(P.priceFrom) }) : "";
+    // Consistency: how much of the total profit one day may be. Explained with this account's own dollars.
+    const tgt1 = R.steps.length ? (Z * lo(R.steps[0])) / 100 : 0;
+    const consPanel = (() => {
+      const has = !!(P.cons || P.consFunded);
+      const chip = (label, v) => `<span class="pf-cons__chip ${v ? "is-on" : ""}"><small>${label}</small><b>${v ? v + "%" : t("pf.r.none")}</b></span>`;
+      const parts = [];
+      if (P.cons && tgt1) {
+        const cap = (tgt1 * P.cons) / 100, big = Math.round((cap * 1.4) / 100) * 100 || Math.round(cap * 1.4);
+        parts.push(`<p>${t("pf.c.eval", { p: P.cons, t: usd(tgt1), a: usd(cap) })}</p>`);
+        parts.push(`<p>${t("pf.c.eg", { d: usd(big), n: usd((big * 100) / P.cons), m: usd((big * 100) / P.cons - tgt1) })}</p>`);
+      } else if (evalPh.length) parts.push(`<p>${t("pf.c.evalNone")}</p>`);
+      if (P.consFunded) {
+        const pay = Math.max(100, Math.round((Z * 0.02) / 100) * 100);
+        parts.push(`<p>${t("pf.c.funded", { p: P.consFunded, w: usd(pay), a: usd((pay * P.consFunded) / 100) })}</p>`);
+      } else parts.push(`<p>${t("pf.c.fundedNone")}</p>`);
+      const calcP = P.cons && tgt1 ? P.cons : P.consFunded;
+      const calc = calcP ? `<div class="pf-cons__calc" data-p="${calcP}" data-t="${P.cons && tgt1 ? tgt1 : 0}">
+          <label><span>${t("pf.c.calc")}</span><input class="input" id="pf-cons-day" type="number" inputmode="decimal" min="0" step="50" placeholder="${Math.round(tgt1 || Z * 0.01)}"></label>
+          <p class="pf-cons__out" id="pf-cons-out" aria-live="polite">${t("pf.c.calcHint", { p: calcP })}</p></div>` : "";
+      return `<div class="pf-cons">
+          <h4 class="pf-rules__h4">${t("pf.c.title")}</h4>
+          <p class="muted">${t("pf.c.what")}</p>
+          <div class="pf-cons__chips">${evalPh.length ? chip(t("pf.c.inEval"), P.cons) : ""}${chip(t("pf.c.inFunded"), P.consFunded)}</div>
+          ${parts.join("")}${has ? `<p class="muted">${t("pf.c.net")}</p>` : ""}${calc}
+        </div>`;
+    })();
     const tags = [P.limited ? `<span class="badge">${t("pf.r.limited")}</span>` : "", F.unverified ? `<span class="badge badge--warn">${t("pf.r.unv")}</span>` : ""].join("");
     return `<section class="card pf-rules" aria-labelledby="pf-rules-h">
         <div class="pf-rules__head"><h3 id="pf-rules-h">${t("pf.r.title")}</h3><p class="muted">${t("pf.r.lead")}</p></div>
@@ -2918,6 +2942,7 @@
         <div class="pf-rules__wrap"><table class="pf-rules__t">
           <thead><tr><th scope="col">${t("pf.f.phase")}</th><th scope="col">${t("pf.target")}</th><th scope="col">${t("pf.daily")}</th><th scope="col">${t("pf.max")}</th><th scope="col">${t("pf.r.other")}</th></tr></thead>
           <tbody>${rows.join("")}</tbody></table></div>
+        ${consPanel}
         <h4 class="pf-rules__h4">${t(evalPh.length ? "pf.r.how" : "pf.r.howInst")}</h4>
         <ol class="pf-rules__steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>
         <p class="muted pf-rules__note">${F.unverified ? t("pf.r.unvNote") + " " : ""}${t("pf.r.note")}${P.src ? ` <a href="${esc(P.src)}" target="_blank" rel="noopener">${t("pf.r.src", { f: esc(F.firm) })}</a>` : ""}</p>
@@ -2993,6 +3018,14 @@
     const rf = $("#pf-rf", v); if (rf) rf.addEventListener("change", () => { ui.rf = rf.value; ui.rp = null; redraw(); });
     const rp = $("#pf-rp", v); if (rp) rp.addEventListener("change", () => { ui.rp = rp.value; redraw(); });
     const rs = $("#pf-rs", v); if (rs) rs.addEventListener("change", () => { ui.rs = +rs.value; redraw(); });
+    const cd = $("#pf-cons-day", v), co = $("#pf-cons-out", v);
+    if (cd && co) cd.addEventListener("input", () => {
+      const box = cd.closest(".pf-cons__calc"), p = +box.dataset.p, tg = +box.dataset.t, d = +cd.value;
+      if (!(d > 0)) { co.innerHTML = t("pf.c.calcHint", { p }); return; }
+      const need = (d * 100) / p;
+      co.innerHTML = tg ? (need <= tg ? t("pf.c.okEval", { d: usd(d), t: usd(tg) }) : t("pf.c.moreEval", { d: usd(d), n: usd(need), m: usd(need - tg) }))
+        : t("pf.c.outFunded", { d: usd(d), n: usd(need) });
+    });
     const save = async (a, f) => { try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch (e) { fail(e); } redraw(); };
     v.querySelectorAll("[data-sl]").forEach((b) => b.addEventListener("click", () => { ui.sl = b.dataset.sl; redraw(); }));
     [["#pf-cust", "custom"], ["#pf-risk", "risk"], ["#pf-spr", "spread"]].forEach(([sel, k]) => { const el = $(sel, v); if (el) el.addEventListener("change", () => { ui[k] = Math.max(0, +el.value || 0); redraw(); }); });
