@@ -3352,6 +3352,11 @@ html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-col
 .pf-rules__t td b { display: block; font-size: .98rem; font-variant-numeric: tabular-nums; }
 .pf-rules__t td small { display: block; margin-top: 2px; color: var(--muted); font-size: .76rem; line-height: 1.35; }
 .pf-rules__h4 { margin: 4px 0 0; font-size: .95rem; }
+.pf-rules .seg { flex-wrap: wrap; border-radius: 16px; }
+.pf-rules .pf-mini { display: flex; align-items: center; gap: .5rem; flex: 1 1 240px; max-width: 360px; }
+.pf-rules .pf-mini select { flex: 1; min-width: 0; }
+.pf-rules__b2 { display: block; margin-top: .45rem; }
+.pf-rules__prog .badge { margin-left: .3rem; vertical-align: middle; }
 .pf-rules__steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .9rem; line-height: 1.5; }
 .pf-rules__steps b { color: var(--text); }
 .pf-rules__note { margin: 0; font-size: .8rem; }

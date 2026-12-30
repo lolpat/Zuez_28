@@ -2837,44 +2837,92 @@
     }
   }
   // the rules of each preset challenge, in % and in dollars for a chosen size: what passing takes, phase by phase
-  const RULE_SIZES = [10000, 25000, 50000, 100000, 200000];
   function propRules(ui) {
-    const firms = PROP_FIRMS.filter((p) => p.firm);
-    const f = firms.find((p) => p.id === ui.rf) || firms.find((p) => p.id === "alphaflex") || firms[0];
-    const sizes = f.micro ? Object.keys(f.micro).map(Number) : RULE_SIZES;
-    const S = sizes.includes(+ui.rs) ? +ui.rs : sizes.includes(50000) ? 50000 : sizes[0];
-    const $p = (pct) => usd((S * pct) / 100);
-    const phases = [["p1", f.t1], ...(f.t2 > 0 ? [["p2", f.t2]] : []), ["funded", 0]];
-    const eod = f.dd === "eod_lock";
-    const rows = phases.map(([ph, tg]) => `<tr>
-        <th scope="row">${t("pf.phase." + ph)}</th>
-        <td>${tg ? `<b class="gold">${$p(tg)}</b><small>${tg}% · ${t("pf.r.reach", { a: usd(S + (S * tg) / 100) })}</small>` : `<span class="muted">${t("pf.r.noTarget")}</span>`}</td>
-        <td><b>${$p(f.daily)}</b><small>${f.daily}%${f.addons && ph !== "funded" ? " · " + t("pf.r.addon") : ""}</small></td>
-        <td><b>${$p(f.max)}</b><small>${f.max}% · ${t(eod ? "pf.r.trail" : "pf.r.floor", { a: usd(S - (S * f.max) / 100) })}</small></td>
-        <td>${ph !== "funded" && f.cons ? `<b>${$p((f.t1 * f.cons) / 100)}</b><small>${t("pf.r.consD", { p: f.cons })}</small>` : ph !== "funded" && f.min ? `<b>${t("pf.r.days", { n: f.min })}</b>` : ph === "funded" && f.cap ? `<b>${$p(f.cap)}</b><small>${t("pf.r.cap", { p: f.cap })}</small>` : `<span class="muted">–</span>`}</td>
-      </tr>`).join("");
+    const firms = window.OTM_PROP_RULES || [];
+    if (!firms.length) return "";
+    const F = firms.find((f) => f.id === ui.rf) || firms.find((f) => f.id === "alphafunded") || firms[0];
+    const P = F.programs.find((p) => p.id === ui.rp) || F.programs[0];
+    const sizes = P.sizes;
+    const Z = sizes.includes(+ui.rs) ? +ui.rs : sizes.includes(50000) ? 50000 : sizes[Math.floor((sizes.length - 1) / 2)];
+    const U = P.usd ? P.usd[Z] || {} : null;
+    const lang = I.lang === "en" ? "en" : "th";
+    // Everything as % of the account size; futures programs state dollars, turned into % here.
+    const pc = (d) => (d == null ? null : (d / Z) * 100);
+    const R = U
+      ? { steps: U.target && P.kind !== "direct" ? [pc(U.target)] : [], first: P.kind === "direct" ? pc(U.target) : null,
+          daily: pc(U.daily), fdaily: pc(U.fdaily != null ? U.fdaily : U.daily), max: pc(U.max), fmax: pc(U.max) }
+      : { steps: P.steps || [], first: null, daily: P.daily, fdaily: P.funded && "daily" in P.funded ? P.funded.daily : P.daily,
+          max: P.max, fmax: P.funded && P.funded.max != null ? P.funded.max : P.max };
+    const rng = (v, f) => (Array.isArray(v) ? f(v[0]) + "–" + f(v[1]) : f(v));
+    const amt = (v) => rng(v, (x) => usd((Z * x) / 100));
+    const pct = (v) => rng(v, (x) => String(+x.toFixed(2))) + "%";
+    const lo = (v) => (Array.isArray(v) ? v[0] : v);
+    const money = (n) => (P.cur || "$") + (n % 1 ? n.toFixed(2) : fmt.num(n, 0));
+    const cell = (items) => items.length ? items.map(([b, s], i) => `${b ? `<b${i ? ' class="pf-rules__b2"' : ""}>${b}</b>` : ""}${s ? `<small>${s}</small>` : ""}`).join("") : `<span class="muted">–</span>`;
+    const dailyCell = (d) => d == null ? `<span class="muted">${t("pf.r.none")}</span>` : cell([[amt(d), pct(d) + (P.dailySoft ? " · " + t("pf.r.soft") : "")]]);
+    const lineTxt = (m) => {
+      const a = usd(Z - (Z * m) / 100);
+      const k = P.maxType === "eod" ? "pf.r.trail" : P.maxType === "intraday" ? "pf.r.trailI" : "pf.r.floor";
+      return t(k, { a }) + (P.lock && P.maxType !== "static" ? " · " + t("pf.r.lock") : "");
+    };
+    const maxCell = (m) => m == null ? `<span class="muted">${t("pf.r.none")}</span>` : cell([[amt(m), pct(m) + (P.maxType ? " · " + lineTxt(m) : "")]]);
+    const evalPh = P.kind === "2step" ? ["p1", "p2"] : P.kind === "1step" ? ["p1"] : [];
+    const rows = evalPh.map((ph, i) => {
+      const tg = R.steps[i];
+      const other = [];
+      if (P.cons && i === 0) other.push([usd((Z * lo(tg) * P.cons) / 10000), t("pf.r.consD", { p: P.cons })]);
+      if (P.minDays) other.push(["", t("pf.r.days", { n: P.minDays })]);
+      return `<tr><th scope="row">${t("pf.phase." + ph)}</th>
+        <td>${tg != null ? `<b class="gold">${amt(tg)}</b><small>${pct(tg)} · ${t("pf.r.reach", { a: rng(tg, (x) => usd(Z + (Z * x) / 100)) })}</small>` : `<span class="muted">–</span>`}</td>
+        <td>${dailyCell(R.daily)}</td><td>${maxCell(R.max)}</td><td>${cell(other)}</td></tr>`;
+    });
+    const fOther = [];
+    if (P.consFunded) fOther.push(["", t("pf.r.consF", { p: P.consFunded })]);
+    if (P.payDays) fOther.push(["", t("pf.r.payDays", { n: P.payDays })]);
+    if (P.cap) fOther.push([amt(P.cap), t("pf.r.cap", { p: P.cap })]);
+    if (P.split) fOther.push(["", t("pf.r.split", { s: esc(P.split) })]);
+    rows.push(`<tr><th scope="row">${t(evalPh.length ? "pf.phase.funded" : "pf.r.instRow")}</th>
+      <td>${R.first ? `<b class="gold">${amt(R.first)}</b><small>${t("pf.r.first")}</small>` : `<span class="muted">${t("pf.r.noTarget")}</span>`}</td>
+      <td>${dailyCell(R.fdaily)}</td><td>${maxCell(R.fmax)}</td><td>${cell(fOther)}</td></tr>`);
+    const evalDaily = evalPh.length ? R.daily : R.fdaily;
     const steps = [
-      t(f.t2 > 0 ? "pf.r.s2" : "pf.r.s1", { a: $p(f.t1), b: f.t2 > 0 ? $p(f.t2) : "" }),
-      t("pf.r.sDaily", { a: $p(f.daily) }),
-      t(eod ? "pf.r.sTrail" : "pf.r.sFloor", { a: usd(S - (S * f.max) / 100), b: $p(f.max) }),
-      f.cons ? t("pf.r.sCons", { a: $p((f.t1 * f.cons) / 100), p: f.cons }) : "",
-      f.min ? t("pf.r.sDays", { n: f.min }) : "",
-      f.micro ? t("pf.r.sMicro", { n: f.micro[S] }) : "",
-      f.cap ? t("pf.r.sCap", { a: $p(f.cap), p: f.cap }) : "",
+      P.kind === "2step" ? t("pf.r.s2", { a: amt(R.steps[0]), b: amt(R.steps[1]) })
+        : P.kind === "1step" ? t("pf.r.s1", { a: amt(R.steps[0]) })
+        : R.first ? t("pf.r.sDirect", { a: amt(R.first) }) : t("pf.r.sInst"),
+      evalDaily == null ? (R.fdaily != null ? t("pf.r.sDailyF", { a: amt(R.fdaily) }) : t("pf.r.sNoDaily"))
+        : t(P.dailySoft ? "pf.r.sSoft" : "pf.r.sDaily", { a: amt(evalDaily) }),
+      R.max != null ? t(P.maxType === "eod" ? "pf.r.sTrail" : P.maxType === "intraday" ? "pf.r.sTrailI" : P.maxType === "static" ? "pf.r.sFloor" : "pf.r.sMax", { a: usd(Z - (Z * R.max) / 100), b: amt(R.max) })
+        + (P.lock && P.maxType !== "static" ? " " + t("pf.r.sLock") : "") : "",
+      P.cons ? t("pf.r.sCons", { a: usd((Z * lo(R.steps[0]) * P.cons) / 10000), p: P.cons }) : "",
+      P.minDays ? t("pf.r.sDays", { n: P.minDays }) : "",
+      P.contracts && P.contracts[Z] ? t("pf.r.sContracts", { c: esc(P.contracts[Z]) }) : "",
+      P.consFunded ? t("pf.r.sConsF", { p: P.consFunded }) : "",
+      P.payDays ? t("pf.r.sPay", { n: P.payDays }) : "",
+      P.cap ? t("pf.r.sCap", { a: amt(P.cap), p: P.cap }) : "",
+      P.split ? t("pf.r.sSplit", { s: esc(P.split) }) : "",
+      P.note ? esc(P.note[lang]) : "",
     ].filter(Boolean);
+    const price = P.price && P.price[Z] != null
+      ? t("pf.r.price", { a: money(P.price[Z]) }) + (P.priceNote === "/mo" ? t("pf.r.mo") : P.priceNote === "once" ? " " + t("pf.r.once") : P.priceNote === "from" ? " " + t("pf.r.fromTxt") : "")
+      : P.priceFrom ? t("pf.r.from", { a: money(P.priceFrom) }) : "";
+    const tags = [P.limited ? `<span class="badge">${t("pf.r.limited")}</span>` : "", F.unverified ? `<span class="badge badge--warn">${t("pf.r.unv")}</span>` : ""].join("");
     return `<section class="card pf-rules" aria-labelledby="pf-rules-h">
         <div class="pf-rules__head"><h3 id="pf-rules-h">${t("pf.r.title")}</h3><p class="muted">${t("pf.r.lead")}</p></div>
         <div class="pf-rules__pick">
-          <div class="seg seg--sm" role="group" aria-label="${esc(t("pf.f.firm"))}">${firms.map((p) => `<button type="button" data-rf="${p.id}" aria-pressed="${p.id === f.id}">${esc(p.firm)}</button>`).join("")}</div>
-          <label class="pf-mini">${t("pf.f.size")} <select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === S ? "selected" : ""}>$${fmt.num(z / 1000, 0)}K</option>`).join("")}</select></label>
+          <div class="seg seg--sm" role="group" aria-label="${esc(t("pf.f.firm"))}">${firms.map((f) => `<button type="button" data-rf="${f.id}" aria-pressed="${f.id === F.id}">${esc(f.firm)}</button>`).join("")}</div>
         </div>
-        <p class="pf-rules__prog"><b>${esc(f.firm)}</b> · ${esc(f.program)} · ${t("pf.r.size", { a: usd(S) })}</p>
+        <div class="pf-rules__pick">
+          <label class="pf-mini">${t("pf.r.prog")} <select class="input" id="pf-rp">${F.programs.map((p) => `<option value="${p.id}" ${p.id === P.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+          <label class="pf-mini">${t("pf.f.size")} <select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === Z ? "selected" : ""}>$${fmt.num(z / 1000, z % 1000 ? 1 : 0)}K</option>`).join("")}</select></label>
+        </div>
+        <p class="pf-rules__prog"><b>${esc(F.firm)}</b> · ${esc(P.name)} · ${t("pf.r.size", { a: usd(Z) })}${price ? " · " + price : ""} ${tags}</p>
+        ${P.sizesKnown === false ? `<p class="muted pf-rules__note">${t("pf.r.sizesEx")}</p>` : ""}
         <div class="pf-rules__wrap"><table class="pf-rules__t">
           <thead><tr><th scope="col">${t("pf.f.phase")}</th><th scope="col">${t("pf.target")}</th><th scope="col">${t("pf.daily")}</th><th scope="col">${t("pf.max")}</th><th scope="col">${t("pf.r.other")}</th></tr></thead>
-          <tbody>${rows}</tbody></table></div>
-        <h4 class="pf-rules__h4">${t("pf.r.how")}</h4>
+          <tbody>${rows.join("")}</tbody></table></div>
+        <h4 class="pf-rules__h4">${t(evalPh.length ? "pf.r.how" : "pf.r.howInst")}</h4>
         <ol class="pf-rules__steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>
-        <p class="muted pf-rules__note">${t("pf.r.note")}</p>
+        <p class="muted pf-rules__note">${F.unverified ? t("pf.r.unvNote") + " " : ""}${t("pf.r.note")}${P.src ? ` <a href="${esc(P.src)}" target="_blank" rel="noopener">${t("pf.r.src", { f: esc(F.firm) })}</a>` : ""}</p>
       </section>`;
   }
   async function prop(v) {
@@ -2944,7 +2992,8 @@
       ${propRules(ui)}
       <p class="muted pf-foot">${t("pf.foot")}</p>`;
     const redraw = () => prop(v);
-    v.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { ui.rf = b.dataset.rf; redraw(); }));
+    v.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { ui.rf = b.dataset.rf; ui.rp = null; redraw(); }));
+    const rp = $("#pf-rp", v); if (rp) rp.addEventListener("change", () => { ui.rp = rp.value; redraw(); });
     const rs = $("#pf-rs", v); if (rs) rs.addEventListener("change", () => { ui.rs = +rs.value; redraw(); });
     const save = async (a, f) => { try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch (e) { fail(e); } redraw(); };
     v.querySelectorAll("[data-sl]").forEach((b) => b.addEventListener("click", () => { ui.sl = b.dataset.sl; redraw(); }));
