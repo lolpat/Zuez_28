@@ -3335,3 +3335,23 @@ html.has-bg.glass-clear .view .droom { background: var(--glass-card); border-col
 .note-back { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px 6px 12px; margin: -6px 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: .86rem; font-weight: 600; color: var(--text); background: rgba(255, 255, 255, .04); transition: background .2s ease, border-color .2s ease; }
 .note-back:hover, .note-back:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--gold, #d9b45a); }
 .note-back i { width: 7px; height: 7px; border-left: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg); margin-left: 3px; }
+
+/* prop page: each preset challenge's rules in % and dollars */
+.pf-rules { display: grid; gap: 14px; margin-top: 18px; }
+.pf-rules__head h3 { margin: 0 0 4px; font-family: var(--font-head); }
+.pf-rules__head p { margin: 0; }
+.pf-rules__pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pf-rules__pick .seg { flex-wrap: wrap; max-width: 100%; }
+.pf-rules__prog { margin: 0; font-size: .9rem; color: var(--muted); }
+.pf-rules__prog b { color: var(--text); }
+.pf-rules__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pf-rules__t { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .88rem; }
+.pf-rules__t th, .pf-rules__t td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.pf-rules__t thead th { font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.pf-rules__t tbody th { font-weight: 600; white-space: nowrap; }
+.pf-rules__t td b { display: block; font-size: .98rem; font-variant-numeric: tabular-nums; }
+.pf-rules__t td small { display: block; margin-top: 2px; color: var(--muted); font-size: .76rem; line-height: 1.35; }
+.pf-rules__h4 { margin: 4px 0 0; font-size: .95rem; }
+.pf-rules__steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; font-size: .9rem; line-height: 1.5; }
+.pf-rules__steps b { color: var(--text); }
+.pf-rules__note { margin: 0; font-size: .8rem; }

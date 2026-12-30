@@ -2836,6 +2836,47 @@
       try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch { Object.assign(a, f); }
     }
   }
+  // the rules of each preset challenge, in % and in dollars for a chosen size: what passing takes, phase by phase
+  const RULE_SIZES = [10000, 25000, 50000, 100000, 200000];
+  function propRules(ui) {
+    const firms = PROP_FIRMS.filter((p) => p.firm);
+    const f = firms.find((p) => p.id === ui.rf) || firms.find((p) => p.id === "alphaflex") || firms[0];
+    const sizes = f.micro ? Object.keys(f.micro).map(Number) : RULE_SIZES;
+    const S = sizes.includes(+ui.rs) ? +ui.rs : sizes.includes(50000) ? 50000 : sizes[0];
+    const $p = (pct) => usd((S * pct) / 100);
+    const phases = [["p1", f.t1], ...(f.t2 > 0 ? [["p2", f.t2]] : []), ["funded", 0]];
+    const eod = f.dd === "eod_lock";
+    const rows = phases.map(([ph, tg]) => `<tr>
+        <th scope="row">${t("pf.phase." + ph)}</th>
+        <td>${tg ? `<b class="gold">${$p(tg)}</b><small>${tg}% · ${t("pf.r.reach", { a: usd(S + (S * tg) / 100) })}</small>` : `<span class="muted">${t("pf.r.noTarget")}</span>`}</td>
+        <td><b>${$p(f.daily)}</b><small>${f.daily}%${f.addons && ph !== "funded" ? " · " + t("pf.r.addon") : ""}</small></td>
+        <td><b>${$p(f.max)}</b><small>${f.max}% · ${t(eod ? "pf.r.trail" : "pf.r.floor", { a: usd(S - (S * f.max) / 100) })}</small></td>
+        <td>${ph !== "funded" && f.cons ? `<b>${$p((f.t1 * f.cons) / 100)}</b><small>${t("pf.r.consD", { p: f.cons })}</small>` : ph !== "funded" && f.min ? `<b>${t("pf.r.days", { n: f.min })}</b>` : ph === "funded" && f.cap ? `<b>${$p(f.cap)}</b><small>${t("pf.r.cap", { p: f.cap })}</small>` : `<span class="muted">–</span>`}</td>
+      </tr>`).join("");
+    const steps = [
+      t(f.t2 > 0 ? "pf.r.s2" : "pf.r.s1", { a: $p(f.t1), b: f.t2 > 0 ? $p(f.t2) : "" }),
+      t("pf.r.sDaily", { a: $p(f.daily) }),
+      t(eod ? "pf.r.sTrail" : "pf.r.sFloor", { a: usd(S - (S * f.max) / 100), b: $p(f.max) }),
+      f.cons ? t("pf.r.sCons", { a: $p((f.t1 * f.cons) / 100), p: f.cons }) : "",
+      f.min ? t("pf.r.sDays", { n: f.min }) : "",
+      f.micro ? t("pf.r.sMicro", { n: f.micro[S] }) : "",
+      f.cap ? t("pf.r.sCap", { a: $p(f.cap), p: f.cap }) : "",
+    ].filter(Boolean);
+    return `<section class="card pf-rules" aria-labelledby="pf-rules-h">
+        <div class="pf-rules__head"><h3 id="pf-rules-h">${t("pf.r.title")}</h3><p class="muted">${t("pf.r.lead")}</p></div>
+        <div class="pf-rules__pick">
+          <div class="seg seg--sm" role="group" aria-label="${esc(t("pf.f.firm"))}">${firms.map((p) => `<button type="button" data-rf="${p.id}" aria-pressed="${p.id === f.id}">${esc(p.firm)}</button>`).join("")}</div>
+          <label class="pf-mini">${t("pf.f.size")} <select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === S ? "selected" : ""}>$${fmt.num(z / 1000, 0)}K</option>`).join("")}</select></label>
+        </div>
+        <p class="pf-rules__prog"><b>${esc(f.firm)}</b> · ${esc(f.program)} · ${t("pf.r.size", { a: usd(S) })}</p>
+        <div class="pf-rules__wrap"><table class="pf-rules__t">
+          <thead><tr><th scope="col">${t("pf.f.phase")}</th><th scope="col">${t("pf.target")}</th><th scope="col">${t("pf.daily")}</th><th scope="col">${t("pf.max")}</th><th scope="col">${t("pf.r.other")}</th></tr></thead>
+          <tbody>${rows}</tbody></table></div>
+        <h4 class="pf-rules__h4">${t("pf.r.how")}</h4>
+        <ol class="pf-rules__steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>
+        <p class="muted pf-rules__note">${t("pf.r.note")}</p>
+      </section>`;
+  }
   async function prop(v) {
     v.innerHTML = `<div class="loading"><img src="assets/img/mark.svg" alt="" width="56" height="56"></div>`;
     let list = [];
@@ -2900,8 +2941,11 @@
         <p class="muted pf-calc__note">${t("pf.calcNote")}</p>
       </section>
       ${list.length ? `<div class="pf-grid">${list.map(card).join("")}</div>` : `<section class="card empty"><h3>${t("pf.empty.t")}</h3><p class="muted">${t("pf.empty.d")}</p><button type="button" class="btn btn--gold" id="pf-add2">${t("pf.add")}</button></section>`}
+      ${propRules(ui)}
       <p class="muted pf-foot">${t("pf.foot")}</p>`;
     const redraw = () => prop(v);
+    v.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { ui.rf = b.dataset.rf; redraw(); }));
+    const rs = $("#pf-rs", v); if (rs) rs.addEventListener("change", () => { ui.rs = +rs.value; redraw(); });
     const save = async (a, f) => { try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch (e) { fail(e); } redraw(); };
     v.querySelectorAll("[data-sl]").forEach((b) => b.addEventListener("click", () => { ui.sl = b.dataset.sl; redraw(); }));
     [["#pf-cust", "custom"], ["#pf-risk", "risk"], ["#pf-spr", "spread"]].forEach(([sel, k]) => { const el = $(sel, v); if (el) el.addEventListener("change", () => { ui[k] = Math.max(0, +el.value || 0); redraw(); }); });
