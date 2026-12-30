@@ -2909,11 +2909,9 @@
     return `<section class="card pf-rules" aria-labelledby="pf-rules-h">
         <div class="pf-rules__head"><h3 id="pf-rules-h">${t("pf.r.title")}</h3><p class="muted">${t("pf.r.lead")}</p></div>
         <div class="pf-rules__pick">
-          <div class="seg seg--sm" role="group" aria-label="${esc(t("pf.f.firm"))}">${firms.map((f) => `<button type="button" data-rf="${f.id}" aria-pressed="${f.id === F.id}">${esc(f.firm)}</button>`).join("")}</div>
-        </div>
-        <div class="pf-rules__pick">
-          <label class="pf-mini">${t("pf.r.prog")} <select class="input" id="pf-rp">${F.programs.map((p) => `<option value="${p.id}" ${p.id === P.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
-          <label class="pf-mini">${t("pf.f.size")} <select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === Z ? "selected" : ""}>$${fmt.num(z / 1000, z % 1000 ? 1 : 0)}K</option>`).join("")}</select></label>
+          <label class="pf-rules__sel"><span>${t("pf.f.firm")}</span><select class="input" id="pf-rf">${firms.map((f) => `<option value="${f.id}" ${f.id === F.id ? "selected" : ""}>${esc(f.firm)}</option>`).join("")}</select></label>
+          <label class="pf-rules__sel"><span>${t("pf.r.prog")}</span><select class="input" id="pf-rp">${F.programs.map((p) => `<option value="${p.id}" ${p.id === P.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+          <label class="pf-rules__sel"><span>${t("pf.f.size")}</span><select class="input" id="pf-rs">${sizes.map((z) => `<option value="${z}" ${z === Z ? "selected" : ""}>$${fmt.num(z / 1000, z % 1000 ? 1 : 0)}K</option>`).join("")}</select></label>
         </div>
         <p class="pf-rules__prog"><b>${esc(F.firm)}</b> · ${esc(P.name)} · ${t("pf.r.size", { a: usd(Z) })}${price ? " · " + price : ""} ${tags}</p>
         ${P.sizesKnown === false ? `<p class="muted pf-rules__note">${t("pf.r.sizesEx")}</p>` : ""}
@@ -2992,7 +2990,7 @@
       ${propRules(ui)}
       <p class="muted pf-foot">${t("pf.foot")}</p>`;
     const redraw = () => prop(v);
-    v.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { ui.rf = b.dataset.rf; ui.rp = null; redraw(); }));
+    const rf = $("#pf-rf", v); if (rf) rf.addEventListener("change", () => { ui.rf = rf.value; ui.rp = null; redraw(); });
     const rp = $("#pf-rp", v); if (rp) rp.addEventListener("change", () => { ui.rp = rp.value; redraw(); });
     const rs = $("#pf-rs", v); if (rs) rs.addEventListener("change", () => { ui.rs = +rs.value; redraw(); });
     const save = async (a, f) => { try { Object.assign(a, await state.store.updateProp(a.id, f)); } catch (e) { fail(e); } redraw(); };
