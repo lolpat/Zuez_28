@@ -72,7 +72,7 @@
 
       "hero.eyebrow": "พื้นที่สมาชิก IB เท่านั้น",
       "hero.title": "<span style=\"white-space:nowrap\">Trading Journal</span> และห้องสัญญาณ<br><span style=\"white-space:nowrap\">สำหรับสมาชิก IB ของเรา</span>",
-      "hero.lead": "พอร์ทัลสำหรับเทรดเดอร์ที่เปิดบัญชีผ่าน IB ของ Order The Market ที่ Vantage, PU Prime และ VT Markets มี Journal ที่เปลี่ยนประวัติการเทรดของคุณเป็นตัวเลขที่เอาไปปรับได้จริง",
+      "hero.lead": "พอร์ทัลสำหรับเทรดเดอร์ที่เปิดบัญชีผ่าน IB ของ Order The Market ที่ PU Prime, VT Markets และ Vantage มี Journal ที่เปลี่ยนประวัติการเทรดของคุณเป็นตัวเลขที่เอาไปปรับได้จริง",
       "hero.cta": "สมัครสมาชิก",
       "hero.cta2": "เข้าสู่ระบบ",
       "hero.note": "ฟรีสำหรับสมาชิกใต้ IB ของเรา",
@@ -88,7 +88,7 @@
       "how.kicker": "วิธีเข้าร่วม",
       "how.title": "สามขั้นตอน ใช้เวลาไม่ถึง 10 นาที",
       "how.s1.t": "เปิดบัญชีผ่านลิงก์ IB ของเรา",
-      "how.s1.d": "เลือก Vantage, PU Prime หรือ VT Markets แล้วเปิดบัญชีเทรดจากลิงก์ด้านล่าง ถ้ามีบัญชีใต้ IB เราอยู่แล้ว ข้ามขั้นนี้ได้",
+      "how.s1.d": "เลือก PU Prime, VT Markets หรือ Vantage แล้วเปิดบัญชีเทรดจากลิงก์ด้านล่าง ถ้ามีบัญชีใต้ IB เราอยู่แล้ว ข้ามขั้นนี้ได้",
       "how.s2.t": "สมัครในพอร์ทัล",
       "how.s2.d": "กรอกชื่อ อีเมล ชื่อ Telegram เลขบัญชี MT4/MT5 และรหัสแนะนำของคนที่ชวนคุณมา",
       "how.s3.t": "รออนุมัติ แล้วเริ่มบันทึก",
@@ -162,7 +162,7 @@
       "faq.kicker": "คำถามที่พบบ่อย",
       "faq.title": "ก่อนสมัคร",
       "faq.q1": "ใครสมัครได้บ้าง",
-      "faq.a1": "เทรดเดอร์ที่เปิดบัญชีที่ Vantage, PU Prime หรือ VT Markets ผ่าน IB ของ Order The Market หรือผ่าน IB ในทีมของเรา ระบบจะตรวจเลขบัญชีก่อนอนุมัติ",
+      "faq.a1": "เทรดเดอร์ที่เปิดบัญชีที่ PU Prime, VT Markets หรือ Vantage ผ่าน IB ของ Order The Market หรือผ่าน IB ในทีมของเรา ระบบจะตรวจเลขบัญชีก่อนอนุมัติ",
       "faq.q2": "เสียค่าใช้จ่ายไหม",
       "faq.a2": "ไม่เสียค่าใช้จ่ายสำหรับสมาชิกใต้ IB ของเรา",
       "faq.q3": "เทรดของฉันเข้า Journal ได้อย่างไร",
@@ -206,7 +206,7 @@
 
       "footer.risk": "คำเตือนความเสี่ยง: การเทรด Forex, ทองคำ และ CFD ใช้เลเวอเรจสูง คุณอาจขาดทุนเกินกว่าที่คาดไว้ได้อย่างรวดเร็ว ผลในอดีตไม่ได้รับประกันผลในอนาคต ข้อมูลในเว็บนี้ไม่ใช่คำแนะนำการลงทุน",
       "footer.rights": "สงวนลิขสิทธิ์",
-      "footer.brokers": "Vantage, PU Prime และ VT Markets เป็นเครื่องหมายของเจ้าของแต่ละราย Order The Market เป็น IB อิสระ",
+      "footer.brokers": "PU Prime, VT Markets และ Vantage เป็นเครื่องหมายของเจ้าของแต่ละราย Order The Market เป็น IB อิสระ",
 
       "gate.kicker": "พอร์ทัลสมาชิก",
       "gate.kicker.reg": "สมัครสมาชิกใหม่",
@@ -1478,7 +1478,7 @@
 
       "hero.eyebrow": "IB members only",
       "hero.title": "A trading journal and signal rooms<br>for traders under our IB.",
-      "hero.lead": "The portal for traders who opened their account through the Order The Market IB at Vantage, PU Prime and VT Markets. A journal that turns your trading history into numbers you can act on.",
+      "hero.lead": "The portal for traders who opened their account through the Order The Market IB at PU Prime, VT Markets and Vantage. A journal that turns your trading history into numbers you can act on.",
       "hero.cta": "Join Order The Market",
       "hero.cta2": "Log in",
       "hero.note": "Free for traders under our IB",
@@ -1494,7 +1494,7 @@
       "how.kicker": "How to join",
       "how.title": "Three steps, under ten minutes",
       "how.s1.t": "Open an account through our IB link",
-      "how.s1.d": "Pick Vantage, PU Prime or VT Markets and open a trading account from the links below. Already under our IB? Skip this step.",
+      "how.s1.d": "Pick PU Prime, VT Markets or Vantage and open a trading account from the links below. Already under our IB? Skip this step.",
       "how.s2.t": "Register on the portal",
       "how.s2.d": "Your name, email, Telegram username, MT4/MT5 account number and the referral code of whoever introduced you.",
       "how.s3.t": "Get approved, start logging",
@@ -1568,7 +1568,7 @@
       "faq.kicker": "FAQ",
       "faq.title": "Before you join",
       "faq.q1": "Who can join?",
-      "faq.a1": "Traders with an account at Vantage, PU Prime or VT Markets opened through the Order The Market IB or one of the IBs in our team. We check your account number before approving you.",
+      "faq.a1": "Traders with an account at PU Prime, VT Markets or Vantage opened through the Order The Market IB or one of the IBs in our team. We check your account number before approving you.",
       "faq.q2": "Does it cost anything?",
       "faq.a2": "No. It is free for traders under our IB.",
       "faq.q3": "How do my trades get into the journal?",
@@ -1612,7 +1612,7 @@
 
       "footer.risk": "Risk warning: Forex, gold and CFD trading uses high leverage. You can lose more than you expect, quickly. Past results do not guarantee future results. Nothing on this site is investment advice.",
       "footer.rights": "All rights reserved",
-      "footer.brokers": "Vantage, PU Prime and VT Markets are trademarks of their owners. Order The Market is an independent IB.",
+      "footer.brokers": "PU Prime, VT Markets and Vantage are trademarks of their owners. Order The Market is an independent IB.",
 
       "gate.kicker": "Member portal",
       "gate.kicker.reg": "New member",

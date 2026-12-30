@@ -2180,7 +2180,7 @@
   }
 
   const maxAcc = () => cfg.MAX_ACCOUNTS || 10;
-  const JORDER = ["puprime", "vantage", "vtmarkets"];
+  const JORDER = ["puprime", "vtmarkets", "vantage"];
   // one form adds the account and connects it: broker, account number, server, investor password
   function addAccountModal(preset, after) {
     if (typeof preset === "function") { after = preset; preset = null; }

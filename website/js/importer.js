@@ -8,8 +8,8 @@
   };
   const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
 
-  // Broker server time is GMT+2, or GMT+3 while New York is on summer time (Vantage, PU Prime,
-  // VT Markets all follow this). Report times are converted to real UTC with it.
+  // Broker server time is GMT+2, or GMT+3 while New York is on summer time (PU Prime, VT Markets,
+  // Vantage all follow this). Report times are converted to real UTC with it.
   function nthSunday(y, m, n) { const d = new Date(Date.UTC(y, m, 1)); d.setUTCDate(1 + ((7 - d.getUTCDay()) % 7) + 7 * (n - 1)); return d; }
   function serverOffsetHours(y, mo, d) {
     const t = Date.UTC(y, mo, d);
