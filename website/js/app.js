@@ -2054,21 +2054,21 @@
         <h3>${t("lb.allTraders")} <span class="badge">${t("lb.topOf", { n: Math.min(20, inProfit), m: inProfit })}</span></h3>
         <div class="lb-scroll"><div class="lb-list" role="table" aria-label="${esc(t("lb.allTraders"))}">
           <div class="lb-tr lb-tr--head" role="row">
-            <span role="columnheader">${t("lb.col.rank")}</span><span role="columnheader">${t("lb.col.trader")}</span><span role="columnheader" class="c-tier">${t("lb.col.streak")}</span>
+            <span role="columnheader">${t("lb.col.rank")}</span><span role="columnheader">${t("lb.col.trader")}</span><span role="columnheader" class="c-tier c-room">${t("lb.col.room")}</span>
             <span role="columnheader" class="c-num c-trades">${t("j.col.trades")}</span><span role="columnheader" class="c-num">${t("lb.col.profit")}</span><span role="columnheader" class="c-num c-ret">${t("lb.col.return")}</span>
-            <span role="columnheader" class="c-num c-wr">${t("j.col.wr")}</span><span role="columnheader" class="c-num c-pf">P.Factor</span><span role="columnheader" class="c-num c-wl">${t("lb.col.wl")}</span><span role="columnheader" class="c-num c-streak c-room">${t("lb.col.room")}</span>
+            <span role="columnheader" class="c-num c-wr">${t("j.col.wr")}</span><span role="columnheader" class="c-num c-pf">P.Factor</span><span role="columnheader" class="c-num c-wl">${t("lb.col.wl")}</span><span role="columnheader" class="c-num c-streak">${t("lb.col.streak")}</span>
           </div>
           ${[...shown, ...(mineOutside ? [null, mineOutside] : [])].map((r) => { if (!r) return `<div class="lb-gap" role="row"><span role="cell">${t("lb.yourPlace")}</span></div>`; const P = lbParts(r); return `<div class="lb-tr ${r.rank <= 3 ? "lb-tr--" + r.rank : ""} ${r.is_me ? "is-me" : ""}" role="row">
             <span role="cell" class="c-rank">${r.rank <= 3 ? rowMedal(r.rank) : `<span class="lb-num">${String(r.rank).padStart(2, "0")}</span>`}</span>
             <span role="cell" class="c-who">${avatar(r)}<span class="c-who__txt"><b>${esc(r.display_name)}</b><small class="lb-sub">${fmt.num(P.wr, 0)}% WR · ${r.trades} ${t("dash.trades")}${r.room ? ` ${roomTag(r.room)}` : ""}</small></span>${r.verified ? `<span class="lb-ver lb-ver--dot" title="${esc(t("lb.verified.title"))}" aria-label="MT5">✓</span>` : ""}${r.is_me ? `<span class="lb-you">${t("lb.you")}</span>` : ""}</span>
-            <span role="cell" class="c-tier">${r.streak ? `<span class="lb-streak">${FLAME}${r.streak}</span>` : `<span class="muted">–</span>`}</span>
+            <span role="cell" class="c-tier c-room">${roomTag(r.room)}</span>
             <span role="cell" class="c-num c-trades">${r.trades}</span>
             <span role="cell" class="c-num c-net">${money(r.net)}</span>
             <span role="cell" class="c-num c-ret">${r.return_pct != null ? `${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%` : "–"}</span>
             <span role="cell" class="c-num c-wr">${fmt.num(P.wr, 1)}%</span>
             <span role="cell" class="c-num c-pf">${pf(P.pfv)}</span>
             <span role="cell" class="c-num c-wl">${P.wl === Infinity ? "∞" : fmt.num(P.wl, 2)}</span>
-            <span role="cell" class="c-num c-streak c-room">${roomTag(r.room)}</span>
+            <span role="cell" class="c-num c-streak">${r.streak ? `<span class="lb-streak">${FLAME}${r.streak}</span>` : `<span class="muted">–</span>`}</span>
           </div>`; }).join("")}
         </div></div>
         ${top.length > 10 ? `<div class="lb-more"><button class="btn btn--ghost" type="button" id="lb-more" aria-expanded="${!!state.lbMore}">${state.lbMore ? t("lb.less") : t("lb.more", { n: top.length })}</button></div>` : ""}
