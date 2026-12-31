@@ -1881,6 +1881,8 @@
   }
 
   // ------------------------------------------------------------ leaderboard
+  const ROOMS = ["swing", "scalping", "highrr"];
+  const roomTag = (k) => ROOMS.includes(k) ? `<span class="room-tag room-tag--${k}">${t("lb.room." + k)}</span>` : `<span class="muted">–</span>`;
   const FLAME = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.6 2.5c.4 3-1.4 4.6-2.8 6.1C8.4 10.1 7 11.7 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.2c0-2.3-1.2-3.6-2-4.6-.2 1.3-.8 2.2-1.7 2.6.6-3.6-.2-7.2-.7-9.8z"/></svg>';
   function lbParts(r) {
     const wr = r.trades ? (r.wins / r.trades) * 100 : 0;
@@ -2052,21 +2054,21 @@
         <h3>${t("lb.allTraders")} <span class="badge">${t("lb.topOf", { n: Math.min(20, inProfit), m: inProfit })}</span></h3>
         <div class="lb-scroll"><div class="lb-list" role="table" aria-label="${esc(t("lb.allTraders"))}">
           <div class="lb-tr lb-tr--head" role="row">
-            <span role="columnheader">${t("lb.col.rank")}</span><span role="columnheader">${t("lb.col.trader")}</span><span role="columnheader" class="c-tier">${t("lb.col.tier")}</span>
+            <span role="columnheader">${t("lb.col.rank")}</span><span role="columnheader">${t("lb.col.trader")}</span><span role="columnheader" class="c-tier">${t("lb.col.streak")}</span>
             <span role="columnheader" class="c-num c-trades">${t("j.col.trades")}</span><span role="columnheader" class="c-num">${t("lb.col.profit")}</span><span role="columnheader" class="c-num c-ret">${t("lb.col.return")}</span>
-            <span role="columnheader" class="c-num c-wr">${t("j.col.wr")}</span><span role="columnheader" class="c-num c-pf">P.Factor</span><span role="columnheader" class="c-num c-wl">${t("lb.col.wl")}</span><span role="columnheader" class="c-num c-streak">${t("lb.col.streak")}</span>
+            <span role="columnheader" class="c-num c-wr">${t("j.col.wr")}</span><span role="columnheader" class="c-num c-pf">P.Factor</span><span role="columnheader" class="c-num c-wl">${t("lb.col.wl")}</span><span role="columnheader" class="c-num c-streak c-room">${t("lb.col.room")}</span>
           </div>
           ${[...shown, ...(mineOutside ? [null, mineOutside] : [])].map((r) => { if (!r) return `<div class="lb-gap" role="row"><span role="cell">${t("lb.yourPlace")}</span></div>`; const P = lbParts(r); return `<div class="lb-tr ${r.rank <= 3 ? "lb-tr--" + r.rank : ""} ${r.is_me ? "is-me" : ""}" role="row">
             <span role="cell" class="c-rank">${r.rank <= 3 ? rowMedal(r.rank) : `<span class="lb-num">${String(r.rank).padStart(2, "0")}</span>`}</span>
-            <span role="cell" class="c-who">${avatar(r)}<span class="c-who__txt"><b>${esc(r.display_name)}</b><small class="lb-sub">${fmt.num(P.wr, 0)}% WR · ${r.trades} ${t("dash.trades")}</small></span>${r.verified ? `<span class="lb-ver lb-ver--dot" title="${esc(t("lb.verified.title"))}" aria-label="MT5">✓</span>` : ""}${r.is_me ? `<span class="lb-you">${t("lb.you")}</span>` : ""}</span>
-            <span role="cell" class="c-tier"><span class="tier tier--${P.tier}">${t("lb.tier." + P.tier)}</span></span>
+            <span role="cell" class="c-who">${avatar(r)}<span class="c-who__txt"><b>${esc(r.display_name)}</b><small class="lb-sub">${fmt.num(P.wr, 0)}% WR · ${r.trades} ${t("dash.trades")}${r.room ? ` ${roomTag(r.room)}` : ""}</small></span>${r.verified ? `<span class="lb-ver lb-ver--dot" title="${esc(t("lb.verified.title"))}" aria-label="MT5">✓</span>` : ""}${r.is_me ? `<span class="lb-you">${t("lb.you")}</span>` : ""}</span>
+            <span role="cell" class="c-tier">${r.streak ? `<span class="lb-streak">${FLAME}${r.streak}</span>` : `<span class="muted">–</span>`}</span>
             <span role="cell" class="c-num c-trades">${r.trades}</span>
             <span role="cell" class="c-num c-net">${money(r.net)}</span>
             <span role="cell" class="c-num c-ret">${r.return_pct != null ? `${r.return_pct >= 0 ? "+" : ""}${fmt.num(r.return_pct, 1)}%` : "–"}</span>
             <span role="cell" class="c-num c-wr">${fmt.num(P.wr, 1)}%</span>
             <span role="cell" class="c-num c-pf">${pf(P.pfv)}</span>
             <span role="cell" class="c-num c-wl">${P.wl === Infinity ? "∞" : fmt.num(P.wl, 2)}</span>
-            <span role="cell" class="c-num c-streak">${r.streak ? `<span class="lb-streak">${FLAME}${r.streak}</span>` : `<span class="muted">–</span>`}</span>
+            <span role="cell" class="c-num c-streak c-room">${roomTag(r.room)}</span>
           </div>`; }).join("")}
         </div></div>
         ${top.length > 10 ? `<div class="lb-more"><button class="btn btn--ghost" type="button" id="lb-more" aria-expanded="${!!state.lbMore}">${state.lbMore ? t("lb.less") : t("lb.more", { n: top.length })}</button></div>` : ""}
@@ -2075,6 +2077,7 @@
       ${joined ? `<section class="card lb-me">
           <form id="lb-rename" class="lb-join__form"><label class="field" style="flex:1;min-width:180px"><span>${t("lb.name")}</span><input class="input" name="name" maxlength="30" value="${esc(myName)}"></label>
             ${F ? `<label class="field lb-country" style="flex:1;min-width:180px"><span>${t("lb.country")}</span><select class="input" name="country">${F.options(m.country || "", I.lang, t("lb.country.none"))}</select></label>` : ""}
+            <label class="field" style="flex:1;min-width:160px"><span>${t("lb.room")}</span><select class="input" name="room"><option value="">${t("lb.room.none")}</option>${ROOMS.map((k) => `<option value="${k}" ${m.lb_room === k ? "selected" : ""}>${t("lb.room." + k)}</option>`).join("")}</select></label>
             <button class="btn btn--ghost" type="submit">${t("app.save")}</button>
             <button class="btn btn--quiet" type="button" id="lb-leave">${t("lb.hide")}</button></form>
           <p class="card__sub" style="margin-top:10px">${t("lb.auto.note")}</p>
@@ -2095,7 +2098,7 @@
     const sh = $("#lb-show", v);
     if (sh) sh.addEventListener("click", () => saveLb({ leaderboard_opt_in: true }, t("lb.shown")));
     const rf = $("#lb-rename", v);
-    if (rf) rf.addEventListener("submit", (e) => { e.preventDefault(); saveLb({ leaderboard_name: rf.name.value.trim().slice(0, 30), ...(rf.country ? { country: rf.country.value || null } : {}) }, t("app.saved")); });
+    if (rf) rf.addEventListener("submit", (e) => { e.preventDefault(); saveLb({ leaderboard_name: rf.name.value.trim().slice(0, 30), ...(rf.country ? { country: rf.country.value || null } : {}), ...(rf.room ? { lb_room: rf.room.value || null } : {}) }, t("app.saved")); });
     const lv = $("#lb-leave", v);
     if (lv) lv.addEventListener("click", () => {
       if (!lv.dataset.armed) { lv.dataset.armed = "1"; lv.textContent = t("lb.leaveConfirm"); return; }

@@ -103,6 +103,11 @@
     if (!db.lb) addLeaderboardDemo();
     if (db.lb < 2) addMoreDemoMembers();
     lbFloor();
+    if (!db.rooms) {   // demo: sample members say which signal room they trade with
+      const R = ["swing", "scalping", "highrr", null];
+      db.users.forEach((u, k) => { if (u.id !== "me" && !("lb_room" in u)) u.lb_room = R[k % 4]; });
+      db.rooms = 1; saveDemo();
+    }
     if (!db.ownerSample) {   // the owner's demo login gets sample accounts and trades too, so every page shows something
       const at = new Date().toISOString();
       if (!db.accounts.some((a) => a.user_id === "owner")) {
@@ -275,7 +280,7 @@
     },
     async signOut() { db.session = null; saveDemo(); },
     async resetPassword() { return true; },
-    async updateProfile(f) { const m = me(); ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country"].forEach((k) => { if (k in f) m[k] = f[k]; }); saveDemo(); return m; },
+    async updateProfile(f) { const m = me(); ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country", "lb_room"].forEach((k) => { if (k in f) m[k] = f[k]; }); saveDemo(); return m; },
     // live chart stream (one row; the owner sets it)
     async liveStream() { return { url: "", title: "", is_live: false, ...(db.live || {}) }; },
     async setLiveStream(f) {
@@ -336,7 +341,7 @@
         let streak = 0; for (const x of v) { if (x > 0) streak++; else break; }
         const bal = db.accounts.filter((a) => a.user_id === u.id && (a.account_type || "live") === type).reduce((s, a) => s + (+a.start_balance || 0), 0);
         const net = v.reduce((a, b) => a + b, 0);
-        return { display_name: (u.leaderboard_name || "").trim() || u.full_name.split(" ")[0], country: u.country || null, trades: tr.length, wins: wins.length, losses: losses.length,
+        return { display_name: (u.leaderboard_name || "").trim() || u.full_name.split(" ")[0], country: u.country || null, room: u.lb_room || null, trades: tr.length, wins: wins.length, losses: losses.length,
           net, gross_win: wins.reduce((a, b) => a + b, 0), gross_loss: -losses.reduce((a, b) => a + b, 0), streak,
           return_pct: bal > 0 ? (net / bal) * 100 : null, is_me: u.id === db.session, verified: tr.every((t) => t.source === "sync") };
       }).filter(Boolean);
@@ -568,7 +573,7 @@
       if (error) throw new Error(error.message); return true;
     },
     async updateProfile(f) {
-      const pick = {}; ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country"].forEach((k) => { if (k in f) pick[k] = f[k]; });
+      const pick = {}; ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country", "lb_room"].forEach((k) => { if (k in f) pick[k] = f[k]; });
       must(await sb.from("profiles").update(pick).eq("id", profileCache.id));
       Object.assign(profileCache, pick); return profileCache;
     },
