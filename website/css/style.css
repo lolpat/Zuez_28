@@ -3447,3 +3447,8 @@ html.light .pf-cons { background: rgba(0,0,0,.02); }
 /* accessibility: readable small text on coloured calendar days (WCAG AA contrast), links in sentences are underlined */
 .jx-cal i.g .jx-d, .jx-cal i.g em, .jx-cal i.r .jx-d, .jx-cal i.r em { color: color-mix(in srgb, var(--text) 86%, transparent); }
 .auth__alt a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* profile: change password row */
+.pw-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.pw-row b { display: block; font-weight: 600; }
+.pw-row small { color: var(--muted); font-size: .82rem; }

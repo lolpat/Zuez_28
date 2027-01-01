@@ -3342,6 +3342,33 @@
   }
 
   // ------------------------------------------------------------ profile
+  // choose a new password: from the profile page, or straight after opening a reset-password email link
+  function passwordModal(recovery) {
+    openModal(t(recovery ? "pw.title.reset" : "pw.title"), `
+      <form class="form-grid" id="pw-form" novalidate>
+        ${recovery ? `<p class="alert alert--gold">${t("pw.reset.lead")}</p>` : ""}
+        <label class="field"><span>${t("pw.new")}</span><input class="input" name="pw" type="password" autocomplete="new-password" minlength="8" required><small>${t("auth.password.hint")}</small></label>
+        <label class="field"><span>${t("pw.again")}</span><input class="input" name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="alert alert--err" id="pw-err" role="alert" hidden></p>
+        <div class="modal__foot"><button class="btn btn--ghost" type="button" data-close>${t(recovery ? "pw.later" : "app.cancel")}</button>
+          <button class="btn btn--gold" type="submit">${t("pw.save")}</button></div>
+      </form>`, (box) => {
+      const f = $("#pw-form", box), err = $("#pw-err", box);
+      const say = (k) => { err.textContent = t(k); err.hidden = false; };
+      setTimeout(() => f.pw.focus(), 50);
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault(); err.hidden = true;
+        const pw = f.pw.value;
+        if (pw.length < 8) return say("pw.err.len");
+        if (!/[a-z]/i.test(pw) || !/\d/.test(pw)) return say("auth.err.pwMix");
+        if (pw !== f.pw2.value) return say("pw.err.match");
+        const btn = f.querySelector('[type="submit"]'); btn.disabled = true;
+        try { await state.store.updatePassword(pw); closeModal(); toast(t("pw.done")); }
+        catch (x) { btn.disabled = false; say(x.message === "pw-same" ? "pw.err.same" : x.message === "pw-weak" ? "auth.err.pwWeak" : "pw.err.fail"); }
+      });
+    });
+  }
+
   function profile(v) {
     const m = state.me;
     v.innerHTML = `
@@ -3358,6 +3385,8 @@
             <label class="field"><span>${t("prof.lang")}</span><select class="input" name="language"><option value="th" ${I.lang === "th" ? "selected" : ""}>ไทย</option><option value="en" ${I.lang === "en" ? "selected" : ""}>English</option></select></label>
             <button class="btn btn--gold" type="submit" style="justify-self:start">${t("app.save")}</button>
           </form>
+          <div class="pw-row"><div><b>${t("pw.label")}</b><small>${t("pw.label.d")}</small></div>
+            <button class="btn btn--ghost btn--sm" type="button" id="pw-change">${t("pw.change")}</button></div>
         </section>
         <div class="pcol">
           <section class="card">
@@ -3413,6 +3442,7 @@
         await reload(["accounts", "trades"]); toast(t("prof.removed")); render();
       } catch (err) { b.disabled = false; fail(err); }
     }));
+    $("#pw-change", v).addEventListener("click", () => passwordModal(false));
     $("#add-acc", v).addEventListener("click", () => addAccountModal());
     $$("[data-manage]", v).forEach((b) => b.addEventListener("click", () => manageAccountModal(b.dataset.manage)));
     $$("[data-sync-connect]", v).forEach((b) => b.addEventListener("click", () => connectModal(state.accounts.find((a) => a.id === b.dataset.syncConnect))));
@@ -3489,6 +3519,7 @@
     window.addEventListener("hashchange", () => { pillTo(currentRoute(), true); leaveView(() => { state.shown = 25; render(); window.scrollTo(0, 0); }); });
     render();
     intro();
-    setTimeout(mt5Nudge, document.documentElement.classList.contains("intro") ? 1800 : 600);
+    if (state.store.recovery) setTimeout(() => passwordModal(true), document.documentElement.classList.contains("intro") ? 1800 : 400);
+    else setTimeout(mt5Nudge, document.documentElement.classList.contains("intro") ? 1800 : 600);
   });
 })();

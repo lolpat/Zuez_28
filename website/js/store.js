@@ -280,6 +280,7 @@
     },
     async signOut() { db.session = null; saveDemo(); },
     async resetPassword() { return true; },
+    async updatePassword() { return true; },
     async updateProfile(f) { const m = me(); ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country", "lb_room"].forEach((k) => { if (k in f) m[k] = f[k]; }); saveDemo(); return m; },
     // live chart stream (one row; the owner sets it)
     async liveStream() { return { url: "", title: "", is_live: false, ...(db.live || {}) }; },
@@ -569,8 +570,15 @@
     },
     async signOut() { await sb.auth.signOut(); profileCache = null; },
     async resetPassword(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, "") + "app.html#profile" });
+      // the email link opens the portal signed in, with a form to choose a new password (see api.recovery)
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, "") + "app.html" });
       if (error) throw new Error(error.message); return true;
+    },
+    async updatePassword(pw) {
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) throw new Error(/different from the old|same_password/i.test(error.message + (error.code || "")) ? "pw-same"
+        : /weak|should|characters/i.test(error.message + (error.code || "")) ? "pw-weak" : error.message);
+      return true;
     },
     async updateProfile(f) {
       const pick = {}; ["full_name", "telegram", "language", "leaderboard_opt_in", "leaderboard_name", "country", "lb_room"].forEach((k) => { if (k in f) pick[k] = f[k]; });
@@ -745,6 +753,8 @@
 
   const api = { live };
   api.init = async function () {
+    // a password-reset email link lands here as #...type=recovery; read it before Supabase consumes the hash
+    api.recovery = /[#&]type=recovery\b/.test(location.hash);
     if (live) {
       await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js");
       sb = root.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
