@@ -4,6 +4,8 @@
 alter table public.profiles add column if not exists lb_room text;
 alter table public.profiles drop constraint if exists profiles_lb_room_check;
 alter table public.profiles add constraint profiles_lb_room_check check (lb_room is null or lb_room in ('swing', 'scalping', 'highrr'));
+-- members edit profiles through a column list: let them set their own room
+grant update (lb_room) on public.profiles to authenticated;
 
 drop function if exists public.leaderboard(text, text, boolean);
 create function public.leaderboard(p_period text, p_type text default 'live', p_verified boolean default false)
