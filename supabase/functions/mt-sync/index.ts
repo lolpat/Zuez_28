@@ -22,6 +22,7 @@ const clientApi = (region: string) => `https://mt-client-api-v1.${region}.agiliu
 const TOKEN = Deno.env.get("METAAPI_TOKEN") ?? "";
 const REGION = Deno.env.get("METAAPI_REGION") ?? "new-york";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
+const MAX_LINKED = 5;   // connected MT5 accounts per member (MetaApi bills per deployed terminal)
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -263,6 +264,11 @@ Deno.serve(async (req) => {
       const { data: me } = await db.from("profiles").select("status, role").eq("id", user.id).single();
       if (!me || (me.status !== "approved" && me.role !== "owner")) return json({ error: "not-approved" }, 403);
       if (acc.consent_at && Date.now() - new Date(acc.consent_at).getTime() < 120_000) return json({ error: "too-soon" }, 429);
+      // each connected account is a paid terminal: a member may keep at most MAX_LINKED connected at once
+      if (!acc.metaapi_id && me.role !== "owner") {
+        const { count } = await db.from("broker_accounts").select("id", { count: "exact", head: true }).eq("user_id", acc.user_id).not("metaapi_id", "is", null);
+        if ((count ?? 0) >= MAX_LINKED) return json({ error: "too-many" }, 429);
+      }
       const server = String(input.server ?? "").trim(), password = String(input.password ?? "");
       if (!server || !password) return json({ error: "missing" }, 400);
       // the account owner must agree to read-only access; the time of that agreement is kept

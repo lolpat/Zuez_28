@@ -23,4 +23,16 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(mp4|webm)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  # Less bandwidth per visit: CSS, JS and fonts carry ?v= (or never change), images rarely change
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Compress text files before sending them (smaller transfers, lower bandwidth)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
 </IfModule>

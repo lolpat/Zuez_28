@@ -2177,7 +2177,7 @@
   const syncOn = () => cfg.AUTO_SYNC !== false;
   const syncErrText = (code) => {
     const c = String(code || "").split(":")[0].trim();
-    return ["bad-login", "bad-server", "password-change", "account-disabled", "slow", "not-configured", "missing", "not-approved", "too-soon"].includes(c) ? t("sync.err." + c) : t("sync.err.generic", { msg: c || "?" });
+    return ["bad-login", "bad-server", "password-change", "account-disabled", "slow", "not-configured", "missing", "not-approved", "too-soon", "too-many"].includes(c) ? t("sync.err." + c) : t("sync.err.generic", { msg: c || "?" });
   };
   function syncChip(a) {
     const s = a.sync_status || "off";
@@ -3460,6 +3460,17 @@
     $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
     $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#modal").hidden) closeModal(); else setMenu(false); } });
+    // keyboard users stay inside an open popup: Tab wraps from the last control to the first and back
+    document.addEventListener("keydown", (e) => {
+      const m = $("#modal");
+      if (e.key !== "Tab" || m.hidden) return;
+      const f = [...m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!m.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     $("#view").setAttribute("tabindex", "-1");
 
     try {

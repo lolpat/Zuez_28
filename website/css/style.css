@@ -3443,3 +3443,7 @@ html.light .pf-cons { background: rgba(0,0,0,.02); }
   .modal__x { width: 56px; height: 56px; font-size: 1.6rem; border-radius: 14px; }
   .modal__foot .btn { min-height: 56px; padding-inline: 1.7em; font-size: 1.06rem; }
 }
+
+/* accessibility: readable small text on coloured calendar days (WCAG AA contrast), links in sentences are underlined */
+.jx-cal i.g .jx-d, .jx-cal i.g em, .jx-cal i.r .jx-d, .jx-cal i.r em { color: color-mix(in srgb, var(--text) 86%, transparent); }
+.auth__alt a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
