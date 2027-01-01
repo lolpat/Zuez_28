@@ -300,7 +300,8 @@
     if (first) first.focus();
     return !first;
   }
-  const errText = (e) => e.message === "bad-login" ? t("auth.err.login") : e.message === "email-taken" ? t("auth.err.taken") : t("auth.err.generic", { msg: e.message });
+  const errText = (e) => e.message === "bad-login" ? t("auth.err.login") : e.message === "email-taken" ? t("auth.err.taken")
+    : /weak|password should/i.test(e.message || "") ? t("auth.err.pwWeak") : t("auth.err.generic", { msg: e.message });
 
   async function authPages(store) {
     const demo = $("#demo-box");
@@ -348,6 +349,8 @@
         if (!require(reg, ["client_id", "password"])) return setError(reg, t("auth.err.someEmpty"));
         if (!/^[A-Za-z0-9-]{3,40}$/.test(reg.client_id.value.trim())) { fieldErr(reg.client_id, t("auth.err.uid")); reg.client_id.focus(); return setError(reg, ""); }
         if (reg.password.value.length < 8) { fieldErr(reg.password, t("auth.err.pwLen", { n: reg.password.value.length })); reg.password.focus(); return setError(reg, ""); }
+        // Supabase requires letters and digits: say so here instead of after the round trip
+        if (!/[a-z]/i.test(reg.password.value) || !/\d/.test(reg.password.value)) { fieldErr(reg.password, t("auth.err.pwMix")); reg.password.focus(); return setError(reg, ""); }
         if (!reg.agree.checked) return setError(reg, t("auth.err.agree"));
         const btn = $("button[type=submit]", reg); btn.disabled = true;
         let tg = reg.telegram.value.trim(); if (tg && !tg.startsWith("@")) tg = "@" + tg;
