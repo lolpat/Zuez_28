@@ -3452,3 +3452,9 @@ html.light .pf-cons { background: rgba(0,0,0,.02); }
 .pw-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .pw-row b { display: block; font-weight: 600; }
 .pw-row small { color: var(--muted); font-size: .82rem; }
+
+/* duotone icons: a line in the text colour over a soft gold fill */
+.ic { overflow: visible; }
+.ic-a { fill: url(#otm-ic-g) rgba(var(--accent-rgb), .6); opacity: .5; }
+.jt__ic .ic-a, .dic--pink .ic-a { fill: currentColor; opacity: .22; }
+html.light .ic-a { opacity: .62; }
