@@ -3406,3 +3406,40 @@ html.light .pf-cons { background: rgba(0,0,0,.02); }
 :root[data-theme="light"] .room-tag--swing { color: #b0123b; }
 :root[data-theme="light"] .room-tag--scalping { color: #8a6a14; }
 :root[data-theme="light"] .room-tag--highrr { color: #1d7a4f; }
+
+/* ------------------------------------------------------------------ UI/UX polish (10 tips)
+   Button feedback: spinner while a save travels (Doherty), green tick when it lands (pulse to confirm),
+   label and icon swap with a blur crossfade. Popups dim and soften the page behind (stage the focus),
+   bigger close and action targets on phones (Fitts), landing headings rise out of a mask. */
+:where(.btn:has(> .btn__fx)) { position: relative; }
+.btn__lbl { display: inline-flex; align-items: center; justify-content: center; gap: inherit; transition: opacity 180ms ease, filter 180ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn__fx { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; filter: blur(4px); transform: scale(.6); transition: opacity 180ms ease, filter 180ms ease, transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn__fx svg { width: 1.25em; height: 1.25em; }
+.btn__spin { animation: spin .8s linear infinite; }
+.btn.is-busy .btn__lbl, .btn.is-ok .btn__lbl { opacity: 0; filter: blur(4px); transform: scale(.9); }
+.btn.is-busy .btn__fx, .btn.is-ok .btn__fx { opacity: 1; filter: none; transform: none; }
+.btn.is-busy { pointer-events: none; }
+.btn.is-ok, .btn.is-ok:hover { background: linear-gradient(135deg, #34c46e, #1f9d55) !important; border-color: transparent !important; color: #fff !important; filter: none; animation: okPulse .9s ease-out; }
+@keyframes okPulse { 0% { box-shadow: 0 0 0 0 rgba(52, 196, 110, .55); transform: scale(1); } 18% { transform: scale(1.04); } 40% { transform: scale(1); } 100% { box-shadow: 0 0 0 12px rgba(52, 196, 110, 0); } }
+
+/* stage the focus: the page behind a popup steps back */
+.modal { background: rgba(0, 0, 0, .66); -webkit-backdrop-filter: blur(6px) saturate(.8); backdrop-filter: blur(6px) saturate(.8); }
+
+/* Fitts's law: bigger close button; on phones the actions sit in a bar at the bottom of the sheet, within thumb reach */
+.modal__x { width: 44px; height: 44px; }
+@media (max-width: 719px) {
+  .modal__foot { position: sticky; bottom: -26px; z-index: 2; margin: 22px -18px -26px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .modal__foot .btn { flex: 1 1 auto; min-height: 48px; }
+  .modal__foot .btn--gold { flex-grow: 2; }
+}
+
+/* reveal with masks: landing headings rise out of a mask instead of fading */
+.js-ready h2.reveal { opacity: 1; transform: translateY(.45em); clip-path: inset(0 -.3em 100% -.3em); transition: clip-path .85s var(--ease), transform .85s var(--ease); }
+.js-ready h2.reveal.in { transform: none; clip-path: inset(-.3em -.3em -.35em -.3em); }
+@media (prefers-reduced-motion: reduce) { .js-ready h2.reveal, .js-ready h2.reveal.in { clip-path: none; transform: none; } }
+/* the portal keeps its desktop layout on phones (owner's choice), so on touch screens the popup's
+   close and action buttons get extra size to stay easy to hit (Fitts) */
+@media (pointer: coarse) and (min-width: 720px) {
+  .modal__x { width: 56px; height: 56px; font-size: 1.6rem; border-radius: 14px; }
+  .modal__foot .btn { min-height: 56px; padding-inline: 1.7em; font-size: 1.06rem; }
+}

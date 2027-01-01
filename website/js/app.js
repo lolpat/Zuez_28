@@ -45,18 +45,84 @@
   function toast(msg) {
     const el = $("#toast"); el.textContent = msg; el.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600);
+    setTimeout(pulseOk, 0);   // pages often re-render right after the toast: tick the button on the new page
   }
-  const fail = (e) => toast(t("app.error", { msg: e && e.message ? e.message : String(e) }));
+  const fail = (e) => { okRec = null; toast(t("app.error", { msg: e && e.message ? e.message : String(e) })); };
+
+  // ------------------------------------------------------------ button feedback
+  // Doherty threshold: a save button answers at once (a spinner after 120 ms) while the save travels.
+  // Pulse to confirm: when the save lands and the button is still on screen, it turns green with a tick.
+  // The label and the icon swap with a short blur crossfade.
+  const WRITE = /^(add|update|delete|save|set|import|sync|remove|ibSave)/;
+  const SPIN = '<svg viewBox="0 0 24 24" class="btn__spin" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="40 100"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let pressed = null, pressedAt = 0, okRec = null;
+  const press = (b) => { if (b && b.classList.contains("btn")) { pressed = b; pressedAt = performance.now(); } };
+  document.addEventListener("click", (e) => press(e.target.closest && e.target.closest(".btn")), true);
+  document.addEventListener("submit", (e) => press(e.submitter || e.target.querySelector('[type="submit"]')), true);
+  function btnFx(b, st) {
+    if (!b.querySelector(":scope > .btn__lbl") || !b.querySelector(":scope > .btn__fx")) {
+      const l = document.createElement("span"); l.className = "btn__lbl";
+      while (b.firstChild) l.appendChild(b.firstChild);
+      const fx = document.createElement("span"); fx.className = "btn__fx"; fx.setAttribute("aria-hidden", "true");
+      b.append(l, fx);
+    }
+    b.querySelector(":scope > .btn__fx").innerHTML = st === "busy" ? SPIN : st === "ok" ? TICK : "";
+    b.classList.toggle("is-busy", st === "busy"); b.classList.toggle("is-ok", st === "ok");
+    if (st === "busy") b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy");
+    if (st === "ok") { clearTimeout(b._okT); b._okT = setTimeout(() => btnFx(b, ""), 1500); }
+  }
+  // where the same button will be after the page re-renders
+  const locate = (b) => b.id ? "#" + CSS.escape(b.id)
+    : b.form && b.form.id ? `#${CSS.escape(b.form.id)} [type="submit"]`
+    : b.dataset.copy != null ? `[data-copy="${CSS.escape(b.dataset.copy)}"]` : null;
+  function pulseOk() {
+    if (!okRec || performance.now() - okRec.at > 4000) { okRec = null; return; }
+    const b = okRec.el.isConnected ? okRec.el : okRec.sel && document.querySelector(okRec.sel);
+    if (!b || b.closest(".modal:not(.show)")) return;
+    if (!b.classList.contains("is-ok")) btnFx(b, "ok");
+  }
+  function flashOk(b) { okRec = { el: b, sel: locate(b), at: performance.now() }; pulseOk(); }
+  function watchStore(store) {
+    return new Proxy(store, {
+      get(o, k) {
+        const f = o[k];
+        if (typeof f !== "function") return f;
+        if (typeof k !== "string" || !WRITE.test(k)) return f.bind(o);
+        return (...args) => {
+          const b = pressed && pressed.isConnected && performance.now() - pressedAt < 1500 ? pressed : null;
+          const p = f.apply(o, args);
+          if (!b || !p || typeof p.then !== "function") return p;
+          pressed = null;
+          const slow = setTimeout(() => btnFx(b, "busy"), 120);
+          p.then(() => { clearTimeout(slow); btnFx(b, ""); okRec = { el: b, sel: locate(b), at: performance.now() }; setTimeout(pulseOk, 0); },
+            () => { clearTimeout(slow); btnFx(b, ""); });
+          return p;
+        };
+      }
+    });
+  }
 
   // ------------------------------------------------------------ modal
-  let lastFocus = null, modalTimer = 0;
+  let lastFocus = null, modalTimer = 0, lastPoint = null;
+  document.addEventListener("pointerdown", (e) => { lastPoint = { x: e.clientX, y: e.clientY, at: performance.now() }; }, true);
   function openModal(title, html, onMount) {
     const m = $("#modal");
     clearTimeout(modalTimer);   // a popup opened right after another closes must not be wiped by that close
     lastFocus = document.activeElement;
     $("#modal-title").textContent = title;
     $("#modal-body").innerHTML = html;
-    m.hidden = false; requestAnimationFrame(() => m.classList.add("show"));
+    m.hidden = false;
+    const box = $(".modal__box", m), from = lastPoint && performance.now() - lastPoint.at < 900 ? lastPoint : null;
+    if (from && innerWidth >= 720 && !STILL.matches && box.animate) {
+      // expand the same element: the popup grows out of the spot that was pressed
+      const r = box.getBoundingClientRect(), y0 = r.top - 24;   // the box starts 24px low (CSS)
+      const ox = Math.max(0, Math.min(r.width, from.x - r.left)), oy = Math.max(0, Math.min(r.height, from.y - y0));
+      box.style.transition = "none";
+      box.animate([{ transform: "scale(.86)", opacity: 0, transformOrigin: `${ox}px ${oy}px` }, { transform: "none", opacity: 1, transformOrigin: `${ox}px ${oy}px` }],
+        { duration: 300, easing: "cubic-bezier(.23,1,.32,1)" }).finished.then(() => { box.style.transition = ""; }, () => { box.style.transition = ""; });
+    }
+    requestAnimationFrame(() => m.classList.add("show"));
     document.body.style.overflow = "hidden";
     if (onMount) onMount($("#modal-body"));
     const first = $("#modal-body input, #modal-body select, #modal-body textarea, #modal-body button");
@@ -241,6 +307,7 @@
   function enterView(v) {
     if (STILL.matches) return;
     countOn = !seenViews.has(location.hash); seenViews.add(location.hash);
+    if (!countOn) return;   // frequency of use: pages opened again in this visit appear instantly
     const parts = [];
     [...v.children].forEach((c) => { if (c.classList.contains("grid")) parts.push(...c.children); else parts.push(c); });
     parts.forEach((c, i) => { c.classList.add("v-in"); c.style.setProperty("--i", Math.min(i, 8)); });
@@ -3249,7 +3316,7 @@
     const kpiGrid = $(".kpis", v); if (matchMedia("(min-width: 900px)").matches) kpiGrid.style.gridTemplateColumns = "repeat(4,1fr)";
 
     $$("[data-copy]", v).forEach((b) => b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); toast(t("app.copied")); } catch { const r = document.createRange(); const el = b.previousElementSibling; if (el) { r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); } }
+      try { await navigator.clipboard.writeText(b.dataset.copy); toast(t("app.copied")); flashOk(b); } catch { const r = document.createRange(); const el = b.previousElementSibling; if (el) { r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); } }
     }));
     const q = $("#net-q", v);
     const filter = () => { state.netQuery = q.value; const s = q.value.trim().toLowerCase(); $$("#net-list .net-row", v).forEach((r) => { r.hidden = s && !r.dataset.search.includes(s); }); };
@@ -3396,7 +3463,7 @@
     $("#view").setAttribute("tabindex", "-1");
 
     try {
-      state.store = await window.OTMStore.init();
+      state.store = watchStore(await window.OTMStore.init());
       state.me = await state.store.getSession();
       if (!state.me) { location.replace("login.html"); return; }
       let saved = null; try { saved = localStorage.getItem("otm_lang"); } catch { /* blocked */ }
