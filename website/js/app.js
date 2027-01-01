@@ -475,12 +475,15 @@
       return { s, open, until, startLocal, len, segs };
     });
     const nOpen = rows.filter((r) => r.open).length;
-    const list = rows.map((r) => `<li class="mk ${r.open ? "is-open" : ""}">
+    const soon = (r) => !weekend && !r.open && r.until <= 60;
+    // share of each bar piece already used up (open markets only): the used part dims, the time left stays bright
+    const segP = (r, i) => { if (!r.open) return 0; const done = r.len - r.until, from = i ? r.segs[0][1] : 0; return Math.max(0, Math.min(1, (done - from) / r.segs[i][1])); };
+    const list = rows.map((r) => `<li class="mk ${r.open ? "is-open" : ""}${soon(r) ? " is-soon" : ""}">
         <span class="mk__icon">${LANDMARK[r.s.id] ? `<svg class="mk__lm" viewBox="0 0 32 32" aria-hidden="true">${LANDMARK[r.s.id]}</svg>` : r.open ? ICON_SUN : ICON_MOON}</span>
         <span class="mk__cc">${PLACES[r.s.id].cc}</span>
         <b class="mk__name">${r.s.name}</b>
         <span class="mk__state">${weekend ? t("dash.closed") : r.open ? t("dash.closesIn", { t: dur(r.until) }) : t("dash.opensIn", { t: dur(r.until) })}</span>
-        <span class="mk__track" aria-hidden="true">${r.segs.map(([a, l]) => `<i class="mk__seg" style="left:${(a / 14.4).toFixed(2)}%;width:${(l / 14.4).toFixed(2)}%"></i>`).join("")}<i class="mk__now" style="left:${(localNow / 14.4).toFixed(2)}%"></i></span>
+        <span class="mk__track" aria-hidden="true">${r.segs.map(([a, l], i) => `<i class="mk__seg" style="left:${(a / 14.4).toFixed(2)}%;width:${(l / 14.4).toFixed(2)}%;--p:${(segP(r, i) * 100).toFixed(1)}%"></i>`).join("")}<i class="mk__now" style="left:${(localNow / 14.4).toFixed(2)}%"></i></span>
         <span class="mk__range">${t("dash.localRange", { a: hhmm(r.startLocal), b: hhmm(r.startLocal + r.len) })}</span>
       </li>`).join("");
     return `<div class="market__head">
@@ -490,7 +493,7 @@
       </div>
       <div class="market__body">
         <div class="market__map">${mapSvg(now, rows)}</div>
-        <ul class="mk-list">${list}</ul>
+        <ul class="mk-list">${list}</ul><p class="mk-key" aria-hidden="true"><span><i class="mk-key__now"></i>${t("dash.key.now")}</span><span><i class="mk-key__left"></i>${t("dash.key.left")}</span><span><i class="mk-key__gone"></i>${t("dash.key.gone")}</span><span><i class="mk-key__hrs"></i>${t("dash.key.closed")}</span></p>
       </div>
       ${weekend ? `<p class="muted" style="font-size:.86rem;margin:12px 0 0">${t("dash.weekend")}</p>` : ""}`;
   }

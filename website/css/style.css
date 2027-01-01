@@ -3465,3 +3465,20 @@ html.light .ic-a { opacity: .62; }
 .mk__lm { width: 38px; height: 38px; display: block; opacity: .42; transition: opacity .3s; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45)); }
 .mk.is-open .mk__lm { opacity: 1; filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), .35)); }
 @media (max-width: 480px) { .mk { grid-template-columns: 30px auto 1fr auto; column-gap: 6px; } .mk__lm { width: 30px; height: 30px; } }
+/* market bars, easier to read: grey = the whole day, gold = closed hours of trading, green = open (bright part = time left), white pin = now */
+.mk__track { height: 8px; overflow: visible; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.mk__seg { background: rgba(var(--accent-rgb), .2); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .45); }
+.mk.is-soon .mk__seg { background: rgba(var(--accent-rgb), .55); box-shadow: inset 0 0 0 1px var(--accent), 0 0 10px rgba(var(--accent-rgb), .45); }
+.mk.is-soon .mk__state { color: var(--accent-hi); font-weight: 600; }
+.mk.is-open .mk__seg { background: linear-gradient(90deg, rgba(90, 209, 127, .28) var(--p, 0%), var(--profit) var(--p, 0%)); box-shadow: 0 0 10px rgba(90, 209, 127, .35); }
+.mk__now { top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .55), 0 0 8px rgba(255, 255, 255, .7); }
+html.light .mk__track { background: rgba(0, 0, 0, .07); }
+html.light .mk__now { background: #1c191a; box-shadow: 0 0 0 1.5px #fff; }
+.mk-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: .74rem; color: var(--muted); }
+.mk-key span { display: inline-flex; align-items: center; gap: 6px; }
+.mk-key i { display: inline-block; width: 16px; height: 7px; border-radius: 999px; }
+.mk-key__now { width: 3px !important; height: 13px !important; border-radius: 2px !important; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+html.light .mk-key__now { background: #1c191a; }
+.mk-key__left { background: var(--profit); }
+.mk-key__gone { background: rgba(90, 209, 127, .28); }
+.mk-key__hrs { background: rgba(var(--accent-rgb), .2); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .45); }
