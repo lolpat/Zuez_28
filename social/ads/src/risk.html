@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTM reel: risk per trade (v1, text only)</title>
+<style>
+@font-face { font-family: Kanit; font-weight: 600; src: url(/website/assets/fonts/kanit-600-latin.woff2) format("woff2"); }
+@font-face { font-family: Kanit; font-weight: 500; src: url(/website/assets/fonts/kanit-500-latin.woff2) format("woff2"); }
+@font-face { font-family: Plex; font-weight: 500; src: url(/website/assets/fonts/ibm-plex-sans-thai-500-latin.woff2) format("woff2"); }
+@font-face { font-family: Plex; font-weight: 600; src: url(/website/assets/fonts/ibm-plex-sans-thai-600-latin.woff2) format("woff2"); }
+:root { --bg: #0b0a0b; --crimson: #6D0317; --pink: #E52150; --g1: #F8E9B4; --g2: #DCB84A; --g3: #A8832C; --txt: #F1E7D2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: Kanit, sans-serif; color: var(--txt); }
+.glow { position: absolute; border-radius: 50%; pointer-events: none; }
+#glowA { width: 1500px; height: 1500px; left: -520px; top: 1000px; background: radial-gradient(circle, rgba(109,3,23,.8) 0%, rgba(109,3,23,.3) 35%, rgba(109,3,23,0) 68%); }
+#glowB { width: 1100px; height: 1100px; left: 460px; top: -300px; background: radial-gradient(circle, rgba(229,33,80,.28) 0%, rgba(229,33,80,.08) 40%, rgba(229,33,80,0) 70%); }
+#grid { position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(248,233,180,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(248,233,180,.05) 1px, transparent 1px);
+  background-size: 90px 90px; }
+#vig { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 50%, rgba(11,10,11,0) 55%, rgba(5,4,5,.85) 100%); }
+.gold { background: linear-gradient(180deg, var(--g1) 0%, var(--g2) 48%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pink { color: var(--pink); }
+.el { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; will-change: transform, opacity; white-space: nowrap; }
+.h1 { font-size: 118px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.h2 { font-size: 84px; font-weight: 600; line-height: 1.1; }
+.sub { font-family: Plex, sans-serif; font-size: 46px; font-weight: 500; color: rgba(241,231,210,.82); }
+.chip { display: inline-block; padding: 14px 34px; border-radius: 999px; font-family: Plex, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .06em;
+  background: rgba(109,3,23,.55); border: 2px solid rgba(229,33,80,.6); color: #ffd9e1; }
+
+/* the two accounts */
+#acc { position: absolute; left: 90px; right: 90px; top: 560px; height: 980px; opacity: 0; display: flex; gap: 60px; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.col .who { font-family: Plex, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: .1em; color: rgba(241,231,210,.7); text-transform: uppercase; }
+.col .rk { margin-top: 8px; font-size: 96px; font-weight: 600; }
+.col .bal { margin-top: 18px; font-size: 64px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.col .well { position: relative; margin-top: 34px; width: 250px; height: 560px; border-radius: 28px; background: rgba(255,255,255,.04);
+  border: 2px solid rgba(248,233,180,.18); overflow: hidden; }
+.col .bar { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 0 0 26px 26px; }
+#colA .bar { background: linear-gradient(180deg, #ff5a7e 0%, #E52150 40%, #6D0317 100%); box-shadow: 0 0 60px rgba(229,33,80,.45); }
+#colB .bar { background: linear-gradient(180deg, #F8E9B4 0%, #DCB84A 45%, #A8832C 100%); box-shadow: 0 0 60px rgba(220,184,74,.4); }
+.col .dd { margin-top: 26px; font-size: 92px; font-weight: 600; opacity: 0; }
+#losses { position: absolute; left: 0; right: 0; top: 380px; text-align: center; opacity: 0; }
+#losses .lab { font-family: Plex, sans-serif; font-weight: 600; font-size: 42px; letter-spacing: .12em; color: rgba(241,231,210,.75); text-transform: uppercase; }
+#losses .xs { margin-top: 18px; display: flex; justify-content: center; gap: 26px; }
+#losses .x { width: 78px; height: 78px; border-radius: 50%; border: 3px solid rgba(248,233,180,.25); display: flex; align-items: center; justify-content: center;
+  font-size: 48px; font-weight: 600; color: transparent; }
+#losses .x.on { border-color: var(--pink); background: rgba(229,33,80,.18); color: var(--pink); }
+#flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(229,33,80,.35), rgba(229,33,80,0) 60%); opacity: 0; }
+
+/* end */
+#end { position: absolute; left: 0; right: 0; top: 0; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+#end img { width: 250px; height: 250px; }
+#end .url { margin-top: 40px; font-size: 76px; font-weight: 600; }
+#end .tag { margin-top: 8px; font-family: Plex, sans-serif; font-size: 34px; letter-spacing: .16em; color: rgba(248,233,180,.75); text-transform: uppercase; }
+#end .risk { margin-top: 80px; font-family: Plex, sans-serif; font-size: 30px; color: rgba(208,200,188,.75); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="glowA"></div><div class="glow" id="glowB"></div><div id="grid"></div>
+  <div id="flash"></div>
+
+  <div class="el h1" id="t1" style="top:700px">Two traders.</div>
+  <div class="el h1 gold" id="t2" style="top:840px">Same strategy.</div>
+  <div class="el h2" id="t3" style="top:1010px">One blows<br><span class="pink">the account.</span></div>
+
+  <div class="el h1" id="w1" style="top:740px">Why?</div>
+  <div class="el h1 gold" id="w2" style="top:880px">Risk per trade.</div>
+  <div class="el sub" id="w3" style="top:1040px">Both start with $10,000.</div>
+
+  <div id="losses"><div class="lab" id="lossLab">5 losses in a row</div>
+    <div class="xs"><div class="x">✕</div><div class="x">✕</div><div class="x">✕</div><div class="x">✕</div><div class="x">✕</div></div></div>
+  <div id="acc">
+    <div class="col" id="colA"><div class="who">Trader A</div><div class="rk pink">10% risk</div><div class="bal" id="balA">$10,000</div>
+      <div class="well"><div class="bar" id="barA"></div></div><div class="dd pink" id="ddA">−41%</div></div>
+    <div class="col" id="colB"><div class="who">Trader B</div><div class="rk gold">1% risk</div><div class="bal" id="balB">$10,000</div>
+      <div class="well"><div class="bar" id="barB"></div></div><div class="dd gold" id="ddB">−5%</div></div>
+  </div>
+
+  <div class="el h2" id="r1" style="top:640px">To get back to $10,000:</div>
+  <div class="el h1" id="r2" style="top:820px"><span class="pink">A needs +69%</span></div>
+  <div class="el h1" id="r3" style="top:980px"><span class="gold">B needs +5%</span></div>
+
+  <div class="el h1 gold" id="s1" style="top:720px">Set your risk first.</div>
+  <div class="el h1" id="s2" style="top:870px">Then your lot size.</div>
+  <div class="el" id="s3" style="top:1090px"><span class="chip">Save this before your next trade</span></div>
+
+  <div id="end"><img src="/website/assets/img/mark.svg" alt="">
+    <div class="url gold">orderthemarket.com</div><div class="tag">Trade journal · Daily gold direction</div>
+    <div class="risk">Educational only, not advice · Trading involves risk</div></div>
+  <div id="vig"></div>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const $ = (id) => document.getElementById(id);
+// [id, in, out]; each line rises in over .35 s and fades out over .3 s
+const LINES = [["t1", .15, 3.0], ["t2", .7, 3.0], ["t3", 1.35, 3.0],
+  ["w1", 3.2, 5.2], ["w2", 3.75, 5.2], ["w3", 4.35, 5.2],
+  ["r1", 13.6, 17.0], ["r2", 14.2, 17.0], ["r3", 14.9, 17.0],
+  ["s1", 17.2, 20.6], ["s2", 17.9, 20.6], ["s3", 18.7, 20.6]];
+const LOSS0 = 6.3, STEP = 1.05;                 // loss k lands at LOSS0 + k*STEP
+const A = [10000], B = [10000];
+for (let k = 0; k < 5; k++) { A.push(A[k] * .9); B.push(B[k] * .99); }
+window.__dur = 23.5;
+window.__events = { hook: [.15, .7, 1.35], why: [3.2, 3.75], losses: [0, 1, 2, 3, 4].map(k => LOSS0 + k * STEP),
+  dd: 11.9, recover: [14.2, 14.9], save: [17.2, 17.9, 18.7], end: 20.8 };
+const fmt = (v) => "$" + Math.round(v).toLocaleString("en-US");
+
+window.render = function (t) {
+  $("glowA").style.transform = `translate(${Math.sin(t * .35) * 60}px, ${Math.cos(t * .3) * 40}px)`;
+  $("glowB").style.transform = `translate(${Math.cos(t * .28) * 50}px, ${Math.sin(t * .33) * 50}px)`;
+  $("grid").style.transform = `translateY(${-(t * 12) % 90}px)`;
+  for (const [id, a, b] of LINES) {
+    const i = eo(prog(t, a, a + .35)), o = prog(t, b - .3, b);
+    const el = $(id);
+    el.style.opacity = i * (1 - o);
+    el.style.transform = `translateY(${(1 - i) * 50 - o * 30}px) scale(${.96 + .04 * i})`;
+  }
+  // accounts scene 5.4 – 13.4
+  const sa = eo(prog(t, 5.4, 5.9)), so = prog(t, 13.1, 13.45);
+  $("acc").style.opacity = sa * (1 - so); $("losses").style.opacity = sa * (1 - so);
+  $("acc").style.transform = `translateY(${(1 - sa) * 60}px)`;
+  let kA = 0, kB = 0; const xs = document.querySelectorAll("#losses .x");
+  for (let k = 0; k < 5; k++) {
+    const p = eio(prog(t, LOSS0 + k * STEP, LOSS0 + k * STEP + .45));
+    kA += p; kB += p;
+    xs[k].classList.toggle("on", t >= LOSS0 + k * STEP);
+    xs[k].style.transform = `scale(${1 + .25 * Math.sin(Math.PI * prog(t, LOSS0 + k * STEP, LOSS0 + k * STEP + .3))})`;
+  }
+  const lerpArr = (arr, k) => { const f = Math.floor(k), r = k - f; return f >= 5 ? arr[5] : arr[f] + (arr[f + 1] - arr[f]) * r; };
+  const va = lerpArr(A, kA), vb = lerpArr(B, kB);
+  $("balA").textContent = fmt(va); $("balB").textContent = fmt(vb);
+  $("barA").style.height = (va / 10000 * 100) + "%"; $("barB").style.height = (vb / 10000 * 100) + "%";
+  let fl = 0; for (const e of window.__events.losses) if (t >= e) fl = Math.max(fl, 1 - prog(t, e, e + .4));
+  $("flash").style.opacity = fl * .8;
+  const dd = eo(prog(t, 11.9, 12.3));
+  $("ddA").style.opacity = dd; $("ddB").style.opacity = dd;
+  $("ddA").style.transform = $("ddB").style.transform = `scale(${1.3 - .3 * dd})`;
+  // end card
+  const e = eo(prog(t, 20.8, 21.5));
+  $("end").style.opacity = e; $("end").style.transform = `scale(${.94 + .06 * e + .02 * prog(t, 21.5, 23.5)})`;
+};
+window.setup = function () {};
+window.__ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+</script>
+</body>
+</html>
