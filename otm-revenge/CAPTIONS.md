@@ -3,7 +3,7 @@
 File: `otm-revenge/out/otm-revenge-v1.mp4` (git-ignored), 20.8 s, 9:16, Quentin AI voice (ElevenLabs, 259 credits) +
 "AI VOICE" tag on screen + our own code-made bed `otm-grid/music/otm-bed-slow-dark_loop.mp3` 8 dB under; AI label ON.
 Owner (2 Jan 2027, in this session): every version has the Quentin voiceover, AI label on, posted as a Trial Reel on
-@fxzuez_28 without asking; budget 250 credits.
+@fxzuez_28 without asking; budget 250 Higgsfield credits (ElevenLabs voice not counted in it, owner 2 Jan 2027).
 
 Instagram caption:
 The loss was the cost. The next trade is the choice.
