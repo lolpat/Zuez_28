@@ -1,0 +1,7 @@
+[hook] You've made the same trading mistake for months. You just don't remember it.
+[rev] Your memory keeps the wins and deletes the lessons.
+[proof] Write three lines after every trade.
+[wrong] Most traders say they'll remember. They never do.
+[cta] Tonight, write your last trade down.
+[choose] Repeat the mistake, or read it back.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

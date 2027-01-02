@@ -1,0 +1,7 @@
+[hook] You didn't take that trade because of a setup. You took it because you were bored.
+[rev] No setup, no trade. Waiting is a position too.
+[proof] Every boring trade is a small fee you pay for entertainment.
+[wrong] Most traders can't sit still. Sitting still is the skill.
+[cta] If it's not your setup, close the app.
+[choose] Trade for fun, or trade with a plan.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.
