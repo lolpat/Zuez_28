@@ -17,3 +17,4 @@ Numbers come from Buffer (they refresh about once a day); watch time from the ow
 | t07 | general | You're scared of what people will think. | 30.3 s | 400 | 3 Jan 09:00 (sched.) | 6b3909ab5491fab350c29034 | | | | | scheduled |
 | t08 | trading | Same trading mistake for months (journal) | 25.0 s | 356 | 3 Jan 12:00 (sched.) | 6b390c235871fb99d50a033f | | | | | scheduled |
 | t09 | general | A little better each day is too slow? | 29.7 s | 387 | 3 Jan 16:00 (sched.) | 6b39102657624d7ef76077f0 | | | | | scheduled |
+| t10 | general | Nobody took you seriously growing up. Good. (technique from @jessmakesai, script original) | 40.4 s | 550 | 2 Jan 22:43 | 6b391b267dc5efb273e1e213 | | | | | posted |

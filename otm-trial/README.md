@@ -32,3 +32,10 @@ Cost: about 350-400 ElevenLabs credits per clip (~14 credits per second of voice
 3. `python3 otm-trial/work/make.py tNN` aligns, builds, mixes, renders twice (frames for the news cover) and writes
    `out-usermusic/tNN.mp4` (git-ignored: it contains the owner's music). About 2 minutes.
 4. Upload to Buffer, post to channel 6b29369901be4a856c9c870b as a Trial Reel, log it in `TRACKER.md`.
+
+## Reference notes
+- @jessmakesai (TikTok, motivation/psychology explainers, 100k-2.7M views): black stage, glowing figures under
+  spotlights, one line-icon prop per beat, top-corner kinetic caption with one keyword bold+underlined, second-person
+  hook that names something the viewer feels bad about, then reframes it as a hidden strength, a simple mechanism with a
+  metaphor, a one-step tip, identity payoff. Long (1-3 min). We take the reframe structure and keyword captions only;
+  scripts stay original and in OTM gold style. First use: t10.
