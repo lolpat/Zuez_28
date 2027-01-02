@@ -4,7 +4,7 @@
 # novoice: silent base + SFX + the bed, loudnorm -16 LUFS.
 set -e
 cd "$(dirname "$0")/../.."
-D=otm-revenge; M=mix_rv; T=$(cat $D/work/total.txt); SR=48000
+D=${D:-otm-revenge}; M=mix_rv; T=$(cat $D/work/total.txt); SR=48000
 MUS=otm-grid/music/otm-bed-slow-dark_loop.mp3
 if [ "$1" = novoice ]; then
   ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=$SR:cl=stereo -t $T -c:a pcm_s16le $D/work/base.wav

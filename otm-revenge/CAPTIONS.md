@@ -13,3 +13,8 @@ The loss was the cost. The next trade is the choice.
 
 - v1: posted 2 Jan 2027 ~19:47 Thai time, IG @fxzuez_28 Trial Reel (automatic), AI label on; Buffer post 6b38f1d15871fb99d5fd32ee,
   asset 6b38f0374d8747557a1de99a. Numbers: read about 1 h later.
+- v2 (ready, to post after reading v1's numbers): `otm-revenge/out/otm-revenge-v2-wide.mp4`, LANDSCAPE 16:9 in the
+  "quiet hour" look (owner, 2 Jan 2027: "like this, landscape", no on-screen "AI VOICE" text; IG AI label stays on).
+  Same voice take as v1 (0 new credits), chapter titles ONE LOSS / THE NEXT ONE / THE COST / REVENGE / WALK AWAY / TOMORROW,
+  word-synced subtitles, news cover. Build: `python3 otm-revenge/work/build_rvw.py`, `D=otm-revenge-w bash otm-revenge/work/mix_rv.sh`, render.
+  Owner rule from now on for this test: every version landscape like this, Quentin voice, no on-screen AI text, IG AI label on.
