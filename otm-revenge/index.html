@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: block; src: url('assets/fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: block; src: url('assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: block; src: url('assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: Montserrat, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(40,44,52,0.35) 0%, transparent 55%, rgba(0,0,0,0.6) 100%); }
+#mark { position: absolute; left: 495px; top: 1560px; width: 90px; opacity: 0.85; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+
+#cover { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #3d2e0e 0%, #1c1507 36%, #080604 70%, #000 100%); font-family: Montserrat, sans-serif; }
+#cover .em { width: 150px; filter: drop-shadow(0 0 24px rgba(242,199,92,0.7)); margin-bottom: 18px; }
+#cover .art { width: 900px; height: 720px; object-fit: cover; filter: brightness(1.35) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+#cover .l1, #cover .l2 { font-weight: 900; line-height: 1.08; text-align: center; letter-spacing: 0.01em; white-space: nowrap; }
+#cover .l1 { color: #fff; text-shadow: 0 4px 0 #000, 0 0 28px rgba(0,0,0,0.7); margin-top: 6px; }
+#cover .l2 { color: #f2c75c; text-shadow: 0 4px 0 #000, 0 0 34px rgba(242,199,92,0.45); }
+#cover .tag { margin-top: 44px; padding: 12px 36px; border: 3px solid #f2c75c; border-radius: 40px; color: #f2c75c; font-size: 38px;
+  font-weight: 800; letter-spacing: 0.14em; font-family: Montserrat, KanitC, sans-serif; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="otm-revenge" data-start="0" data-duration="25.81" data-width="1080" data-height="1920">
+      <div id="vig"></div>
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overlap>
+        <g id="dust"><circle id="d0" cx="350" cy="290" r="2.5" fill="#fff" opacity="0.06"/><circle id="d1" cx="63" cy="974" r="1.3" fill="#fff" opacity="0.12"/><circle id="d2" cx="458" cy="1588" r="1.4" fill="#fff" opacity="0.09"/><circle id="d3" cx="623" cy="762" r="3.2" fill="#fff" opacity="0.06"/><circle id="d4" cx="156" cy="226" r="1.8" fill="#fff" opacity="0.19"/><circle id="d5" cx="690" cy="715" r="2.3" fill="#fff" opacity="0.06"/><circle id="d6" cx="735" cy="821" r="1.8" fill="#fff" opacity="0.15"/><circle id="d7" cx="858" cy="1342" r="1.7" fill="#fff" opacity="0.15"/><circle id="d8" cx="788" cy="553" r="3.2" fill="#fff" opacity="0.07"/><circle id="d9" cx="164" cy="939" r="1.3" fill="#fff" opacity="0.16"/><circle id="d10" cx="946" cy="602" r="2.6" fill="#fff" opacity="0.15"/><circle id="d11" cx="907" cy="1814" r="2.1" fill="#fff" opacity="0.16"/><circle id="d12" cx="699" cy="1907" r="2.8" fill="#fff" opacity="0.10"/><circle id="d13" cx="24" cy="886" r="1.5" fill="#fff" opacity="0.07"/><circle id="d14" cx="140" cy="475" r="2.0" fill="#fff" opacity="0.20"/><circle id="d15" cx="593" cy="1696" r="2.8" fill="#fff" opacity="0.20"/><circle id="d16" cx="387" cy="1698" r="3.1" fill="#fff" opacity="0.08"/><circle id="d17" cx="252" cy="931" r="2.4" fill="#fff" opacity="0.09"/><circle id="d18" cx="399" cy="1087" r="3.1" fill="#fff" opacity="0.17"/><circle id="d19" cx="730" cy="104" r="3.0" fill="#fff" opacity="0.18"/><circle id="d20" cx="424" cy="766" r="1.4" fill="#fff" opacity="0.16"/><circle id="d21" cx="225" cy="312" r="1.9" fill="#fff" opacity="0.06"/><circle id="d22" cx="110" cy="698" r="1.3" fill="#fff" opacity="0.20"/><circle id="d23" cx="272" cy="667" r="1.9" fill="#fff" opacity="0.07"/><circle id="d24" cx="503" cy="929" r="1.4" fill="#fff" opacity="0.07"/><circle id="d25" cx="895" cy="310" r="1.2" fill="#fff" opacity="0.21"/><circle id="d26" cx="587" cy="52" r="2.3" fill="#fff" opacity="0.22"/><circle id="d27" cx="282" cy="704" r="1.5" fill="#fff" opacity="0.18"/><circle id="d28" cx="356" cy="428" r="2.8" fill="#fff" opacity="0.22"/><circle id="d29" cx="884" cy="1421" r="1.7" fill="#fff" opacity="0.14"/><circle id="d30" cx="30" cy="536" r="1.7" fill="#fff" opacity="0.17"/><circle id="d31" cx="1012" cy="1897" r="3.1" fill="#fff" opacity="0.11"/><circle id="d32" cx="212" cy="392" r="2.4" fill="#fff" opacity="0.20"/><circle id="d33" cx="705" cy="1535" r="1.4" fill="#fff" opacity="0.16"/><circle id="d34" cx="810" cy="918" r="1.6" fill="#fff" opacity="0.18"/><circle id="d35" cx="1049" cy="760" r="2.0" fill="#fff" opacity="0.21"/><circle id="d36" cx="137" cy="290" r="3.0" fill="#fff" opacity="0.19"/><circle id="d37" cx="1059" cy="1262" r="1.9" fill="#fff" opacity="0.14"/><circle id="d38" cx="1049" cy="1247" r="2.3" fill="#fff" opacity="0.21"/><circle id="d39" cx="892" cy="405" r="1.7" fill="#fff" opacity="0.10"/></g>
+<g id="sc1" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t2" x="540" y="250" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="30" letter-spacing="0.22em" fill="#e8c26a" style="opacity:0">OTM  ·  TRADER MINDSET</text><g id="c13" style="opacity:0"><path d="M 400 760 L 400 940" stroke="#ff4d5e" stroke-width="5"/><rect x="355.0" y="800" width="90" height="100" fill="#ff4d5e" stroke="#ff4d5e" stroke-width="4"/></g><g id="pl4" style="opacity:0"><rect x="308" y="983" width="184" height="54" rx="27.0" fill="#2a2e33" /><text x="400" y="1019" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#d6d9de">TRADE 1</text></g><g id="c25" style="opacity:0"><path d="M 690 740 L 690 1200" stroke="#ff4d5e" stroke-width="5"/><rect x="630.0" y="780" width="120" height="380" fill="#ff4d5e" stroke="#ff4d5e" stroke-width="4"/></g><g id="pl6" style="opacity:0"><rect x="543" y="1243" width="295" height="54" rx="27.0" fill="#ff4d5e" /><text x="690" y="1279" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="0.06em" fill="#fff">THE ONE AFTER</text></g></g>
+<g id="sc7" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t8" x="540" y="250" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="30" letter-spacing="0.22em" fill="#e8c26a" style="opacity:0">OTM  ·  TRADER MINDSET</text><g id="tr9" style="opacity:0"><rect x="190" y="880" width="700" height="60" rx="30" fill="#2a2e33"/></g><rect id="b110" x="190" y="880" width="700" height="60" rx="30" fill="#6b7078" style="opacity:0"/><text id="t11" x="190" y="850" text-anchor="start" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.12em" fill="#c9ced6" style="opacity:0">A PLANNED LOSS</text><path id="p12" d="M 190 1120 L 290 1120 L 330 1040 L 380 1200 L 430 1000 L 490 1240 L 550 1060 L 610 1180 L 660 1120 L 890 1120" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><rect id="b213" x="190" y="1290" width="700" height="60" rx="30" fill="#ff4d5e" style="opacity:0"/><text id="t14" x="190" y="1260" text-anchor="start" font-family="Montserrat" font-weight="800" font-size="28" letter-spacing="0.12em" fill="#ff4d5e" style="opacity:0">THE REVENGE TRADE</text></g>
+<g id="sc15" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="t16" x="540" y="250" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="30" letter-spacing="0.22em" fill="#e8c26a" style="opacity:0">OTM  ·  TRADER MINDSET</text><g id="sc17" style="opacity:0"><rect x="240" y="820" width="600" height="380" rx="26" fill="#0b0b0b" stroke="#ffffff" stroke-width="6"/><path d="M 320 970 L 320 1100" stroke="#ffffff" stroke-width="3"/><rect x="302.0" y="1010" width="36" height="50" fill="#ffffff" stroke="#ffffff" stroke-width="4"/><path d="M 395 982 L 395 1094" stroke="#ff4d5e" stroke-width="3"/><rect x="377.0" y="1022" width="36" height="32" fill="#ff4d5e" stroke="#ff4d5e" stroke-width="4"/><path d="M 470 994 L 470 1088" stroke="#ffffff" stroke-width="3"/><rect x="452.0" y="1034" width="36" height="14" fill="#ffffff" stroke="#ffffff" stroke-width="4"/><path d="M 545 946 L 545 1082" stroke="#ff4d5e" stroke-width="3"/><rect x="527.0" y="986" width="36" height="56" fill="#ff4d5e" stroke="#ff4d5e" stroke-width="4"/><path d="M 620 958 L 620 1076" stroke="#ffffff" stroke-width="3"/><rect x="602.0" y="998" width="36" height="38" fill="#ffffff" stroke="#ffffff" stroke-width="4"/><path d="M 695 970 L 695 1070" stroke="#ff4d5e" stroke-width="3"/><rect x="677.0" y="1010" width="36" height="20" fill="#ff4d5e" stroke="#ff4d5e" stroke-width="4"/><path d="M 770 922 L 770 1064" stroke="#ffffff" stroke-width="3"/><rect x="752.0" y="962" width="36" height="62" fill="#ffffff" stroke="#ffffff" stroke-width="4"/></g><path id="p18" d="M 300 1200 A 240 240 0 0 1 780 1200" fill="none" stroke="#e8c26a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1 1.2;stroke-dashoffset:1.1;"/><path id="p19" d="M 200 1200 L 880 1200" fill="none" stroke="#6b7078" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/><g id="pl20" style="opacity:0"><rect x="401" y="1069" width="277" height="62" rx="31.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1112" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" letter-spacing="0.06em" fill="#111">YOUR PLAN</text></g></g>
+<g id="sc21" style="opacity:0;visibility:hidden" data-layout-allow-overlap><text id="wd22" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="113" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">YOU DIDN'T</text><text id="wd23" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">LOSE</text><text id="wd24" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ON THAT</text><text id="wd25" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">TRADE.</text><text id="wd26" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="140" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">YOU LOST</text><text id="wd27" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="117" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">ON THE ONE</text><text id="wd28" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">AFTER</text><text id="wd29" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">IT.</text><text id="wd30" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">A LOSS</text><text id="wd31" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="120" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">IS A COST.</text><text id="wd32" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">REVENGE</text><text id="wd33" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="97" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">IS A CHOICE.</text><text id="wd34" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="87" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">AND IT ALWAYS</text><text id="wd35" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">COSTS</text><text id="wd36" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">MORE.</text><text id="wd37" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="82" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">TAKE THE LOSS.</text><text id="wd38" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">CLOSE</text><text id="wd39" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="113" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">THE CHART.</text><text id="wd40" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="123" letter-spacing="0.01em" fill="#ffffff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">COME BACK</text><text id="wd41" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="131" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">TOMORROW</text><text id="wd42" x="540" y="640" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="76" letter-spacing="0.01em" fill="#e8c26a" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="opacity:0">WITH YOUR PLAN.</text></g>
+<g id="sc43" style="opacity:0;visibility:hidden" data-layout-allow-overlap><g id="sp45" style="opacity:0"><defs><linearGradient id="gr44" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(232,194,106)" stop-opacity="0.26"/><stop offset="1" stop-color="rgb(232,194,106)" stop-opacity="0.04"/></linearGradient></defs><path d="M 500 380 L 580 380 L 770 1240 L 310 1240 Z" fill="url(#gr44)"/><ellipse cx="540" cy="1240" rx="240" ry="26" fill="none" stroke="rgb(232,194,106)" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 8"/></g><image id="i46" href="assets/otm_emblem.png" x="390" y="900" width="300" height="291" style="opacity:0;filter:drop-shadow(0 0 26px rgba(232,194,106,0.6))"/><text id="t47" x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="32" letter-spacing="0.3em" fill="#e8c26a" style="opacity:0">ORDER THE MARKET</text><text id="t48" x="540" y="1362" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" letter-spacing="0.12em" fill="#ffffff" style="opacity:0">DON'T LET THE MARKET ORDER YOU</text><g id="pl49" style="opacity:0"><rect x="350" y="1441" width="379" height="58" rx="29.0" fill="#e8c26a" style="filter:drop-shadow(0 0 12px rgba(255,255,255,0.3))"/><text x="540" y="1481" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" letter-spacing="0.06em" fill="#111">FOLLOW FOR MORE</text></g><g id="so50" style="opacity:0"><rect x="290" y="1548" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="308" cy="1566" r="8.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="318" cy="1556" r="2.4" fill="#fff"/><text x="338" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@fxzuez_28</text><path d="M 612 1546 V 1574 A 9 9 0 1 1 603 1565 M 612 1546 Q 616 1557 628 1558" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="638" y="1577" font-family="Montserrat" font-weight="700" font-size="30" fill="#fff">@zuez_28</text></g><text id="t51" x="540" y="1650" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="28" letter-spacing="0.12em" fill="#7d838c" style="opacity:0">EDUCATIONAL ONLY · NOT FINANCIAL ADVICE</text></g>
+      </svg>
+      <img id="mark" src="assets/otm_emblem.png" alt="OTM" />
+      <div id="cover"><img class="em" src="assets/otm_emblem.png" alt=""/><img class="art" src="assets/cover_art.png" alt=""/><div class="l1" style="font-size:72px">YOU DIDN'T LOSE ON</div><div class="l2" style="font-size:112px">THAT TRADE</div><div class="tag">MINDSET • EN</div></div>
+      <audio id="otm-revenge-audio" class="clip" src="assets/audio/mix_rv.wav" data-start="0" data-duration="25.81" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc1", {visibility: "visible"}, 0.000);
+        tl.fromTo("#sc1", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 0.000);
+        tl.fromTo("#sc1", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 5.950, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc1", {opacity: 0, duration: 0.25, ease: "power2.in"}, 5.700);
+        tl.set("#sc1", {opacity: 0, visibility: "hidden"}, 5.950);
+        tl.fromTo("#t2", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 0.100);
+        tl.set("#c13", {opacity: 0}, 0.000);
+        tl.fromTo("#c13", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 0.150);
+        tl.fromTo("#pl4", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 0.300);
+        tl.set("#c25", {opacity: 0}, 0.000);
+        tl.fromTo("#c25", {opacity: 0, scale: 0.4, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 3.490);
+        tl.set("#pl6", {opacity: 0}, 0.000);
+        tl.fromTo("#pl6", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.350, ease: "back.out(1.8)", immediateRender: false}, 3.790);
+        tl.set("#sc7", {visibility: "visible"}, 5.950);
+        tl.fromTo("#sc7", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 5.950);
+        tl.fromTo("#sc7", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.720, ease: "none", immediateRender: false}, 5.950);
+        tl.to("#sc7", {opacity: 0, duration: 0.25, ease: "power2.in"}, 12.420);
+        tl.set("#sc7", {opacity: 0, visibility: "hidden"}, 12.670);
+        tl.fromTo("#t8", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 6.050);
+        tl.fromTo("#tr9", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 6.000);
+        tl.fromTo("#b110", {opacity: 1, scaleX: 0.02, transformOrigin: "0% 50%"}, {scaleX: 0.15, duration: 0.5, ease: "power2.out", immediateRender: false}, 6.250);
+        tl.fromTo("#t11", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 6.250);
+        tl.set("#p12", {opacity: 1}, 8.260);
+        tl.fromTo("#p12", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.900, ease: "none", immediateRender: false}, 8.260);
+        tl.fromTo("#b213", {opacity: 1, scaleX: 0.02, transformOrigin: "0% 50%"}, {scaleX: 0.85, duration: 0.9, ease: "power2.out", immediateRender: false}, 10.520);
+        tl.fromTo("#t14", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 10.520);
+        tl.set("#sc15", {visibility: "visible"}, 12.670);
+        tl.fromTo("#sc15", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 12.670);
+        tl.fromTo("#sc15", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.160, ease: "none", immediateRender: false}, 12.670);
+        tl.to("#sc15", {opacity: 0, duration: 0.25, ease: "power2.in"}, 18.580);
+        tl.set("#sc15", {opacity: 0, visibility: "hidden"}, 18.830);
+        tl.fromTo("#t16", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 12.770);
+        tl.fromTo("#sc17", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 12.770);
+        tl.to("#sc17", {scaleY: 0.02, opacity: 0, transformOrigin: "50% 50%", duration: 0.45, ease: "power2.in"}, 14.600);
+        tl.set("#p18", {opacity: 1}, 16.220);
+        tl.fromTo("#p18", {strokeDashoffset: 1.1}, {strokeDashoffset: 0, duration: 0.800, ease: "power2.inOut", immediateRender: false}, 16.220);
+        tl.fromTo("#p19", {opacity: 0}, {opacity: 1, duration: 0.300, ease: "power2.out", immediateRender: false}, 16.220);
+        tl.set("#pl20", {opacity: 0}, 12.670);
+        tl.fromTo("#pl20", {opacity: 0, scale: 0.5, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 17.120);
+        tl.set("#sc21", {opacity: 1, visibility: "visible"}, 0);
+        tl.fromTo("#sc21", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 18.830, ease: "none", immediateRender: false}, 0.000);
+        tl.to("#sc21", {opacity: 0, duration: 0.25, ease: "power2.in"}, 18.580);
+        tl.set("#sc21", {opacity: 0, visibility: "hidden"}, 18.830);
+        tl.fromTo("#wd22", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 0.660);
+        tl.set("#wd22", {opacity: 0}, 1.240);
+        tl.fromTo("#wd23", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 1.240);
+        tl.set("#wd23", {opacity: 0}, 1.520);
+        tl.fromTo("#wd24", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 1.520);
+        tl.set("#wd24", {opacity: 0}, 2.060);
+        tl.fromTo("#wd25", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 2.060);
+        tl.set("#wd25", {opacity: 0}, 3.250);
+        tl.fromTo("#wd26", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 3.250);
+        tl.set("#wd26", {opacity: 0}, 3.780);
+        tl.fromTo("#wd27", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 3.780);
+        tl.set("#wd27", {opacity: 0}, 4.560);
+        tl.fromTo("#wd28", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 4.560);
+        tl.set("#wd28", {opacity: 0}, 4.880);
+        tl.fromTo("#wd29", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 4.880);
+        tl.set("#wd29", {opacity: 0}, 6.010);
+        tl.fromTo("#wd30", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 6.010);
+        tl.set("#wd30", {opacity: 0}, 6.550);
+        tl.fromTo("#wd31", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 6.550);
+        tl.set("#wd31", {opacity: 0}, 8.220);
+        tl.fromTo("#wd32", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 8.220);
+        tl.set("#wd32", {opacity: 0}, 8.620);
+        tl.fromTo("#wd33", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 8.620);
+        tl.set("#wd33", {opacity: 0}, 10.380);
+        tl.fromTo("#wd34", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 10.380);
+        tl.set("#wd34", {opacity: 0}, 11.260);
+        tl.fromTo("#wd35", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 11.260);
+        tl.set("#wd35", {opacity: 0}, 11.580);
+        tl.fromTo("#wd36", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 11.580);
+        tl.set("#wd36", {opacity: 0}, 12.730);
+        tl.fromTo("#wd37", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 12.730);
+        tl.set("#wd37", {opacity: 0}, 14.410);
+        tl.fromTo("#wd38", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 14.410);
+        tl.set("#wd38", {opacity: 0}, 14.730);
+        tl.fromTo("#wd39", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 14.730);
+        tl.set("#wd39", {opacity: 0}, 16.180);
+        tl.fromTo("#wd40", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 16.180);
+        tl.set("#wd40", {opacity: 0}, 16.740);
+        tl.fromTo("#wd41", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 16.740);
+        tl.set("#wd41", {opacity: 0}, 17.180);
+        tl.fromTo("#wd42", {opacity: 0, scale: 1.2, transformOrigin: "50% 35%"}, {opacity: 1, scale: 1, duration: 0.14, ease: "power3.out", immediateRender: false}, 17.180);
+        tl.set("#wd42", {opacity: 0}, 18.520);
+        tl.set("#sc43", {visibility: "visible"}, 18.830);
+        tl.fromTo("#sc43", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false}, 18.830);
+        tl.fromTo("#sc43", {scale: 1}, {scale: 1.03, transformOrigin: "50% 55%", duration: 6.980, ease: "none", immediateRender: false}, 18.830);
+        tl.to("#sc43", {opacity: 0, duration: 0.25, ease: "power2.in"}, 25.560);
+        tl.set("#sc43", {opacity: 0, visibility: "hidden"}, 25.810);
+        tl.fromTo("#sp45", {opacity: 0}, {opacity: 1, duration: 0.600, ease: "power2.out", immediateRender: false}, 18.930);
+        tl.set("#i46", {opacity: 0}, 18.830);
+        tl.fromTo("#i46", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.700, ease: "back.out(1.8)", immediateRender: false}, 18.930);
+        tl.fromTo("#t47", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 19.230);
+        tl.fromTo("#t48", {opacity: 0}, {opacity: 1, duration: 0.400, ease: "power2.out", immediateRender: false}, 20.740);
+        tl.set("#pl49", {opacity: 0}, 18.830);
+        tl.fromTo("#pl49", {opacity: 0, scale: 0.6, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.400, ease: "back.out(1.8)", immediateRender: false}, 23.350);
+        tl.fromTo("#so50", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.500, ease: "power2.out", immediateRender: false}, 21.340);
+        tl.fromTo("#t51", {opacity: 0}, {opacity: 1, duration: 0.500, ease: "power2.out", immediateRender: false}, 21.640);
+        tl.to("#mark", {opacity: 0, duration: 0.3}, 18.730);
+        tl.fromTo("#d0", {x: 0, y: 0}, {x: 5, y: -271, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d1", {x: 0, y: 0}, {x: -60, y: -180, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d2", {x: 0, y: 0}, {x: 18, y: -463, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d3", {x: 0, y: 0}, {x: 50, y: -246, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d4", {x: 0, y: 0}, {x: -45, y: -342, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d5", {x: 0, y: 0}, {x: -62, y: -218, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d6", {x: 0, y: 0}, {x: -7, y: -249, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d7", {x: 0, y: 0}, {x: 4, y: -439, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d8", {x: 0, y: 0}, {x: -11, y: -400, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d9", {x: 0, y: 0}, {x: 37, y: -339, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d10", {x: 0, y: 0}, {x: 11, y: -301, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d11", {x: 0, y: 0}, {x: -62, y: -381, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d12", {x: 0, y: 0}, {x: -16, y: -371, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d13", {x: 0, y: 0}, {x: -62, y: -404, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d14", {x: 0, y: 0}, {x: -59, y: -298, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d15", {x: 0, y: 0}, {x: -31, y: -287, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d16", {x: 0, y: 0}, {x: -45, y: -227, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d17", {x: 0, y: 0}, {x: -69, y: -288, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d18", {x: 0, y: 0}, {x: 2, y: -354, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d19", {x: 0, y: 0}, {x: 52, y: -413, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d20", {x: 0, y: 0}, {x: -61, y: -172, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d21", {x: 0, y: 0}, {x: -70, y: -200, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d22", {x: 0, y: 0}, {x: 16, y: -199, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d23", {x: 0, y: 0}, {x: 49, y: -478, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d24", {x: 0, y: 0}, {x: -22, y: -237, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d25", {x: 0, y: 0}, {x: 4, y: -198, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d26", {x: 0, y: 0}, {x: 51, y: -380, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d27", {x: 0, y: 0}, {x: 5, y: -407, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d28", {x: 0, y: 0}, {x: 49, y: -416, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d29", {x: 0, y: 0}, {x: -20, y: -160, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d30", {x: 0, y: 0}, {x: 64, y: -298, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d31", {x: 0, y: 0}, {x: -39, y: -225, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d32", {x: 0, y: 0}, {x: 48, y: -308, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d33", {x: 0, y: 0}, {x: 57, y: -408, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d34", {x: 0, y: 0}, {x: -23, y: -414, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d35", {x: 0, y: 0}, {x: 31, y: -206, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d36", {x: 0, y: 0}, {x: -50, y: -423, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d37", {x: 0, y: 0}, {x: -52, y: -155, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d38", {x: 0, y: 0}, {x: -9, y: -438, duration: 25.81, ease: "none"}, 0);
+        tl.fromTo("#d39", {x: 0, y: 0}, {x: -36, y: -344, duration: 25.81, ease: "none"}, 0);
+        tl.to("#cover", {opacity: 0, duration: 0.3, ease: "power1.in"}, 0.45);
+        window.__timelines["otm-revenge"] = tl;
+      })();
+    </script>
+  </body>
+</html>
