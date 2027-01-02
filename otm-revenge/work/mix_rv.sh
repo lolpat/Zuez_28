@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 D=${D:-otm-revenge}; M=mix_rv; T=$(cat $D/work/total.txt); SR=48000
-MUS=otm-grid/music/otm-bed-slow-dark_loop.mp3
+MUS=${MUS:-owner-music/music2-vyzee-slowed_loop.mp3}   # owner's track (git-ignored), owner 2 Jan 2027: "use my music"
 if [ "$1" = novoice ]; then
   ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=$SR:cl=stereo -t $T -c:a pcm_s16le $D/work/base.wav
   python3 msnr-deep/work/mix_sfx.py $D ${M}_sfx
@@ -16,6 +16,6 @@ if [ "$1" = novoice ]; then
 else
   bash msnr-deep/work/mix.sh $D
   python3 msnr-deep/work/mix_sfx.py $D ${M}_sfx
-  DUCK_RATIO=2 bash .claude/skills/news-video/scripts/add_music.sh $D/assets/audio/${M}_sfx.wav $MUS $D/assets/audio/$M.wav 8
+  DUCK_RATIO=1.5 bash .claude/skills/news-video/scripts/add_music.sh $D/assets/audio/${M}_sfx.wav $MUS $D/assets/audio/$M.wav 4
 fi
 rm -f $D/assets/audio/${M}_sfx.wav

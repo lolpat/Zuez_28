@@ -16,3 +16,4 @@ music2 is 60 s, so clips over 1 minute loop it. scan_beeps.py finds 1 beep-like 
 check is meant for our own generated beds and is listed only for information.
 - music2 also used in `otm-quiethour` / `otm-quiethour-th` (The quiet hour, voice-free, 29 Dec 2026).
 - music2 also used in `otm-notagainst` / `otm-notagainst-th` (The market is not against you, 30 Dec 2026).
+- music2 also used in `otm-revenge` v2 (The trade after the loss, landscape Trial Reel, 2 Jan 2027). Owner 2 Jan 2027: use the owner's tracks, not our own beds, from now on.

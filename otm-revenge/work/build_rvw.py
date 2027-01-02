@@ -12,7 +12,7 @@ for f in ("assets/otm_emblem.png", "hyperframes.json", "package.json", "assets/i
     shutil.copy(f"{SRC}/{f}", f"{ROOT}/{f}")
 for f in ("voice.mp3", "words.json", "marks.json", "script.txt"):
     shutil.copy(f"{REPO}/otm-revenge/work/{f}", f"{ROOT}/work/{f}")
-open(f"{ROOT}/.gitignore", "w").write("out*.mp4\nwork/base.wav\n")
+open(f"{ROOT}/.gitignore", "w").write("out*.mp4\nwork/base.wav\nassets/audio/mix_rv.wav\n")
 init(ROOT, "en", "otm-revenge-w", "mix_rv")
 scenes_rvw.build(); gwide.write_wide()
 if "nocover" not in sys.argv[1:]:

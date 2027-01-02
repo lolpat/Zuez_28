@@ -26,7 +26,11 @@
   unless the owner clearly asks for that style (26 Dec 2026: owner said "do it the way we always do").
 - Screen layout: follow `REELS-LAYOUT.md` (title band, subtitle band, safe box) for every video.
 - When the user sends a link and says "learn this", study it and save the lessons; don't make a video unless asked.
-- Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.
+- Background music, owner's rule 2 Jan 2027 ("Stop use your own music, use my music I send in"): use the owner's own
+  tracks from `owner-music/` (see `MUSIC.md`; newest: music2 "VYZEE (slowed)"), 4 dB under the voice
+  (`DUCK_RATIO=1.5 add_music.sh ... 4`), final -16 LUFS; keep those tracks and every mix/video containing them out of git.
+  Do not make or use our own beds unless the owner asks again. The older rule below is kept for reference only.
+- (Old rule, replaced 2 Jan 2027) Background music: every new video gets its own original instrumental track, so nothing has to be bought on TikTok.
   Make it with Higgsfield `elevenlabs_music_v2_5` (force_instrumental, duration = video length + 2 s; about 9 credits a
   minute). Keep it SOFT: smooth sustained pads only, no melody, no piano, bells or plucks (their high notes sound like
   "pips"), no drums, no beat, no heavy bass (a lo-fi beat with bass was too big). Before mixing, run
