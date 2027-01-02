@@ -1,0 +1,11 @@
+title: YOUR MOOD IS | SIZING YOUR TRADES
+caption: Same size. Every trade. Every mood.
+tags: #forex #forextrader #riskmanagement #daytrading #OrderTheMarket
+topic: trading
+[hook] ONE TRADE | spot | You're one trade away from a blown account. And you don't know which one.
+[rev] THE REASON | bars:THE RISK YOU PLANNED/THE RISK YOU TOOK | Because your size changes with your mood.
+[proof] THE FIX | number:SAME SIZE | Risk the same small amount every time. Good mood or bad.
+[wrong] THE TRAP | chartdown:AFTER THE WIN | Most traders size up after a win. That's when they give it back.
+[cta] THE RULE | checklist:SAME SIZE/EVERY TRADE/EVERY MOOD | Same size. Every trade. Every mood.
+[choose] YOUR CHOICE | fork:MOOD/RULES | Let your mood size the trade, or let your rules.
+[order] - | - | -

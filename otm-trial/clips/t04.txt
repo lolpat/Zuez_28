@@ -1,0 +1,11 @@
+title: YOU WEREN'T TRADING | YOU WERE BORED
+caption: No setup, no trade.
+tags: #forex #forextrading #tradingpsychology #tradingmindset #OrderTheMarket
+topic: trading
+[hook] ONE MORE | phone | You didn't take that trade because of a setup. You took it because you were bored.
+[rev] THE TRUTH | quote:NO SETUP, NO TRADE | No setup, no trade. Waiting is a position too.
+[proof] THE COST | chartdown:BOREDOM TRADES | Every boring trade is a small fee you pay for entertainment.
+[wrong] THE TRAP | clock:SIT STILL | Most traders can't sit still. Sitting still is the skill.
+[cta] THE RULE | checklist:MY SETUP/MY SIZE/MY STOP | If it's not your setup, close the app.
+[choose] YOUR CHOICE | fork:BORED/PATIENT | Trade for fun, or trade with a plan.
+[order] - | - | -

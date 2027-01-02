@@ -1,0 +1,7 @@
+[hook] You set your stop loss. Price came close. So you moved it. Just a little.
+[rev] A stop you move is not a stop. It's a wish.
+[proof] Your plan risked a little. Your wish risked the account.
+[wrong] Most traders don't lose on bad entries. They lose on hope.
+[cta] Set it. Leave it. Accept it.
+[choose] Trade the plan, or trade the hope.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

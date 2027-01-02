@@ -1,0 +1,11 @@
+title: PAYDAY. THEN | WHERE DID IT GO?
+caption: Pay yourself first. Spend what's left.
+tags: #mindset #selfimprovement #moneymindset #habits #OrderTheMarket
+topic: general
+[hook] PAYDAY | coins | You get paid, and three days later you wonder where it went.
+[rev] THE TRUTH | quote:YOU PAID YOURSELF LAST | You paid everyone first. Yourself last.
+[proof] THE FLIP | bars:SPEND, THEN SAVE/SAVE, THEN SPEND | Flip the order. Save first. Spend what's left.
+[wrong] THE MISTAKE | xmark:SAVE WHAT'S LEFT | Most people save what's left. Nothing is ever left.
+[cta] START SMALL | number:10% | Start with ten percent. The day the money lands.
+[choose] YOUR CHOICE | fork:SPEND FIRST/SAVE FIRST | Pay everyone else first, or pay yourself first.
+[order] - | - | -

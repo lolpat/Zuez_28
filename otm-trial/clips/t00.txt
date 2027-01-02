@@ -1,0 +1,13 @@
+# engine test: the revenge script (same voice take as otm-revenge v1/v2)
+title: YOU DIDN'T LOSE | ON THAT TRADE
+caption: The loss was the cost. The next trade is the choice.
+tags: #forex #forextrading #tradingpsychology #riskmanagement #OrderTheMarket
+topic: trading
+[hook] ONE LOSS | desk:TRADE 1 | You didn't lose on that trade.
+[hook2] THE NEXT ONE | candles:THE ONE AFTER | You lost on the one after it.
+[cost] THE COST | bars:A PLANNED LOSS/THE REVENGE TRADE | A loss is a cost.
+[rev] REVENGE | pulse | Revenge is a choice.
+[more] ALWAYS MORE | number:2X | And it always costs more.
+[cta] WALK AWAY | checklist:TAKE THE LOSS/CLOSE THE CHART/COME BACK TOMORROW | Take the loss. Close the chart.
+[tmr] TOMORROW | sun:YOUR PLAN | Come back tomorrow with your plan.
+[order] - | - | Order the market. Don't let the market order you. Follow for more.

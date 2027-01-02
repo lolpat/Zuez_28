@@ -1,0 +1,8 @@
+[hook] You didn't lose on that trade.
+[hook2] You lost on the one after it.
+[cost] A loss is a cost.
+[rev] Revenge is a choice.
+[more] And it always costs more.
+[cta] Take the loss. Close the chart.
+[tmr] Come back tomorrow with your plan.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

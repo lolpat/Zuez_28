@@ -1,0 +1,7 @@
+[hook] You're losing a race nobody else is running.
+[rev] You compare your day one to their day five hundred.
+[proof] You never saw their five hundred days. Only the highlight.
+[wrong] So you feel behind, and you quit before your own day thirty.
+[cta] Compare yourself to one person. Who you were yesterday.
+[choose] Keep watching their race, or start running yours.
+[order] Order the market. [dont] Don't let the market order you. [follow] Follow for more.

@@ -1,0 +1,11 @@
+title: A STOP YOU MOVE | IS NOT A STOP
+caption: Set it. Leave it. Accept it.
+tags: #forex #forextrading #riskmanagement #tradingpsychology #OrderTheMarket
+topic: trading
+[hook] ONE CLICK | chartdown | You set your stop loss. Price came close. So you moved it. Just a little.
+[rev] THE TRUTH | quote:A STOP YOU MOVE IS A WISH | A stop you move is not a stop. It's a wish.
+[proof] THE COST | bars:THE PLAN/THE WISH | Your plan risked a little. Your wish risked the account.
+[wrong] THE TRAP | pulse:HOPE | Most traders don't lose on bad entries. They lose on hope.
+[cta] THE RULE | checklist:SET IT/LEAVE IT/ACCEPT IT | Set it. Leave it. Accept it.
+[choose] YOUR CHOICE | fork:HOPE/PLAN | Trade the plan, or trade the hope.
+[order] - | - | -
