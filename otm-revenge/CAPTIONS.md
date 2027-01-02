@@ -1,7 +1,9 @@
 # Scale Method test · v1 "The trade after the loss" (IG @fxzuez_28 only, Trial Reel)
 
-File: `otm-revenge/out/otm-revenge-v1.mp4` (git-ignored), 25.8 s, 9:16, voice-free (text + our own code-made music bed
-`otm-grid/music/otm-bed-slow-dark_loop.mp3`), nothing AI-made in it, so the AI label can stay off. Cost: 0 credits.
+File: `otm-revenge/out/otm-revenge-v1.mp4` (git-ignored), 20.8 s, 9:16, Quentin AI voice (ElevenLabs, 259 credits) +
+"AI VOICE" tag on screen + our own code-made bed `otm-grid/music/otm-bed-slow-dark_loop.mp3` 8 dB under; AI label ON.
+Owner (2 Jan 2027, in this session): every version has the Quentin voiceover, AI label on, posted as a Trial Reel on
+@fxzuez_28 without asking; budget 250 credits.
 
 Instagram caption:
 The loss was the cost. The next trade is the choice.
@@ -9,4 +11,5 @@ The loss was the cost. The next trade is the choice.
 
 ## Versions and numbers
 
-- v1: not posted yet (waiting for the owner's OK in the OTM session).
+- v1: posted 2 Jan 2027 ~19:47 Thai time, IG @fxzuez_28 Trial Reel (automatic), AI label on; Buffer post 6b38f1d15871fb99d5fd32ee,
+  asset 6b38f0374d8747557a1de99a. Numbers: read about 1 h later.

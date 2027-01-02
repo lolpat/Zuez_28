@@ -18,7 +18,7 @@ def g(s, inner, p="g"):
 
 
 def tag(s):
-    i = s.label(540, 250, "OTM  ·  TRADER MINDSET", 30, GOLD, 0, 700, 0.22); s.fade(i, s.o + 0.1, 0.4)
+    i = s.label(540, 310, "OTM  ·  TRADER MINDSET", 30, GOLD, 0, 700, 0.22); s.fade(i, s.o + 0.1, 0.4)
 
 
 def groups(end_idx):
